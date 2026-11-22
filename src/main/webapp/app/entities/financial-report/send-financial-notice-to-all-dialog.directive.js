@@ -28,7 +28,7 @@
                     controllerAs: 'vm',
                     size: 'md',
                     resolve: {
-                        registrationSettings: function() {
+                        confirmationSettings: function() {
                             return {
                                 sendAllEmail: '',
                                 language: 'hu',

@@ -138,22 +138,25 @@ public class MiscInvoiceResource {
     }
 
     @SuppressWarnings("MissingJavadocMethod")
-    @PostMapping("/financial-notice-to-selected")
+    @PostMapping("/misc-invoices/financial-notice-to-selected")
     public ResponseEntity<Void> sendFinancialNoticeToSelected(@RequestBody SendMiscFinancialNoticeToSelectedVM vm) {
         log.debug("REST request to send financial notice to selected");
         vm.getMiscInvoiceIds().forEach(id -> {
             miscInvoiceService.findById(id).ifPresent(invoiceCongress -> {
                 if (invoiceCongress.getWorkplace() != null && invoiceCongress.getWorkplace().getEmail() != null) {
                     final MiscInvoicePdfContext invoicePdfContext = miscInvoicePdfService.createInvoicePdfContext(invoiceCongress);
+                    Locale locale = Locale.forLanguageTag(vm.getLanguage());
+                    invoicePdfContext.setLocale(locale);
+                    invoicePdfContext.setOptionalText(vm.getOptionalText());
                     byte[] pdfBytes = miscInvoicePdfService.generatePdf(invoicePdfContext);
                     mailService.sendMiscInvoicePdfEmail(invoiceCongress.getCongress().getContactEmail(), invoiceCongress.getWorkplace().getEmail(), invoiceCongress.getInvoice(),
-                        Locale.forLanguageTag(invoiceCongress.getInvoice().getPrintLocale()), pdfBytes);
+                        locale, pdfBytes);
                 }
             });
         });
 
         return ResponseEntity.ok()
-            .headers(HeaderUtil.createEntityCreationAlert("sendFinancialNoticeToAllDialog", String.valueOf(vm.getMiscInvoiceIds().size()))).build();
+            .headers(HeaderUtil.createEntityCreationAlert("sendMiscFinancialNoticeToSelectedDialog", String.valueOf(vm.getMiscInvoiceIds().size()))).build();
     }
 
 }

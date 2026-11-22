@@ -5,12 +5,12 @@
         .module('pcsApp')
         .controller('SendFinancialNoticeToAllDialogController', SendFinancialNoticeToAllDialogController);
 
-    SendFinancialNoticeToAllDialogController.$inject = ['$timeout', '$scope', '$uibModalInstance', 'Confirmation', 'OptionalText', 'CongressSelector', 'registrationSettings'];
+    SendFinancialNoticeToAllDialogController.$inject = ['$timeout', '$scope', '$uibModalInstance', 'Confirmation', 'OptionalText', 'CongressSelector', 'confirmationSettings'];
 
-    function SendFinancialNoticeToAllDialogController ($timeout, $scope, $uibModalInstance, Confirmation, OptionalText, CongressSelector, registrationSettings) {
+    function SendFinancialNoticeToAllDialogController ($timeout, $scope, $uibModalInstance, Confirmation, OptionalText, CongressSelector, confirmationSettings) {
         var vm = this;
-        vm.registrationSettings = registrationSettings;
-        vm.registrationSettings.congressId = CongressSelector.getSelectedCongress().id;
+        vm.confirmationSettings = confirmationSettings;
+        vm.confirmationSettings.congressId = CongressSelector.getSelectedCongress().id;
 
         OptionalText.queryByCongress({id: CongressSelector.getSelectedCongress().id}, function(result) {
             vm.optionalTexts = result;
@@ -29,7 +29,7 @@
 
         function send () {
             vm.isSaving = true;
-            Confirmation.sendFinancialNoticeToAll(vm.registrationSettings, onSaveSuccess, onSaveError);
+            Confirmation.sendFinancialNoticeToAll(vm.confirmationSettings, onSaveSuccess, onSaveError);
         }
 
         function onSaveSuccess (result) {
@@ -43,7 +43,7 @@
         }
 
         function setOptionalTextMessage(text) {
-            vm.registrationSettings.optionalText = text;
+            vm.confirmationSettings.optionalText = text;
         }
     }
 })();
