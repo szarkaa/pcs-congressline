@@ -1,5 +1,6 @@
 package hu.congressline.pcs.repository;
 
+import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.time.ZonedDateTime;
@@ -25,5 +26,17 @@ public interface PaymentTransactionRepository extends JpaRepository<PaymentTrans
     Optional<PaymentTransaction> findOneByTransactionId(String transactionId);
 
     List<PaymentTransaction> findByPaymentTrxStatus(String statusCode);
+
+    @EntityGraph(
+        type = EntityGraph.EntityGraphType.LOAD,
+        attributePaths = {
+            "congress",
+            "congress.bankAccounts",
+            "congress.currencies",
+            "congress.onlineRegCurrencies"
+        }
+    )
+    @Override
+    Optional<PaymentTransaction> findById(Long id);
 
 }
