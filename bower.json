@@ -37,7 +37,8 @@
     "datatables.net": "^1.10.12",
     "datatables.net-bs": "^1.10.12",
     "datatables.net-buttons-bs": "^1.2.2",
-    "angular-summernote": "^0.8.1"
+    "angular-summernote": "^0.8.1",
+    "summernote": "0.8.20"
   },
   "devDependencies": {
     "angular-mocks": "1.5.8"
@@ -72,13 +73,12 @@
     },
     "summernote": {
       "main": [
-        "dist/summernote-bs4.css",
+        "dist/summernote.css",
         "dist/summernote.js"
       ]
     },
     "angular-summernote": {
       "main": [
-        "dist/summernote-bs4.css",
         "dist/angular-summernote.js"
       ]
     }
