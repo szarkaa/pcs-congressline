@@ -1,0 +1,34 @@
+{
+    "name": "Congressline PCS",
+    "build": {
+        "dockerfile": "Dockerfile"
+    },
+    // FROM the java:21 image; COPY pcs-firewall.sh + managed-settings.json
+    "remoteUser": "vscode",
+    "features": {
+        "ghcr.io/anthropics/devcontainer-features/claude-code:1.0": {},
+        "ghcr.io/devcontainers/features/java:1": {
+            "version": "none",
+            "installMaven": true,
+            "mavenVersion": "3.9"
+        },
+        "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+    },
+    "runArgs": [
+        "--cap-add=NET_ADMIN",
+        "--cap-add=NET_RAW"
+    ],
+    "mounts": [
+        "source=claude-config-${devcontainerId},target=/home/vscode/.claude,type=volume",
+        "source=pcs-m2-cache,target=/home/vscode/.m2,type=volume",
+        "source=${localEnv:HOME}/.gitconfig,target=/home/vscode/.gitconfig,readonly,type=bind"
+    ],
+    "containerEnv": {
+        "MAVEN_OPTS": "-Xmx2g",
+        "CLAUDE_CONFIG_DIR": "/home/vscode/.claude",
+    },
+    "remoteEnv": {
+        "CLAUDE_CODE_OAUTH_TOKEN": "${localEnv:CLAUDE_CODE_OAUTH_TOKEN}"
+    },
+    "postStartCommand": "sudo /usr/local/bin/pcs-firewall.sh"
+}
