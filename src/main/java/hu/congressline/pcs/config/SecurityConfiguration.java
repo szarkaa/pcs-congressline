@@ -5,7 +5,6 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
-import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.config.annotation.web.configurers.HeadersConfigurer.FrameOptionsConfig;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -14,6 +13,7 @@ import org.springframework.security.web.authentication.HttpStatusEntryPoint;
 import org.springframework.security.web.authentication.RememberMeServices;
 import org.springframework.security.web.authentication.logout.HttpStatusReturningLogoutSuccessHandler;
 import org.springframework.security.web.authentication.www.BasicAuthenticationFilter;
+import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
 import org.springframework.security.web.csrf.CsrfToken;
 import org.springframework.security.web.csrf.CsrfTokenRequestAttributeHandler;
 import org.springframework.security.web.csrf.CsrfTokenRequestHandler;
@@ -55,15 +55,17 @@ public class SecurityConfiguration {
 
         http
             .cors(withDefaults())
-            .csrf(AbstractHttpConfigurer::disable)
-            /*
-            .csrf(csrf ->
+            .csrf(csrf -> {
+                // Cookie/header names must match the legacy AngularJS $http config
+                // (app/blocks/config/http.config.js) and the hardcoded cookie lookups in
+                // auth-expired.interceptor.js; Spring's own defaults are XSRF-TOKEN / X-XSRF-TOKEN.
+                CookieCsrfTokenRepository csrfTokenRepository = CookieCsrfTokenRepository.withHttpOnlyFalse();
+                csrfTokenRepository.setCookieName("CSRF-TOKEN");
+                csrfTokenRepository.setHeaderName("X-CSRF-TOKEN");
                 csrf
-                    .csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse())
-                    .csrfTokenRequestHandler(new SpaCsrfTokenRequestHandler())
-            )
-            */
-            //.addFilterAfter(new CsrfCookieGeneratorFilter(), CsrfFilter.class)
+                    .csrfTokenRepository(csrfTokenRepository)
+                    .csrfTokenRequestHandler(new SpaCsrfTokenRequestHandler());
+            })
             .addFilterAfter(new SpaWebFilter(), BasicAuthenticationFilter.class)
             .headers(headers ->
                 headers
@@ -111,6 +113,18 @@ public class SecurityConfiguration {
                 .requestMatchers(pp.matcher("/api/activate")).permitAll()
                 .requestMatchers(pp.matcher("/api/account/reset-password/init")).permitAll()
                 .requestMatchers(pp.matcher("/api/account/reset-password/finish")).permitAll()
+
+                // public online registration form (anonymous, no login) - see OnlineRegResource.
+                // Scoped to the exact sub-paths the public form/payment-return flow calls; the
+                // staff-only "/api/registration/online/{id}/pdf" endpoint (used by the admin
+                // backend-online-reg screen) is intentionally left out so it stays authenticated.
+                .requestMatchers(pp.matcher("/api/registration/online")).permitAll()
+                .requestMatchers(pp.matcher("/api/registration/online/congress/**")).permitAll()
+                .requestMatchers(pp.matcher("/api/registration/online/country")).permitAll()
+                .requestMatchers(pp.matcher("/api/registration/online/header/**")).permitAll()
+                .requestMatchers(pp.matcher("/api/registration/online/stripe/payment/status")).permitAll()
+                .requestMatchers(pp.matcher("/api/registration/online/payment/result/**")).permitAll()
+                .requestMatchers(pp.matcher("/api/registration/online/kh/payment/result")).permitAll()
 
                 // protected API endpoints
                 .requestMatchers(pp.matcher("/api/admin/**")).hasAuthority(AuthoritiesConstants.ADMIN)
