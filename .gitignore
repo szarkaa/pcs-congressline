@@ -7,6 +7,11 @@
 # Bower
 ######################
 /src/main/webapp/bower_components/
+
+######################
+# Claude
+######################
+/.claude/settings.local.json
 ######################
 # Node
 ######################
