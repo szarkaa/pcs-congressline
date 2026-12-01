@@ -53,7 +53,16 @@ function fontsVendor() {
 }
 
 function fontsApp() {
-    return gulp.src(config.app + 'content/**/*.{woff,woff2,svg,ttf,eot,otf}', { encoding: false })
+    // Excludes content/vendor/**: those files are mirrored copies (see vendor() below) of
+    // vendor packages' own font files, already served from their own paths that each
+    // package's bundled CSS url()s expect (e.g. summernote's via copy:summernote-fonts).
+    // Sweeping them in here too would rev/rename them into content/fonts/, but
+    // gulp-rev-replace rewrites filenames wherever they appear by basename alone - so it
+    // would rename the references inside the bundled vendor CSS to hashed names that don't
+    // exist at the path the CSS actually resolves to, breaking those assets in prod builds
+    // (gulp serve never runs rev/revReplace, so this only surfaces after `gulp build`).
+    return gulp.src([config.app + 'content/**/*.{woff,woff2,svg,ttf,eot,otf}',
+        '!' + config.app + 'content/vendor/**'], { encoding: false })
         .pipe(plumber({errorHandler: handleErrors}))
         .pipe(changed(config.dist + 'content/fonts/'))
         .pipe(flatten())

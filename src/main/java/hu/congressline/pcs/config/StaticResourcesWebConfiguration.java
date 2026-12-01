@@ -13,7 +13,11 @@ import java.util.concurrent.TimeUnit;
 @Profile({ Constants.SPRING_PROFILE_PRODUCTION })
 public class StaticResourcesWebConfiguration implements WebMvcConfigurer {
 
-    protected static final String[] RESOURCE_LOCATIONS = {"classpath:/static/", "classpath:/static/content/", "classpath:/static/i18n/"};
+    // Frontend assets (built by gulp into target/www/) are packaged by maven-war-plugin at
+    // the WAR root, outside WEB-INF/classes - so they're never on the Java classpath.
+    // Unprefixed locations resolve as ServletContextResource against that WAR root, both
+    // under an embedded container (java -jar, Boot's WarLauncher) and a classic WAR deploy.
+    protected static final String[] RESOURCE_LOCATIONS = {"/", "/content/", "/i18n/"};
     protected static final String[] RESOURCE_PATHS = {"/*.js", "/*.css", "/*.svg", "/*.png", "*.ico", "/content/**", "/i18n/*"};
 
     private final PcsProperties properties;

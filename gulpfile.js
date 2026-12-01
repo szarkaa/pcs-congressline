@@ -31,7 +31,9 @@ var config = require('./gulp/config');
 // already be registered above it in this file.
 
 gulp.task('clean', function () {
-    return del([config.dist], { dot: true });
+    // config.tmp holds rev-manifest.json; rev.manifest's merge:true means stale entries
+    // from a prior build survive otherwise, since nothing else ever prunes it.
+    return del([config.dist, config.tmp], { dot: true });
 });
 
 gulp.task('copy:i18n', copy.i18n);
@@ -49,7 +51,10 @@ gulp.task('copy:images', copy.images);
 gulp.task('copy:vendor', copy.vendor);
 
 gulp.task('copy:summernote-fonts', function () {
-    return gulp.src(config.vendor + 'summernote/dist/font/**')
+    // encoding:false is required for binary files - without it gulp.src() decodes the
+    // stream as UTF-8 text, corrupting the font binaries (invalid byte sequences get
+    // replaced/expanded) while still producing a same-shaped file that loads with a 200.
+    return gulp.src(config.vendor + 'summernote/dist/font/**', { encoding: false })
         .pipe(gulp.dest(config.dist + './content/css/font'));
 });
 
