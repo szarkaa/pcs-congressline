@@ -40,7 +40,7 @@ function languages() {
 }
 
 function fontsVendor() {
-    return gulp.src(config.vendor + 'bootstrap/fonts/*.*')
+    return gulp.src(config.vendor + 'bootstrap/fonts/*.*', { encoding: false })
         .pipe(plumber({errorHandler: handleErrors}))
         .pipe(changed(config.dist + 'content/fonts/'))
         .pipe(rev())
@@ -53,7 +53,7 @@ function fontsVendor() {
 }
 
 function fontsApp() {
-    return gulp.src(config.app + 'content/**/*.{woff,woff2,svg,ttf,eot,otf}')
+    return gulp.src(config.app + 'content/**/*.{woff,woff2,svg,ttf,eot,otf}', { encoding: false })
         .pipe(plumber({errorHandler: handleErrors}))
         .pipe(changed(config.dist + 'content/fonts/'))
         .pipe(flatten())
@@ -89,7 +89,7 @@ function swaggerDistFiles() {
     return gulp.src([config.vendor + 'swagger-ui/dist/**',
          '!' + config.vendor + 'swagger-ui/dist/index.html',
          '!' + config.vendor + 'swagger-ui/dist/swagger-ui.min.js',
-         '!' + config.vendor + 'swagger-ui/dist/swagger-ui.js'])
+         '!' + config.vendor + 'swagger-ui/dist/swagger-ui.js'], { encoding: false })
         .pipe(plumber({errorHandler: handleErrors}))
         .pipe(changed(config.swaggerDist))
         .pipe(gulp.dest(config.swaggerDist));
@@ -132,7 +132,7 @@ function vendor() {
         config.vendor + 'summernote/dist/font/**'
     ];
     var globs = config.vendorSrcJs.concat(config.vendorSrcCss, siblingAssets, [config.vendor + 'swagger-ui/dist/**']);
-    return gulp.src(globs, { base: config.vendor })
+    return gulp.src(globs, { base: config.vendor, encoding: false })
         .pipe(plumber({errorHandler: handleErrors}))
         .pipe(changed(config.app + config.vendorDest))
         .pipe(gulp.dest(config.app + config.vendorDest));
@@ -147,7 +147,7 @@ function images() {
     var globs = pkgNames.map(function (name) {
         return config.vendor + name + '/**/*.{gif,jpg,png}';
     });
-    return gulp.src(globs, { base: config.vendor })
+    return gulp.src(globs, { base: config.vendor, encoding: false })
         .pipe(plumber({errorHandler: handleErrors}))
         .pipe(changed(config.dist +  'bower_components'))
         .pipe(gulp.dest(config.dist +  'bower_components'));
