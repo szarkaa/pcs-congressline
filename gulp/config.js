@@ -79,7 +79,6 @@ var vendorJs = vendorPaths.js.map(function (f) { return app + vendorDest + f; })
 module.exports = {
     app: app,
     dist: 'target/www/',
-    swaggerDist: 'target/www/swagger-ui/',
     test: 'src/test/javascript/',
     vendor: vendor,
     vendorDest: vendorDest,

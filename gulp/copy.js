@@ -4,7 +4,6 @@ var gulp = require('gulp'),
     rev = require('gulp-rev'),
     plumber = require('gulp-plumber'),
     flatten = require('gulp-flatten'),
-    replace = require('gulp-replace'),
     changed = require('gulp-changed');
 
 var handleErrors = require('./handle-errors');
@@ -15,7 +14,6 @@ module.exports = {
     languages: languages,
     fonts: fonts,
     common: common,
-    swagger: swagger,
     images: images,
     vendor: vendor
 }
@@ -94,42 +92,10 @@ function common() {
         .pipe(gulp.dest(config.dist));
 }
 
-function swaggerDistFiles() {
-    return gulp.src([config.vendor + 'swagger-ui/dist/**',
-         '!' + config.vendor + 'swagger-ui/dist/index.html',
-         '!' + config.vendor + 'swagger-ui/dist/swagger-ui.min.js',
-         '!' + config.vendor + 'swagger-ui/dist/swagger-ui.js'], { encoding: false })
-        .pipe(plumber({errorHandler: handleErrors}))
-        .pipe(changed(config.swaggerDist))
-        .pipe(gulp.dest(config.swaggerDist));
-}
-
-function swaggerIndex() {
-    return gulp.src(config.app + 'swagger-ui/index.html')
-        .pipe(plumber({errorHandler: handleErrors}))
-        .pipe(changed(config.swaggerDist))
-        .pipe(replace('../content/vendor/swagger-ui/dist/', ''))
-        .pipe(replace('swagger-ui.js', 'lib/swagger-ui.min.js'))
-        .pipe(gulp.dest(config.swaggerDist));
-}
-
-function swaggerMinJs() {
-    return gulp.src(config.vendor + 'swagger-ui/dist/swagger-ui.min.js')
-        .pipe(plumber({errorHandler: handleErrors}))
-        .pipe(changed(config.swaggerDist + 'lib/'))
-        .pipe(gulp.dest(config.swaggerDist + 'lib/'));
-}
-
-// Same event-stream -> gulp.parallel() replacement as fonts() above.
-function swagger(done) {
-    return gulp.parallel(swaggerDistFiles, swaggerIndex, swaggerMinJs)(done);
-}
-
-// Mirrors the curated vendor file list (plus swagger-ui's whole dist/, which has its own
-// standalone static page outside the main index.html inject flow) from node_modules/ into
-// a real folder under the webapp root, so both `gulp serve` and the index.html built by
-// inject:vendor can reference them as normal static assets - the same convenience
-// bower_components/ used to give us for free, since node_modules/ itself isn't servable.
+// Mirrors the curated vendor file list from node_modules/ into a real folder under the
+// webapp root, so both `gulp serve` and the index.html built by inject:vendor can reference
+// them as normal static assets - the same convenience bower_components/ used to give us for
+// free, since node_modules/ itself isn't servable.
 function vendor() {
     // Beyond the curated main-file list, a couple of packages' CSS references sibling
     // asset files via relative url() that also need to be mirrored for those icons/fonts
@@ -140,7 +106,7 @@ function vendor() {
         config.vendor + 'bootstrap/dist/fonts/**',
         config.vendor + 'summernote/dist/font/**'
     ];
-    var globs = config.vendorSrcJs.concat(config.vendorSrcCss, siblingAssets, [config.vendor + 'swagger-ui/dist/**']);
+    var globs = config.vendorSrcJs.concat(config.vendorSrcCss, siblingAssets);
     return gulp.src(globs, { base: config.vendor, encoding: false })
         .pipe(plumber({errorHandler: handleErrors}))
         .pipe(changed(config.app + config.vendorDest))

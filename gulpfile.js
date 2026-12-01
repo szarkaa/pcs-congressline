@@ -44,8 +44,6 @@ gulp.task('copy:fonts', copy.fonts);
 
 gulp.task('copy:common', copy.common);
 
-gulp.task('copy:swagger', copy.swagger);
-
 gulp.task('copy:images', copy.images);
 
 gulp.task('copy:vendor', copy.vendor);
@@ -162,7 +160,7 @@ gulp.task('inject:dep', gulp.series('inject:vendor'));
 gulp.task('inject', gulp.series('inject:dep', 'inject:app'));
 
 gulp.task('assets:prod', gulp.series(
-    gulp.parallel('images', 'styles', 'html', 'copy:swagger', 'copy:images', 'copy:summernote-fonts'),
+    gulp.parallel('images', 'styles', 'html', 'copy:images', 'copy:summernote-fonts'),
     build
 ));
 

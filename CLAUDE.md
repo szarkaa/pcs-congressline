@@ -21,7 +21,7 @@ There is no Maven wrapper (`mvnw`) — use the system `mvn` (3.2.5+, Java 21).
 - **Frontend only, if Node/Bower are already set up locally:** `npm install && bower install`, then `gulp serve` (dev, with BrowserSync + livereload) or `gulp build` (prod assets into `target/www`). Node version is pinned in `.nvmrc` (8.17.0) — this is the legacy JHipster 3.x toolchain, not a modern Node LTS.
 - **Lint JS:** `gulp eslint` (or `gulp eslint:fix` to autofix) — rules in `.eslintrc.json` (`eslint-plugin-angular`).
 - **Local MariaDB for dev:** `docker compose -f src/main/docker/mariadb.yml up` — dev profile connects to `jdbc:mariadb://localhost:3306/pcs` as `root` with no password.
-- **Maven profiles:** `dev` (default, active), `prod`, `no-liquibase` (skip Liquibase on startup), `api-docs` (enable springdoc OpenAPI), `war` (classic WAR packaging), `IDE` (adds annotation processors explicitly for IDE compilation).
+- **Maven profiles:** `dev` (default, active), `prod`, `no-liquibase` (skip Liquibase on startup), `war` (classic WAR packaging), `IDE` (adds annotation processors explicitly for IDE compilation).
 
 **Important:** as of now there are no Java test classes anywhere in `src/test` (despite ArchUnit, Testcontainers, JUnit, Surefire and Failsafe all being configured in `pom.xml`). If asked to add tests, there is no existing test suite or convention in this repo to follow — check with the user about desired structure/framework usage before inventing one.
 

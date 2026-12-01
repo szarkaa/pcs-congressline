@@ -105,7 +105,6 @@ public class SecurityConfiguration {
                 .requestMatchers(pp.matcher("/bower_components/**")).permitAll()
                 .requestMatchers(pp.matcher("/i18n/**")).permitAll()
                 .requestMatchers(pp.matcher("/content/**")).permitAll()
-                .requestMatchers(pp.matcher("/swagger-ui/**")).permitAll()
 
                 // public API endpoints
                 .requestMatchers(pp.matcher("/api/authenticate")).permitAll()
@@ -130,8 +129,7 @@ public class SecurityConfiguration {
                 .requestMatchers(pp.matcher("/api/admin/**")).hasAuthority(AuthoritiesConstants.ADMIN)
                 .requestMatchers(pp.matcher(apiPattern)).authenticated()
 
-                // openapi / management
-                .requestMatchers(pp.matcher("/v3/api-docs/**")).hasAuthority(AuthoritiesConstants.ADMIN)
+                // management
                 .requestMatchers(pp.matcher("/management/health")).permitAll()
                 .requestMatchers(pp.matcher("/management/health/**")).permitAll()
                 .requestMatchers(pp.matcher("/management/info")).permitAll()
@@ -173,79 +171,6 @@ public class SecurityConfiguration {
 
         return http.build();
     }
-
-    /*
-    @Bean
-    public SecurityFilterChain filterChain(HttpSecurity http, MvcRequestMatcher.Builder mvc) throws Exception {
-        final String apiPattern = "/api/**";
-        http
-            .cors(withDefaults())
-            .csrf(AbstractHttpConfigurer::disable)
-            .addFilterAfter(new SpaWebFilter(), BasicAuthenticationFilter.class)
-            .headers(headers ->
-                headers
-                    .contentSecurityPolicy(csp -> csp.policyDirectives(hipsterProperties.getSecurity().getContentSecurityPolicy()))
-                    .frameOptions(FrameOptionsConfig::sameOrigin)
-                    .referrerPolicy(referrer -> referrer.policy(ReferrerPolicyHeaderWriter.ReferrerPolicy.STRICT_ORIGIN_WHEN_CROSS_ORIGIN))
-                    .permissionsPolicyHeader(permissions ->
-                        permissions.policy(
-                            "camera=(), fullscreen=(self), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), sync-xhr=()"
-                        )
-                    )
-            )
-            .authorizeHttpRequests(authz ->
-                // prettier-ignore
-                authz
-                    .requestMatchers(mvc.pattern("/index.html"), mvc.pattern("/*.js"), mvc.pattern("/*.txt"), mvc.pattern("/*.json"), mvc.pattern("/*.map"),
-                        mvc.pattern("/*.css")).permitAll()
-                    .requestMatchers(mvc.pattern("/*.ico"), mvc.pattern("/*.png"), mvc.pattern("/*.svg"), mvc.pattern("/*.webapp")).permitAll()
-                    .requestMatchers(mvc.pattern("/app/**")).permitAll()
-                    .requestMatchers(mvc.pattern("/bower_components/**")).permitAll()
-                    .requestMatchers(mvc.pattern("/i18n/**")).permitAll()
-                    .requestMatchers(mvc.pattern("/content/**")).permitAll()
-                    .requestMatchers(mvc.pattern("/swagger-ui/**")).permitAll()
-                    .requestMatchers(mvc.pattern("/api/authenticate")).permitAll()
-                    .requestMatchers(mvc.pattern("/api/register")).permitAll()
-                    .requestMatchers(mvc.pattern("/api/activate")).permitAll()
-                    .requestMatchers(mvc.pattern("/api/account/reset-password/init")).permitAll()
-                    .requestMatchers(mvc.pattern("/api/account/reset-password/finish")).permitAll()
-                    .requestMatchers(mvc.pattern("/api/admin/**")).hasAuthority(AuthoritiesConstants.ADMIN)
-                    .requestMatchers(mvc.pattern(apiPattern)).authenticated()
-                    .requestMatchers(mvc.pattern("/v3/api-docs/**")).hasAuthority(AuthoritiesConstants.ADMIN)
-                    .requestMatchers(mvc.pattern("/management/health")).permitAll()
-                    .requestMatchers(mvc.pattern("/management/health/**")).permitAll()
-                    .requestMatchers(mvc.pattern("/management/info")).permitAll()
-                    .requestMatchers(mvc.pattern("/management/prometheus")).permitAll()
-                    .requestMatchers(mvc.pattern("/management/**")).hasAuthority(AuthoritiesConstants.ADMIN)
-            )
-            .rememberMe(rememberMe ->
-                rememberMe
-                    .rememberMeServices(rememberMeServices)
-                    .rememberMeParameter("remember-me")
-                    .key(hipsterProperties.getSecurity().getRememberMe().getKey())
-            )
-            .exceptionHandling(exceptionHanding ->
-                exceptionHanding.defaultAuthenticationEntryPointFor(
-                    new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED),
-                    new OrRequestMatcher(antMatcher(apiPattern))
-                )
-            )
-            .formLogin(formLogin ->
-                formLogin
-                    .loginPage("/")
-                    .loginProcessingUrl("/api/authentication")
-                    .successHandler((request, response, authentication) -> response.setStatus(HttpStatus.OK.value()))
-                    .failureHandler((request, response, exception) -> response.setStatus(HttpStatus.UNAUTHORIZED.value()))
-                    .usernameParameter("j_username")
-                    .passwordParameter("j_password")
-                    .permitAll()
-            )
-            .logout(logout ->
-                logout.logoutUrl("/api/logout").logoutSuccessHandler(new HttpStatusReturningLogoutSuccessHandler()).permitAll()
-            );
-        return http.build();
-    }
-    */
 
     /**
      * Custom CSRF handler to provide BREACH protection for Single-Page Applications (SPA).

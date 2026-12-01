@@ -17,8 +17,6 @@ module.exports = function (done) {
     var proxyRoutes = [
         '/api',
         '/management',
-        '/swagger-resources',
-        '/v2/api-docs',
         '/h2-console'
     ];
 
