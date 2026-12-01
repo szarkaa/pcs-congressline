@@ -10,9 +10,7 @@ var gulp = require('gulp'),
     rename = require('gulp-rename'),
     eslint = require('gulp-eslint'),
     del = require('del'),
-    runSequence = require('run-sequence'),
     browserSync = require('browser-sync'),
-    KarmaServer = require('karma').Server,
     plumber = require('gulp-plumber'),
     changed = require('gulp-changed'),
     gulpIf = require('gulp-if');
@@ -26,11 +24,15 @@ var handleErrors = require('./gulp/handle-errors'),
 
 var config = require('./gulp/config');
 
+// --- Leaf tasks (no dependency on other named tasks) ---------------------
+// gulp.series()/gulp.parallel() resolve string task names eagerly, at the
+// moment they're called - unlike gulp 3's array-dependency style, which
+// resolved lazily at run time. So every task referenced by name below must
+// already be registered above it in this file.
+
 gulp.task('clean', function () {
     return del([config.dist], { dot: true });
 });
-
-gulp.task('copy', ['copy:i18n', 'copy:fonts', 'copy:common']);
 
 gulp.task('copy:i18n', copy.i18n);
 
@@ -44,8 +46,10 @@ gulp.task('copy:swagger', copy.swagger);
 
 gulp.task('copy:images', copy.images);
 
+gulp.task('copy:vendor', copy.vendor);
+
 gulp.task('copy:summernote-fonts', function () {
-    gulp.src(config.bower + '/summernote/dist/font/**')
+    return gulp.src(config.vendor + 'summernote/dist/font/**')
         .pipe(gulp.dest(config.dist + './content/css/font'));
 });
 
@@ -64,25 +68,10 @@ gulp.task('images', function () {
         .pipe(browserSync.reload({stream: true}));
 });
 
-
-gulp.task('styles', [], function () {
+gulp.task('styles', function () {
     return gulp.src(config.app + 'content/css')
         .pipe(browserSync.reload({stream: true}));
 });
-
-gulp.task('inject', function() {
-    runSequence('inject:dep', 'inject:app');
-});
-
-gulp.task('inject:dep', ['inject:vendor']);
-
-gulp.task('inject:app', inject.app);
-
-gulp.task('inject:vendor', inject.vendor);
-
-gulp.task('inject:troubleshoot', inject.troubleshoot);
-
-gulp.task('assets:prod', ['images', 'styles', 'html', 'copy:swagger', 'copy:images', 'copy:summernote-fonts'], build);
 
 gulp.task('html', function () {
     return gulp.src(config.app + 'app/**/*.html')
@@ -94,6 +83,12 @@ gulp.task('html', function () {
         }))
         .pipe(gulp.dest(config.tmp));
 });
+
+gulp.task('inject:app', inject.app);
+
+gulp.task('inject:vendor', gulp.series('copy:vendor', inject.vendor));
+
+gulp.task('inject:troubleshoot', inject.troubleshoot);
 
 gulp.task('ngconstant:dev', function () {
     return ngConstant({
@@ -143,23 +138,44 @@ gulp.task('eslint:fix', function () {
         .pipe(gulpIf(util.isLintFixed, gulp.dest(config.app + 'app')));
 });
 
-gulp.task('watch', function () {
-    gulp.watch('bower.json', ['install']);
-    gulp.watch(['gulpfile.js', 'pom.xml'], ['ngconstant:dev']);
-    gulp.watch(config.app + 'content/css/**/*.css', ['styles']);
-    gulp.watch(config.app + 'content/images/**', ['images']);
-    gulp.watch(config.app + 'app/**/*.js', ['inject:app']);
+gulp.task('watch', function (done) {
+    gulp.watch('package.json', gulp.series('install'));
+    gulp.watch(['gulpfile.js', 'pom.xml'], gulp.series('ngconstant:dev'));
+    gulp.watch(config.app + 'content/css/**/*.css', gulp.series('styles'));
+    gulp.watch(config.app + 'content/images/**', gulp.series('images'));
+    gulp.watch(config.app + 'app/**/*.js', gulp.series('inject:app'));
     gulp.watch([config.app + '*.html', config.app + 'app/**', config.app + 'i18n/**']).on('change', browserSync.reload);
+    done();
 });
 
-gulp.task('install', function () {
-    runSequence(['inject:dep', 'ngconstant:dev'], 'copy:languages', 'inject:app', 'inject:troubleshoot');
-});
+// --- Composite tasks (series/parallel of the above, in dependency order) --
 
-gulp.task('serve', ['install'], serve);
+gulp.task('copy', gulp.parallel('copy:i18n', 'copy:fonts', 'copy:common'));
 
-gulp.task('build', ['clean'], function (cb) {
-    runSequence(['copy', 'inject:vendor', 'ngconstant:prod', 'copy:languages'], 'inject:app', 'inject:troubleshoot', 'assets:prod', cb);
-});
+gulp.task('inject:dep', gulp.series('inject:vendor'));
 
-gulp.task('default', ['serve']);
+gulp.task('inject', gulp.series('inject:dep', 'inject:app'));
+
+gulp.task('assets:prod', gulp.series(
+    gulp.parallel('images', 'styles', 'html', 'copy:swagger', 'copy:images', 'copy:summernote-fonts'),
+    build
+));
+
+gulp.task('install', gulp.series(
+    gulp.parallel('inject:dep', 'ngconstant:dev'),
+    'copy:languages',
+    'inject:app',
+    'inject:troubleshoot'
+));
+
+gulp.task('serve', gulp.series('install', serve, 'watch'));
+
+gulp.task('build', gulp.series(
+    'clean',
+    gulp.parallel('copy', 'inject:vendor', 'ngconstant:prod', 'copy:languages'),
+    'inject:app',
+    'inject:troubleshoot',
+    'assets:prod'
+));
+
+gulp.task('default', gulp.series('serve'));

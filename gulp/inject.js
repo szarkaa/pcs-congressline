@@ -3,10 +3,8 @@
 var gulp = require('gulp'),
     plumber = require('gulp-plumber'),
     inject = require('gulp-inject'),
-    es = require('event-stream'),
     naturalSort = require('gulp-natural-sort'),
-    angularFilesort = require('gulp-angular-filesort'),
-    bowerFiles = require('main-bower-files');
+    angularFilesort = require('gulp-angular-filesort');
 
 var handleErrors = require('./handle-errors');
 
@@ -15,7 +13,6 @@ var config = require('./config');
 module.exports = {
     app: app,
     vendor: vendor,
-    test: test,
     troubleshoot: troubleshoot
 }
 
@@ -30,8 +27,8 @@ function app() {
 function vendor() {
     var stream = gulp.src(config.app + 'index.html')
         .pipe(plumber({errorHandler: handleErrors}))
-        .pipe(inject(gulp.src(bowerFiles(), {read: false}), {
-            name: 'bower',
+        .pipe(inject(gulp.src(config.vendorJs.concat(config.vendorCss), {read: false}), {
+            name: 'vendor',
             relative: true
         }))
         .pipe(gulp.dest(config.app));
@@ -39,25 +36,14 @@ function vendor() {
     return stream;
 }
 
-function test() {
-    return gulp.src(config.test + 'karma.conf.js')
-        .pipe(plumber({errorHandler: handleErrors}))
-        .pipe(inject(gulp.src(bowerFiles({includeDev: true, filter: ['**/*.js']}), {read: false}), {
-            starttag: '// bower:js',
-            endtag: '// endbower',
-            transform: function (filepath) {
-                return '\'' + filepath.substring(1, filepath.length) + '\',';
-            }
-        }))
-        .pipe(gulp.dest(config.test));
-}
-
 function troubleshoot() {
     /* this task removes the troubleshooting content from index.html*/
     return gulp.src(config.app + 'index.html')
         .pipe(plumber({errorHandler: handleErrors}))
-        /* having empty src as we dont have to read any files*/
-        .pipe(inject(gulp.src('', {read: false}), {
+        /* having empty src as we dont have to read any files - newer vinyl-fs (gulp 5)
+           rejects '' outright as an invalid glob, so use a glob that matches nothing
+           instead, with allowEmpty so it doesn't error for that either */
+        .pipe(inject(gulp.src('troubleshoot-inject-no-op-*/**', {read: false, allowEmpty: true}), {
             starttag: '<!-- inject:troubleshoot -->',
             removeTags: true,
             transform: function () {

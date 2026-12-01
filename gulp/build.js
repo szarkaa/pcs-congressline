@@ -35,7 +35,7 @@ module.exports = function() {
     return gulp.src([config.app + '**/*.html',
         '!' + config.app + 'app/**/*.html',
         '!' + config.app + 'swagger-ui/**/*',
-        '!' + config.bower + '**/*.html'])
+        '!' + config.vendor + '**/*.html'])
         .pipe(plumber({errorHandler: handleErrors}))
         //init sourcemaps and prepend semicolon
         .pipe(useref({}, initTask))

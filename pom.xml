@@ -20,8 +20,8 @@
     <properties>
         <maven.version>3.2.5</maven.version>
         <java.version>21</java.version>
-        <node.version>v8.17.0</node.version>
-        <npm.version>6.13.4</npm.version>
+        <node.version>v24.22.3</node.version>
+        <npm.version>11.19.1</npm.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
         <maven.build.timestamp.format>yyyyMMddHHmmss</maven.build.timestamp.format>
@@ -965,14 +965,14 @@
                                 <goals>
                                     <goal>npm</goal>
                                 </goals>
-                            </execution>
-                            <execution>
-                                <id>bower install</id>
-                                <goals>
-                                    <goal>bower</goal>
-                                </goals>
                                 <configuration>
-                                    <arguments>install --no-color</arguments>
+                                    <!-- the ignore scripts flag is needed because some published vendor
+                                         packages (e.g. summernote) ship a "prepare: husky install" script
+                                         meant only for their own repo, which fails outright when consumed
+                                         as a dependency since husky isn't installed. None of our runtime
+                                         deps need install time compilation, so skipping lifecycle scripts
+                                         entirely is safe here. -->
+                                    <arguments>install --ignore-scripts</arguments>
                                 </configuration>
                             </execution>
                             <execution>

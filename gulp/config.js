@@ -1,11 +1,92 @@
 'use strict';
 
+// Explicit, ordered vendor file lists - the npm-based replacement for what
+// main-bower-files + Bower's dependency graph used to resolve automatically.
+// Order matters here (e.g. jquery before bootstrap before angular before
+// angular plugins) the same way it did in the old bower:js/bower:css blocks.
+//
+// node_modules/ lives at the project root, not inside src/main/webapp/, so
+// it (unlike the old bower_components/) isn't directly servable as a static
+// web asset. copy:vendor (see gulp/copy.js) mirrors just these files into
+// app + vendorDest (a real folder under the webapp root), preserving each
+// package's internal path, and inject:vendor (see gulp/inject.js) points
+// index.html at that copy - same approach bower_components used to give us
+// for free.
+var app = 'src/main/webapp/';
+var vendor = 'node_modules/';
+var vendorDest = 'content/vendor/';
+
+var vendorPaths = {
+    css: [
+        'bootstrap/dist/css/bootstrap.css',
+        'datatables.net-bs/css/dataTables.bootstrap.css',
+        'summernote/dist/summernote.css',
+        'angular-loading-bar/build/loading-bar.css',
+        'angular-notify/dist/angular-notify.css',
+        'angular-datepicker/dist/angular-datepicker.css',
+        'ui-select/dist/select.css',
+        'datatables.net-buttons-bs/css/buttons.bootstrap.css'
+    ],
+    js: [
+        'jquery/dist/jquery.js',
+        'messageformat/messageformat.js',
+        'bootstrap/dist/js/bootstrap.min.js',
+        'json3/lib/json3.js',
+        'datatables.net/js/jquery.dataTables.js',
+        'datatables.net-bs/js/dataTables.bootstrap.js',
+        'datatables.net-buttons/js/dataTables.buttons.js',
+        'datatables.net-buttons/js/buttons.colVis.js',
+        'datatables.net-buttons/js/buttons.flash.js',
+        'datatables.net-buttons/js/buttons.html5.js',
+        'datatables.net-buttons/js/buttons.print.js',
+        'summernote/dist/summernote.js',
+        'angular/angular.js',
+        'angular-aria/angular-aria.js',
+        'angular-ui-bootstrap/dist/ui-bootstrap-tpls.js',
+        'angular-cache-buster/angular-cache-buster.js',
+        'angular-cookies/angular-cookies.js',
+        'angular-dynamic-locale/dist/tmhDynamicLocale.js',
+        'ngstorage/ngStorage.js',
+        'angular-loading-bar/build/loading-bar.js',
+        'angular-resource/angular-resource.js',
+        'angular-sanitize/angular-sanitize.js',
+        'angular-translate/dist/angular-translate.js',
+        'angular-translate-interpolation-messageformat/angular-translate-interpolation-messageformat.js',
+        'angular-translate-loader-partial/angular-translate-loader-partial.js',
+        'angular-translate-storage-cookie/angular-translate-storage-cookie.js',
+        'angular-ui-router/release/angular-ui-router.js',
+        'bootstrap-ui-datetime-picker/dist/datetime-picker.js',
+        'ng-file-upload/dist/ng-file-upload.js',
+        'ng-infinite-scroll/build/ng-infinite-scroll.js',
+        'angular-notify/dist/angular-notify.js',
+        'angular-datepicker/dist/angular-datepicker.js',
+        'ui-select/dist/select.js',
+        'angular-datatables/dist/angular-datatables.js',
+        'angular-datatables/dist/plugins/buttons/angular-datatables.buttons.js',
+        'datatables.net-buttons-bs/js/buttons.bootstrap.js',
+        'angular-summernote/dist/angular-summernote.js'
+    ]
+};
+
+// Source paths to copy FROM (node_modules/...), used by copy:vendor.
+var vendorSrcCss = vendorPaths.css.map(function (f) { return vendor + f; });
+var vendorSrcJs = vendorPaths.js.map(function (f) { return vendor + f; });
+
+// Destination paths to inject INTO index.html (content/vendor/...), used by inject:vendor.
+var vendorCss = vendorPaths.css.map(function (f) { return app + vendorDest + f; });
+var vendorJs = vendorPaths.js.map(function (f) { return app + vendorDest + f; });
+
 module.exports = {
-    app: 'src/main/webapp/',
+    app: app,
     dist: 'target/www/',
     swaggerDist: 'target/www/swagger-ui/',
     test: 'src/test/javascript/',
-    bower: 'src/main/webapp/bower_components/',
+    vendor: vendor,
+    vendorDest: vendorDest,
+    vendorSrcCss: vendorSrcCss,
+    vendorSrcJs: vendorSrcJs,
+    vendorCss: vendorCss,
+    vendorJs: vendorJs,
     tmp: 'target/tmp',
     revManifest: 'target/tmp/rev-manifest.json',
     port: 9000,

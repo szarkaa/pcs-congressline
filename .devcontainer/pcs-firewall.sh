@@ -14,6 +14,12 @@ DOMAINS=(
   registry-1.docker.io
   auth.docker.io
   production.cloudflare.docker.com
+  production.cloudfront.docker.com
+  cdn.playwright.dev
+  playwright.azureedge.net
+  playwright-akamai.azureedge.net
+  playwright-verizon.azureedge.net
+  playwright.download.prss.microsoft.com
 )
 
 # Build the allowlist first; rules are applied last, so a failure never leaves a half-applied firewall

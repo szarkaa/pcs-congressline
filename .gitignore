@@ -4,9 +4,9 @@
 /target/www/**
 
 ######################
-# Bower
+# npm vendor copy (gulp copy:vendor mirror of node_modules into a servable path)
 ######################
-/src/main/webapp/bower_components/
+/src/main/webapp/content/vendor/
 
 ######################
 # Claude

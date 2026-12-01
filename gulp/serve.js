@@ -8,7 +8,7 @@ var gulp = require('gulp'),
 
 var config = require('./config');
 
-module.exports = function () {
+module.exports = function (done) {
     var baseUri = config.uri + config.apiPort;
     // Routes to proxy to the backend. Routes ending with a / will setup
     // a redirect so that if accessed without a trailing slash, will
@@ -62,5 +62,7 @@ module.exports = function () {
         }
     });
 
-    gulp.start('watch');
+    // gulp.start() was removed in gulp 4+; gulpfile.js composes 'watch' as the
+    // step right after this function instead of calling it from here.
+    done();
 };

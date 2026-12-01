@@ -33,9 +33,6 @@
             "Bash(java -version)",
             "Bash(npm install*)",
             "Bash(npm ci*)",
-            "Bash(npx bower *)",
-            "Bash(bower install*)",
-            "Bash(bower update*)",
             "Bash(npx gulp *)",
             "Bash(gulp *)",
             "Bash(mvn clean*)",
@@ -48,7 +45,12 @@
             "Read(//home/vscode/.m2/repository/**)",
             "Read(//tmp/**)",
             "Bash(unzip *)",
-            "Bash(awk *)"
+            "Bash(awk *)",
+            "Bash(mvn spring-boot:run*)",
+            "Bash(mvn)",
+            "Bash(docker compose *)",
+            "Bash(docker ps*)",
+            "Bash(npx playwright install*)"
         ],
         "deny": [
             "Bash(git push --force*)",
@@ -60,5 +62,21 @@
         ]
     },
     "hooks": {},
-    "enabledPlugins": {}
+    "enabledPlugins": {},
+    "sandbox": {
+        "network": {
+            "allowedDomains": [
+                "github.com",
+                "api.github.com",
+                "raw.githubusercontent.com",
+                "codeload.github.com",
+                "playwright.azureedge.net",
+                "playwright-akamai.azureedge.net",
+                "playwright-verizon.azureedge.net",
+                "cdn.playwright.dev",
+                "playwright.download.prss.microsoft.com",
+                "production.cloudfront.docker.com"
+            ]
+        }
+    }
 }
