@@ -352,7 +352,9 @@ public class OnlineRegService {
         or.setZipCode(vm.getZipCode());
         or.setCity(vm.getCity());
         or.setStreet(vm.getStreet());
-        countryRepository.findById(vm.getCountryId()).ifPresent(or::setCountry);
+        if (vm.getCountryId() != null) {
+            countryRepository.findById(vm.getCountryId()).ifPresent(or::setCountry);
+        }
         or.setPhone(vm.getPhone());
         or.setEmail(vm.getEmail());
         registrationTypeService.findById(vm.getRegistrationTypeId()).ifPresent(or::setRegistrationType);
@@ -371,7 +373,9 @@ public class OnlineRegService {
         or.setCardExpiryMonth(vm.getCardExpiryMonth());
         or.setCardExpiryYear(vm.getCardExpiryYear());
         or.setInvoiceName(vm.getInvoiceName());
-        countryRepository.findById(vm.getInvoiceCountryId()).ifPresent(or::setInvoiceCountry);
+        if (vm.getInvoiceCountryId() != null) {
+            countryRepository.findById(vm.getInvoiceCountryId()).ifPresent(or::setInvoiceCountry);
+        }
         or.setInvoiceZipCode(vm.getInvoiceZipCode());
         or.setInvoiceCity(vm.getInvoiceCity());
         or.setInvoiceAddress(vm.getInvoiceAddress());
