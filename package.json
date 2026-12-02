@@ -7,18 +7,18 @@
     "node_modules"
   ],
   "dependencies": {
-    "angular": "1.5.8",
-    "angular-aria": "1.5.8",
+    "angular": "1.8.3",
+    "angular-aria": "1.8.3",
     "angular-cache-buster": "0.4.3",
-    "angular-cookies": "1.5.8",
+    "angular-cookies": "1.8.3",
     "angular-datatables": "github:l-lin/angular-datatables#v0.5.6",
     "angular-datepicker": "github:g00fy-/angular-datepicker#2.0.3",
     "angular-dynamic-locale": "0.1.38",
-    "angular-i18n": "1.5.8",
+    "angular-i18n": "1.8.3",
     "angular-loading-bar": "0.9.0",
     "angular-notify": "github:cgross/angular-notify#v2.5.1",
-    "angular-resource": "1.5.8",
-    "angular-sanitize": "1.5.8",
+    "angular-resource": "1.8.3",
+    "angular-sanitize": "1.8.3",
     "angular-summernote": "0.8.1",
     "angular-translate": "2.19.1",
     "angular-translate-interpolation-messageformat": "2.19.1",
@@ -42,7 +42,7 @@
     "ui-select": "0.19.8"
   },
   "devDependencies": {
-    "angular-mocks": "1.5.8",
+    "angular-mocks": "1.8.3",
     "browser-sync": "3.0.4",
     "del": "6.1.1",
     "eslint-config-angular": "0.5.0",
