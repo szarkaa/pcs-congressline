@@ -209,7 +209,6 @@ public class OnlineRegConfigDTO {
         this.positionEnValues = config.getPositionEnValues();
         this.positionEsValues = config.getPositionEsValues();
         this.positionPtValues = config.getPositionPtValues();
-        this.workplaceVisible = config.getWorkplaceVisible();
         this.workplaceVisible = TRUE.equals(config.getWorkplaceVisible());
         this.workplaceRequired = TRUE.equals(config.getWorkplaceRequired());
         this.workplaceEnValues = config.getWorkplaceEnValues();

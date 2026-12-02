@@ -95,7 +95,7 @@ Main page styles
     display: inline-block;
     width: 347px;
     height: 497px;
-    background: url("../images/hipster.png") no-repeat center top;
+    background: url("/content/images/hipster.png") no-repeat center top;
     background-size: contain;
 }
 
@@ -108,7 +108,7 @@ only screen and (        min-device-pixel-ratio: 2),
 only screen and (                min-resolution: 192dpi),
 only screen and (                min-resolution: 2dppx) {
     .hipster {
-        background: url("../images/hipster2x.png") no-repeat center top;
+        background: url("/content/images/hipster2x.png") no-repeat center top;
         background-size: contain;
     }
 }
@@ -420,19 +420,19 @@ PCS custom classes
 }
 
 .browser-check ul li a.sf {
-    background: url('../images/safari.png') center center no-repeat;
+    background: url('/content/images/safari.png') center center no-repeat;
 }
 
 .browser-check ul li a.ch {
-    background: url('../images/chrome.png') center center no-repeat;
+    background: url('/content/images/chrome.png') center center no-repeat;
 }
 
 .browser-check ul li a.ff {
-    background: url('../images/firefox.png') center center no-repeat;
+    background: url('/content/images/firefox.png') center center no-repeat;
 }
 
 .browser-check ul li a.edge {
-    background: url('../images/edge.png') center center no-repeat;
+    background: url('/content/images/edge.png') center center no-repeat;
 }
 
 .chargeable-item.table td {

@@ -86,7 +86,7 @@ function fonts(done) {
 function common() {
     // allowEmpty: .htaccess has never existed in this repo; newer glob-stream (pulled in by
     // gulp 5) is stricter than gulp 3's bundled version about missing literal globs.
-    return gulp.src([config.app + 'robots.txt', config.app + 'favicon.ico', config.app + '.htaccess'], { dot: true, allowEmpty: true })
+    return gulp.src([config.app + 'robots.txt', config.app + 'favicon.ico', config.app + '.htaccess'], { dot: true, allowEmpty: true, encoding: false })
         .pipe(plumber({errorHandler: handleErrors}))
         .pipe(changed(config.dist))
         .pipe(gulp.dest(config.dist));

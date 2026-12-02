@@ -5,7 +5,6 @@ var gulp = require('gulp'),
     rev = require('gulp-rev'),
     templateCache = require('gulp-angular-templatecache'),
     htmlmin = require('gulp-htmlmin'),
-    imagemin = require('gulp-imagemin'),
     ngConstant = require('gulp-ng-constant'),
     rename = require('gulp-rename'),
     eslint = require('gulp-eslint'),
@@ -57,10 +56,9 @@ gulp.task('copy:summernote-fonts', function () {
 });
 
 gulp.task('images', function () {
-    return gulp.src(config.app + 'content/images/**')
+    return gulp.src(config.app + 'content/images/**', { encoding: false })
         .pipe(plumber({errorHandler: handleErrors}))
         .pipe(changed(config.dist + 'content/images'))
-        .pipe(imagemin({optimizationLevel: 5, progressive: true, interlaced: true}))
         .pipe(rev())
         .pipe(gulp.dest(config.dist + 'content/images'))
         .pipe(rev.manifest(config.revManifest, {
