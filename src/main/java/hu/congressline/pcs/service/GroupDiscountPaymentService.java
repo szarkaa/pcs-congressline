@@ -33,7 +33,7 @@ public class GroupDiscountPaymentService {
     }
 
     @SuppressWarnings("MissingJavadocMethod")
-    public GroupDiscountPayment save(GroupDiscountPaymentVM viewModel) {
+    public GroupDiscountPaymentDTO save(GroupDiscountPaymentVM viewModel) {
         log.debug("Request to save GroupDiscountPaymentVM : {}", viewModel);
         GroupDiscountPayment groupDiscountPayment = viewModel.getId() != null ? getById(viewModel.getId()) : new GroupDiscountPayment();
         groupDiscountPayment.update(viewModel);
@@ -42,7 +42,10 @@ public class GroupDiscountPaymentService {
         if (groupDiscountPayment.getCongress() == null) {
             groupDiscountPayment.setCongress(congressService.getById(viewModel.getCongressId()));
         }
-        return repository.save(groupDiscountPayment);
+        // DTO is built here, inside the open transaction/session - GroupDiscountPaymentDTO's
+        // nested CongressDTO lazily loads congress.currencies, which fails with
+        // LazyInitializationException (open-in-view is false) if built later in the controller.
+        return new GroupDiscountPaymentDTO(repository.save(groupDiscountPayment));
     }
 
     @SuppressWarnings("MissingJavadocMethod")

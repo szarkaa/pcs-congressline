@@ -52,7 +52,10 @@ public class CongressDTO {
         this.defaultCountry = congress.getDefaultCountry() != null ? new CountryDTO(congress.getDefaultCountry()) : null;
         this.currencies = congress.getCurrencies().stream().map(CurrencyDTO::new).collect(Collectors.toSet());
         this.onlineRegCurrencies = congress.getOnlineRegCurrencies().stream().map(CurrencyDTO::new).collect(Collectors.toSet());
-        this.bankAccounts = congress.getBankAccounts();
+        // Materialized eagerly (not a direct field assignment) so the lazily-fetched collection
+        // is read while the session is still open, rather than failing with
+        // LazyInitializationException whenever this DTO is serialized after the transaction ends.
+        this.bankAccounts = new HashSet<>(congress.getBankAccounts());
     }
 
     @Override

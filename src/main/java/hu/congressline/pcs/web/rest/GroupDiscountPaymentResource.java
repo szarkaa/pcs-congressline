@@ -41,7 +41,7 @@ public class GroupDiscountPaymentResource {
                 .createFailureAlert(ENTITY_NAME, "idexists", "A new vm cannot already have an ID"))
                 .body(null);
         }
-        GroupDiscountPaymentDTO result = new GroupDiscountPaymentDTO(groupDiscountPaymentService.save(vm));
+        GroupDiscountPaymentDTO result = groupDiscountPaymentService.save(vm);
         return ResponseEntity.created(new URI("/api/group-discount-payments/" + result.getId()))
             .headers(HeaderUtil.createEntityCreationAlert(ENTITY_NAME, result.getId().toString()))
             .body(result);
@@ -54,7 +54,7 @@ public class GroupDiscountPaymentResource {
         if (vm.getId() == null) {
             return create(vm);
         }
-        GroupDiscountPaymentDTO result = new GroupDiscountPaymentDTO(groupDiscountPaymentService.save(vm));
+        GroupDiscountPaymentDTO result = groupDiscountPaymentService.save(vm);
         return ResponseEntity.ok()
             .headers(HeaderUtil.createEntityUpdateAlert(ENTITY_NAME, vm.getId().toString()))
             .body(result);

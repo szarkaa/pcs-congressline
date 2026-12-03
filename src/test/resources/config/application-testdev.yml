@@ -38,3 +38,15 @@ spring:
       hibernate.jdbc.time_zone: UTC
       hibernate.timezone.default_storage: NORMALIZE
       hibernate.query.fail_on_pagination_over_collection_fetch: true
+
+# ===================================================================
+# PCS specific properties. Only the fields QuartzConfiguration needs at bean-definition time
+# are set here (large intervals so the jobs register but don't realistically fire during a
+# test run) - NAV/KH credentials are not needed unless a test exercises those jobs directly.
+# ===================================================================
+application:
+  nav:
+    checkingFrequencyInMillis: 86400000
+  payment:
+    gateway:
+      checkingFrequencyInMillis: 86400000

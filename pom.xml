@@ -184,6 +184,21 @@
             <scope>test</scope>
         </dependency>
         <dependency>
+            <!-- Spring Boot 4's module split moved @AutoConfigureMockMvc here, out of
+                 spring-boot-test-autoconfigure (which spring-boot-starter-test still provides). -->
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-webmvc-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <!-- Provides the auto-configuration glue that applies Spring Security Test's
+                 springSecurity() MockMvc configurer automatically (@WithMockUser otherwise
+                 never reaches the real SecurityContext during MockMvc requests). -->
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-security-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
             <groupId>com.fasterxml.jackson.datatype</groupId>
             <artifactId>jackson-datatype-hibernate7</artifactId>
         </dependency>
@@ -759,6 +774,38 @@
                             <goals>
                                 <goal>report-integration</goal>
                             </goals>
+                        </execution>
+                        <execution>
+                            <!-- Combines the unit-test and integration-test exec data so overall
+                                 coverage toward the 80% target can be read from one report instead
+                                 of two partial ones. -->
+                            <id>merge-results</id>
+                            <phase>verify</phase>
+                            <goals>
+                                <goal>merge</goal>
+                            </goals>
+                            <configuration>
+                                <fileSets>
+                                    <fileSet>
+                                        <directory>${project.build.directory}</directory>
+                                        <includes>
+                                            <include>*.exec</include>
+                                        </includes>
+                                    </fileSet>
+                                </fileSets>
+                                <destFile>${project.build.directory}/jacoco-merged.exec</destFile>
+                            </configuration>
+                        </execution>
+                        <execution>
+                            <id>merged-report</id>
+                            <phase>verify</phase>
+                            <goals>
+                                <goal>report</goal>
+                            </goals>
+                            <configuration>
+                                <dataFile>${project.build.directory}/jacoco-merged.exec</dataFile>
+                                <outputDirectory>${project.build.directory}/site/jacoco-merged</outputDirectory>
+                            </configuration>
                         </execution>
                     </executions>
                 </plugin>
