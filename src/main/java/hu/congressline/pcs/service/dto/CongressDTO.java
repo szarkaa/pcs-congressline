@@ -5,7 +5,6 @@ import java.util.HashSet;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-import hu.congressline.pcs.domain.BankAccount;
 import hu.congressline.pcs.domain.Congress;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -32,7 +31,7 @@ public class CongressDTO {
     private CountryDTO defaultCountry;
     private Set<CurrencyDTO> currencies = new HashSet<>();
     private Set<CurrencyDTO> onlineRegCurrencies = new HashSet<>();
-    private Set<BankAccount> bankAccounts = new HashSet<>();
+    private Set<BankAccountDTO> bankAccounts = new HashSet<>();
 
     public CongressDTO(@NonNull Congress congress) {
         this.id = congress.getId();
@@ -52,10 +51,7 @@ public class CongressDTO {
         this.defaultCountry = congress.getDefaultCountry() != null ? new CountryDTO(congress.getDefaultCountry()) : null;
         this.currencies = congress.getCurrencies().stream().map(CurrencyDTO::new).collect(Collectors.toSet());
         this.onlineRegCurrencies = congress.getOnlineRegCurrencies().stream().map(CurrencyDTO::new).collect(Collectors.toSet());
-        // Materialized eagerly (not a direct field assignment) so the lazily-fetched collection
-        // is read while the session is still open, rather than failing with
-        // LazyInitializationException whenever this DTO is serialized after the transaction ends.
-        this.bankAccounts = new HashSet<>(congress.getBankAccounts());
+        this.bankAccounts = congress.getBankAccounts().stream().map(BankAccountDTO::new).collect(Collectors.toSet());
     }
 
     @Override
