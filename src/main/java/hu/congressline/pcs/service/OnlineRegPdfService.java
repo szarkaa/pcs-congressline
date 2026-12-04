@@ -259,6 +259,9 @@ public class OnlineRegPdfService extends AbstractPdfService {
                     addRow(paymentTransactionTime, onlineReg.getPaymentTrxDate() != null ? onlineReg.getPaymentTrxDate().format(DateTimeFormatter.ISO_OFFSET_DATE_TIME) : "",
                             locale, table);
                 }
+                case "TRANSFER" -> {
+                    // bank transfer has no extra transaction data to display
+                }
                 case "CHECK" -> {
                     addRow("checkName", onlineReg.getCheckName(), locale, table);
                     addRow("checkAddress", onlineReg.getCheckAddress(), locale, table);

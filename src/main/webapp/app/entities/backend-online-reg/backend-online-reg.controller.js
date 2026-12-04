@@ -38,8 +38,8 @@
 
         function downloadPdf(id) {
             $http.get('/api/registration/online/' + id + '/pdf', {responseType: 'arraybuffer'})
-                .success(function (response) {
-                    var blob = new Blob([response], {type: 'application/pdf'});
+                .then(function (response) {
+                    var blob = new Blob([response.data], {type: 'application/pdf'});
                     var pdfLink = (window.URL || window.webkitURL).createObjectURL(blob);
                     window.open(pdfLink, '_blank');
                 });
@@ -51,10 +51,10 @@
 
         function downloadAllSelected() {
             $http.post('api/backend-online-regs/pdf/all', createOnlineRegVM(), {responseType: 'arraybuffer'})
-                .success(function(data, status, headers) {
-                    var filename = headers('Content-Disposition');
+                .then(function(response) {
+                    var filename = response.headers('Content-Disposition');
                     filename = filename.split('; filename=')[1].trim();
-                    var blob = new Blob([data], {type: 'application/pdf'});
+                    var blob = new Blob([response.data], {type: 'application/pdf'});
                     var pdfLink = (window.URL || window.webkitURL).createObjectURL(blob);
                     window.open(pdfLink, '_blank');
                 });

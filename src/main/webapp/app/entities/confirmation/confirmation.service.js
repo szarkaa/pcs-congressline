@@ -10,10 +10,10 @@
         return {
             'printConfirmation': function (confirmation) {
                 $http.post('api/registrations/confirmation/pdf', confirmation, {responseType: 'arraybuffer'})
-                    .success(function(data, status, headers) {
-                        var filename = headers('Content-Disposition');
+                    .then(function(response) {
+                        var filename = response.headers('Content-Disposition');
                         filename = filename.split('; filename=')[1].trim();
-                        var blob = new Blob([data], {type: 'application/pdf'});
+                        var blob = new Blob([response.data], {type: 'application/pdf'});
                         var pdfLink = (window.URL || window.webkitURL).createObjectURL(blob);
                         window.open(pdfLink, '_blank');
                         // downloadFile(blob, filename);
@@ -21,10 +21,10 @@
             },
             'sendAndPrintConfirmation': function (confirmation) {
                 $http.post('api/registrations/confirmation/send-pdf', confirmation, {responseType: 'arraybuffer'})
-                    .success(function(data, status, headers) {
-                        var filename = headers('Content-Disposition');
+                    .then(function(response) {
+                        var filename = response.headers('Content-Disposition');
                         filename = filename.split('; filename=')[1].trim();
-                        var blob = new Blob([data], {type: 'application/pdf'});
+                        var blob = new Blob([response.data], {type: 'application/pdf'});
                         var pdfLink = (window.URL || window.webkitURL).createObjectURL(blob);
                         window.open(pdfLink, '_blank');
                         // downloadFile(blob, filename);
