@@ -13,6 +13,10 @@ public class EchoRequest extends SignBase {
         this.merchantId = merchantId;
     }
 
+    public String getMerchantId() {
+        return merchantId;
+    }
+
     @Override
     public String toSign() {
         StringBuilder sb = new StringBuilder();
