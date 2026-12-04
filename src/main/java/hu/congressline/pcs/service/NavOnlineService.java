@@ -208,6 +208,17 @@ public class NavOnlineService implements MonetaryService {
         return marsallInvoice(createInvoiceData(invoice));
     }
 
+    @SuppressWarnings({"MissingJavadocMethod", "IllegalCatch"})
+    public boolean checkHealth() {
+        try {
+            postExchangeTokenToNav();
+            return true;
+        } catch (Exception e) {
+            log.warn("NAV health check failed", e);
+            return false;
+        }
+    }
+
     private TokenExchangeResponse postExchangeTokenToNav() {
         final TokenExchangeRequest tokenExchangeRequest = createTokenExchangeRequest();
         generateRequestSignature(tokenExchangeRequest);

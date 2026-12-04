@@ -1,0 +1,15 @@
+{
+    "providerHealth": {
+        "title": "Provider health",
+        "refresh.button": "Refresh",
+        "table": {
+            "provider": "Provider",
+            "status": "Status"
+        },
+        "providers": {
+            "NAV": "NAV (online invoicing)",
+            "KH": "KH Bank (card payment)",
+            "STRIPE": "Stripe"
+        }
+    }
+}

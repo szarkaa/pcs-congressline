@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project overview
 
-Congressline PCS ("Pcs") is a monolithic congress/event registration and invoicing system for a Hungarian conference organizer. It was originally generated with **JHipster 3.9.1** (see `.yo-rc.json`) but has since been heavily upgraded in place: Spring Boot is now 4.0.1 on Java 21, while the frontend is still the original JHipster 3.x stack — **AngularJS 1.x + Bower + Gulp** (no webpack/npm build pipeline, no TypeScript). Do not suggest migrating the frontend tooling unless asked.
+Congressline PCS ("Pcs") is a monolithic congress/event registration and invoicing system for a Hungarian conference organizer. It was originally generated with **JHipster 3.9.1** (see `.yo-rc.json`) but has since been heavily upgraded in place: Spring Boot is now 4.0.1 on Java 21, and the frontend is still the original JHipster 3.x stack — **AngularJS 1.x + Gulp** (no webpack/vite, no TypeScript) — but Bower was removed; vendor frontend libraries are now plain npm dependencies (see "Frontend architecture" below). Do not suggest migrating the frontend tooling (e.g. to webpack) unless asked.
 
 ## Commands
 
@@ -17,8 +17,8 @@ There is no Maven wrapper (`mvnw`) — use the system `mvn` (3.2.5+, Java 21).
 - **Run a single test class:** `mvn test -Dtest=ClassName`
 - **Integration tests (`*IT`, `*IntTest`, failsafe):** `mvn integration-test`
 - **Checkstyle only:** `mvn checkstyle:check` (rules: `checkstyle/checkstyle-rules.xml`, suppressions: `checkstyle/checkstyle-suppressions.xml`). Checkstyle runs automatically during `process-resources` with `failOnViolation=true`, severity `warning` — a build fails on any warning-level violation.
-- **Build the prod WAR (bundles frontend via frontend-maven-plugin: node/npm install → bower install → gulp build):** `mvn package -Pprod`
-- **Frontend only, if Node/Bower are already set up locally:** `npm install && bower install`, then `gulp serve` (dev, with BrowserSync + livereload) or `gulp build` (prod assets into `target/www`). Node version is pinned in `.nvmrc` (8.17.0) — this is the legacy JHipster 3.x toolchain, not a modern Node LTS.
+- **Build the prod WAR (bundles frontend via frontend-maven-plugin: node/npm install → gulp build):** `mvn package -Pprod`
+- **Frontend only, if Node is already set up locally:** `npm install`, then `gulp serve` (dev, with BrowserSync + livereload) or `gulp build` (prod assets into `target/www`). Node version is pinned in `.nvmrc` (24.22.3, matching `package.json`'s `engines.node: "24.x"`).
 - **Lint JS:** `gulp eslint` (or `gulp eslint:fix` to autofix) — rules in `.eslintrc.json` (`eslint-plugin-angular`).
 - **Local MariaDB for dev:** `docker compose -f src/main/docker/mariadb.yml up` — dev profile connects to `jdbc:mariadb://localhost:3306/pcs` as `root` with no password.
 - **Maven profiles:** `dev` (default, active), `prod`, `no-liquibase` (skip Liquibase on startup), `war` (classic WAR packaging), `IDE` (adds annotation processors explicitly for IDE compilation).
@@ -66,7 +66,8 @@ AngularJS 1.x app (`pcsApp` module), structured by the standard JHipster 3.x lay
 - `app/blocks/` — Angular config blocks, HTTP interceptors, error handlers wired at app bootstrap.
 - `app/components/` — shared UI building blocks (alerts, form helpers, language switcher).
 - `app/layouts/` — navbar/header/footer/content shell and the error page.
-- `bower_components/` — vendored frontend libraries (Angular, UI Router, Bootstrap, DataTables, Summernote, Select2, moment, etc.), managed via `bower.json`/`.bowerrc`, not npm.
 - `i18n/` — translation JSON per language: `en`, `es`, `hu`, `pt`. Keep new user-facing strings translated across all four when adding UI text.
+
+Vendor frontend libraries (Angular, UI Router, Bootstrap, DataTables, Summernote, etc.) are plain npm dependencies declared directly in the root `package.json` — there is no `bower.json`/`.bowerrc`/`bower_components/` anymore (removed; see `gulp/config.js`'s `vendorPaths`). Since `node_modules/` lives outside `src/main/webapp/` and isn't directly servable, the `copy:vendor` gulp task mirrors just the needed files into `src/main/webapp/content/vendor/`, and `gulp inject` wires both those and every file under `app/**/*.js` into `index.html` — new entity/admin JS files are auto-discovered by that glob and don't need a manual `index.html` edit, but running `gulp inject` (or `gulp serve`/`gulp build`) is what actually adds their `<script>` tags, so that diff in `index.html` is expected and should be committed alongside new frontend files.
 
 Gulp (`gulpfile.js` + `gulp/*.js`) handles dependency injection into `index.html` (`gulp inject`), Angular constant generation (`gulp ngconstant:*`), HTML template caching, and asset revisioning for prod builds — it is the build system, not webpack/vite.

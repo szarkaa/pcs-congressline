@@ -194,7 +194,6 @@ public class OnlinePaymentService {
     @SuppressWarnings({"MissingJavadocMethod", "IllegalCatch"})
     public PaymentInitResult sendKHPaymentInitRequest(String orderNo, BigDecimal amount, Currency currency) {
         try {
-            //sendEchoRequest(currency);
             log.debug("Payment init request sending");
             PaymentInitRequest initRequest = new PaymentInitRequest();
             initRequest.setMerchantId(getMerchantId(currency));
@@ -362,18 +361,25 @@ public class OnlinePaymentService {
         return URLEncoder.encode(value, StandardCharsets.UTF_8);
     }
 
-    private void sendEchoRequest(Currency currency) throws Exception {
-        EchoRequest echoRequest = new EchoRequest(getMerchantId(currency));
-        log.debug("echorequest: {}", echoRequest);
-        paymentCryptoService.createSignature(currency, echoRequest);
+    @SuppressWarnings({"MissingJavadocMethod", "IllegalCatch"})
+    public boolean checkHealth() {
+        try {
+            EchoRequest echoRequest = new EchoRequest(getMerchantId(Currency.HUF));
+            log.debug("echorequest: {}", echoRequest);
+            paymentCryptoService.createSignature(Currency.HUF, echoRequest);
 
-        URI url = new URI(getGatewayUri() + "/echo");
-        RestTemplate restTemplate = new RestTemplate();
-        HttpHeaders headers = new HttpHeaders();
-        headers.setContentType(MediaType.APPLICATION_JSON);
-        HttpEntity<String> httpEntity = new HttpEntity<>(new ObjectMapper().writeValueAsString(echoRequest), headers);
-        ResponseEntity<String> response = restTemplate.postForEntity(url, httpEntity, String.class);
-        EchoResult echoResult = new ObjectMapper().readValue(response.getBody(), EchoResult.class);
-        log.debug("echoresult: {}", echoResult);
+            URI url = new URI(getGatewayUri() + "/echo");
+            RestTemplate restTemplate = new RestTemplate();
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_JSON);
+            HttpEntity<String> httpEntity = new HttpEntity<>(new ObjectMapper().writeValueAsString(echoRequest), headers);
+            ResponseEntity<String> response = restTemplate.postForEntity(url, httpEntity, String.class);
+            EchoResult echoResult = new ObjectMapper().readValue(response.getBody(), EchoResult.class);
+            log.debug("echoresult: {}", echoResult);
+            return echoResult.getResultCode() == 0;
+        } catch (Exception e) {
+            log.warn("KH health check failed", e);
+            return false;
+        }
     }
 }

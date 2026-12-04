@@ -77,6 +77,7 @@ public class ApplicationProperties {
     @Setter
     public static class Payment {
         private Gateway gateway;
+        private Health health;
     }
 
     @Getter
@@ -89,6 +90,12 @@ public class ApplicationProperties {
         private String paymentKeyFilePath;
         private Boolean signRequired;
         private Long checkingFrequencyInMillis;
+    }
+
+    @Getter
+    @Setter
+    public static class Health {
+        private String stripe;
     }
 
     @Getter

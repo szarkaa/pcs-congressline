@@ -1,0 +1,25 @@
+<div>
+    <h2 data-translate="providerHealth.title">Provider health</h2>
+
+    <p>
+        <button type="button" class="btn btn-primary" ng-click="vm.refresh()" ng-disabled="vm.updating"><span class="glyphicon glyphicon-refresh"></span>&nbsp;<span data-translate="providerHealth.refresh.button">Refresh</span>
+        </button>
+    </p>
+
+    <table id="providerHealthCheck" class="table table-striped">
+        <thead>
+            <tr>
+                <th class="col-md-10" data-translate="providerHealth.table.provider">Provider</th>
+                <th class="col-md-2 text-center" data-translate="providerHealth.table.status">Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr ng-repeat="provider in vm.providers">
+                <td>{{'providerHealth.providers.' + provider.provider | translate}}</td>
+                <td class="text-center">
+                    <span class="health-status-dot" ng-class="vm.dotClass(provider.healthy)"></span>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>

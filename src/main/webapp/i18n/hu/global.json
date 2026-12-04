@@ -122,6 +122,7 @@
                 "main": "System",
                 "user-management": "User management",
                 "currency": "Currency",
+                "providerHealth": "Szolgáltatói állapot",
                 "tracker": "User tracker",
                 "metrics": "Metrics",
                 "health": "Health",

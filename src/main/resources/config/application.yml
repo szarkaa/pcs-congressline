@@ -205,3 +205,6 @@ pcs:
 application:
     liquibase:
         async-start: false
+    payment:
+        health:
+            stripe: https://www.stripestatus.com/api/v2/status.json
