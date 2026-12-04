@@ -239,12 +239,15 @@ public class OnlineRegistration implements Serializable {
         }
 
         OnlineRegistration that = (OnlineRegistration) o;
+        if (getId() == null || that.getId() == null) {
+            return false;
+        }
         return Objects.equals(getId(), that.getId());
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(getId());
+        return Objects.hashCode(getId());
     }
 
     @Override

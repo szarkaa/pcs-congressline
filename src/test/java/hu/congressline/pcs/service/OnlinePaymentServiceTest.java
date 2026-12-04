@@ -150,8 +150,8 @@ class OnlinePaymentServiceTest {
         Congress khCongress = new Congress();
         khCongress.setId(1L);
         OnlineRegistration khOnlineReg = new OnlineRegistration();
-        // OnlineRegistration.equals() compares by id only and treats two null ids as equal,
-        // so distinct ids are required here for Mockito's verify() calls to tell them apart.
+        // OnlineRegistration.equals() compares by id, so distinct ids are required here
+        // for Mockito's verify() calls to tell them apart.
         khOnlineReg.setId(10L);
         khOnlineReg.setCongress(khCongress);
         khOnlineReg.setCurrency(HUF);
