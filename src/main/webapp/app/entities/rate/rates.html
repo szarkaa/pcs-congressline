@@ -30,7 +30,7 @@
                         <tbody>
                         <tr ng-repeat="rate in vm.rates track by rate.id">
                             <td>{{rate.currency.currency}}</td>
-                            <td>{{rate.valid | date:'mediumDate'}}</td>
+                            <td data-order="{{rate.valid | date:'yyyy-MM-ddTHH:mm:ss'}}">{{rate.valid | date:'mediumDate'}}</td>
                             <td>{{rate.rate}}</td>
                             <td>
                                 <button class="btn btn-info" type="submit"
