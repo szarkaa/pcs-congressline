@@ -1,7 +1,14 @@
 package hu.congressline.pcs.service;
 
+import com.google.zxing.BarcodeFormat;
+import com.google.zxing.WriterException;
+import com.google.zxing.client.j2se.MatrixToImageWriter;
+import com.google.zxing.common.BitMatrix;
+import com.google.zxing.qrcode.QRCodeWriter;
+
 import org.openpdf.text.DocumentException;
 import org.openpdf.text.Font;
+import org.openpdf.text.Image;
 import org.openpdf.text.Paragraph;
 import org.openpdf.text.Rectangle;
 import org.openpdf.text.pdf.PdfPCell;
@@ -9,6 +16,8 @@ import org.openpdf.text.pdf.PdfPTable;
 import org.openpdf.text.pdf.draw.LineSeparator;
 import org.springframework.context.MessageSource;
 
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayOutputStream;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -17,6 +26,8 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.stream.Collectors;
+
+import javax.imageio.ImageIO;
 
 import hu.congressline.pcs.domain.ChargeableItem;
 import hu.congressline.pcs.domain.InvoiceItem;
@@ -225,6 +236,25 @@ public abstract class AbstractPdfService {
 
     protected BigDecimal getInvoiceItemsSumAmount(List<InvoiceItem> list) {
         return list.stream().map(InvoiceItem::getTotal).reduce(BigDecimal.ZERO, BigDecimal::add);
+    }
+
+    @SuppressWarnings({"MissingJavadocMethod", "IllegalCatch"})
+    protected Image createQrImage(String text) {
+        BufferedImage qr;
+        try {
+            qr = createQrBufferedImage(text);
+            ByteArrayOutputStream baos = new ByteArrayOutputStream();
+            ImageIO.write(qr, "PNG", baos);
+            return Image.getInstance(baos.toByteArray());
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    private BufferedImage createQrBufferedImage(String text) throws WriterException {
+        QRCodeWriter writer = new QRCodeWriter();
+        BitMatrix matrix = writer.encode(text, BarcodeFormat.QR_CODE, 100, 100);
+        return MatrixToImageWriter.toBufferedImage(matrix);
     }
 
     abstract byte[] generatePdf(PdfContext context);

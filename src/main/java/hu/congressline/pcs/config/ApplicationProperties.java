@@ -30,6 +30,7 @@ public class ApplicationProperties {
     @Setter
     public static class System {
         private String baseUrl;
+        private Boolean redesignedPdf = false;
     }
 
     @Getter

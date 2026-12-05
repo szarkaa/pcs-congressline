@@ -205,6 +205,8 @@ pcs:
 application:
     liquibase:
         async-start: false
+    system:
+        redesigned-pdf: true
     payment:
         health:
             stripe: https://www.stripestatus.com/api/v2/status.json
