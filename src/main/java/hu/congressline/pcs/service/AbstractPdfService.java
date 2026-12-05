@@ -31,6 +31,7 @@ import java.util.stream.Collectors;
 import javax.imageio.ImageIO;
 
 import hu.congressline.pcs.domain.ChargeableItem;
+import hu.congressline.pcs.domain.InvoiceCharge;
 import hu.congressline.pcs.domain.InvoiceItem;
 import hu.congressline.pcs.domain.enumeration.ChargeableItemType;
 import hu.congressline.pcs.repository.InvoiceChargeRepository;
@@ -78,6 +79,11 @@ public abstract class AbstractPdfService {
             retVal = retVal.add(item.getTotal());
         }
         return retVal;
+    }
+
+    @SuppressWarnings("MissingJavadocMethod")
+    public BigDecimal getChargedServicesSumAmount(List<InvoiceCharge> list) {
+        return list.stream().map(InvoiceCharge::getAmount).reduce(BigDecimal.ZERO, BigDecimal::add);
     }
 
     @SuppressWarnings("MissingJavadocMethod")
