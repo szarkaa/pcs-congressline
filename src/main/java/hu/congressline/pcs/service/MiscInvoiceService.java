@@ -11,7 +11,6 @@ import java.util.Map;
 import java.util.Optional;
 
 import hu.congressline.pcs.domain.BankAccount;
-import hu.congressline.pcs.domain.Congress;
 import hu.congressline.pcs.domain.Invoice;
 import hu.congressline.pcs.domain.InvoiceCongress;
 import hu.congressline.pcs.domain.InvoiceItem;
@@ -200,10 +199,12 @@ public class MiscInvoiceService {
         stornoInvoice.setExchangeRate(invoice.getExchangeRate());
         Invoice result = invoiceService.save(stornoInvoice);
 
-        Congress congress = invoiceCongressRepository.findByInvoice(invoice).stream().map(InvoiceCongress::getCongress).findFirst().orElse(null);
+        InvoiceCongress originalInvoiceCongress = invoiceCongressRepository.findByInvoice(invoice).stream().findFirst()
+            .orElseThrow(() -> new IllegalArgumentException("Invoice congress not found for invoice: " + invoiceId));
         InvoiceCongress ic = new InvoiceCongress();
         ic.setInvoice(result);
-        ic.setCongress(congress);
+        ic.setCongress(originalInvoiceCongress.getCongress());
+        ic.setWorkplace(originalInvoiceCongress.getWorkplace());
         InvoiceCongress invoiceCongress = invoiceCongressRepository.save(ic);
 
         final List<MiscInvoiceItem> items = miscInvoiceItemRepository.findAllByInvoice(invoice);
