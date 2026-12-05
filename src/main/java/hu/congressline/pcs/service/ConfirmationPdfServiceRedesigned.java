@@ -76,6 +76,9 @@ public class ConfirmationPdfServiceRedesigned extends AbstractPdfService impleme
     private static final float PARTICIPANT_QR_SAFETY_MARGIN = 1f;
     // Same padding is used before "Szolgáltatás" (first column) and after "Összesen" (last column).
     private static final float ORDER_TABLE_EDGE_PADDING = 5f;
+    // Same gap is used above an order row's text, below it down to the divider line, and - as extra leading -
+    // between wrapped lines within a single multi-line service cell, so the vertical rhythm stays uniform.
+    private static final float ORDER_ROW_PADDING = 4f;
 
     private static final Color ORANGE = new Color(0xF5, 0xA0, 0x00);
     private static final Color DARK = new Color(0x24, 0x28, 0x2B);
@@ -95,10 +98,8 @@ public class ConfirmationPdfServiceRedesigned extends AbstractPdfService impleme
     private final Font greetingBoldFont;
     private final Font greetingNormalFont;
     private final Font tableHeaderFont;
-    private final Font serviceCellFont;
     private final Font valueCellFont;
     private final Font totalPanelLabelFont;
-    private final Font totalPanelValueFont;
     private final Font payedByTitleFont;
     private final Font payedByBodyFont;
     private final Font optionalTextFont;
@@ -135,10 +136,8 @@ public class ConfirmationPdfServiceRedesigned extends AbstractPdfService impleme
         greetingBoldFont = new Font(baseFont, 10, Font.BOLD, DARK);
         greetingNormalFont = new Font(baseFont, 10, Font.NORMAL, DARK);
         tableHeaderFont = new Font(baseFont, 8, Font.BOLD, GRAY);
-        serviceCellFont = new Font(baseFont, 10, Font.NORMAL, DARK);
         valueCellFont = new Font(baseFont, 8, Font.NORMAL, DARK);
         totalPanelLabelFont = new Font(baseFont, 11, Font.BOLD, Color.WHITE);
-        totalPanelValueFont = new Font(baseFont, 18, Font.BOLD, Color.WHITE);
         payedByTitleFont = new Font(baseFont, 10, Font.BOLD, DARK);
         payedByBodyFont = new Font(baseFont, 10, Font.NORMAL, DARK);
         optionalTextFont = new Font(baseFont, 8.5f, Font.NORMAL, GRAY);
@@ -374,6 +373,20 @@ public class ConfirmationPdfServiceRedesigned extends AbstractPdfService impleme
         addTableCell(table, c1, c2, c3, c4, c5, c6);
     }
 
+    private void addCategoryLabelRow(PdfPTable table, String label) {
+        PdfPCell cell = createCell(createParagraph(label, tableHeaderFont));
+        cell.setColspan(6);
+        cell.setPaddingLeft(ORDER_TABLE_EDGE_PADDING);
+        cell.setPaddingTop(ORDER_ROW_PADDING);
+        cell.setPaddingBottom(ORDER_ROW_PADDING);
+        cell.setUseAscender(true);
+        cell.setUseDescender(true);
+        cell.setBorder(Rectangle.BOTTOM);
+        cell.setBorderColor(DIVIDER_COLOR);
+        cell.setBorderWidth(0.5f);
+        table.addCell(cell);
+    }
+
     @SuppressWarnings("MethodLength")
     private void addRegistrationRows(PdfPTable table, ConfirmationPdfContext pdfContext) {
         final Registration registration = pdfContext.getRegistration();
@@ -385,12 +398,12 @@ public class ConfirmationPdfServiceRedesigned extends AbstractPdfService impleme
 
         final List<RegistrationRegistrationType> filtered = rrtList.stream()
                 .filter(rrt -> !pdfContext.getIgnoredChargeableItemIdList().contains(rrt.getId())).toList();
+        addCategoryLabelRow(table, getStaticMessage(PARTICIPATION_FEE_KEY, locale));
         IntStream.range(0, filtered.size()).forEach(idx -> {
             final RegistrationRegistrationType rrt = filtered.get(idx);
             addActivePayingGroupItemToSummary(pdfContext.getActivePayingGroups(), rrt.getPayingGroupItem(), rrt);
 
-            final List<String> serviceLines = idx == 0 ? List.of(getStaticMessage(PARTICIPATION_FEE_KEY, locale), rrt.getChargeableItemName())
-                    : List.of(rrt.getChargeableItemName());
+            final List<String> serviceLines = List.of(rrt.getChargeableItemName());
             final String unit = rrt.getAccPeople() + " " + getStaticMessage(PERSON_KEY, locale);
             final String unitPrice = formatter.format(formatter.formatByCurrency(rrt.getRegFee(), rrt.getChargeableItemCurrency()), locale);
             final String value = formatter.format(formatter.formatByCurrency(rrt.getChargeableItemPrice(), rrt.getChargeableItemCurrency()), locale);
@@ -416,6 +429,7 @@ public class ConfirmationPdfServiceRedesigned extends AbstractPdfService impleme
             return;
         }
 
+        addCategoryLabelRow(table, getStaticMessage(RESERVATION_KEY, locale));
         IntStream.range(0, filtered.size()).forEach(idx -> {
             final RoomReservationRegistration rrr = filtered.get(idx);
             final PayingGroupItem payingGroupItem = rrr.getPayingGroupItem();
@@ -439,9 +453,6 @@ public class ConfirmationPdfServiceRedesigned extends AbstractPdfService impleme
             }
 
             final var serviceLinesBuilder = new ArrayList<String>();
-            if (idx == 0) {
-                serviceLinesBuilder.add(getStaticMessage(RESERVATION_KEY, locale));
-            }
             serviceLinesBuilder.add(hotel.getName());
             serviceLinesBuilder.add(hotelAddress);
             serviceLinesBuilder.add(arrDeptDate);
@@ -475,6 +486,7 @@ public class ConfirmationPdfServiceRedesigned extends AbstractPdfService impleme
             return;
         }
 
+        addCategoryLabelRow(table, getStaticMessage(PROGRAMS_KEY, locale));
         IntStream.range(0, filtered.size()).forEach(idx -> {
             final OrderedOptionalService oos = filtered.get(idx);
             final OptionalService optionalService = oos.getOptionalService();
@@ -493,9 +505,7 @@ public class ConfirmationPdfServiceRedesigned extends AbstractPdfService impleme
                 optServiceInfo = optionalService.getName();
             }
 
-            final List<String> serviceLines = idx == 0
-                    ? List.of(getStaticMessage(PROGRAMS_KEY, locale), optionalService.getName(), optServiceInfo)
-                    : List.of(optionalService.getName(), optServiceInfo);
+            final List<String> serviceLines = List.of(optionalService.getName(), optServiceInfo);
             final String unit = oos.getParticipant() + " " + getStaticMessage(PERSON_KEY, locale);
             final String unitPrice = formatter.format(formatter.formatByCurrency(optionalService.getPrice(), oos.getChargeableItemCurrency()), locale);
             final String value = formatter.format(formatter.formatByCurrency(oos.getChargeableItemPrice(), oos.getChargeableItemCurrency()), locale);
@@ -512,11 +522,14 @@ public class ConfirmationPdfServiceRedesigned extends AbstractPdfService impleme
 
     private void addOrderRow(PdfPTable table, List<String> serviceLines, String unit, String unitPrice, String value, String vat, String total) {
         Paragraph serviceParagraph = new Paragraph();
+        // Fixed leading (rather than the default 1.5x-font-size leading) so the gap between wrapped lines
+        // matches ORDER_ROW_PADDING exactly, instead of whatever the font's default multiplier happens to produce.
+        serviceParagraph.setLeading(valueCellFont.getSize() + ORDER_ROW_PADDING);
         IntStream.range(0, serviceLines.size()).forEach(i -> {
             if (i > 0) {
                 serviceParagraph.add(Chunk.NEWLINE);
             }
-            serviceParagraph.add(new Chunk(serviceLines.get(i), serviceCellFont));
+            serviceParagraph.add(new Chunk(serviceLines.get(i), valueCellFont));
         });
 
         PdfPCell c1 = createCell(serviceParagraph);
@@ -529,9 +542,13 @@ public class ConfirmationPdfServiceRedesigned extends AbstractPdfService impleme
         c1.setPaddingLeft(ORDER_TABLE_EDGE_PADDING);
         c6.setPaddingRight(ORDER_TABLE_EDGE_PADDING);
         for (PdfPCell cell : new PdfPCell[]{c1, c2, c3, c4, c5, c6}) {
-            cell.setPaddingTop(4);
-            cell.setPaddingBottom(4);
+            cell.setPaddingTop(ORDER_ROW_PADDING);
+            cell.setPaddingBottom(ORDER_ROW_PADDING);
             cell.setVerticalAlignment(Element.ALIGN_MIDDLE);
+            // See addOrderHeaderRow: without these, the padding above/below is numerically equal but the text's
+            // own leading still makes it look bottom-heavy inside the row.
+            cell.setUseAscender(true);
+            cell.setUseDescender(true);
             cell.setBorder(Rectangle.BOTTOM);
             cell.setBorderColor(DIVIDER_COLOR);
             cell.setBorderWidth(0.5f);
@@ -618,7 +635,7 @@ public class ConfirmationPdfServiceRedesigned extends AbstractPdfService impleme
         table.setSpacingBefore(0);
         table.setSpacingAfter(8);
         PdfPCell cell1 = createCell(createParagraph(getStaticMessage(titleKey, locale).toUpperCase(locale), totalPanelLabelFont));
-        PdfPCell cell2 = createCell(createRightParagraph(totalText, totalPanelValueFont));
+        PdfPCell cell2 = createCell(createRightParagraph(totalText, totalPanelLabelFont));
         for (PdfPCell cell : new PdfPCell[]{cell1, cell2}) {
             cell.setBackgroundColor(DARK);
             cell.setPaddingTop(7);
