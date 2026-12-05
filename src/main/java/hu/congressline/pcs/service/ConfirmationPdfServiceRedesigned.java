@@ -67,7 +67,13 @@ public class ConfirmationPdfServiceRedesigned extends AbstractPdfService impleme
     private static final float CHROME_INSET = 32f;
     // Same distance is used for: stripe-to-text gap, panel-top-to-name gap, and panel-bottom-to-regNumber gap.
     private static final float PARTICIPANT_PADDING = 12f;
-    private static final float PARTICIPANT_QR_SIZE = 40f;
+    private static final float PARTICIPANT_NAME_SPACING_AFTER = 4f;
+    // OpenPDF falls back to 1.5x font size for a Paragraph's line height whenever setLeading() isn't called -
+    // used below to predict the text column's rendered height so the QR can be sized to match it exactly.
+    private static final float DEFAULT_LEADING_MULTIPLIER = 1.5f;
+    // Tiny safety margin so float rounding in OpenPDF's own layout can never make the QR a hair taller
+    // than the row it sits in (which would clip it against the grey panel's edges).
+    private static final float PARTICIPANT_QR_SAFETY_MARGIN = 1f;
     // Same padding is used before "Szolgáltatás" (first column) and after "Összesen" (last column).
     private static final float ORDER_TABLE_EDGE_PADDING = 5f;
 
@@ -99,6 +105,7 @@ public class ConfirmationPdfServiceRedesigned extends AbstractPdfService impleme
     private final Font regardsFont;
     private final Font signatureNameFont;
     private final Font signatureEmailFont;
+    private final float participantQrSize;
 
     private final RoomReservationRegistrationRepository rrrRepository;
     private final RegistrationRegistrationTypeRepository rrtRepository;
@@ -138,6 +145,12 @@ public class ConfirmationPdfServiceRedesigned extends AbstractPdfService impleme
         regardsFont = new Font(baseFont, 8.5f, Font.NORMAL, GRAY);
         signatureNameFont = new Font(baseFont, 10, Font.BOLD, DARK);
         signatureEmailFont = new Font(baseFont, 8.5f, Font.NORMAL, GRAY);
+
+        // Predicts the participant panel's rendered height (2x padding + the name/regNumber text column's
+        // height) so the QR code can be scaled to fill the grey block as fully as possible without overflowing it.
+        final float textColumnHeight = nameFont.getSize() * DEFAULT_LEADING_MULTIPLIER + PARTICIPANT_NAME_SPACING_AFTER
+                + regNumberFont.getSize() * DEFAULT_LEADING_MULTIPLIER;
+        participantQrSize = (2 * PARTICIPANT_PADDING) + textColumnHeight - PARTICIPANT_QR_SAFETY_MARGIN;
     }
 
     @Override
@@ -253,17 +266,18 @@ public class ConfirmationPdfServiceRedesigned extends AbstractPdfService impleme
         textCell.setPaddingTop(PARTICIPANT_PADDING);
         textCell.setPaddingBottom(PARTICIPANT_PADDING);
         Paragraph namePar = new Paragraph(getFullName(registration, true, locale), nameFont);
-        namePar.setSpacingAfter(4);
+        namePar.setSpacingAfter(PARTICIPANT_NAME_SPACING_AFTER);
         textCell.addElement(namePar);
         textCell.addElement(new Paragraph(getStaticMessage("registrationNumber", locale) + " " + registration.getRegId(), regNumberFont));
 
         Image codeQrImage = createQrImage("REG-" + new DecimalFormat("00000").format(registration.getId()));
-        codeQrImage.scaleAbsolute(PARTICIPANT_QR_SIZE, PARTICIPANT_QR_SIZE);
+        codeQrImage.scaleAbsolute(participantQrSize, participantQrSize);
         PdfPCell qrCell = new PdfPCell(codeQrImage);
         qrCell.setBackgroundColor(PANEL_BG);
         qrCell.setBorder(Rectangle.NO_BORDER);
-        qrCell.setPaddingRight(PARTICIPANT_PADDING);
-        qrCell.setHorizontalAlignment(Element.ALIGN_CENTER);
+        // No paddingRight here: the QR image already carries its own quiet-zone margin (see
+        // createQrBufferedImage), so adding cell padding on top of it just doubles the gap to the panel edge.
+        qrCell.setHorizontalAlignment(Element.ALIGN_RIGHT);
         qrCell.setVerticalAlignment(Element.ALIGN_MIDDLE);
 
         PdfPTable inner = createTable(2, 100, new float[]{5, 1});
@@ -347,6 +361,13 @@ public class ConfirmationPdfServiceRedesigned extends AbstractPdfService impleme
             cell.setBackgroundColor(PANEL_BG);
             cell.setPaddingTop(6);
             cell.setPaddingBottom(6);
+            cell.setVerticalAlignment(Element.ALIGN_MIDDLE);
+            // A Paragraph's default 1.5x leading reserves most of its slack above the cap-height rather than
+            // below the baseline, so without these the header text still looks bottom-heavy inside the grey
+            // bar no matter what verticalAlignment is set to - these make the cell measure/center using the
+            // font's actual ascent/descent instead of the full leading box.
+            cell.setUseAscender(true);
+            cell.setUseDescender(true);
         }
         c1.setPaddingLeft(ORDER_TABLE_EDGE_PADDING);
         c6.setPaddingRight(ORDER_TABLE_EDGE_PADDING);

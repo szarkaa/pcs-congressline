@@ -1,6 +1,7 @@
 package hu.congressline.pcs.service;
 
 import com.google.zxing.BarcodeFormat;
+import com.google.zxing.EncodeHintType;
 import com.google.zxing.WriterException;
 import com.google.zxing.client.j2se.MatrixToImageWriter;
 import com.google.zxing.common.BitMatrix;
@@ -253,7 +254,12 @@ public abstract class AbstractPdfService {
 
     private BufferedImage createQrBufferedImage(String text) throws WriterException {
         QRCodeWriter writer = new QRCodeWriter();
-        BitMatrix matrix = writer.encode(text, BarcodeFormat.QR_CODE, 100, 100);
+        // ZXing's default quiet zone is 4 modules per side, which (baked into the fixed 100x100 bitmap) leaves a
+        // disproportionately large blank border once the QR is scaled down and placed in a tight panel - shrink
+        // it to the minimum still readable by scanners rather than the full default.
+        Map<EncodeHintType, Object> hints = new HashMap<>();
+        hints.put(EncodeHintType.MARGIN, 1);
+        BitMatrix matrix = writer.encode(text, BarcodeFormat.QR_CODE, 100, 100, hints);
         return MatrixToImageWriter.toBufferedImage(matrix);
     }
 
