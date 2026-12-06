@@ -110,8 +110,15 @@
         }
 
         function onSaveSuccess(result) {
-            var pdfLink = '/api/invoices/' + result.id + '/pdf';
-            window.open(pdfLink, '_blank');
+            if (result && result.id) {
+                var pdfLink = '/api/invoices/' + result.id + '/pdf';
+                window.open(pdfLink, '_blank');
+            } else {
+                // Defensive: avoid ever opening a window.open('.../undefined/pdf') link - if the id is
+                // ever missing from the save response, fall back to the invoice list below instead of
+                // navigating to a broken URL. The newly created invoice can still be printed from there.
+                console.error('Invoice save succeeded but response had no id; skipping PDF open.', result);
+            }
             $state.transitionTo('invoice', $stateParams, {
                 reload: true, inherit: false, notify: true
             });

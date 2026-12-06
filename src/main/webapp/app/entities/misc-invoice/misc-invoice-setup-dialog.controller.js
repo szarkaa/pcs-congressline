@@ -123,8 +123,15 @@
         }
 
         function onSaveSuccess(result) {
-            var pdfLink = '/api/misc-invoices/' + result.invoiceCongressId + '/pdf';
-            window.open(pdfLink, '_blank');
+            if (result && result.invoiceCongressId) {
+                var pdfLink = '/api/misc-invoices/' + result.invoiceCongressId + '/pdf';
+                window.open(pdfLink, '_blank');
+            } else {
+                // Defensive: avoid ever opening a window.open('.../undefined/pdf') link - if the id is
+                // ever missing from the save response, fall back to the invoice list below instead of
+                // navigating to a broken URL. The newly created invoice can still be printed from there.
+                console.error('Misc invoice save succeeded but response had no invoiceCongressId; skipping PDF open.', result);
+            }
             $state.go('misc-invoice', {}, {reload: true, notify: true});
         }
 

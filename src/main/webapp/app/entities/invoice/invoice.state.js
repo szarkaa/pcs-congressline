@@ -116,12 +116,12 @@
                                 name: null,
                                 optionalText: null,
                                 id: null,
-                                congress: CongressSelector.getSelectedCongress()
+                                congressId: CongressSelector.getSelectedCongress().id
                             };
                         }
                     }
                 }).result.then(function(result) {
-                        $state.go('invoice.setup', {reload: true});
+                        $state.go('invoice.setup');
                     }, function() {
                         $state.go('invoice.setup');
                     })
