@@ -10,18 +10,21 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import hu.congressline.pcs.domain.BankAccount;
 import hu.congressline.pcs.domain.ChargeableItem;
 import hu.congressline.pcs.domain.GroupDiscountInvoiceHistory;
 import hu.congressline.pcs.domain.Invoice;
 import hu.congressline.pcs.domain.InvoiceItem;
 import hu.congressline.pcs.domain.InvoicePayingGroup;
 import hu.congressline.pcs.domain.OrderedOptionalService;
+import hu.congressline.pcs.domain.PayingGroup;
 import hu.congressline.pcs.domain.RegistrationRegistrationType;
 import hu.congressline.pcs.domain.RoomReservationRegistration;
 import hu.congressline.pcs.domain.VatInfo;
 import hu.congressline.pcs.domain.enumeration.ChargeableItemType;
 import hu.congressline.pcs.domain.enumeration.Currency;
 import hu.congressline.pcs.domain.enumeration.InvoiceType;
+import hu.congressline.pcs.repository.BankAccountRepository;
 import hu.congressline.pcs.repository.CountryRepository;
 import hu.congressline.pcs.repository.GroupDiscountInvoiceHistoryRepository;
 import hu.congressline.pcs.repository.InvoiceItemRepository;
@@ -54,50 +57,55 @@ public class GroupDiscountInvoiceService {
     private final PriceService priceService;
     private final CurrencyService currencyService;
     private final CountryRepository countyRepository;
+    private final BankAccountRepository bankAccountRepository;
+    private final PayingGroupService payingGroupService;
 
     @SuppressWarnings("MissingJavadocMethod")
-    public InvoicePayingGroup save(GroupDiscountInvoiceVM invoiceVM) {
-        log.debug("Request to save invoice from group discount invoice : {}", invoiceVM);
+    public InvoicePayingGroup save(GroupDiscountInvoiceVM vm) {
+        log.debug("Request to save invoice from group discount invoice : {}", vm);
         Invoice invoice = new Invoice();
         invoice.setInvoiceType(InvoiceType.REGULAR);
-        invoice.setNavVatCategory(invoiceVM.getNavVatCategory());
+        invoice.setNavVatCategory(vm.getNavVatCategory());
         invoice.setCreatedDate(LocalDate.now());
         invoice.setStorno(false);
         invoice.setInvoiceNumber(companyService.getNextFullInvoiceNumber());
-        invoice.setName1(invoiceVM.getName());
-        invoice.setPrintLocale(invoiceVM.getLanguage());
-        invoice.setVatRegNumber(invoiceVM.getTaxNumber());
-        invoice.setBillingMethod(invoiceVM.getBillingMethod());
-        invoice.setStreet(invoiceVM.getStreet());
-        invoice.setCity(invoiceVM.getCity());
-        invoice.setZipCode(invoiceVM.getZipCode());
-        invoice.setCountryCode(invoiceVM.getCountry());
-        countyRepository.findOneByCodeIgnoreCase(invoiceVM.getCountry()).ifPresent(c -> invoice.setCountry(c.getName()));
-        invoice.setStartDate(invoiceVM.getStartDate());
-        invoice.setEndDate(invoiceVM.getEndDate());
-        invoice.setDateOfFulfilment(invoiceVM.getDateOfFulfilment());
-        invoice.setPaymentDeadline(invoiceVM.getPaymentDeadline());
-        invoice.setBankName(invoiceVM.getBankAccount().getBankName());
-        invoice.setBankAddress(invoiceVM.getBankAccount().getBankAddress());
-        invoice.setBankAccount(invoiceVM.getBankAccount().getBankAccount());
-        invoice.setSwiftCode(invoiceVM.getBankAccount().getSwiftCode());
-        invoice.setOptionalText(invoiceVM.getOptionalText());
-        final String currency = invoiceVM.getPayingGroup().getCurrency().getCurrency();
+        invoice.setName1(vm.getName());
+        invoice.setPrintLocale(vm.getLanguage());
+        invoice.setVatRegNumber(vm.getTaxNumber());
+        invoice.setBillingMethod(vm.getBillingMethod());
+        invoice.setStreet(vm.getStreet());
+        invoice.setCity(vm.getCity());
+        invoice.setZipCode(vm.getZipCode());
+        invoice.setCountryCode(vm.getCountry());
+        countyRepository.findOneByCodeIgnoreCase(vm.getCountry()).ifPresent(c -> invoice.setCountry(c.getName()));
+        invoice.setStartDate(vm.getStartDate());
+        invoice.setEndDate(vm.getEndDate());
+        invoice.setDateOfFulfilment(vm.getDateOfFulfilment());
+        invoice.setPaymentDeadline(vm.getPaymentDeadline());
+        BankAccount bankAccount = bankAccountRepository.findById(vm.getBankAccountId())
+            .orElseThrow(() -> new IllegalArgumentException("Bank account not found by id: " + vm.getBankAccountId()));
+        invoice.setBankName(bankAccount.getBankName());
+        invoice.setBankAddress(bankAccount.getBankAddress());
+        invoice.setBankAccount(bankAccount.getBankAccount());
+        invoice.setSwiftCode(bankAccount.getSwiftCode());
+        invoice.setOptionalText(vm.getOptionalText());
+        PayingGroup payingGroup = payingGroupService.getById(vm.getPayingGroupId());
+        final String currency = payingGroup.getCurrency().getCurrency();
         invoice.setExchangeRate(!Currency.HUF.toString().equalsIgnoreCase(currency) ? currencyService.getRateForDate(currency, LocalDate.now()) : null);
         Invoice result = invoiceRepository.save(invoice);
 
         InvoicePayingGroup ipg = new InvoicePayingGroup();
         ipg.setInvoice(result);
-        ipg.setPayingGroup(invoiceVM.getPayingGroup());
+        ipg.setPayingGroup(payingGroup);
         InvoicePayingGroup invoicePayingGroup = invoicePayingGroupRepository.save(ipg);
 
-        final List<RegistrationRegistrationType> rrtList = rrtRepository.findAllByIdIn(invoiceVM.getChargeableItemIdList());
+        final List<RegistrationRegistrationType> rrtList = rrtRepository.findAllByIdIn(vm.getChargeableItemIdList());
         saveGroupDiscountInvoiceHistoryForRRT(result, rrtList);
         saveInvoiceRRTItems(invoicePayingGroup, rrtList);
-        final List<RoomReservationRegistration> rrrList = rrrRepository.findAllByIdIn(invoiceVM.getChargeableItemIdList());
+        final List<RoomReservationRegistration> rrrList = rrrRepository.findAllByIdIn(vm.getChargeableItemIdList());
         saveGroupDiscountInvoiceHistoryForRRR(result, rrrList);
         saveInvoiceRRRItems(invoicePayingGroup, rrrList);
-        final List<OrderedOptionalService> oosList = oosRepository.findAllByIdIn(invoiceVM.getChargeableItemIdList());
+        final List<OrderedOptionalService> oosList = oosRepository.findAllByIdIn(vm.getChargeableItemIdList());
         saveGroupDiscountInvoiceHistoryForOOS(result, oosList);
         saveInvoiceOOSItems(invoicePayingGroup, oosList);
 

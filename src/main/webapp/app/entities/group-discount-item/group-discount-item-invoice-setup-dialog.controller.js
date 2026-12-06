@@ -72,14 +72,14 @@
 
         function onSaveSuccess(result) {
             GroupDiscountItemFilter.resetSelectedItems();
-            if (result && result.id) {
-                var pdfLink = '/api/group-discount-invoices/' + result.id + '/pdf';
+            if (result && result.invoicePayingGroupId) {
+                var pdfLink = '/api/group-discount-invoices/' + result.invoicePayingGroupId + '/pdf';
                 window.open(pdfLink, '_blank');
             } else {
                 // Defensive: avoid ever opening a window.open('.../undefined/pdf') link - if the id is
                 // ever missing from the save response, fall back to the invoice list below instead of
                 // navigating to a broken URL. The newly created invoice can still be printed from there.
-                console.error('Group discount invoice save succeeded but response had no id; skipping PDF open.', result);
+                console.error('Group discount invoice save succeeded but response had no invoicePayingGroupId; skipping PDF open.', result);
             }
             $state.transitionTo('group-discount-item', $stateParams, {
                 reload: true, inherit: false, notify: true
@@ -120,8 +120,8 @@
             invoice.language = vm.invoice.language;
             invoice.navVatCategory = vm.invoice.navVatCategory;
             invoice.optionalText = vm.invoice.optionalText;
-            invoice.bankAccount = vm.invoice.bankAccount;
-            invoice.payingGroup = vm.invoice.payingGroup;
+            invoice.bankAccountId = vm.invoice.bankAccount.id;
+            invoice.payingGroupId = vm.invoice.payingGroup.id;
             invoice.customInvoiceEmail = vm.invoiceEmail;
 
             // alter ignored items from obj properties to list of numbers

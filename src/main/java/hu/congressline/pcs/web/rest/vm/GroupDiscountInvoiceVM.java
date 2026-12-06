@@ -3,8 +3,6 @@ package hu.congressline.pcs.web.rest.vm;
 import java.time.LocalDate;
 import java.util.List;
 
-import hu.congressline.pcs.domain.BankAccount;
-import hu.congressline.pcs.domain.PayingGroup;
 import hu.congressline.pcs.domain.enumeration.NavVatCategory;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
@@ -30,8 +28,8 @@ public class GroupDiscountInvoiceVM {
     private NavVatCategory navVatCategory;
     private String customInvoiceEmail;
     private LocalDate createdDate;
-    private PayingGroup payingGroup;
-    private BankAccount bankAccount;
+    private Long payingGroupId;
+    private Long bankAccountId;
     private List<Long> chargeableItemIdList;
 
 }

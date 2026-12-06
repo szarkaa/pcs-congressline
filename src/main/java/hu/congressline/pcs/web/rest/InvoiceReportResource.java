@@ -138,7 +138,7 @@ public class InvoiceReportResource {
     @SuppressWarnings("MissingJavadocMethod")
     @GetMapping("/invoice-report/send-to-nav/{id}")
     public ResponseEntity<Void> sendInvoiceToNav(@PathVariable Long id) throws URISyntaxException {
-        log.debug("REST request to send invoice i: {} to NAV", id);
+        log.debug("REST request to send invoice id: {} to NAV", id);
         final Invoice invoice = navOnlineService.postInvoiceToNav(id);
         return ResponseEntity.ok().headers(HeaderUtil.createEntityCreationAlert("invoiceReport", invoice.getInvoiceNumber())).build();
     }

@@ -51,7 +51,7 @@ public class GroupDiscountInvoiceResource {
 
     @SuppressWarnings("MissingJavadocMethod")
     @PostMapping("/group-discount-invoices")
-    public ResponseEntity<InvoicePayingGroup> createGroupDiscountInvoice(@Valid @RequestBody GroupDiscountInvoiceVM invoiceVM) throws URISyntaxException {
+    public ResponseEntity<PayingGroupInvoiceDTO> createGroupDiscountInvoice(@Valid @RequestBody GroupDiscountInvoiceVM invoiceVM) throws URISyntaxException {
         log.debug("REST request to save group discount invoice : {}", invoiceVM);
         InvoicePayingGroup result = invoiceService.save(invoiceVM);
         if (!InvoiceType.PRO_FORMA.equals(result.getInvoice().getInvoiceType())) {
@@ -59,23 +59,23 @@ public class GroupDiscountInvoiceResource {
         }
         return ResponseEntity.created(new URI(URI + result.getId()))
             .headers(HeaderUtil.createEntityCreationAlert(ENTITY_NAME, result.getId().toString()))
-            .body(result);
+            .body(new PayingGroupInvoiceDTO(result));
     }
 
     @SuppressWarnings("MissingJavadocMethod")
     @PostMapping("/group-discount-invoices/save-and-send-email")
-    public ResponseEntity<InvoicePayingGroup> createInvoiceAndSendEmail(@Valid @RequestBody GroupDiscountInvoiceVM invoiceVM) throws URISyntaxException {
-        log.debug("REST request to save GroupDiscountInvoice and send it via mail: {}", invoiceVM);
-        InvoicePayingGroup result = invoiceService.save(invoiceVM);
+    public ResponseEntity<PayingGroupInvoiceDTO> createInvoiceAndSendEmail(@Valid @RequestBody GroupDiscountInvoiceVM vm) throws URISyntaxException {
+        log.debug("REST request to save GroupDiscountInvoice and send it via mail: {}", vm);
+        InvoicePayingGroup result = invoiceService.save(vm);
         if (!InvoiceType.PRO_FORMA.equals(result.getInvoice().getInvoiceType())) {
             navOnlineService.postInvoiceToNav(result.getInvoice().getId());
         }
         String from = result.getPayingGroup().getCongress().getContactEmail();
         byte[] pdfBytes = invoicePdfService.generatePdf(invoicePdfService.createInvoicePdfContext(result));
-        mailService.sendGroupDiscountInvoicePdfEmail(from, invoiceVM.getCustomInvoiceEmail(), invoiceVM.getPayingGroup(), Locale.forLanguageTag(invoiceVM.getLanguage()), pdfBytes);
+        mailService.sendGroupDiscountInvoicePdfEmail(from, vm.getCustomInvoiceEmail(), result.getPayingGroup(), Locale.forLanguageTag(vm.getLanguage()), pdfBytes);
         return ResponseEntity.created(new URI(URI + result.getId()))
                 .headers(HeaderUtil.createEntityCreationAlert(ENTITY_NAME, result.getId().toString()))
-                .body(result);
+                .body(new PayingGroupInvoiceDTO(result));
     }
 
     @SuppressWarnings("MissingJavadocMethod")

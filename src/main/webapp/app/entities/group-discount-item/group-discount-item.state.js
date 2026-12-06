@@ -94,7 +94,7 @@
                             storno: null,
                             stornired: null,
                             createdDate: null,
-                            dateOfGrougPayment: null,
+                            dateOfGroupPayment: null,
                             id: null,
                             payingGroup: null
                         };
