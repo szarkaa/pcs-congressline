@@ -116,7 +116,11 @@ class MiscInvoiceServiceTest {
         when(invoiceService.getById(1L)).thenReturn(invoice);
         when(companyService.getNextFullInvoiceNumber()).thenReturn(INV_2);
         when(invoiceService.save(any(Invoice.class))).thenAnswer(invocation -> invocation.getArgument(0));
-        when(invoiceCongressRepository.findByInvoice(invoice)).thenReturn(List.of());
+
+        InvoiceCongress originalIc = new InvoiceCongress();
+        originalIc.setInvoice(invoice);
+        when(invoiceCongressRepository.findByInvoice(invoice)).thenReturn(List.of(originalIc));
+        when(invoiceCongressRepository.save(any(InvoiceCongress.class))).thenAnswer(invocation -> invocation.getArgument(0));
 
         MiscInvoiceItem oldItem = new MiscInvoiceItem();
         oldItem.setItemQuantity(2);
