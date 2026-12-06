@@ -58,6 +58,28 @@
 
                 });
 
+                // inspinia.js only recalculates #page-wrapper's min-height (the gray
+                // content background) on window load/resize/scroll. Since ui-router
+                // swaps views without firing any of those, the gray background is left
+                // sized for whatever view was active on the last recalculation and
+                // doesn't grow/shrink to cover the viewport on subsequent states (most
+                // visible on short views like the welcome/home page). Re-trigger the
+                // same recalculation on every state change, once the new view has
+                // rendered.
+                scope.$on('$stateChangeSuccess', function () {
+                    $timeout(function () {
+                        $(window).trigger('resize');
+                    });
+                });
+
+                // Menus opened via metisMenu are managed outside Angular's digest cycle,
+                // so they don't auto-close on navigation; close them explicitly when the
+                // selected congress changes (e.g. Administration, Report menus).
+                scope.$on('pcsApp.congressSelectionChanged', function () {
+                    element.find('li.active').removeClass('active');
+                    element.find('ul.nav-second-level.in').removeClass('in').height('');
+                });
+
                 // Enable initial fixed sidebar
                 //var sidebar = element.parent();
                 //sidebar.slimScroll({
