@@ -10,7 +10,7 @@ import java.awt.Color;
 import lombok.NonNull;
 
 /**
- * Same footer (logo + company/bank columns) as the classic {@link ConfirmationHeaderFooter} - only the
+ * Same footer (brand/company/bank columns) as the classic {@link ConfirmationHeaderFooter} - only the
  * top-of-page brand stripe is specific to the redesigned layout.
  */
 public class ConfirmationHeaderFooterRedesigned extends ConfirmationHeaderFooter {

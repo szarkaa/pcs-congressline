@@ -29,6 +29,9 @@ public class ConfirmationPdfHeaderFooterTextContext {
     private final String contactEmailValue;
     private final String pageNumberLabel;
 
+    private final String brandTaglineLabel;
+    private final String generatedMsgLabel;
+
     public ConfirmationPdfHeaderFooterTextContext(@NonNull MessageSource messageSource, @NonNull Locale locale, String contactEmail) {
         this.locale = locale;
         this.companyNameLabel = messageSource.getMessage("confirmation.pdf.footer.company.name", new Object[]{}, locale);
@@ -46,6 +49,9 @@ public class ConfirmationPdfHeaderFooterTextContext {
 
         this.contactEmailValue = Objects.toString(contactEmail, messageSource.getMessage("confirmation.pdf.footer.contact.defaultEmail", new Object[]{}, locale));
         this.pageNumberLabel = messageSource.getMessage("confirmation.pdf.footer.page", new Object[]{}, locale);
+
+        this.brandTaglineLabel = messageSource.getMessage("confirmation.pdf.footer.brand.tagline", new Object[]{}, locale);
+        this.generatedMsgLabel = messageSource.getMessage("confirmation.pdf.footer.generatedMsg", new Object[]{}, locale);
     }
 
 }
