@@ -4,9 +4,9 @@
     angular.module('pcsApp')
         .factory('CongressSelector', CongressSelector);
 
-    CongressSelector.$inject = ['$state', '$window'];
+    CongressSelector.$inject = ['$state', '$window', '$rootScope'];
 
-    function CongressSelector ($state, $window) {
+    function CongressSelector ($state, $window, $rootScope) {
         var selectedCongress = null;
 
         return {
@@ -28,6 +28,7 @@
                     $state.go('home');
                 }
 
+                $rootScope.$broadcast('pcsApp.congressSelectionChanged', selectedCongress);
             },
             getSelectedCongress: function () {
                 if (selectedCongress == null && $window.sessionStorage.getItem('selected-congress')) {
