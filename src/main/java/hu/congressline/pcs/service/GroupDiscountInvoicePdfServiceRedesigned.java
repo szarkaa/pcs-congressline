@@ -321,7 +321,7 @@ public class GroupDiscountInvoicePdfServiceRedesigned extends AbstractPdfService
         final Locale locale = pdfContext.getLocale();
         addSectionHeader(document, getMessage("section.billedServices", locale));
 
-        PdfPTable table = createTable(7, 100, new float[]{5, 0.3f, 1, 1, 0.7f, 1, 1});
+        PdfPTable table = createTable(7, 100, new float[]{4.01f, 0.8f, 1, 1, 0.7f, 1, 1.49f});
         table.setSplitRows(true);
         table.setSpacingAfter(10);
 
