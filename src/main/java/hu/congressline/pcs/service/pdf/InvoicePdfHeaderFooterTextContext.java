@@ -45,12 +45,17 @@ public class InvoicePdfHeaderFooterTextContext {
     private final String bankSwiftCodeValue;
     private final String bankAccountLabel;
     private final String bankAccountValue;
+    private final String bankAccountCurrencyValue;
     private final String huTaxNoLabel;
     private final String huTaxNoValue;
     private final String euTaxNoLabel;
     private final String euTaxNoValue;
     private final String admissionNumberLabel;
     private final String admissionNumberValue;
+
+    private final String brandTaglineLabel;
+    private final String brandWebsiteLabel;
+    private final String brandEmailLabel;
 
     private final String invoiceGeneratedMsgLabel;
     private final String pageNumberLabel;
@@ -103,11 +108,15 @@ public class InvoicePdfHeaderFooterTextContext {
         this.admissionNumberLabel = messageSource.getMessage("invoice.pdf.footer.admissionNumber", new Object[]{}, locale);
         this.pageNumberLabel = messageSource.getMessage("invoice.pdf.footer.page", new Object[]{}, locale);
         this.invoiceGeneratedMsgLabel = messageSource.getMessage("invoice.pdf.footer.invoiceGenerateMsg", new Object[]{}, locale);
+        this.brandTaglineLabel = messageSource.getMessage("invoice.pdf.footer.brand.tagline", new Object[]{}, locale);
+        this.brandWebsiteLabel = messageSource.getMessage("invoice.pdf.footer.brand.website", new Object[]{}, locale);
+        this.brandEmailLabel = messageSource.getMessage("invoice.pdf.footer.brand.email", new Object[]{}, locale);
 
         this.bankNameValue = Objects.toString(pdfContext.getBankName(), "");
         this.bankAddressValue = Objects.toString(pdfContext.getBankAddress(), "");
         this.bankSwiftCodeValue = Objects.toString(pdfContext.getSwiftCode(), "");
         this.bankAccountValue = Objects.toString(pdfContext.getBankAccount(), "");
+        this.bankAccountCurrencyValue = Objects.toString(pdfContext.getCurrency(), "");
         this.huTaxNoValue = Objects.toString(pdfContext.getCompany().getTaxNumber(), "");
         this.euTaxNoValue = Objects.toString(pdfContext.getCompany().getEuTaxNumber(), "");
         this.admissionNumberValue = Objects.toString(pdfContext.getCompany().getLicenceNumber(), "");

@@ -1,12 +1,10 @@
 package hu.congressline.pcs.service.pdf;
 
-import org.apache.commons.io.IOUtils;
 import org.openpdf.text.Chunk;
 import org.openpdf.text.Document;
 import org.openpdf.text.DocumentException;
 import org.openpdf.text.Element;
 import org.openpdf.text.Font;
-import org.openpdf.text.Image;
 import org.openpdf.text.Paragraph;
 import org.openpdf.text.Rectangle;
 import org.openpdf.text.pdf.BaseFont;
@@ -16,8 +14,9 @@ import org.openpdf.text.pdf.PdfPTable;
 import org.openpdf.text.pdf.PdfPageEventHelper;
 import org.openpdf.text.pdf.PdfTemplate;
 import org.openpdf.text.pdf.PdfWriter;
-import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
 import org.springframework.util.StringUtils;
+
+import java.awt.Color;
 
 import lombok.NonNull;
 import lombok.extern.slf4j.Slf4j;
@@ -26,6 +25,17 @@ import lombok.extern.slf4j.Slf4j;
 public class InvoiceHeaderFooter extends PdfPageEventHelper {
 
     private static final String DOCUMENT_EXCEPTION = "Document exception";
+    private static final String COLON = ": ";
+    private static final String DOT_COLON = ".: ";
+
+    private static final Color BRAND_DARK = new Color(0x24, 0x28, 0x2B);
+    private static final Color BRAND_ORANGE = new Color(0xF5, 0xA0, 0x00);
+    private static final Color BRAND_GRAY = new Color(0x62, 0x69, 0x70);
+
+    private static final float FOOTER_RULE_HEIGHT = 1.5f;
+    // Was 8f; decreased by a third per feedback on the gap to the first line of footer text below the rule.
+    private static final float FOOTER_RULE_GAP = 16f / 3f;
+    private static final float FOOTER_BOTTOM_GAP = 8f;
 
     protected Font h1;
     protected Font h2;
@@ -37,11 +47,12 @@ public class InvoiceHeaderFooter extends PdfPageEventHelper {
     protected Font parSmallNormal;
     protected Font parSmallBold;
 
-    protected PdfPTable embeddedTable;
     protected PdfPCell cell1;
     protected PdfPCell cell2;
-    protected PdfPCell cell3;
-    protected PdfPCell cell4;
+
+    private final Font brandCongressFont;
+    private final Font brandLineFont;
+    private final Font brandTaglineFont;
 
     private final BaseFont baseFont;
     private PdfTemplate total;
@@ -62,6 +73,10 @@ public class InvoiceHeaderFooter extends PdfPageEventHelper {
 
         parSmallNormal = new Font(baseFont, 8, Font.NORMAL);
         parSmallBold = new Font(baseFont, 8, Font.BOLD);
+
+        brandCongressFont = new Font(baseFont, 13, Font.BOLD, BRAND_DARK);
+        brandLineFont = new Font(baseFont, 13, Font.BOLD, BRAND_ORANGE);
+        brandTaglineFont = new Font(baseFont, 7.5f, Font.ITALIC, BRAND_GRAY);
     }
 
     //This callback function will be called when the document will be opened
@@ -110,10 +125,9 @@ public class InvoiceHeaderFooter extends PdfPageEventHelper {
             tempParagraph.add(Chunk.NEWLINE);
         }
 
-        final String colon = ": ";
         if (StringUtils.hasText(textContext.getCustomerVatRegNumberValue())) {
             tempParagraph.add(new Chunk(textContext.getCustomerVatRegNumberLabel()
-                    + colon + textContext.getCustomerVatRegNumberValue(), parSmallNormal));
+                    + COLON + textContext.getCustomerVatRegNumberValue(), parSmallNormal));
             tempParagraph.add(Chunk.NEWLINE);
         }
 
@@ -150,14 +164,13 @@ public class InvoiceHeaderFooter extends PdfPageEventHelper {
             tempParagraph.add(new Chunk(textContext.getSupplierAddress2Value(), parSmallNormal));
             tempParagraph.add(Chunk.NEWLINE);
         }
-        final String dotAndColon = ".: ";
-        tempParagraph.add(new Chunk(textContext.getSupplierPhoneLabel() + dotAndColon + textContext.getSupplierPhoneValue(), parSmallNormal));
+        tempParagraph.add(new Chunk(textContext.getSupplierPhoneLabel() + DOT_COLON + textContext.getSupplierPhoneValue(), parSmallNormal));
         tempParagraph.add(Chunk.NEWLINE);
-        tempParagraph.add(new Chunk(textContext.getSupplierFaxLabel() + dotAndColon + textContext.getSupplierFaxValue(), parSmallNormal));
+        tempParagraph.add(new Chunk(textContext.getSupplierFaxLabel() + DOT_COLON + textContext.getSupplierFaxValue(), parSmallNormal));
         tempParagraph.add(Chunk.NEWLINE);
-        tempParagraph.add(new Chunk(textContext.getSupplierManagerLabel() + dotAndColon + textContext.getSupplierManagerValue(), parSmallNormal));
+        tempParagraph.add(new Chunk(textContext.getSupplierManagerLabel() + DOT_COLON + textContext.getSupplierManagerValue(), parSmallNormal));
         tempParagraph.add(Chunk.NEWLINE);
-        tempParagraph.add(new Chunk(textContext.getSupplierEmailLabel() + dotAndColon + textContext.getSupplierEmailValue(), parSmallNormal));
+        tempParagraph.add(new Chunk(textContext.getSupplierEmailLabel() + DOT_COLON + textContext.getSupplierEmailValue(), parSmallNormal));
         cell2 = new PdfPCell(tempParagraph);
 
         cell1.setBorder(0);
@@ -196,143 +209,35 @@ public class InvoiceHeaderFooter extends PdfPageEventHelper {
         generateFooterContent(writer, document, footerBase);
     }
 
-    @SuppressWarnings({"MethodLength", "ParameterAssignment"})
+    @SuppressWarnings("MethodLength")
     private void generateFooterContent(PdfWriter writer, Document document, float footerBase) {
-        table = new PdfPTable(2);
+        table = new PdfPTable(3);
         table.setSpacingBefore(0);
         table.setSpacingAfter(0);
-        table.setWidthPercentage(100);
         try {
-            table.setWidths(new float[]{1, 2});
+            table.setWidths(new float[]{1f, 1.6f, 1.5f});
         } catch (DocumentException e) {
             log.error(DOCUMENT_EXCEPTION, e);
         }
 
-        //new row
-        //this cell holds the logo image of the congress
-        cell1 = new PdfPCell(insertLogo());
-        cell2 = new PdfPCell();
+        addTableCell(table, brandCell(), companyCell(), bankCell());
 
-        cell1.setBorder(0);
-        cell1.setPaddingTop(10);
-        cell1.setPaddingBottom(0);
-        cell1.setHorizontalAlignment(Element.ALIGN_CENTER);
-        cell2.setBorder(0);
-        cell2.setPaddingBottom(0);
-        cell2.setPaddingLeft(0);
-
-        //preparing embedded table for cell 2
-        embeddedTable = new PdfPTable(2);
-        embeddedTable.setSpacingBefore(0);
-        embeddedTable.setSpacingAfter(0);
-        embeddedTable.setWidthPercentage(90);
-        try {
-            embeddedTable.setWidths(new float[]{2, 3});
-        } catch (DocumentException e) {
-            log.error("Document expception", e);
-        }
-        embeddedTable.setHorizontalAlignment(Element.ALIGN_RIGHT);
-
-        //new row for embedded table
-        cell3 = new PdfPCell(new Paragraph(textContext.getBankNameLabel(), parSmallNormal));
-        cell4 = new PdfPCell(new Paragraph(textContext.getBankNameValue(), parSmallNormal));
-
-        cell3.setBorder(0);
-        cell3.setPaddingBottom(0);
-        cell3.setPaddingLeft(0);
-        cell4.setBorder(0);
-        cell4.setPaddingBottom(0);
-        cell4.setPaddingLeft(0);
-
-        addTableCell(embeddedTable, cell3, cell4);
-
-        //new row for embedded table
-        cell3 = new PdfPCell(new Paragraph(textContext.getBankAddressLabel(), parSmallNormal));
-        cell4 = new PdfPCell(new Paragraph(textContext.getBankAddressValue(), parSmallNormal));
-
-        cell3.setBorder(0);
-        cell3.setPaddingBottom(0);
-        cell3.setPaddingLeft(0);
-        cell4.setBorder(0);
-        cell4.setPaddingBottom(0);
-        cell4.setPaddingLeft(0);
-
-        addTableCell(embeddedTable, cell3, cell4);
-
-        //new row for embedded table
-        cell3 = new PdfPCell(new Paragraph(textContext.getBankSwiftCodeLabel(), parSmallNormal));
-        cell4 = new PdfPCell(new Paragraph(textContext.getBankSwiftCodeValue(), parSmallNormal));
-
-        cell3.setBorder(0);
-        cell3.setPaddingBottom(0);
-        cell3.setPaddingLeft(0);
-        cell4.setBorder(0);
-        cell4.setPaddingBottom(0);
-        cell4.setPaddingLeft(0);
-
-        addTableCell(embeddedTable, cell3, cell4);
-
-        //new row for embedded table
-        cell3 = new PdfPCell(new Paragraph(textContext.getBankAccountLabel(), parSmallNormal));
-        cell4 = new PdfPCell(new Paragraph(textContext.getBankAccountValue(), parSmallNormal));
-
-        cell3.setBorder(0);
-        cell3.setPaddingBottom(0);
-        cell3.setPaddingLeft(0);
-        cell4.setBorder(0);
-        cell4.setPaddingBottom(0);
-        cell4.setPaddingLeft(0);
-
-        addTableCell(embeddedTable, cell3, cell4);
-
-        //new row for embedded table
-        cell3 = new PdfPCell(new Paragraph(textContext.getEuTaxNoLabel(), parSmallNormal));
-        cell4 = new PdfPCell(new Paragraph(textContext.getEuTaxNoValue(), parSmallNormal));
-
-        cell3.setBorder(0);
-        cell3.setPaddingBottom(0);
-        cell3.setPaddingLeft(0);
-        cell4.setBorder(0);
-        cell4.setPaddingBottom(0);
-        cell4.setPaddingLeft(0);
-
-        addTableCell(embeddedTable, cell3, cell4);
-
-        //new row for embedded table
-        cell3 = new PdfPCell(new Paragraph(textContext.getHuTaxNoLabel(), parSmallNormal));
-        cell4 = new PdfPCell(new Paragraph(textContext.getHuTaxNoValue(), parSmallNormal));
-
-        cell3.setBorder(0);
-        cell3.setPaddingBottom(0);
-        cell3.setPaddingLeft(0);
-        cell4.setBorder(0);
-        cell4.setPaddingBottom(0);
-        cell4.setPaddingLeft(0);
-
-        addTableCell(embeddedTable, cell3, cell4);
-
-        //new row for embedded table
-        cell3 = new PdfPCell(new Paragraph(textContext.getAdmissionNumberLabel(), parSmallNormal));
-        cell4 = new PdfPCell(new Paragraph(textContext.getAdmissionNumberValue(), parSmallNormal));
-
-        cell3.setBorder(0);
-        cell3.setPaddingBottom(0);
-        cell3.setPaddingLeft(0);
-        cell4.setBorder(0);
-        cell4.setPaddingBottom(0);
-        cell4.setPaddingLeft(0);
-
-        addTableCell(embeddedTable, cell3, cell4);
-
-        addTableCell(table, cell1);
-        cell2.addElement(embeddedTable);
-        addTableCell(table, cell2);
+        // Align with the same left/right margins the rest of the page content flows within, rather than a
+        // hand-tuned absolute width/offset that drifts out of sync with the page's actual margins.
+        float contentWidth = document.right() - document.left();
+        table.setTotalWidth(contentWidth);
+        float x = document.left();
+        // Anchor the block's height to footerBase (the generated-msg/page-number baseline) instead of a fixed
+        // offset, so the block hugs the bottom of the page regardless of how many lines its content needs.
+        float y = footerBase + FOOTER_BOTTOM_GAP + table.getTotalHeight();
 
         PdfContentByte cb = writer.getDirectContent();
-        // write the table to an absolute position
-        table.setTotalWidth(600);
-        float x = document.left() - 20;
-        float y = footerBase + 85;
+        cb.saveState();
+        cb.setColorFill(BRAND_ORANGE);
+        cb.rectangle(x, y + FOOTER_RULE_GAP, contentWidth, FOOTER_RULE_HEIGHT);
+        cb.fill();
+        cb.restoreState();
+
         table.writeSelectedRows(0, -1, x, y, cb);
 
         cb.beginText();
@@ -346,6 +251,99 @@ public class InvoiceHeaderFooter extends PdfPageEventHelper {
         cb.sanityCheck();
     }
 
+    private PdfPCell brandCell() {
+        Paragraph brand = new Paragraph();
+        brand.setLeading(13);
+        brand.add(new Chunk("congress", brandCongressFont));
+        brand.add(new Chunk("line", brandLineFont));
+        brand.add(Chunk.NEWLINE);
+        brand.add(new Chunk(textContext.getBrandTaglineLabel(), brandTaglineFont));
+
+        PdfPCell cell = new PdfPCell(brand);
+        cell.setBorder(0);
+        cell.setPaddingLeft(0);
+        return cell;
+    }
+
+    // Text inside stays left-aligned (ragged right, each line starts at the block's own left edge), but the
+    // block as a whole - sized to its widest line - is centered within the column, via a fixed-width nested
+    // table rather than per-line centering (which would ragged both edges instead of just the right one).
+    private PdfPCell companyCell() {
+        Paragraph paragraph = new Paragraph();
+        paragraph.setLeading(10);
+        float maxLineWidth = 0f;
+
+        maxLineWidth = Math.max(maxLineWidth, addLine(paragraph, textContext.getSupplierNameValue(), parSmallBold));
+        if (StringUtils.hasText(textContext.getSupplierAddress2Value())) {
+            maxLineWidth = Math.max(maxLineWidth, addLine(paragraph, textContext.getSupplierAddressValue(), parSmallNormal));
+            maxLineWidth = Math.max(maxLineWidth, addLine(paragraph, textContext.getSupplierAddress2Value(), parSmallNormal));
+        } else {
+            maxLineWidth = Math.max(maxLineWidth, addLine(paragraph, textContext.getSupplierAddressValue(), parSmallNormal));
+        }
+        maxLineWidth = Math.max(maxLineWidth,
+                addLine(paragraph, textContext.getBrandEmailLabel() + " · " + textContext.getBrandWebsiteLabel(), parSmallNormal));
+        maxLineWidth = Math.max(maxLineWidth,
+                addLine(paragraph, textContext.getSupplierPhoneLabel() + DOT_COLON + textContext.getSupplierPhoneValue(), parSmallNormal));
+        // Kept out of the compact PNG mock-up, but the admission (licence) number must still appear on the
+        // invoice for legal/compliance reasons.
+        maxLineWidth = Math.max(maxLineWidth,
+                addLastLine(paragraph, textContext.getAdmissionNumberLabel() + " " + textContext.getAdmissionNumberValue(), parSmallNormal));
+
+        return centeredBlockCell(paragraph, maxLineWidth);
+    }
+
+    private PdfPCell bankCell() {
+        Paragraph paragraph = new Paragraph();
+        paragraph.setLeading(10);
+        paragraph.add(new Chunk(textContext.getBankNameValue() + " · SWIFT: " + textContext.getBankSwiftCodeValue(), parSmallBold));
+        paragraph.add(Chunk.NEWLINE);
+        paragraph.add(new Chunk(textContext.getBankAddressValue(), parSmallNormal));
+        paragraph.add(Chunk.NEWLINE);
+        paragraph.add(new Chunk(textContext.getBankAccountCurrencyValue() + COLON + textContext.getBankAccountValue(), parSmallNormal));
+        paragraph.add(Chunk.NEWLINE);
+        paragraph.add(new Chunk(textContext.getEuTaxNoLabel() + " " + textContext.getEuTaxNoValue(), parSmallNormal));
+        paragraph.add(Chunk.NEWLINE);
+        // Kept out of the compact PNG mock-up, but the HU tax number must still appear on the invoice for
+        // legal/compliance reasons.
+        paragraph.add(new Chunk(textContext.getHuTaxNoLabel() + " " + textContext.getHuTaxNoValue(), parSmallNormal));
+
+        PdfPCell cell = new PdfPCell(paragraph);
+        cell.setBorder(0);
+        cell.setPaddingLeft(0);
+        cell.setPaddingRight(0);
+        return cell;
+    }
+
+    private float addLine(Paragraph paragraph, String text, Font font) {
+        paragraph.add(new Chunk(text, font));
+        paragraph.add(Chunk.NEWLINE);
+        return baseFont.getWidthPoint(text, font.getSize());
+    }
+
+    private float addLastLine(Paragraph paragraph, String text, Font font) {
+        paragraph.add(new Chunk(text, font));
+        return baseFont.getWidthPoint(text, font.getSize());
+    }
+
+    private PdfPCell centeredBlockCell(Paragraph paragraph, float blockWidth) {
+        PdfPCell innerCell = new PdfPCell(paragraph);
+        innerCell.setBorder(0);
+        innerCell.setPadding(0);
+
+        PdfPTable inner = new PdfPTable(1);
+        inner.addCell(innerCell);
+        // Small safety margin over the measured text width so float rounding can never clip the last glyph.
+        inner.setTotalWidth(blockWidth + 2f);
+        inner.setLockedWidth(true);
+        inner.setHorizontalAlignment(Element.ALIGN_CENTER);
+
+        PdfPCell cell = new PdfPCell();
+        cell.setBorder(0);
+        cell.setPadding(0);
+        cell.addElement(inner);
+        return cell;
+    }
+
     @SuppressWarnings("MissingJavadocMethod")
     public void onCloseDocument(PdfWriter writer, Document document) {
         total.beginText();
@@ -353,21 +351,6 @@ public class InvoiceHeaderFooter extends PdfPageEventHelper {
         total.setTextMatrix(0, 0);
         total.showText(String.valueOf(writer.getPageNumber() - 1)); // bug? show one more page than actually exists
         total.endText();
-    }
-
-    @SuppressWarnings("IllegalCatch")
-    private Image insertLogo() {
-        Image logo = null;
-        try {
-            PathMatchingResourcePatternResolver resolver = new PathMatchingResourcePatternResolver();
-            final byte[] bytes = IOUtils.toByteArray(resolver.getResource("classpath:openpdf/images/logo.jpg").getInputStream());
-            logo = Image.getInstance(bytes);
-            logo.scaleToFit(75, 75);
-        } catch (Exception e) {
-            log.error("Can't find logo", e);
-            return null;
-        }
-        return logo;
     }
 
     private void addEmptyLine(Paragraph paragraph, int number) {
