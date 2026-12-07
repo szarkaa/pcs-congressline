@@ -47,7 +47,8 @@
             "advancedSearch": "Advanced search",
             "sendConfirmationToSelected": "Send confirmation to selected",
             "sendAllConfirmationToEmail": "Send selected confirmations to email",
-            "sendGeneralEmailToSelected": "Send email to selected"
+            "sendGeneralEmailToSelected": "Send email to selected",
+            "bulkActionOnSelected": "Bulk action on selected"
         }
     }
 }

@@ -1,0 +1,10 @@
+{
+    "pcsApp": {
+        "bulkActionOnSelectedDialog" : {
+            "home": {
+                "title": "Bulk action on selected"
+            },
+            "created": "{{ param }} registration(s) successfully modified"
+        }
+    }
+}

@@ -269,6 +269,9 @@
                                     <send-general-email-to-selected-dialog ids="vm.getSelectedRegIds()">
                                         <button class="btn btn-info" type="button" ng-disabled="!vm.isAnyRegIdSelected()" data-translate="pcsApp.generalRegistrationReport.sendGeneralEmailToSelected">Send email to selected</button>
                                     </send-general-email-to-selected-dialog>
+                                    <bulk-action-on-selected-dialog ids="vm.getSelectedRegIds()">
+                                        <button class="btn btn-warning" type="button" ng-disabled="!vm.isAnyRegIdSelected()" data-translate="pcsApp.generalRegistrationReport.bulkActionOnSelected">Bulk action on selected</button>
+                                    </bulk-action-on-selected-dialog>
                                 </div>
                             </div>
                         </div>

@@ -51,6 +51,15 @@ import lombok.extern.slf4j.Slf4j;
 @Transactional
 public class RegistrationService {
 
+    private static final String PROPERTY_PRESENTER = "presenter";
+    private static final String PROPERTY_ETIQUETTE = "etiquette";
+    private static final String PROPERTY_CLOSED = "closed";
+    private static final String PROPERTY_CANCELLED = "cancelled";
+    private static final String PROPERTY_ON_SPOT = "onSpot";
+    private static final String PROPERTY_NO_SHOW = "noShow";
+    private static final Set<String> BULK_UPDATABLE_PROPERTIES = Set.of(
+        PROPERTY_PRESENTER, PROPERTY_ETIQUETTE, PROPERTY_CLOSED, PROPERTY_CANCELLED, PROPERTY_ON_SPOT, PROPERTY_NO_SHOW);
+
     private final RegistrationRepository repository;
     private final RegistrationRegistrationTypeRepository rrtRepository;
     private final RoomReservationRegistrationRepository rrrRepository;
@@ -101,6 +110,31 @@ public class RegistrationService {
     public List<Registration> findAllByCongressIdAndIds(Long congressId, Set<Long> ids) {
         log.debug("Request to get all registrations by congress congress id: {} and ids: {}", congressId, ids);
         return repository.findAllByCongressIdAndIdIn(congressId, ids);
+    }
+
+    @SuppressWarnings("MissingJavadocMethod")
+    @Transactional
+    public int bulkUpdateProperty(Long congressId, Set<Long> ids, String property, Boolean value) {
+        log.debug("Request to bulk update property {} to {} for registrations {} of congress {}", property, value, ids, congressId);
+        if (!BULK_UPDATABLE_PROPERTIES.contains(property)) {
+            throw new IllegalArgumentException("Property not allowed for bulk update: " + property);
+        }
+        final List<Registration> registrations = findAllByCongressIdAndIds(congressId, ids);
+        registrations.forEach(registration -> setBulkUpdatableProperty(registration, property, value));
+        repository.saveAll(registrations);
+        return registrations.size();
+    }
+
+    private void setBulkUpdatableProperty(Registration registration, String property, Boolean value) {
+        switch (property) {
+            case PROPERTY_PRESENTER -> registration.setPresenter(value);
+            case PROPERTY_ETIQUETTE -> registration.setEtiquette(value);
+            case PROPERTY_CLOSED -> registration.setClosed(value);
+            case PROPERTY_CANCELLED -> registration.setCancelled(value);
+            case PROPERTY_ON_SPOT -> registration.setOnSpot(value);
+            case PROPERTY_NO_SHOW -> registration.setNoShow(value);
+            default -> throw new IllegalArgumentException("Unknown property: " + property);
+        }
     }
 
     @SuppressWarnings("MissingJavadocMethod")

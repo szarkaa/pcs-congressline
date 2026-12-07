@@ -14,6 +14,10 @@
             'sendGeneralEmailToSelected': {
                 method: 'POST',
                 url: 'api/general-registration-report/send-general-email-to-selected'
+            },
+            'bulkUpdateProperties': {
+                method: 'POST',
+                url: 'api/general-registration-report/bulk-update-properties'
             }
         });
     }

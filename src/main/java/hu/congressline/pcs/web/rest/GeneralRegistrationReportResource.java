@@ -29,6 +29,7 @@ import hu.congressline.pcs.service.RegistrationService;
 import hu.congressline.pcs.service.dto.GeneralRegistrationReportDTO;
 import hu.congressline.pcs.service.util.ServiceUtil;
 import hu.congressline.pcs.web.rest.util.HeaderUtil;
+import hu.congressline.pcs.web.rest.vm.BulkUpdateRegistrationPropertiesVM;
 import hu.congressline.pcs.web.rest.vm.GeneralRegistrationReportVM;
 import hu.congressline.pcs.web.rest.vm.SendGeneralEmailToSelectedVM;
 import lombok.RequiredArgsConstructor;
@@ -61,6 +62,16 @@ public class GeneralRegistrationReportResource {
         return ResponseEntity.ok()
             .headers(HeaderUtil.createEntityCreationAlert("sendGeneralEmailToSelectedDialog", String.valueOf(registrations.size()))).build();
 
+    }
+
+    @SuppressWarnings("MissingJavadocMethod")
+    @PostMapping("/general-registration-report/bulk-update-properties")
+    public ResponseEntity<Void> bulkUpdateProperties(@RequestBody BulkUpdateRegistrationPropertiesVM vm) {
+        log.debug("REST request to bulk update registration properties on selected registrations");
+        final int updatedCount = registrationService.bulkUpdateProperty(vm.getCongressId(), vm.getRegistrationIds(), vm.getProperty(), vm.getValue());
+
+        return ResponseEntity.ok()
+            .headers(HeaderUtil.createEntityCreationAlert("bulkActionOnSelectedDialog", String.valueOf(updatedCount))).build();
     }
 
     @SuppressWarnings("MissingJavadocMethod")
