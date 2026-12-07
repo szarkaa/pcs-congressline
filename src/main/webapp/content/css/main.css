@@ -504,6 +504,31 @@ PCS custom classes
     border: 1px solid #444445 !important;
 }
 
+/* Summernote's own dialogs (e.g. the "Add link" popup) render checkboxes as
+   <label><input type="checkbox">text</label> - the input nested inside the label -
+   while awesome-bootstrap-checkbox.css expects input and label as siblings
+   (input immediately followed by label). Its sibling selectors never match that
+   markup, so the real (opacity:0) input is left covered by its empty decorative
+   label::before box, which swallows clicks. Fall back to a plain native checkbox
+   inside summernote's own dialogs. */
+.note-modal .checkbox label::before,
+.note-modal .checkbox label::after {
+    content: none;
+    display: none;
+}
+
+.note-modal .checkbox label {
+    padding-left: 0;
+}
+
+.note-modal .checkbox input[type="checkbox"] {
+    opacity: 1;
+    position: static;
+    z-index: auto;
+    margin-right: 5px;
+    vertical-align: middle;
+}
+
 .online-form-control {
     border: 1px solid #444445;
 }

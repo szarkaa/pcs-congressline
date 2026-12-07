@@ -26,10 +26,11 @@
         ])
         .run(run);
 
-    run.$inject = ['stateHandler', 'translationHandler'];
+    run.$inject = ['stateHandler', 'translationHandler', 'modalStackHandler'];
 
-    function run(stateHandler, translationHandler) {
+    function run(stateHandler, translationHandler, modalStackHandler) {
         stateHandler.initialize();
         translationHandler.initialize();
+        modalStackHandler.initialize();
     }
 })();

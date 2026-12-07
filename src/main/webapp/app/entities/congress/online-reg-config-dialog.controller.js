@@ -50,7 +50,8 @@
             height: 150,
             toolbar: [
                 ['style', ['bold', 'italic', 'underline', 'superscript', 'subscript', 'strikethrough', 'clear']],
-                ['alignment', ['ul', 'ol']]
+                ['alignment', ['ul', 'ol']],
+                ['insert', ['link']]
             ]
         };
 
