@@ -30,7 +30,6 @@ public class RegistrationDTO implements Serializable {
     private String street;
     private String phone;
     private String email;
-    private String fax;
     private LocalDate dateOfApp;
     private String remark;
     private String invoiceName;
@@ -64,7 +63,6 @@ public class RegistrationDTO implements Serializable {
         this.street = registration.getStreet();
         this.phone = registration.getPhone();
         this.email = registration.getEmail();
-        this.fax = registration.getFax();
         this.dateOfApp = registration.getDateOfApp();
         this.remark = registration.getRemark();
         this.invoiceName = registration.getInvoiceName();

@@ -188,7 +188,7 @@ public class MiscInvoicePdfServiceRedesigned extends AbstractPdfService implemen
         PdfPCell supplierCell = createCell(createPartyParagraph(textContext.getSupplierNameLabel(),
                 List.of(textContext.getSupplierNameValue(), textContext.getSupplierAddressValue(),
                         textContext.getSupplierPhoneLabel() + COLON_SEPARATOR + textContext.getSupplierPhoneValue(),
-                        textContext.getSupplierFaxLabel() + COLON_SEPARATOR + textContext.getSupplierFaxValue(),
+                        textContext.getSupplierTaxNumberLabel() + COLON_SEPARATOR + textContext.getSupplierTaxNumberValue(),
                         textContext.getSupplierManagerLabel() + COLON_SEPARATOR + textContext.getSupplierManagerValue(),
                         textContext.getSupplierEmailValue())));
         supplierCell.setPaddingLeft(PARTY_PADDING);

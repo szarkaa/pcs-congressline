@@ -65,7 +65,6 @@
             vm.invoice.city = partner.city;
             vm.invoice.street = partner.street;
             vm.invoice.phone = partner.phone;
-            vm.invoice.fax = partner.fax;
             vm.invoice.email = partner.email;
         }
 
@@ -236,7 +235,6 @@
                     vm.invoice.street = result.addressStreet;
                     vm.invoice.country = 'HU';
                     vm.invoice.phone = result.phoneNumber;
-                    vm.invoice.fax = null;
                     vm.invoice.email = result.emailAddress;
                 });
             }

@@ -83,10 +83,6 @@ public class Registration implements Serializable {
     @Column(name = "email", length = 64)
     private String email;
 
-    @Size(max = 64)
-    @Column(name = "fax", length = 64)
-    private String fax;
-
     @Column(name = "date_of_app")
     private LocalDate dateOfApp;
 
@@ -158,7 +154,6 @@ public class Registration implements Serializable {
         this.street = viewModel.getStreet();
         this.phone = viewModel.getPhone();
         this.email = viewModel.getEmail();
-        this.fax = viewModel.getFax();
         this.remark = viewModel.getRemark();
         this.invoiceName = viewModel.getInvoiceName();
         this.invoiceZipCode = viewModel.getInvoiceZipCode();

@@ -27,7 +27,6 @@
             "taxNumber": "Tax number",
             "euTaxNumber": "EU Tax number",
             "phone": "Phone",
-            "fax": "Fax",
             "licenceNumber": "Licence number",
             "invoiceNumberPrefix": "Invoice number prefix",
             "invoiceNumber": "Invoice number",

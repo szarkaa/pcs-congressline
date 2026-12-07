@@ -18,6 +18,7 @@ import org.springframework.web.bind.annotation.RestController;
 import java.io.IOException;
 import java.util.Base64;
 import java.util.List;
+import java.util.Locale;
 
 import hu.congressline.pcs.domain.Congress;
 import hu.congressline.pcs.domain.Registration;
@@ -29,7 +30,7 @@ import hu.congressline.pcs.service.dto.GeneralRegistrationReportDTO;
 import hu.congressline.pcs.service.util.ServiceUtil;
 import hu.congressline.pcs.web.rest.util.HeaderUtil;
 import hu.congressline.pcs.web.rest.vm.GeneralRegistrationReportVM;
-import hu.congressline.pcs.web.rest.vm.SendGeneralEmailToAllVM;
+import hu.congressline.pcs.web.rest.vm.SendGeneralEmailToSelectedVM;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
@@ -46,19 +47,19 @@ public class GeneralRegistrationReportResource {
     private final MailService mailService;
 
     @SuppressWarnings("MissingJavadocMethod")
-    @PostMapping("/general-registration-report/send-general-email-to-all")
-    public ResponseEntity<Void> sendGeneralEmailToAll(@RequestBody SendGeneralEmailToAllVM vm) {
+    @PostMapping("/general-registration-report/send-general-email-to-selected")
+    public ResponseEntity<Void> sendGeneralEmailToSelected(@RequestBody SendGeneralEmailToSelectedVM vm) {
         log.debug("REST request to send email to all registered in the filtered list");
         final Congress congress = congressService.getById(vm.getCongressId());
 
         final List<Registration> registrations = registrationService.findAllByCongressIdAndIds(vm.getCongressId(), vm.getRegistrationIds());
         registrations.stream().filter(dto -> StringUtils.hasText(dto.getEmail())).forEach(dto -> {
-            mailService.sendEmail(congress.getContactEmail(), null, dto.getEmail(), congress.getContactEmail(), "Congressline - " + congress.getMeetingCode(),
-                vm.getEmailBody(), false, true);
+            mailService.sendGeneralEmail(congress.getContactEmail(), dto.getEmail(), congress.getContactEmail(), vm.getTopic(),
+                vm.getEmailBody(), Locale.forLanguageTag("hu"));
         });
 
         return ResponseEntity.ok()
-            .headers(HeaderUtil.createEntityCreationAlert("sendGeneralEmailToAllDialog", String.valueOf(registrations.size()))).build();
+            .headers(HeaderUtil.createEntityCreationAlert("sendGeneralEmailToSelectedDialog", String.valueOf(registrations.size()))).build();
 
     }
 

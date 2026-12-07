@@ -1,9 +1,9 @@
 {
     "pcsApp": {
-        "sendGeneralEmailToAllDialog" : {
+        "sendGeneralEmailToSelectedDialog" : {
             "home": {
-                "title": "Sending email to all",
-                "createLabel": "Sending email to all"
+                "title": "Sending email to selected",
+                "createLabel": "Sending email to selected"
             },
             "created": "{{ param }} email successfully sent to the selected registrations",
             "topic": "Topic",

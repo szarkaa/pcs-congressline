@@ -30,11 +30,11 @@
                         // downloadFile(blob, filename);
                     });
             },
-            'sendConfirmationToAll': function (confirmation, onSuccess, onFailure) {
-                $http.post('api/registrations/confirmation/send-to-all', confirmation).then(onSuccess, onFailure);
+            'sendConfirmationToSelected': function (confirmation, onSuccess, onFailure) {
+                $http.post('api/registrations/confirmation/send-to-selected', confirmation).then(onSuccess, onFailure);
             },
-            'sendFinancialNoticeToAll': function (confirmation, onSuccess, onFailure) {
-                $http.post('api/registrations/confirmation/notice-to-all', confirmation).then(onSuccess, onFailure);
+            'sendFinancialNoticeToSelected': function (confirmation, onSuccess, onFailure) {
+                $http.post('api/registrations/confirmation/notice-to-selected', confirmation).then(onSuccess, onFailure);
             },
             'sendAllConfirmationToEmail': function (confirmation, onSuccess, onFailure) {
                 $http.post('api/registrations/confirmation/send-all-to-email', confirmation).then(onSuccess, onFailure);

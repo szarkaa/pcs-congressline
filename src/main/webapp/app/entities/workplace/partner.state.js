@@ -57,7 +57,6 @@
                                     city: null,
                                     street: null,
                                     phone: null,
-                                    fax: null,
                                     email: null,
                                     congressId: null
                                 };

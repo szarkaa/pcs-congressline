@@ -22,7 +22,6 @@ public class HotelDTO implements Serializable {
     protected String street;
     protected String zipCode;
     protected String phone;
-    protected String fax;
     protected String email;
     protected String contactName;
 
@@ -34,7 +33,6 @@ public class HotelDTO implements Serializable {
         this.street = hotel.getStreet();
         this.zipCode = hotel.getZipCode();
         this.phone = hotel.getPhone();
-        this.fax = hotel.getFax();
         this.email = hotel.getEmail();
         this.contactName = hotel.getContactName();
     }

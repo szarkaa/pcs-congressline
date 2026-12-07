@@ -29,7 +29,7 @@ import hu.congressline.pcs.web.rest.vm.ConfirmationPdfVM;
 import hu.congressline.pcs.web.rest.vm.ConfirmationTitleType;
 import hu.congressline.pcs.web.rest.vm.FinancialReportVM;
 import hu.congressline.pcs.web.rest.vm.SendAllConfirmationVM;
-import hu.congressline.pcs.web.rest.vm.SendFinancialNoticeToAllVM;
+import hu.congressline.pcs.web.rest.vm.SendFinancialNoticeToSelectedVM;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
@@ -80,9 +80,9 @@ public class ConfirmationResource {
     }
 
     @SuppressWarnings("MissingJavadocMethod")
-    @PostMapping("/send-to-all")
-    public ResponseEntity<Void> sendConfirmationToAll(@RequestBody SendAllConfirmationVM vm) {
-        log.debug("REST request to send confirmation to all");
+    @PostMapping("/send-to-selected")
+    public ResponseEntity<Void> sendConfirmationToSelected(@RequestBody SendAllConfirmationVM vm) {
+        log.debug("REST request to send confirmation to selected");
         final Congress congress = congressService.getById(vm.getCongressId());
         final List<Registration> registrations = registrationService.findAllByCongressIdAndIds(vm.getCongressId(), vm.getRegistrationIds());
         registrations.forEach(registration -> {
@@ -101,13 +101,13 @@ public class ConfirmationResource {
         });
 
         return ResponseEntity.ok()
-            .headers(HeaderUtil.createEntityCreationAlert("sendConfirmationToAllDialog", String.valueOf(registrations.size()))).build();
+            .headers(HeaderUtil.createEntityCreationAlert("sendConfirmationToSelectedDialog", String.valueOf(registrations.size()))).build();
     }
 
     @SuppressWarnings("MissingJavadocMethod")
-    @PostMapping("/notice-to-all")
-    public ResponseEntity<Void> sendFinancialNoticeToAll(@RequestBody SendFinancialNoticeToAllVM vm) {
-        log.debug("REST request to send financial notice to all");
+    @PostMapping("/notice-to-selected")
+    public ResponseEntity<Void> sendFinancialNoticeToSelected(@RequestBody SendFinancialNoticeToSelectedVM vm) {
+        log.debug("REST request to send financial notice to selected");
         final Congress congress = congressService.getById(Long.valueOf(vm.getCongressId()));
 
         FinancialReportVM filter = new FinancialReportVM();
@@ -131,7 +131,7 @@ public class ConfirmationResource {
         });
 
         return ResponseEntity.ok()
-            .headers(HeaderUtil.createEntityCreationAlert("sendFinancialNoticeToAllDialog", String.valueOf(reportDTOList.size()))).build();
+            .headers(HeaderUtil.createEntityCreationAlert("sendFinancialNoticeToSelectedDialog", String.valueOf(reportDTOList.size()))).build();
     }
 
     @SuppressWarnings("MissingJavadocMethod")

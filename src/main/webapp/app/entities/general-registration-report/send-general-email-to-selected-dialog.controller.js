@@ -3,11 +3,11 @@
 
     angular
         .module('pcsApp')
-        .controller('SendGeneralEmailToAllDialogController', SendGeneralEmailToAllDialogController);
+        .controller('SendGeneralEmailToSelectedDialogController', SendGeneralEmailToSelectedDialogController);
 
-    SendGeneralEmailToAllDialogController.$inject = ['$timeout', '$scope', '$uibModalInstance', 'GeneralRegistrationReport', 'CongressSelector', 'registrationSettings'];
+    SendGeneralEmailToSelectedDialogController.$inject = ['$timeout', '$scope', '$uibModalInstance', 'GeneralRegistrationReport', 'CongressSelector', 'registrationSettings'];
 
-    function SendGeneralEmailToAllDialogController ($timeout, $scope, $uibModalInstance, GeneralRegistrationReport, CongressSelector, registrationSettings) {
+    function SendGeneralEmailToSelectedDialogController ($timeout, $scope, $uibModalInstance, GeneralRegistrationReport, CongressSelector, registrationSettings) {
         var vm = this;
 
         vm.registrationSettings = registrationSettings;
@@ -28,11 +28,11 @@
 
         function send () {
             vm.isSaving = true;
-            GeneralRegistrationReport.sendGeneralEmailToAll(createVM(), onSaveSuccess, onSaveError);
+            GeneralRegistrationReport.sendGeneralEmailToSelected(createVM(), onSaveSuccess, onSaveError);
         }
 
         function onSaveSuccess (result) {
-            $scope.$emit('pcsApp:sendGeneralEmailToAllSent', result);
+            $scope.$emit('pcsApp:sendGeneralEmailToSelectedSent', result);
             $uibModalInstance.close(result);
             vm.isSaving = false;
         }

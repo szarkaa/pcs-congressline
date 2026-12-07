@@ -58,10 +58,6 @@ public class Workplace implements Serializable {
     private String phone;
 
     @Size(max = 64)
-    @Column(name = "fax", length = 64)
-    private String fax;
-
-    @Size(max = 64)
     @Column(name = "email", length = 64)
     private String email;
 
@@ -81,7 +77,6 @@ public class Workplace implements Serializable {
         this.city = viewModel.getCity();
         this.street = viewModel.getStreet();
         this.phone = viewModel.getPhone();
-        this.fax = viewModel.getFax();
         this.email = viewModel.getEmail();
     }
 
@@ -95,7 +90,6 @@ public class Workplace implements Serializable {
         copy.setCity(workplace.getCity());
         copy.setStreet(workplace.getStreet());
         copy.setPhone(workplace.getPhone());
-        copy.setFax(workplace.getFax());
         copy.setEmail(workplace.getEmail());
         copy.setCountry(workplace.getCountry());
         copy.setCongress(workplace.getCongress());

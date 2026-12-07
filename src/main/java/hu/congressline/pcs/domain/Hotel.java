@@ -56,10 +56,6 @@ public class Hotel implements Serializable {
     private String phone;
 
     @Size(max = 64)
-    @Column(name = "fax", length = 64)
-    private String fax;
-
-    @Size(max = 64)
     @Column(name = "email", length = 64)
     private String email;
 

@@ -3,11 +3,11 @@
 
     angular
         .module('pcsApp')
-        .directive('sendFinancialNoticeToAllDialog', sendFinancialNoticeToAllDialog);
+        .directive('sendGeneralEmailToSelectedDialog', sendGeneralEmailToSelectedDialog);
 
-    sendFinancialNoticeToAllDialog.$inject = ['$uibModal'];
+    sendGeneralEmailToSelectedDialog.$inject = ['$uibModal'];
 
-    function sendFinancialNoticeToAllDialog($uibModal) {
+    function sendGeneralEmailToSelectedDialog($uibModal) {
         var directive = {
             transclude: true,
             restrict: 'EA',
@@ -23,22 +23,16 @@
         function linkFunc(scope, element, attrs) {
             scope.open = function() {
                 $uibModal.open({
-                    templateUrl: 'app/entities/financial-report/send-financial-notice-to-all-dialog.html',
-                    controller: 'SendFinancialNoticeToAllDialogController',
+                    templateUrl: 'app/entities/general-registration-report/send-general-email-to-selected-dialog.html',
+                    controller: 'SendGeneralEmailToSelectedDialogController',
                     controllerAs: 'vm',
                     size: 'md',
                     resolve: {
-                        confirmationSettings: function() {
-                            return {
-                                sendAllEmail: '',
-                                language: 'hu',
-                                optionalText: '',
-                                registrationIds: scope.ids(),
-                                congressId: null
-                            };
+                        registrationSettings: function() {
+                            return {registrationIds: scope.ids()};
                         },
                         translatePartialLoader: ['$translate', '$translatePartialLoader', function ($translate, $translatePartialLoader) {
-                            $translatePartialLoader.addPart('sendFinancialNoticeToAllDialog');
+                            $translatePartialLoader.addPart('sendGeneralEmailToSelectedDialog');
                             $translatePartialLoader.addPart('global');
                             return $translate.refresh();
                         }]

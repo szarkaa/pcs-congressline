@@ -110,7 +110,6 @@
                                 street: null,
                                 zipCode: null,
                                 phone: null,
-                                fax: null,
                                 email: null,
                                 contactName: null,
                                 id: null

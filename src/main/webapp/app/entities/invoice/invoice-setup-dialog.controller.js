@@ -285,7 +285,6 @@
                     vm.invoice.street = result.addressStreet;
                     vm.invoice.country = 'HU';
                     vm.invoice.phone = result.phoneNumber;
-                    vm.invoice.fax = null;
                     vm.invoice.email = result.emailAddress;
                 });
             }

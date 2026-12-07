@@ -9,9 +9,9 @@ import lombok.Setter;
 @NoArgsConstructor
 @Getter
 @Setter
-public class SendGeneralEmailToAllVM {
-    private Long congressId;
+public class SendFinancialNoticeToSelectedVM extends GeneralRegistrationReportVM {
+    private String sendAllEmail;
+    private String language;
+    private String optionalText;
     private Set<Long> registrationIds;
-    private String topic;
-    private String emailBody;
 }

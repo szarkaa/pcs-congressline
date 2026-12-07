@@ -24,7 +24,6 @@
             "latitude": "Latitude",
             "longitude": "Longitude",
             "phone": "Phone",
-            "fax": "Fax",
             "email": "Email",
             "contactName": "Contact name"
         }

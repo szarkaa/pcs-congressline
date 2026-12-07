@@ -37,8 +37,6 @@ public class RegistrationVM {
     private String phone;
     @Size(max = 64)
     private String email;
-    @Size(max = 64)
-    private String fax;
     private LocalDate dateOfApp;
     @Size(max = 2000)
     private String remark;

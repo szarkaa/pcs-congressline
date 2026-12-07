@@ -25,7 +25,6 @@ public class WorkplaceDTO implements Serializable {
     private String city;
     private String street;
     private String phone;
-    private String fax;
     private String email;
     private CountryDTO country;
     private Long congressId;
@@ -39,7 +38,6 @@ public class WorkplaceDTO implements Serializable {
         this.city = workplace.getCity();
         this.street = workplace.getStreet();
         this.phone = workplace.getPhone();
-        this.fax = workplace.getFax();
         this.email = workplace.getEmail();
         this.country = nonNull(workplace.getCountry()) ? new CountryDTO(workplace.getCountry()) : null;
         this.congressId = nonNull(workplace.getCongress()) ? workplace.getCongress().getId() : null;

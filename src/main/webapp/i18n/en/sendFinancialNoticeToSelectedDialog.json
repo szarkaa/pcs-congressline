@@ -1,9 +1,9 @@
 {
     "pcsApp": {
-        "sendFinancialNoticeToAllDialog" : {
+        "sendFinancialNoticeToSelectedDialog" : {
             "home": {
-                "title": "Send financial notice to all",
-                "createLabel": "Send financial notice to all"
+                "title": "Send financial notice to selected",
+                "createLabel": "Send financial notice to selected"
             },
             "created": "Notice successfully sent to {{ param }} registration(s)",
             "language": "Language",

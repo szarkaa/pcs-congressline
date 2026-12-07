@@ -3,11 +3,11 @@
 
     angular
         .module('pcsApp')
-        .directive('sendConfirmationToAllDialog', sendConfirmationToAllDialog);
+        .directive('sendConfirmationToSelectedDialog', sendConfirmationToSelectedDialog);
 
-    sendConfirmationToAllDialog.$inject = ['$uibModal'];
+    sendConfirmationToSelectedDialog.$inject = ['$uibModal'];
 
-    function sendConfirmationToAllDialog($uibModal) {
+    function sendConfirmationToSelectedDialog($uibModal) {
         var directive = {
             transclude: true,
             restrict: 'EA',
@@ -23,8 +23,8 @@
         function linkFunc(scope, element, attrs) {
             scope.open = function() {
                 $uibModal.open({
-                    templateUrl: 'app/entities/general-registration-report/send-confirmation-to-all-dialog.html',
-                    controller: 'SendConfirmationToAllDialogController',
+                    templateUrl: 'app/entities/general-registration-report/send-confirmation-to-selected-dialog.html',
+                    controller: 'SendConfirmationToSelectedDialogController',
                     controllerAs: 'vm',
                     size: 'md',
                     resolve: {
@@ -32,7 +32,7 @@
                             return {registrationIds: scope.ids()};
                         },
                         translatePartialLoader: ['$translate', '$translatePartialLoader', function ($translate, $translatePartialLoader) {
-                            $translatePartialLoader.addPart('sendConfirmationToAllDialog');
+                            $translatePartialLoader.addPart('sendConfirmationToSelectedDialog');
                             $translatePartialLoader.addPart('global');
                             return $translate.refresh();
                         }]

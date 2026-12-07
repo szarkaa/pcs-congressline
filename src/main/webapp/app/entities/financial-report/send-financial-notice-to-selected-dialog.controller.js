@@ -3,18 +3,14 @@
 
     angular
         .module('pcsApp')
-        .controller('SendConfirmationToAllDialogController', SendConfirmationToAllDialogController);
+        .controller('SendFinancialNoticeToSelectedDialogController', SendFinancialNoticeToSelectedDialogController);
 
-    SendConfirmationToAllDialogController.$inject = ['$timeout', '$scope', '$uibModalInstance', 'confirmationSettings', 'Confirmation', 'OptionalText', 'CongressSelector'];
+    SendFinancialNoticeToSelectedDialogController.$inject = ['$timeout', '$scope', '$uibModalInstance', 'Confirmation', 'OptionalText', 'CongressSelector', 'confirmationSettings'];
 
-    function SendConfirmationToAllDialogController ($timeout, $scope, $uibModalInstance, confirmationSettings, Confirmation, OptionalText, CongressSelector) {
+    function SendFinancialNoticeToSelectedDialogController ($timeout, $scope, $uibModalInstance, Confirmation, OptionalText, CongressSelector, confirmationSettings) {
         var vm = this;
-
         vm.confirmationSettings = confirmationSettings;
         vm.confirmationSettings.congressId = CongressSelector.getSelectedCongress().id;
-        vm.confirmationSettings.sendAllEmail = '';
-        vm.confirmationSettings.language = 'hu';
-        vm.confirmationSettings.optionalText = '';
 
         OptionalText.queryByCongress({id: CongressSelector.getSelectedCongress().id}, function(result) {
             vm.optionalTexts = result;
@@ -33,11 +29,11 @@
 
         function send () {
             vm.isSaving = true;
-            Confirmation.sendConfirmationToAll(vm.confirmationSettings, onSaveSuccess, onSaveError);
+            Confirmation.sendFinancialNoticeToSelected(vm.confirmationSettings, onSaveSuccess, onSaveError);
         }
 
         function onSaveSuccess (result) {
-            $scope.$emit('pcsApp:confirmationToAllSent', result);
+            $scope.$emit('pcsApp:financialNoticeToSelectedSent', result);
             $uibModalInstance.close(result);
             vm.isSaving = false;
         }

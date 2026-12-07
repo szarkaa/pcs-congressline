@@ -19,9 +19,9 @@
                                     <div class="row">
                                         <div class="col-md-12">
                                             <div class="col-md-9 no-padding-left">
-                                                <send-financial-notice-to-all-dialog ids="vm.getSelectedRegIds()">
-                                                    <button class="btn btn-info" type="button" ng-disabled="!vm.isAnyRegIdSelected()" data-translate="pcsApp.financialReport.sendFinancialNoticeToAll">Send financial notice to all selected</button>
-                                                </send-financial-notice-to-all-dialog>
+                                                <send-financial-notice-to-selected-dialog ids="vm.getSelectedRegIds()">
+                                                    <button class="btn btn-info" type="button" ng-disabled="!vm.isAnyRegIdSelected()" data-translate="pcsApp.financialReport.sendFinancialNoticeToSelected">Send financial notice to selected</button>
+                                                </send-financial-notice-to-selected-dialog>
                                             </div>
                                             <div class="col-md-3 input-group">
                                                 <select class="form-control full-width" name="filterParticipantsToPay" ng-model="vm.reportFilter.participantsToPay"

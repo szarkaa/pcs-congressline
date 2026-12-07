@@ -27,7 +27,6 @@ public class CongressHotelDTO extends HotelDTO {
         this.street = hotel.getStreet();
         this.zipCode = hotel.getZipCode();
         this.phone = hotel.getPhone();
-        this.fax = hotel.getFax();
         this.email = hotel.getEmail();
         this.contactName = hotel.getContactName();
         this.congressId = nonNull(congressHotel.getCongress()) ? congressHotel.getCongress().getId() : null;

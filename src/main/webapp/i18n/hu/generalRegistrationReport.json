@@ -45,9 +45,9 @@
             "onSpot": "On spot",
             "cancelled": "Cancelled",
             "advancedSearch": "Advanced search",
-            "sendConfirmationToAll": "Send confirmation to all",
+            "sendConfirmationToSelected": "Send confirmation to selected",
             "sendAllConfirmationToEmail": "Send selected confirmations to email",
-            "sendGeneralEmailToAll": "Send email to all"
+            "sendGeneralEmailToSelected": "Send email to selected"
         }
     }
 }

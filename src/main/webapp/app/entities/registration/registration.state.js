@@ -98,7 +98,6 @@
                         street: null,
                         phone: null,
                         email: null,
-                        fax: null,
                         invoiceName: null,
                         invoiceCountry: CongressSelector.getSelectedCongress().defaultCountry ? CongressSelector.getSelectedCongress().defaultCountry : null,
                         invoiceZipCode: null,
@@ -245,7 +244,6 @@
                                 city: null,
                                 street: null,
                                 phone: null,
-                                fax: null,
                                 email: null,
                                 congressId: CongressSelector.getSelectedCongress().id
                             };
@@ -259,7 +257,6 @@
                     registration.street = registration.workplace.street;
                     registration.phone = registration.workplace.phone;
                     registration.email = registration.workplace.email;
-                    registration.fax = registration.workplace.fax;
 
                     workplaces.push(result);
                         $state.go('registration.new');
@@ -292,7 +289,6 @@
                                 city: null,
                                 street: null,
                                 phone: null,
-                                fax: null,
                                 email: null,
                                 congressId: CongressSelector.getSelectedCongress().id
                             };
@@ -306,7 +302,6 @@
                     registration.street = registration.workplace.street;
                     registration.phone = registration.workplace.phone;
                     registration.email = registration.workplace.email;
-                    registration.fax = registration.workplace.fax;
 
                     workplaces.push(result);
                         $state.go('registration.edit');

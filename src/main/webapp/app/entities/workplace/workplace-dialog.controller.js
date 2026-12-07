@@ -20,7 +20,6 @@
             city: entity.city,
             street: entity.street,
             phone: entity.phone,
-            fax: entity.fax,
             email: entity.email,
             congressId: entity.congressId
         };

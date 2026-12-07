@@ -23,7 +23,6 @@
             "city": "City",
             "street": "Street",
             "phone": "Phone",
-            "fax": "Fax",
             "email": "Email",
             "country": "Country"
         }

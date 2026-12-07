@@ -62,6 +62,17 @@ public class MailService {
         sendEmailSync(from, fromName, to, cc, null, subject, content, isMultipart, isHtml);
     }
 
+    @SuppressWarnings({"MissingJavadocMethod", "MultipleStringLiterals"})
+    @Async
+    public void sendGeneralEmail(String from, String to, String cc, String subject, String content, Locale locale) {
+        log.debug("Send general e-mail[ to '{}']", to);
+        Map<String, Object> contextVariables = new HashMap<>();
+        contextVariables.put("locale", locale);
+        contextVariables.put("subject", subject);
+        contextVariables.put("content", content);
+        sendEmailFromTemplateSync(from, null, to, cc, null, subject, "mail/generalEmail", locale, contextVariables);
+    }
+
     @Async
     public void sendEmailFromTemplate(User user, String templateName, String titleKey) {
         sendEmailFromTemplateSync(user, templateName, titleKey);

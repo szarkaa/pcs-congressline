@@ -101,10 +101,6 @@ public class Company implements Serializable {
     @Column(name = "phone", length = 64)
     private String phone;
 
-    @Size(max = 64)
-    @Column(name = "fax", length = 64)
-    private String fax;
-
     @Column(name = "licence_number")
     private String licenceNumber;
 

@@ -11,9 +11,9 @@
 
         return $resource(resourceUrl, {}, {
             'query': { method: 'GET', isArray: true},
-            'sendGeneralEmailToAll': {
+            'sendGeneralEmailToSelected': {
                 method: 'POST',
-                url: 'api/general-registration-report/send-general-email-to-all'
+                url: 'api/general-registration-report/send-general-email-to-selected'
             }
         });
     }

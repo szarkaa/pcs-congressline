@@ -24,7 +24,7 @@
             "totalToPay": "T to pay",
             "currency": "Currency",
             "remark": "Remark",
-            "sendFinancialNoticeToAll": "Send financial notice to all selected",
+            "sendFinancialNoticeToSelected": "Send financial notice to selected",
             "created": "Financial notice successfully sent to {{ param }} registration(s)"
         }
     }

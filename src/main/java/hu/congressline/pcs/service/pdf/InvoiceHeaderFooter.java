@@ -166,7 +166,7 @@ public class InvoiceHeaderFooter extends PdfPageEventHelper {
         }
         tempParagraph.add(new Chunk(textContext.getSupplierPhoneLabel() + DOT_COLON + textContext.getSupplierPhoneValue(), parSmallNormal));
         tempParagraph.add(Chunk.NEWLINE);
-        tempParagraph.add(new Chunk(textContext.getSupplierFaxLabel() + DOT_COLON + textContext.getSupplierFaxValue(), parSmallNormal));
+        tempParagraph.add(new Chunk(textContext.getSupplierTaxNumberLabel() + DOT_COLON + textContext.getSupplierTaxNumberValue(), parSmallNormal));
         tempParagraph.add(Chunk.NEWLINE);
         tempParagraph.add(new Chunk(textContext.getSupplierManagerLabel() + DOT_COLON + textContext.getSupplierManagerValue(), parSmallNormal));
         tempParagraph.add(Chunk.NEWLINE);

@@ -3,11 +3,11 @@
 
     angular
         .module('pcsApp')
-        .directive('sendGeneralEmailToAllDialog', sendGeneralEmailToAllDialog);
+        .directive('sendFinancialNoticeToSelectedDialog', sendFinancialNoticeToSelectedDialog);
 
-    sendGeneralEmailToAllDialog.$inject = ['$uibModal'];
+    sendFinancialNoticeToSelectedDialog.$inject = ['$uibModal'];
 
-    function sendGeneralEmailToAllDialog($uibModal) {
+    function sendFinancialNoticeToSelectedDialog($uibModal) {
         var directive = {
             transclude: true,
             restrict: 'EA',
@@ -23,16 +23,22 @@
         function linkFunc(scope, element, attrs) {
             scope.open = function() {
                 $uibModal.open({
-                    templateUrl: 'app/entities/general-registration-report/send-general-email-to-all-dialog.html',
-                    controller: 'SendGeneralEmailToAllDialogController',
+                    templateUrl: 'app/entities/financial-report/send-financial-notice-to-selected-dialog.html',
+                    controller: 'SendFinancialNoticeToSelectedDialogController',
                     controllerAs: 'vm',
                     size: 'md',
                     resolve: {
-                        registrationSettings: function() {
-                            return {registrationIds: scope.ids()};
+                        confirmationSettings: function() {
+                            return {
+                                sendAllEmail: '',
+                                language: 'hu',
+                                optionalText: '',
+                                registrationIds: scope.ids(),
+                                congressId: null
+                            };
                         },
                         translatePartialLoader: ['$translate', '$translatePartialLoader', function ($translate, $translatePartialLoader) {
-                            $translatePartialLoader.addPart('sendGeneralEmailToAllDialog');
+                            $translatePartialLoader.addPart('sendFinancialNoticeToSelectedDialog');
                             $translatePartialLoader.addPart('global');
                             return $translate.refresh();
                         }]

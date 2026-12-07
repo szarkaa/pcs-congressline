@@ -16,7 +16,6 @@ public enum RegistrationUploadHeader {
     REG_UPLOAD_STREET("street"),
     REG_UPLOAD_PHONE("phone"),
     REG_UPLOAD_EMAIL("email"),
-    REG_UPLOAD_FAX("fax"),
     REG_UPLOAD_INVOICE_NAME("invoice_name"),
     REG_UPLOAD_INVOICE_COUNTRY("invoice_country"),
     REG_UPLOAD_INVOICE_ZIP_CODE("invoice_zip_code"),
@@ -31,7 +30,6 @@ public enum RegistrationUploadHeader {
     REG_UPLOAD_WORKPLACE_CITY("workplace_city"),
     REG_UPLOAD_WORKPLACE_STREET("workplace_street"),
     REG_UPLOAD_WORKPLACE_PHONE("workplace_phone"),
-    REG_UPLOAD_WORKPLACE_FAX("workplace_fax"),
     REG_UPLOAD_WORKPLACE_EMAIL("workplace_email"),
     REG_UPLOAD_WORKPLACE_COUNTRY("workplace_country");
 

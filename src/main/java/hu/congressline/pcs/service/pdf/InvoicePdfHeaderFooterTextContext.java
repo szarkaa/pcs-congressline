@@ -19,8 +19,8 @@ public class InvoicePdfHeaderFooterTextContext {
     private final String supplierAddress2Value;
     private final String supplierPhoneLabel;
     private final String supplierPhoneValue;
-    private final String supplierFaxLabel;
-    private final String supplierFaxValue;
+    private final String supplierTaxNumberLabel;
+    private final String supplierTaxNumberValue;
     private final String supplierManagerLabel;
     private final String supplierManagerValue;
     private final String supplierEmailLabel;
@@ -75,7 +75,7 @@ public class InvoicePdfHeaderFooterTextContext {
 
         this.supplierNameLabel = messageSource.getMessage("invoice.pdf.supplier", new Object[]{}, locale);
         this.supplierPhoneLabel = messageSource.getMessage("invoice.pdf.phone", new Object[]{}, locale);
-        this.supplierFaxLabel = messageSource.getMessage("invoice.pdf.fax", new Object[]{}, locale);
+        this.supplierTaxNumberLabel = messageSource.getMessage("invoice.pdf.taxNumber", new Object[]{}, locale);
         this.supplierManagerLabel = messageSource.getMessage("invoice.pdf.manager", new Object[]{}, locale);
         this.supplierEmailLabel = messageSource.getMessage("invoice.pdf.email", new Object[]{}, locale);
 
@@ -83,7 +83,7 @@ public class InvoicePdfHeaderFooterTextContext {
         this.supplierAddressValue = Objects.toString(pdfContext.getCompany().getFullAddress(), "");
         this.supplierAddress2Value = Objects.toString(pdfContext.getCompany().getAddress2(), "");
         this.supplierPhoneValue = Objects.toString(pdfContext.getCompany().getPhone(), "");
-        this.supplierFaxValue = Objects.toString(pdfContext.getCompany().getFax(), "");
+        this.supplierTaxNumberValue = Objects.toString(pdfContext.getCompany().getTaxNumber(), "");
         this.supplierManagerValue = Objects.toString(pdfContext.getContactPerson(), "");
         this.supplierEmailValue = Objects.toString(pdfContext.getContactEmail(), "");
 

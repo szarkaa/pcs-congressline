@@ -184,10 +184,10 @@ public class RegistrationService {
             final Map<RegistrationUploadHeader, Integer> headerNameIndexMap = collectBatchUploadHeaderNames(sheet.getRow(0), messageList);
             if (!messageList.isEmpty()) {
                 String message = "First row must be header row with the following possible headers: title, family_name, first_name, position, "
-                        + "other_data, department, country, zip_code, city, street, phone, email, fax, invoice_name,"
+                        + "other_data, department, country, zip_code, city, street, phone, email, invoice_name,"
                         + "invoice_country, invoice_zip_code, invoice_city, invoice_address, invoice_tax_number,"
                         + "workplace_name, workplace_vat_reg_number, workplace_department, workplace_zip_code, workplace_city,"
-                        + "workplace_street, workplace_phone, workplace_fax, workplace_email, workplace_country";
+                        + "workplace_street, workplace_phone, workplace_email, workplace_country";
                 messageList.add(message);
                 return messageList;
             }
@@ -263,8 +263,6 @@ public class RegistrationService {
                 .flatMap(idx -> Optional.ofNullable(row.getCell(idx))).ifPresent(cell -> registration.setPhone(formatter.formatCellValue(cell)));
         Optional.ofNullable(headerNameIndexMap.get(RegistrationUploadHeader.REG_UPLOAD_EMAIL))
                 .flatMap(idx -> Optional.ofNullable(row.getCell(idx))).ifPresent(cell -> registration.setEmail(formatter.formatCellValue(cell)));
-        Optional.ofNullable(headerNameIndexMap.get(RegistrationUploadHeader.REG_UPLOAD_FAX))
-                .flatMap(idx -> Optional.ofNullable(row.getCell(idx))).ifPresent(cell -> registration.setFax(formatter.formatCellValue(cell)));
         Optional.ofNullable(headerNameIndexMap.get(RegistrationUploadHeader.REG_UPLOAD_INVOICE_NAME))
                 .flatMap(idx -> Optional.ofNullable(row.getCell(idx))).ifPresent(cell -> registration.setInvoiceName(formatter.formatCellValue(cell)));
         Optional.ofNullable(headerNameIndexMap.get(RegistrationUploadHeader.REG_UPLOAD_INVOICE_COUNTRY))
@@ -308,8 +306,6 @@ public class RegistrationService {
                 .flatMap(idx -> Optional.ofNullable(row.getCell(idx))).ifPresent(cell -> workplace.setStreet(formatter.formatCellValue(cell)));
         Optional.ofNullable(headerNameIndexMap.get(RegistrationUploadHeader.REG_UPLOAD_WORKPLACE_PHONE))
                 .flatMap(idx -> Optional.ofNullable(row.getCell(idx))).ifPresent(cell -> workplace.setPhone(formatter.formatCellValue(cell)));
-        Optional.ofNullable(headerNameIndexMap.get(RegistrationUploadHeader.REG_UPLOAD_WORKPLACE_FAX))
-                .flatMap(idx -> Optional.ofNullable(row.getCell(idx))).ifPresent(cell -> workplace.setFax(formatter.formatCellValue(cell)));
         Optional.ofNullable(headerNameIndexMap.get(RegistrationUploadHeader.REG_UPLOAD_WORKPLACE_EMAIL))
                 .flatMap(idx -> Optional.ofNullable(row.getCell(idx))).ifPresent(cell -> workplace.setEmail(formatter.formatCellValue(cell)));
         return workplaceService.save(workplace);
@@ -410,7 +406,6 @@ public class RegistrationService {
                     || headerNameIndexMap.get(RegistrationUploadHeader.REG_UPLOAD_WORKPLACE_CITY) != null
                     || headerNameIndexMap.get(RegistrationUploadHeader.REG_UPLOAD_WORKPLACE_STREET) != null
                     || headerNameIndexMap.get(RegistrationUploadHeader.REG_UPLOAD_WORKPLACE_PHONE) != null
-                    || headerNameIndexMap.get(RegistrationUploadHeader.REG_UPLOAD_WORKPLACE_FAX) != null
                     || headerNameIndexMap.get(RegistrationUploadHeader.REG_UPLOAD_WORKPLACE_EMAIL) != null
             )) {
             messageList.add("workplace_name must be in the column headers if any other workplace related column headers is in the header row!");
