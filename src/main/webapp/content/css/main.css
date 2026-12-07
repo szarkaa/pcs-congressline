@@ -271,6 +271,20 @@ entity tables helpers
    justify-content: flex-end;
 }
 
+/* Keeps wrapped toolbar buttons vertically centered relative to each other on each line,
+   and horizontally centered as a block so the left/right gaps match */
+.flex-btn-group-container-wrap {
+   display: -webkit-flex;
+   display: flex;
+   -webkit-flex-direction: row;
+   flex-direction: row;
+   flex-wrap: wrap;
+   -webkit-align-items: center;
+   align-items: center;
+   -webkit-justify-content: center;
+   justify-content: center;
+}
+
 .jh-table > tbody > tr > td {
     /* Align text in td verifically (top aligned by Bootstrap) */
     vertical-align: middle;
@@ -649,6 +663,39 @@ PCS custom classes
 
 .health-status-dot.status-unhealthy {
     background-color: #ed5565;
+}
+
+/* ui-select's bootstrap theme only fully styles the single-select (select.tpl.html) box to
+   match a plain form-control's 34px height and gives it a dropdown caret; the multiple-select
+   variant (select-multiple.tpl.html) ships with shorter 3px top padding and no caret, so a
+   multi-select field (e.g. Optional Service) looks visually inconsistent next to single-select
+   fields (e.g. Paying Group) in the same filter form. Align its box height/caret with the
+   single-select look everywhere it's used. */
+.ui-select-multiple.ui-select-bootstrap {
+    min-height: 34px;
+    padding: 6px 24px 0 6px;
+    position: relative;
+}
+
+.ui-select-multiple.ui-select-bootstrap input.ui-select-search {
+    height: 20px;
+    margin-bottom: 6px;
+}
+
+.ui-select-multiple.ui-select-bootstrap:after {
+    content: "";
+    display: inline-block;
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    margin-top: -2px;
+    width: 0;
+    height: 0;
+    border-top: 4px dashed;
+    border-top: 4px solid \9;
+    border-right: 4px solid transparent;
+    border-left: 4px solid transparent;
+    pointer-events: none;
 }
 
 /* jhipster-needle-css-add-main JHipster will add new css style */

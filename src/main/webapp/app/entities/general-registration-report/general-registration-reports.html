@@ -2,6 +2,12 @@
     $('.advanced_search_box_more').click(function(){
         $(this).find('i').toggleClass('fa-chevron-down');
         $('#advanced_search_box').toggleClass('hide');
+        // This toggle runs outside Angular's digest cycle, so ui-select's multi-select
+        // search input (which sizes itself via JS once its container becomes visible,
+        // see ui-select's sizeSearchInput) never gets a chance to re-measure itself and
+        // stays collapsed to a few px until something else triggers a digest. Firing a
+        // resize event nudges ui-select to redo that measurement right away.
+        $(window).trigger('resize');
         return false;
     });
 </script>
@@ -258,7 +264,7 @@
                         </div>
                         <div class="row gutter_helper">
                             <div class="col-md-12 form-group">
-                                <div class="col-sm-8 col-sm-offset-2">
+                                <div class="col-sm-8 col-sm-offset-2 flex-btn-group-container-wrap">
                                     <button class="btn btn-primary m-r-sm" ng-click="vm.search()" type="button" data-translate="entity.action.search">Search</button>
                                     <send-confirmation-to-selected-dialog ids="vm.getSelectedRegIds()">
                                         <button class="btn btn-info m-r-sm" type="button" ng-disabled="!vm.isAnyRegIdSelected()" data-translate="pcsApp.generalRegistrationReport.sendConfirmationToSelected">Send confirmation to selected</button>
@@ -267,7 +273,7 @@
                                         <button class="btn btn-info m-r-sm" type="button" ng-disabled="!vm.isAnyRegIdSelected()" data-translate="pcsApp.generalRegistrationReport.sendAllConfirmationToEmail">Send selected confirmations to email</button>
                                     </send-all-confirmation-to-email-dialog>
                                     <send-general-email-to-selected-dialog ids="vm.getSelectedRegIds()">
-                                        <button class="btn btn-info" type="button" ng-disabled="!vm.isAnyRegIdSelected()" data-translate="pcsApp.generalRegistrationReport.sendGeneralEmailToSelected">Send email to selected</button>
+                                        <button class="btn btn-info m-r-sm" type="button" ng-disabled="!vm.isAnyRegIdSelected()" data-translate="pcsApp.generalRegistrationReport.sendGeneralEmailToSelected">Send email to selected</button>
                                     </send-general-email-to-selected-dialog>
                                     <bulk-action-on-selected-dialog ids="vm.getSelectedRegIds()">
                                         <button class="btn btn-warning" type="button" ng-disabled="!vm.isAnyRegIdSelected()" data-translate="pcsApp.generalRegistrationReport.bulkActionOnSelected">Bulk action on selected</button>
