@@ -16,6 +16,7 @@
         vm.login = login;
         vm.password = null;
         vm.rememberMe = true;
+        vm.showPassword = false;
         vm.requestResetPassword = requestResetPassword;
         vm.username = null;
 

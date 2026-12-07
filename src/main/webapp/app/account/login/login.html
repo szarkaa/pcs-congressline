@@ -17,8 +17,15 @@
             </div>
             <div class="form-group">
                 <label for="password" translate="login.form.password">Password</label>
-                <input type="password" class="form-control" id="password" placeholder="{{'login.form.password.placeholder' | translate}}"
-                       ng-model="vm.password">
+                <div class="input-group">
+                    <input type="{{vm.showPassword ? 'text' : 'password'}}" class="form-control" id="password" placeholder="{{'login.form.password.placeholder' | translate}}"
+                           ng-model="vm.password">
+                    <span class="input-group-btn">
+                        <button type="button" class="btn btn-default" tabindex="-1" ng-click="vm.showPassword = !vm.showPassword">
+                            <span class="glyphicon" ng-class="vm.showPassword ? 'glyphicon-eye-close' : 'glyphicon-eye-open'"></span>
+                        </button>
+                    </span>
+                </div>
             </div>
             <div class="form-group">
                 <label for="rememberMe">
