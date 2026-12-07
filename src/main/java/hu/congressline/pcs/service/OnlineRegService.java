@@ -664,18 +664,10 @@ public class OnlineRegService {
         return sb.toString();
     }
 
-    @SuppressWarnings("InnerAssignment")
     private String getPaymentTrxStatusMessage(OnlineRegistration onlineReg) {
-        String status = "Unsuccessful";
-        if (onlineReg.getPaymentTrxStatus() != null) {
-            final String successful = "Successful";
-            switch (onlineReg.getPaymentTrxStatus()) {
-                case "PAYMENT_WAITING_FOR_SETTLEMENT" -> status = successful;
-                case "PAYMENT_SETTLED" -> status = successful;
-                default -> throw new IllegalStateException("Unexpected payment trx status, value: " + onlineReg.getPaymentTrxStatus());
-            }
-        }
-        return status;
+        boolean successful = "PAYMENT_WAITING_FOR_SETTLEMENT".equals(onlineReg.getPaymentTrxStatus())
+                || "PAYMENT_SETTLED".equals(onlineReg.getPaymentTrxStatus());
+        return successful ? "Successful" : "Unsuccessful";
     }
 
     @SuppressWarnings("MissingJavadocMethod")
