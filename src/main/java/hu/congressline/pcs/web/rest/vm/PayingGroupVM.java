@@ -40,9 +40,6 @@ public class PayingGroupVM implements Serializable {
     private String phone;
 
     @Size(max = 64)
-    private String fax;
-
-    @Size(max = 64)
     private String taxNumber;
 
     @NotNull

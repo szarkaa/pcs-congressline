@@ -25,7 +25,6 @@ public class PayingGroupDTO implements Serializable {
     private String contactName;
     private String email;
     private String phone;
-    private String fax;
     private String taxNumber;
     private CountryDTO country;
     private CurrencyDTO currency;
@@ -40,7 +39,6 @@ public class PayingGroupDTO implements Serializable {
         this.contactName = payingGroup.getContactName();
         this.email = payingGroup.getEmail();
         this.phone = payingGroup.getPhone();
-        this.fax = payingGroup.getFax();
         this.taxNumber = payingGroup.getTaxNumber();
         this.currency = nonNull(payingGroup.getCurrency()) ? new CurrencyDTO(payingGroup.getCurrency()) : null;
         this.country = nonNull(payingGroup.getCountry()) ? new CountryDTO(payingGroup.getCountry()) : null;

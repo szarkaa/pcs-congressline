@@ -119,19 +119,6 @@
         </div>
 
         <div class="form-group">
-            <label class="control-label" data-translate="pcsApp.payingGroup.fax" for="field_fax">Fax</label>
-            <input type="text" class="form-control" name="fax" id="field_fax" autocomplete="off"
-                    ng-model="vm.payingGroup.fax"
-                    ng-maxlength="64" />
-            <div ng-show="editForm.fax.$invalid">
-                <p class="error-block"
-                    ng-show="editForm.fax.$error.maxlength" data-translate="entity.validation.maxlength" translate-value-max="64">
-                    This field cannot be longer than 64 characters.
-                </p>
-            </div>
-        </div>
-
-        <div class="form-group">
             <label translate="pcsApp.payingGroup.country" for="field_country">Default Country</label>
             <ui-select ng-model="vm.payingGroup.countryId" name="country" id="field_country" theme="bootstrap" required>
                 <ui-select-match placeholder="{{ 'global.form.please.select' | translate }}">

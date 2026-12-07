@@ -23,7 +23,6 @@
             "contactName": "Contact name",
             "email": "Email",
             "phone": "Phone",
-            "fax": "Fax",
             "country": "Country",
             "currency": "Currency",
             "taxNumber": "Tax number",
