@@ -55,7 +55,6 @@
                                 contactName: null,
                                 email: null,
                                 phone: null,
-                                fax: null,
                                 taxNumber: null,
                                 countryId: null,
                                 currencyId: null,
