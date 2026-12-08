@@ -15,6 +15,7 @@ import org.openpdf.text.pdf.PdfCopyFields;
 import org.openpdf.text.pdf.PdfPCell;
 import org.openpdf.text.pdf.PdfPTable;
 import org.openpdf.text.pdf.PdfReader;
+import org.openpdf.text.pdf.PdfStamper;
 import org.openpdf.text.pdf.PdfWriter;
 import org.springframework.context.MessageSource;
 import org.springframework.stereotype.Service;
@@ -36,6 +37,7 @@ import hu.congressline.pcs.domain.AccPeopleOnline;
 import hu.congressline.pcs.domain.OnlineRegistration;
 import hu.congressline.pcs.domain.OnlineRegistrationOptionalService;
 import hu.congressline.pcs.domain.OnlineRegistrationRegistrationType;
+import hu.congressline.pcs.domain.PcsFile;
 import hu.congressline.pcs.domain.enumeration.Currency;
 import hu.congressline.pcs.domain.enumeration.RegistrationTypeType;
 import hu.congressline.pcs.repository.AccPeopleOnlineRepository;
@@ -102,18 +104,20 @@ public class OnlineRegPdfServiceRedesigned extends AbstractPdfService implements
     private final OnlineRegistrationRegistrationTypeRepository orrtRepository;
     private final AccPeopleOnlineRepository accPeopleOnlineRepository;
     private final OnlineRegService onlineRegService;
+    private final PcsFileService pcsFileService;
     private final ApplicationProperties properties;
 
     @SuppressWarnings("ParameterNumber")
     public OnlineRegPdfServiceRedesigned(InvoiceItemRepository invoiceItemRepository, InvoiceChargeRepository invoiceChargeRepository, DiscountService discountService,
                                OnlineRegistrationOptionalServiceRepository orosRepository, OnlineRegistrationRegistrationTypeRepository orrtRepository,
-                               AccPeopleOnlineRepository accPeopleOnlineRepository, OnlineRegService onlineRegService, ApplicationProperties properties,
-                               MessageSource messageSource) {
+                               AccPeopleOnlineRepository accPeopleOnlineRepository, OnlineRegService onlineRegService, PcsFileService pcsFileService,
+                               ApplicationProperties properties, MessageSource messageSource) {
         super(invoiceItemRepository, invoiceChargeRepository, discountService, messageSource);
         this.orosRepository = orosRepository;
         this.orrtRepository = orrtRepository;
         this.accPeopleOnlineRepository = accPeopleOnlineRepository;
         this.onlineRegService = onlineRegService;
+        this.pcsFileService = pcsFileService;
         this.properties = properties;
 
         final var baseFont = PcsPdfFont.getBaseFont();
@@ -135,7 +139,32 @@ public class OnlineRegPdfServiceRedesigned extends AbstractPdfService implements
         final List<OnlineRegistrationRegistrationType> orrtList = orrtRepository.findAllByRegistration(onlineReg);
         final List<OnlineRegistrationOptionalService> orosList = orosRepository.findAllByRegistration(onlineReg);
 
-        return generatePdf(new OnlineRegPdfContext(onlineReg, orrtList, orosList));
+        byte[] pdf = generatePdf(new OnlineRegPdfContext(onlineReg, orrtList, orosList));
+        return attachFiles(pdf, onlineReg);
+    }
+
+    @SuppressWarnings("IllegalCatch")
+    private byte[] attachFiles(byte[] pdf, OnlineRegistration onlineReg) {
+        if (pdf == null) {
+            return null;
+        }
+        final List<PcsFile> attachments = pcsFileService.findAllByOnlineRegistrationId(onlineReg.getId());
+        if (attachments.isEmpty()) {
+            return pdf;
+        }
+        try (ByteArrayOutputStream baos = new ByteArrayOutputStream()) {
+            PdfReader reader = new PdfReader(pdf);
+            PdfStamper stamper = new PdfStamper(reader, baos);
+            for (PcsFile attachment : attachments) {
+                stamper.addFileAttachment(attachment.getName(), attachment.getFile(), null, attachment.getName());
+            }
+            stamper.close();
+            reader.close();
+            return baos.toByteArray();
+        } catch (Exception e) {
+            log.error("Error while attaching online reg files to generated pdf", e);
+            return pdf;
+        }
     }
 
     @Override
