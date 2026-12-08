@@ -342,24 +342,30 @@
                     <div class="ibox-content">
                         <div class="form-group row">
                             <div class="col-md-12">
-                                <label class="control-label" ng-class="{'required-field': vm.config.attachmentRequired}" for="field_attachment_display">{{vm.getValueByLanguage('attachmentLabel')}}</label>
+                                <label class="control-label" ng-class="{'required-field': vm.config.attachmentRequired}" for="field_attachment_display">{{vm.getValueByLanguage('attachmentLabel')}}
+                                    <small class="text-muted" translate="pcsApp.onlineReg.form.attachmentRestrictions" translate-value-max="{{vm.maxAttachmentSizeMb}}" translate-value-types="{{vm.allowedAttachmentExtensionsLabel}}">(Max. {{vm.maxAttachmentSizeMb}} MB; allowed file types: {{vm.allowedAttachmentExtensionsLabel}})</small>
+                                </label>
                                 <div class="input-group">
                                     <input type="text" value="{{vm.registration.attachment.name}} {{vm.registration.attachment.fileContentType}} {{vm.byteSize(vm.registration.attachment.file)}}"
                                            autocomplete="off" class="file-upload form-control online-form-control" name="attachment_display" id="field_attachment_display" readonly />
                                     <input type="hidden" class="form-control" name="attachment" id="field_attachment" ng-model="vm.registration.attachment.file"
-                                           ng-required="vm.config.attachmentRequired" maxbytes="2000000"/>
+                                           ng-required="vm.config.attachmentRequired" maxbytes="{{vm.maxAttachmentBytes}}"/>
                                     <span class="input-group-btn" style="padding-left: 1px">
                                         <button type="file" class="btn btn-default" ngf-select ngf-change="vm.setFile($file, vm.registration.attachment)"
-                                                ng-if="!vm.registration.attachment.file" ngf-multiple="false" ngf-accept="'application/pdf,image/*'">Select file</button>
+                                                ng-if="!vm.registration.attachment.file" ngf-multiple="false"
+                                                ngf-accept="'application/pdf,image/jpeg,image/png,image/gif,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'">Select file</button>
                                         <button type="button" class="btn btn-default" ng-if="vm.registration.attachment.file" ng-click="vm.clearFile(vm.registration.attachment)">Remove</button>
                                     </span>
                                 </div>
-                                <div ng-show="editForm.attachment.$invalid">
+                                <div ng-show="editForm.attachment.$invalid || vm.registration.attachment.invalidExtension">
                                     <p class="error-block" ng-show="editForm.attachment.$error.required" data-translate="pcsApp.onlineReg.form.validation.required">
                                         This field is required.
                                     </p>
-                                    <p class="error-block" ng-show="editForm.attachment.$error.maxbytes" translate="pcsApp.onlineReg.form.validation.maxbytes" translate-value-max="20">
-                                        This field cannot be more than 20MB.
+                                    <p class="error-block" ng-show="editForm.attachment.$error.maxbytes" translate="pcsApp.onlineReg.form.validation.maxbytes" translate-value-max="{{vm.maxAttachmentSizeMb}}">
+                                        This field cannot be more than {{vm.maxAttachmentSizeMb}}MB.
+                                    </p>
+                                    <p class="error-block" ng-show="vm.registration.attachment.invalidExtension" translate="pcsApp.onlineReg.form.validation.invalidExtension" translate-value-types="{{vm.allowedAttachmentExtensionsLabel}}">
+                                        This file type is not allowed. Allowed file types: {{vm.allowedAttachmentExtensionsLabel}}.
                                     </p>
                                 </div>
                             </div>

@@ -32,8 +32,8 @@ public class PcsFile implements Serializable {
     private String fileContentType;
 
     @Lob
-    @Size(max = 5000000)
-    @Column(name = "file", nullable = false, length = 500000)
+    @Size(max = 20_971_520)
+    @Column(name = "file", nullable = false, length = 20_971_520)
     private byte[] file;
 
     @Column(name = "online_registration_id", nullable = false)

@@ -66,11 +66,13 @@
                 "please.select": "Favor selecionar",
                 "please.charge.prefix": "Favor cobrar {{ amount }} no meu",
                 "please.charge.suffix": "cartão.",
+                "attachmentRestrictions": "(Máx. {{ max }} MB; tipos de arquivo permitidos: {{ types }})",
                 "validation": {
                     "required": "Este campo é obrigatório",
                     "all.required": "Todos os campos são obrigatórios",
                     "maxlength": "Este campo não pode ter mais do que {{ max }} caracteres.",
                     "maxbytes": "Este campo não pode ter mais do que {{ max }} MB.",
+                    "invalidExtension": "Este tipo de arquivo não é permitido. Tipos de arquivo permitidos: {{ types }}.",
                     "cardMonthPattern": "O mês de vencimento do cartão deve seguir o padrão {{ pattern }}.",
                     "amexcard.length": "O número do cartão Amex deve ter {{ max }} caracteres",
                     "email.invalid": "Formato de e-mail inválido",

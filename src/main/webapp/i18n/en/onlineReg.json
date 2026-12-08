@@ -66,11 +66,13 @@
                 "please.select": "Please select",
                 "please.charge.prefix": "Please charge {{ amount }} to my",
                 "please.charge.suffix": "card.",
+                "attachmentRestrictions": "(Max. {{ max }} MB; allowed file types: {{ types }})",
                 "validation": {
                     "required": "This field is required.",
                     "all.required": "All fields are mandatory.",
                     "maxlength": "This field cannot be longer than {{ max }} characters.",
                     "maxbytes": "This field cannot be more than {{ max }} MB.",
+                    "invalidExtension": "This file type is not allowed. Allowed file types: {{ types }}.",
                     "cardMonthPattern": "Card month expiry month should follow pattern {{ pattern }}.",
                     "amexcard.length": "Amex cardnumber has to be {{ max }} characters.",
                     "email.invalid": "Invalid email format.",

@@ -21,6 +21,7 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import hu.congressline.pcs.config.ApplicationProperties;
+import hu.congressline.pcs.config.Constants;
 import hu.congressline.pcs.domain.AccPeople;
 import hu.congressline.pcs.domain.AccPeopleOnline;
 import hu.congressline.pcs.domain.Congress;
@@ -336,6 +337,7 @@ public class OnlineRegService {
 
     @SuppressWarnings({"MissingJavadocMethod", "MethodLength"})
     public OnlineRegistrationDTO save(OnlineRegistrationVM vm) {
+        validateAttachment(vm);
         final Congress congress = congressRepository.findOneByUuid(vm.getUuid()).orElseThrow(() -> new IllegalStateException("Unidentified congress uuid:" + vm.getUuid()));
         final OnlineRegConfig onlineRegConfig = congressService.getConfigByCongressId(congress.getId());
         OnlineRegistration or = new OnlineRegistration();
@@ -437,6 +439,22 @@ public class OnlineRegService {
         }
 
         return new OnlineRegistrationDTO(result);
+    }
+
+    private void validateAttachment(OnlineRegistrationVM vm) {
+        if (vm.getAttachmentFile() == null || vm.getAttachmentFile().length == 0) {
+            return;
+        }
+        if (vm.getAttachmentFile().length > Constants.ONLINE_REG_ATTACHMENT_MAX_SIZE_BYTES) {
+            throw new IllegalArgumentException("Attachment file size exceeds the maximum allowed size of "
+                + Constants.ONLINE_REG_ATTACHMENT_MAX_SIZE_BYTES / (1024 * 1024) + "MB");
+        }
+        String attachmentName = vm.getAttachmentName();
+        int dotIndex = attachmentName == null ? -1 : attachmentName.lastIndexOf('.');
+        String extension = dotIndex < 0 ? "" : attachmentName.substring(dotIndex + 1).toLowerCase(Locale.ROOT);
+        if (!Constants.ONLINE_REG_ATTACHMENT_ALLOWED_EXTENSIONS.contains(extension)) {
+            throw new IllegalArgumentException("Attachment file type is not allowed: " + extension);
+        }
     }
 
     @SuppressWarnings({"MissingJavadocMethod", "MethodLength"})

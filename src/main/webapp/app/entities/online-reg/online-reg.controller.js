@@ -27,6 +27,14 @@
         vm.discountCode = null;
         vm.fileUploadDisplay = null;
 
+        // Online registration attachment upload restrictions, mirrored on the backend (Constants.ONLINE_REG_ATTACHMENT_*)
+        vm.allowedAttachmentExtensions = ['jpg', 'jpeg', 'png', 'gif', 'doc', 'docx', 'xls', 'xlsx', 'pdf'];
+        vm.maxAttachmentSizeMb = 20;
+        vm.maxAttachmentBytes = vm.maxAttachmentSizeMb * 1024 * 1024;
+        vm.allowedAttachmentExtensionsLabel = vm.allowedAttachmentExtensions.map(function (extension) {
+            return extension.toUpperCase();
+        }).join(', ');
+
         initDefaultCountry();
 
         $translate.use(vm.language);
@@ -591,8 +599,18 @@
             window.open(room.onlineExternalLink, '_blank');
         }
 
+        function getFileExtension(fileName) {
+            var dotIndex = fileName.lastIndexOf('.');
+            return dotIndex < 0 ? '' : fileName.substring(dotIndex + 1).toLowerCase();
+        }
+
         function setFile($file, pcsFile) {
             if ($file) {
+                if (vm.allowedAttachmentExtensions.indexOf(getFileExtension($file.name)) === -1) {
+                    pcsFile.invalidExtension = true;
+                    return;
+                }
+                pcsFile.invalidExtension = false;
                 DataUtils.toBase64($file, function(base64Data) {
                     $scope.$apply(function() {
                         pcsFile.name = $file.name;
@@ -607,10 +625,11 @@
             file.name = null;
             file.fileContentType = null;
             file.file = null;
+            file.invalidExtension = false;
         }
 
         function clear() { // in state resolve as well!!!
-            vm.registration.attachment = {file: null, fileContentType: null, name: null};
+            vm.registration.attachment = {file: null, fileContentType: null, name: null, invalidExtension: false};
             vm.registration.title = null;
             vm.registration.lastName = null;
             vm.registration.firstName = null;
