@@ -14,9 +14,7 @@
                         var filename = response.headers('Content-Disposition');
                         filename = filename.split('; filename=')[1].trim();
                         var blob = new Blob([response.data], {type: 'application/pdf'});
-                        var pdfLink = (window.URL || window.webkitURL).createObjectURL(blob);
-                        window.open(pdfLink, '_blank');
-                        // downloadFile(blob, filename);
+                        downloadFile(blob, filename);
                     });
             },
             'sendAndPrintConfirmation': function (confirmation) {
@@ -25,9 +23,7 @@
                         var filename = response.headers('Content-Disposition');
                         filename = filename.split('; filename=')[1].trim();
                         var blob = new Blob([response.data], {type: 'application/pdf'});
-                        var pdfLink = (window.URL || window.webkitURL).createObjectURL(blob);
-                        window.open(pdfLink, '_blank');
-                        // downloadFile(blob, filename);
+                        downloadFile(blob, filename);
                     });
             },
             'sendConfirmationToSelected': function (confirmation, onSuccess, onFailure) {
@@ -49,11 +45,7 @@
                 document.body.appendChild(a);
                 var url = window.URL.createObjectURL(blob);
                 a.href = url;
-                a.target = '_blank';
                 a.download = filename;
-                a.onclick = function () {
-                    window.open(this.href, '_blank');
-                };
                 a.click();
                 $timeout(function (){
                     window.URL.revokeObjectURL(url);

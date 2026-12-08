@@ -12,13 +12,16 @@
         <div class="col-lg-12">
             <div class="ibox">
                 <div class="ibox-title float-e-margins" ng-if="vm.isAnyOnlineRegIdSelected()">
-                    <button class="btn btn-primary" type="submit" ui-sref="backend-online-reg.accept-confirmation-all">
+                    <button class="btn btn-primary" type="submit" tooltip-placement="top" uib-tooltip="Accept all selected" ui-sref="backend-online-reg.accept-confirmation-all">
                         <i class="fa fa-group"></i>
                     </button>
-                    <button class="btn btn-danger" type="submit" ui-sref="backend-online-reg.delete-confirmation-all">
+                    <button class="btn btn-danger" type="submit" tooltip-placement="top" uib-tooltip="Delete all selected" ui-sref="backend-online-reg.delete-confirmation-all">
                         <i class="fa fa-trash-o"></i>
                     </button>
-                    <button class="btn btn-info" type="submit" ng-click="vm.downloadAllSelected()">
+                    <button class="btn btn-info" type="submit" tooltip-placement="top" uib-tooltip="Download all selected" ng-click="vm.downloadAllSelected()">
+                        <i class="fa fa-download"></i>
+                    </button>
+                    <button class="btn btn-success" type="submit" tooltip-placement="top" uib-tooltip="Download all attachments selected" ng-click="vm.downloadAllAttachmentsSelected()">
                         <i class="fa fa-download"></i>
                     </button>
                 </div>

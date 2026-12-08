@@ -13,7 +13,17 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
+import java.util.Set;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipOutputStream;
 
 import hu.congressline.pcs.domain.OnlineRegistration;
 import hu.congressline.pcs.domain.OnlineRegistrationCustomAnswer;
@@ -95,6 +105,73 @@ public class BackendOnlineRegResource {
             .contentLength(pdfBytes.length)
             .contentType(MediaType.parseMediaType("application/octet-stream"))
             .body(pdfBytes);
+    }
+
+    @SuppressWarnings({"MissingJavadocMethod", "MultipleStringLiterals", "IllegalCatch"})
+    @PostMapping(value = "/backend-online-regs/attachments/all", produces = "application/zip")
+    public ResponseEntity<byte[]> getAllOnlineRegAttachments(@RequestBody OnlineRegFilterVM onlineRegFilter) {
+        List<OnlineRegistration> onlineRegs = onlineRegService.findAllByIds(onlineRegFilter.getOnlineRegIdList());
+        String congressCode = !onlineRegs.isEmpty() ? onlineRegs.getFirst().getCongress().getMeetingCode().toLowerCase() : "";
+
+        try (ByteArrayOutputStream baos = new ByteArrayOutputStream(); ZipOutputStream zos = new ZipOutputStream(baos)) {
+            Set<String> usedEntryNames = new HashSet<>();
+            for (OnlineRegistration onlineReg : onlineRegs) {
+                PcsFile pcsFile = pcsFileService.findAllByOnlineRegistrationId(onlineReg.getId()).stream().findFirst().orElse(null);
+                if (pcsFile == null) {
+                    continue;
+                }
+                zos.putNextEntry(new ZipEntry(buildAttachmentEntryName(onlineReg, pcsFile, usedEntryNames)));
+                zos.write(pcsFile.getFile());
+                zos.closeEntry();
+            }
+            zos.finish();
+
+            String timestamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd-HH-mm-ss"));
+            String fileNameBase = congressCode.isEmpty() ? "online-attachments" : normalizeForFilename(congressCode) + "-online-attachments";
+            String fileName = fileNameBase + "-" + timestamp + ".zip";
+
+            HttpHeaders headers = new HttpHeaders();
+            headers.add("Cache-Control", "no-cache, no-store, must-revalidate");
+            headers.add("Pragma", "no-cache");
+            headers.add("Expires", "0");
+            headers.add("Content-Disposition", "attachment; filename=" + fileName);
+
+            byte[] zipBytes = baos.toByteArray();
+            return ResponseEntity.ok().headers(headers).contentLength(zipBytes.length)
+                .contentType(MediaType.parseMediaType("application/zip")).body(zipBytes);
+        } catch (IOException e) {
+            log.error("Error while creating online reg attachments zip", e);
+            return ResponseEntity.internalServerError().build();
+        }
+    }
+
+    private String buildAttachmentEntryName(OnlineRegistration onlineReg, PcsFile pcsFile, Set<String> usedEntryNames) {
+        List<String> parts = new ArrayList<>();
+        if (onlineReg.getLastName() != null && !onlineReg.getLastName().isBlank()) {
+            parts.add(normalizeForFilename(onlineReg.getLastName()));
+        }
+        if (onlineReg.getFirstName() != null && !onlineReg.getFirstName().isBlank()) {
+            parts.add(normalizeForFilename(onlineReg.getFirstName()));
+        }
+        parts.add("online-attachment");
+        if (onlineReg.getCongress() != null && onlineReg.getCongress().getMeetingCode() != null && !onlineReg.getCongress().getMeetingCode().isBlank()) {
+            parts.add(normalizeForFilename(onlineReg.getCongress().getMeetingCode()));
+        }
+        String baseName = String.join("-", parts);
+        String extension = extractExtension(pcsFile.getName());
+
+        String entryName = extension.isEmpty() ? baseName : baseName + "." + extension;
+        int suffix = 2;
+        while (!usedEntryNames.add(entryName)) {
+            entryName = extension.isEmpty() ? baseName + "-" + suffix : baseName + "-" + suffix + "." + extension;
+            suffix++;
+        }
+        return entryName;
+    }
+
+    private String extractExtension(String fileName) {
+        int dotIndex = fileName == null ? -1 : fileName.lastIndexOf('.');
+        return dotIndex < 0 ? "" : fileName.substring(dotIndex + 1).toLowerCase(Locale.ROOT);
     }
 
     @SuppressWarnings("MissingJavadocMethod")

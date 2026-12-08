@@ -25,6 +25,7 @@
 
         vm.backendOnlineRegs = [];
         vm.downloadAllSelected = downloadAllSelected;
+        vm.downloadAllAttachmentsSelected = downloadAllAttachmentsSelected;
         vm.downloadPdf = downloadPdf;
         vm.downloadAttachment = downloadAttachment;
 
@@ -36,12 +37,23 @@
             });
         }
 
+        function downloadBlob(blob, filename) {
+            var pdfLink = (window.URL || window.webkitURL).createObjectURL(blob);
+            var link = document.createElement('a');
+            link.href = pdfLink;
+            link.download = filename;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
         function downloadPdf(id) {
             $http.get('/api/registration/online/' + id + '/pdf', {responseType: 'arraybuffer'})
                 .then(function (response) {
+                    var contentDisposition = response.headers('Content-Disposition');
+                    var filename = contentDisposition ? contentDisposition.split('filename=')[1].trim() : 'online-reg-' + id + '.pdf';
                     var blob = new Blob([response.data], {type: 'application/pdf'});
-                    var pdfLink = (window.URL || window.webkitURL).createObjectURL(blob);
-                    window.open(pdfLink, '_blank');
+                    downloadBlob(blob, filename);
                 });
         }
 
@@ -55,8 +67,17 @@
                     var filename = response.headers('Content-Disposition');
                     filename = filename.split('; filename=')[1].trim();
                     var blob = new Blob([response.data], {type: 'application/pdf'});
-                    var pdfLink = (window.URL || window.webkitURL).createObjectURL(blob);
-                    window.open(pdfLink, '_blank');
+                    downloadBlob(blob, filename);
+                });
+        }
+
+        function downloadAllAttachmentsSelected() {
+            $http.post('api/backend-online-regs/attachments/all', createOnlineRegVM(), {responseType: 'arraybuffer'})
+                .then(function(response) {
+                    var filename = response.headers('Content-Disposition');
+                    filename = filename.split('; filename=')[1].trim();
+                    var blob = new Blob([response.data], {type: 'application/zip'});
+                    downloadBlob(blob, filename);
                 });
         }
 

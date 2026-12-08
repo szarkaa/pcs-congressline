@@ -169,14 +169,22 @@ public class ConfirmationResource {
     }
 
     private String createConfirmationFilename(ConfirmationPdfContext context) {
-        String title = "";
-        final String lang = "hu";
-        if (ConfirmationTitleType.PRO_FORMA_INVOICE.equals(context.getConfirmationTitleType())) {
-            title = lang.equals(context.getLocale().getLanguage()) ? "díjbekérő" : "pro-forma-invoice";
-        } else {
-            title = lang.equals(context.getLocale().getLanguage()) ? "visszaigazolás" : "confirmation";
+        final Registration registration = context.getRegistration();
+        List<String> parts = new ArrayList<>();
+        if (registration.getLastName() != null && !registration.getLastName().isBlank()) {
+            parts.add(ServiceUtil.normalizeForFilename(registration.getLastName()));
         }
-        return ServiceUtil.normalizeForFilename(context.getRegistration().getCongress().getMeetingCode() + "-" + title + "-reg-" + context.getRegistration().getRegId());
+        if (registration.getFirstName() != null && !registration.getFirstName().isBlank()) {
+            parts.add(ServiceUtil.normalizeForFilename(registration.getFirstName()));
+        }
+        if (registration.getId() != null) {
+            parts.add(registration.getId().toString());
+        }
+        parts.add(ConfirmationTitleType.PRO_FORMA_INVOICE.equals(context.getConfirmationTitleType()) ? "pro-forma-invoice" : "confirmation");
+        if (registration.getCongress() != null && registration.getCongress().getMeetingCode() != null && !registration.getCongress().getMeetingCode().isBlank()) {
+            parts.add(ServiceUtil.normalizeForFilename(registration.getCongress().getMeetingCode()));
+        }
+        return String.join("-", parts) + ".pdf";
     }
 
 }

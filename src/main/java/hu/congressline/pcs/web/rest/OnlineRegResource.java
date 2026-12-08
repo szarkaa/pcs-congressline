@@ -16,6 +16,7 @@ import java.math.BigDecimal;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.time.ZonedDateTime;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -164,13 +165,31 @@ public class OnlineRegResource {
     public ResponseEntity<byte[]> getOnlineRegPdf(@PathVariable Long id) {
         final OnlineRegistration onlineReg = onlineRegService.getById(id);
         byte[] pdfBytes = onlineRegPdfService.getPdf(onlineReg);
-        String fileName = ServiceUtil.normalizeForFilename(onlineReg.getCongress().getMeetingCode().toLowerCase() + "-online-reg-" + onlineReg.getId()) + ".pdf";
+        String fileName = buildOnlineRegPdfFileName(onlineReg);
         return ResponseEntity
                 .ok()
                 .headers(createHeaders("inline; filename=" + fileName))
                 .contentLength(pdfBytes.length)
                 .contentType(MediaType.parseMediaType("application/octet-stream"))
                 .body(pdfBytes);
+    }
+
+    private String buildOnlineRegPdfFileName(OnlineRegistration onlineReg) {
+        List<String> parts = new ArrayList<>();
+        if (onlineReg.getLastName() != null && !onlineReg.getLastName().isBlank()) {
+            parts.add(ServiceUtil.normalizeForFilename(onlineReg.getLastName()));
+        }
+        if (onlineReg.getFirstName() != null && !onlineReg.getFirstName().isBlank()) {
+            parts.add(ServiceUtil.normalizeForFilename(onlineReg.getFirstName()));
+        }
+        if (onlineReg.getId() != null) {
+            parts.add(onlineReg.getId().toString());
+        }
+        parts.add("online");
+        if (onlineReg.getCongress() != null && onlineReg.getCongress().getMeetingCode() != null && !onlineReg.getCongress().getMeetingCode().isBlank()) {
+            parts.add(ServiceUtil.normalizeForFilename(onlineReg.getCongress().getMeetingCode()));
+        }
+        return String.join("-", parts) + ".pdf";
     }
 
     @SuppressWarnings("MissingJavadocMethod")
