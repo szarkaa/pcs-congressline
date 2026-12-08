@@ -93,6 +93,27 @@
             "positionLabelEn": "Position label(en)",
             "positionLabelEs": "Position label(es)",
             "positionLabelPt": "Position label(pt)",
+            "positionBatchUpload": "Tömeges feltöltés",
+            "positionBatchDelete": "Tömeges törlés",
+            "positionBatchUploadDialog": {
+                "title": "Beosztás kiválasztható értékek tömeges feltöltése",
+                "language": "Nyelv",
+                "languageHu": "Magyar",
+                "languageEn": "Angol",
+                "languageEs": "Spanyol",
+                "languagePt": "Portugál",
+                "values": "Értékek",
+                "valuesDescription": "A szöveg minden vesszőnél szét lesz vágva külön értékekre. Ha egy értéken belül vesszőt szeretne használni, írjon elé egy fordított törtvonalat (\\,). A kapott értékek a kiválasztott nyelv kiválasztható értékeinek listájához lesznek hozzáadva."
+            },
+            "positionBatchDeleteDialog": {
+                "title": "Beosztás kiválasztható értékek tömeges törlése",
+                "language": "Nyelv",
+                "languageHu": "Magyar",
+                "languageEn": "Angol",
+                "languageEs": "Spanyol",
+                "languagePt": "Portugál",
+                "warning": "A művelet törli a kiválasztott nyelvhez tartozó összes kiválasztható értéket! Biztosan törölni szeretné az összeset?"
+            },
             "workplaceVisible": "Workplace visible",
             "workplaceRequired": "Workplace required",
             "departmentVisible": "Department visible",

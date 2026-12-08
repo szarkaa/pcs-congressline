@@ -764,8 +764,8 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-xs-9">
-                                <label class="control-label" data-translate="pcsApp.onlineRegConfig.positionRequired">Position required</label>
+                            <div class="col-xs-3">
+                                <label class="control-label" style="white-space: nowrap;" data-translate="pcsApp.onlineRegConfig.positionRequired">Position required</label>
 
                                 <div class="switch">
                                     <div class="onoffswitch">
@@ -778,6 +778,23 @@
                                     </div>
                                 </div>
                             </div>
+                            <div class="col-xs-3">
+                                <label class="control-label">&nbsp;</label>
+                                <div>
+                                    <button class="btn btn-primary btn-xs" type="button" ng-click="vm.openPositionBatchUploadDialog()">
+                                        <i class="fa fa-upload"></i>&nbsp;<span data-translate="pcsApp.onlineRegConfig.positionBatchUpload">Batch upload</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="col-xs-3">
+                                <label class="control-label">&nbsp;</label>
+                                <div>
+                                    <button class="btn btn-danger btn-xs" type="button" ng-click="vm.openPositionBatchDeleteDialog()">
+                                        <i class="fa fa-trash-o"></i>&nbsp;<span data-translate="pcsApp.onlineRegConfig.positionBatchDelete">Batch delete</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="clearfix"></div>
                             <div class="col-xs-3">
                                 <label class="control-label" data-translate="pcsApp.onlineRegConfig.positionLabelHu"  for="field_positionLabelHu">Position label(hu)</label>
                                 <input type="text" class="form-control" name="positionLabelHu" id="field_positionLabelHu"

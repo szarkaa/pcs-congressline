@@ -1,0 +1,45 @@
+<form name="editForm" role="form" novalidate ng-submit="vm.confirm()" show-validation>
+
+    <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true" ng-click="vm.clear()">&times;</button>
+        <h4 class="modal-title" id="myLabel" data-translate="pcsApp.onlineRegConfig.positionBatchUploadDialog.title">Batch upload position selectable values</h4>
+    </div>
+    <div class="modal-body">
+        <div class="form-group">
+            <label class="control-label" data-translate="pcsApp.onlineRegConfig.positionBatchUploadDialog.language" for="field_batchUploadLanguage">Language</label>
+            <select class="form-control" name="language" id="field_batchUploadLanguage" ng-model="vm.language" required>
+                <option value="" data-translate="global.form.please.select">Please select</option>
+                <option value="Hu" data-translate="pcsApp.onlineRegConfig.positionBatchUploadDialog.languageHu">Hungarian</option>
+                <option value="En" data-translate="pcsApp.onlineRegConfig.positionBatchUploadDialog.languageEn">English</option>
+                <option value="Es" data-translate="pcsApp.onlineRegConfig.positionBatchUploadDialog.languageEs">Spanish</option>
+                <option value="Pt" data-translate="pcsApp.onlineRegConfig.positionBatchUploadDialog.languagePt">Portuguese</option>
+            </select>
+            <div ng-show="editForm.language.$invalid">
+                <p class="error-block" ng-show="editForm.language.$error.required" data-translate="entity.validation.required">
+                    This field is required.
+                </p>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="control-label" data-translate="pcsApp.onlineRegConfig.positionBatchUploadDialog.values" for="field_batchUploadValues">Values</label>
+            <textarea class="form-control" name="values" id="field_batchUploadValues" rows="8" autocomplete="off" ng-model="vm.values" required></textarea>
+            <div ng-show="editForm.values.$invalid">
+                <p class="error-block" ng-show="editForm.values.$error.required" data-translate="entity.validation.required">
+                    This field is required.
+                </p>
+            </div>
+            <p class="help-block" data-translate="pcsApp.onlineRegConfig.positionBatchUploadDialog.valuesDescription">
+                The text will be split into separate values on every comma. To use a comma inside a value, escape it with a backslash (\,). The resulting values will be appended to the selectable values list of the selected language.
+            </p>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-default" data-dismiss="modal" ng-click="vm.clear()">
+            <span class="glyphicon glyphicon-ban-circle"></span>&nbsp;<span data-translate="entity.action.cancel">Cancel</span>
+        </button>
+        <button type="submit" ng-disabled="editForm.$invalid" class="btn btn-primary">
+            <span class="glyphicon glyphicon-ok"></span>&nbsp;<span data-translate="entity.action.ok">OK</span>
+        </button>
+    </div>
+</form>

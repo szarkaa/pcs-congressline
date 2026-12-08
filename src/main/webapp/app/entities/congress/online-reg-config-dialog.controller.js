@@ -5,9 +5,9 @@
         .module('pcsApp')
         .controller('OnlineRegConfigDialogController', OnlineRegConfigDialogController);
 
-    OnlineRegConfigDialogController.$inject = ['$timeout', '$scope', '$stateParams', '$uibModalInstance', 'DataUtils', 'entity', 'Congress', 'Country'];
+    OnlineRegConfigDialogController.$inject = ['$timeout', '$scope', '$stateParams', '$uibModal', '$uibModalInstance', 'DataUtils', 'entity', 'Congress', 'Country'];
 
-    function OnlineRegConfigDialogController ($timeout, $scope, $stateParams, $uibModalInstance, DataUtils, entity, Congress, Country) {
+    function OnlineRegConfigDialogController ($timeout, $scope, $stateParams, $uibModal, $uibModalInstance, DataUtils, entity, Congress, Country) {
         var vm = this;
 
         vm.countries = Country.query();
@@ -18,6 +18,8 @@
         vm.clearNormalFile = clearNormalFile;
         vm.appendSelectableValue = appendSelectableValue;
         vm.deleteFromSelectableValues = deleteFromSelectableValues;
+        vm.openPositionBatchUploadDialog = openPositionBatchUploadDialog;
+        vm.openPositionBatchDeleteDialog = openPositionBatchDeleteDialog;
         vm.noPaymentRequiredChanged = noPaymentRequiredChanged;
         vm.paymentSupplierChanged = paymentSupplierChanged;
         vm.openFile = DataUtils.openFile;
@@ -70,6 +72,38 @@
 
         function deleteFromSelectableValues(values, idx) {
             values.splice(idx, 1);
+        }
+
+        function openPositionBatchUploadDialog() {
+            $uibModal.open({
+                templateUrl: 'app/entities/congress/position-batch-upload-dialog.html',
+                controller: 'PositionBatchUploadDialogController',
+                controllerAs: 'vm',
+                size: 'md',
+                windowClass: 'position-batch-modal-window',
+                backdropClass: 'position-batch-modal-backdrop',
+                resolve: {
+                    onlineRegConfig: function () {
+                        return vm.onlineRegConfig;
+                    }
+                }
+            });
+        }
+
+        function openPositionBatchDeleteDialog() {
+            $uibModal.open({
+                templateUrl: 'app/entities/congress/position-batch-delete-dialog.html',
+                controller: 'PositionBatchDeleteDialogController',
+                controllerAs: 'vm',
+                size: 'md',
+                windowClass: 'position-batch-modal-window',
+                backdropClass: 'position-batch-modal-backdrop',
+                resolve: {
+                    onlineRegConfig: function () {
+                        return vm.onlineRegConfig;
+                    }
+                }
+            });
         }
 
         function setNormalFile($file, onlineRegConfig) {
