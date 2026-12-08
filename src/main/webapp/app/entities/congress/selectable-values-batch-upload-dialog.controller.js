@@ -3,11 +3,11 @@
 
     angular
         .module('pcsApp')
-        .controller('PositionBatchUploadDialogController', PositionBatchUploadDialogController);
+        .controller('SelectableValuesBatchUploadDialogController', SelectableValuesBatchUploadDialogController);
 
-    PositionBatchUploadDialogController.$inject = ['$uibModalInstance', 'onlineRegConfig'];
+    SelectableValuesBatchUploadDialogController.$inject = ['$uibModalInstance', 'onlineRegConfig', 'fieldPrefix'];
 
-    function PositionBatchUploadDialogController ($uibModalInstance, onlineRegConfig) {
+    function SelectableValuesBatchUploadDialogController ($uibModalInstance, onlineRegConfig, fieldPrefix) {
         var vm = this;
 
         vm.language = null;
@@ -20,7 +20,7 @@
         }
 
         function confirm () {
-            var targetValues = onlineRegConfig['position' + vm.language + 'Values'];
+            var targetValues = onlineRegConfig[fieldPrefix + vm.language + 'Values'];
             var parsedValues = parseValues(vm.values);
             for (var i = 0; i < parsedValues.length; i++) {
                 targetValues.push(parsedValues[i]);

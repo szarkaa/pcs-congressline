@@ -93,10 +93,10 @@
             "positionLabelEn": "Position label(en)",
             "positionLabelEs": "Position label(es)",
             "positionLabelPt": "Position label(pt)",
-            "positionBatchUpload": "Batch upload",
-            "positionBatchDelete": "Batch delete",
-            "positionBatchUploadDialog": {
-                "title": "Batch upload position selectable values",
+            "batchUpload": "Batch upload",
+            "batchDelete": "Batch delete",
+            "batchUploadDialog": {
+                "title": "Batch upload selectable values",
                 "language": "Language",
                 "languageHu": "Hungarian",
                 "languageEn": "English",
@@ -105,8 +105,8 @@
                 "values": "Values",
                 "valuesDescription": "The text will be split into separate values on every comma. To use a comma inside a value, escape it with a backslash (\\,). The resulting values will be appended to the selectable values list of the selected language."
             },
-            "positionBatchDeleteDialog": {
-                "title": "Batch delete position selectable values",
+            "batchDeleteDialog": {
+                "title": "Batch delete selectable values",
                 "language": "Language",
                 "languageHu": "Hungarian",
                 "languageEn": "English",

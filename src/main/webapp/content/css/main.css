@@ -699,16 +699,17 @@ PCS custom classes
 }
 
 /* ==========================================================================
-Stacked modal support (e.g. Position batch upload/delete on top of the
-online registration config dialog). The inspinia theme forces every
-.modal/.modal-backdrop to the same z-index, which defeats ui-bootstrap's
-own stacking order, so nested modals need an explicit bump.
+Stacked modal support (e.g. the selectable-values batch upload/delete
+dialogs opened on top of the online registration config dialog). The
+inspinia theme forces every .modal/.modal-backdrop to the same z-index,
+which defeats ui-bootstrap's own stacking order, so nested modals need
+an explicit bump.
 ========================================================================== */
-.modal.position-batch-modal-window {
+.modal.stacked-modal-window {
     z-index: 2060 !important;
 }
 
-.modal-backdrop.position-batch-modal-backdrop {
+.modal-backdrop.stacked-modal-backdrop {
     z-index: 2055 !important;
 }
 

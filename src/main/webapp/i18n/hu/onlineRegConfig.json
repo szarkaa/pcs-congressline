@@ -93,26 +93,26 @@
             "positionLabelEn": "Position label(en)",
             "positionLabelEs": "Position label(es)",
             "positionLabelPt": "Position label(pt)",
-            "positionBatchUpload": "Tömeges feltöltés",
-            "positionBatchDelete": "Tömeges törlés",
-            "positionBatchUploadDialog": {
-                "title": "Beosztás kiválasztható értékek tömeges feltöltése",
-                "language": "Nyelv",
-                "languageHu": "Magyar",
-                "languageEn": "Angol",
-                "languageEs": "Spanyol",
-                "languagePt": "Portugál",
-                "values": "Értékek",
-                "valuesDescription": "A szöveg minden vesszőnél szét lesz vágva külön értékekre. Ha egy értéken belül vesszőt szeretne használni, írjon elé egy fordított törtvonalat (\\,). A kapott értékek a kiválasztott nyelv kiválasztható értékeinek listájához lesznek hozzáadva."
+            "batchUpload": "Batch upload",
+            "batchDelete": "Batch delete",
+            "batchUploadDialog": {
+                "title": "Batch upload selectable values",
+                "language": "Language",
+                "languageHu": "Hungarian",
+                "languageEn": "English",
+                "languageEs": "Spanish",
+                "languagePt": "Portuguese",
+                "values": "Values",
+                "valuesDescription": "The text will be split into separate values on every comma. To use a comma inside a value, escape it with a backslash (\\,). The resulting values will be appended to the selectable values list of the selected language."
             },
-            "positionBatchDeleteDialog": {
-                "title": "Beosztás kiválasztható értékek tömeges törlése",
-                "language": "Nyelv",
-                "languageHu": "Magyar",
-                "languageEn": "Angol",
-                "languageEs": "Spanyol",
-                "languagePt": "Portugál",
-                "warning": "A művelet törli a kiválasztott nyelvhez tartozó összes kiválasztható értéket! Biztosan törölni szeretné az összeset?"
+            "batchDeleteDialog": {
+                "title": "Batch delete selectable values",
+                "language": "Language",
+                "languageHu": "Hungarian",
+                "languageEn": "English",
+                "languageEs": "Spanish",
+                "languagePt": "Portuguese",
+                "warning": "Operation will delete all the available selectable values from the selected language block! Do you really want to delete all?"
             },
             "workplaceVisible": "Workplace visible",
             "workplaceRequired": "Workplace required",

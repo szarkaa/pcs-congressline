@@ -2,21 +2,21 @@
 
     <div class="modal-header">
         <button type="button" class="close" data-dismiss="modal" aria-hidden="true" ng-click="vm.clear()">&times;</button>
-        <h4 class="modal-title" id="myLabel" data-translate="pcsApp.onlineRegConfig.positionBatchDeleteDialog.title">Batch delete position selectable values</h4>
+        <h4 class="modal-title" id="myLabel" data-translate="pcsApp.onlineRegConfig.batchDeleteDialog.title">Batch delete selectable values</h4>
     </div>
     <div class="modal-body">
-        <div class="alert alert-warning" data-translate="pcsApp.onlineRegConfig.positionBatchDeleteDialog.warning">
+        <div class="alert alert-warning" data-translate="pcsApp.onlineRegConfig.batchDeleteDialog.warning">
             Operation will delete all the available selectable values from the selected language block! Do you really want to delete all?
         </div>
 
         <div class="form-group">
-            <label class="control-label" data-translate="pcsApp.onlineRegConfig.positionBatchDeleteDialog.language" for="field_batchDeleteLanguage">Language</label>
+            <label class="control-label" data-translate="pcsApp.onlineRegConfig.batchDeleteDialog.language" for="field_batchDeleteLanguage">Language</label>
             <select class="form-control" name="language" id="field_batchDeleteLanguage" ng-model="vm.language" required>
                 <option value="" data-translate="global.form.please.select">Please select</option>
-                <option value="Hu" data-translate="pcsApp.onlineRegConfig.positionBatchDeleteDialog.languageHu">Hungarian</option>
-                <option value="En" data-translate="pcsApp.onlineRegConfig.positionBatchDeleteDialog.languageEn">English</option>
-                <option value="Es" data-translate="pcsApp.onlineRegConfig.positionBatchDeleteDialog.languageEs">Spanish</option>
-                <option value="Pt" data-translate="pcsApp.onlineRegConfig.positionBatchDeleteDialog.languagePt">Portuguese</option>
+                <option value="Hu" data-translate="pcsApp.onlineRegConfig.batchDeleteDialog.languageHu">Hungarian</option>
+                <option value="En" data-translate="pcsApp.onlineRegConfig.batchDeleteDialog.languageEn">English</option>
+                <option value="Es" data-translate="pcsApp.onlineRegConfig.batchDeleteDialog.languageEs">Spanish</option>
+                <option value="Pt" data-translate="pcsApp.onlineRegConfig.batchDeleteDialog.languagePt">Portuguese</option>
             </select>
             <div ng-show="deleteForm.language.$invalid">
                 <p class="error-block" ng-show="deleteForm.language.$error.required" data-translate="entity.validation.required">

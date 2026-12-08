@@ -3,11 +3,11 @@
 
     angular
         .module('pcsApp')
-        .controller('PositionBatchDeleteDialogController', PositionBatchDeleteDialogController);
+        .controller('SelectableValuesBatchDeleteDialogController', SelectableValuesBatchDeleteDialogController);
 
-    PositionBatchDeleteDialogController.$inject = ['$uibModalInstance', 'onlineRegConfig'];
+    SelectableValuesBatchDeleteDialogController.$inject = ['$uibModalInstance', 'onlineRegConfig', 'fieldPrefix'];
 
-    function PositionBatchDeleteDialogController ($uibModalInstance, onlineRegConfig) {
+    function SelectableValuesBatchDeleteDialogController ($uibModalInstance, onlineRegConfig, fieldPrefix) {
         var vm = this;
 
         vm.language = null;
@@ -19,7 +19,7 @@
         }
 
         function confirmDelete () {
-            var targetValues = onlineRegConfig['position' + vm.language + 'Values'];
+            var targetValues = onlineRegConfig[fieldPrefix + vm.language + 'Values'];
             targetValues.splice(0, targetValues.length);
             $uibModalInstance.close();
         }

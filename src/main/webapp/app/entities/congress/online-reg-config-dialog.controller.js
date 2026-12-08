@@ -18,8 +18,8 @@
         vm.clearNormalFile = clearNormalFile;
         vm.appendSelectableValue = appendSelectableValue;
         vm.deleteFromSelectableValues = deleteFromSelectableValues;
-        vm.openPositionBatchUploadDialog = openPositionBatchUploadDialog;
-        vm.openPositionBatchDeleteDialog = openPositionBatchDeleteDialog;
+        vm.openBatchUploadDialog = openBatchUploadDialog;
+        vm.openBatchDeleteDialog = openBatchDeleteDialog;
         vm.noPaymentRequiredChanged = noPaymentRequiredChanged;
         vm.paymentSupplierChanged = paymentSupplierChanged;
         vm.openFile = DataUtils.openFile;
@@ -74,33 +74,39 @@
             values.splice(idx, 1);
         }
 
-        function openPositionBatchUploadDialog() {
+        function openBatchUploadDialog(fieldPrefix) {
             $uibModal.open({
-                templateUrl: 'app/entities/congress/position-batch-upload-dialog.html',
-                controller: 'PositionBatchUploadDialogController',
+                templateUrl: 'app/entities/congress/selectable-values-batch-upload-dialog.html',
+                controller: 'SelectableValuesBatchUploadDialogController',
                 controllerAs: 'vm',
                 size: 'md',
-                windowClass: 'position-batch-modal-window',
-                backdropClass: 'position-batch-modal-backdrop',
+                windowClass: 'stacked-modal-window',
+                backdropClass: 'stacked-modal-backdrop',
                 resolve: {
                     onlineRegConfig: function () {
                         return vm.onlineRegConfig;
+                    },
+                    fieldPrefix: function () {
+                        return fieldPrefix;
                     }
                 }
             });
         }
 
-        function openPositionBatchDeleteDialog() {
+        function openBatchDeleteDialog(fieldPrefix) {
             $uibModal.open({
-                templateUrl: 'app/entities/congress/position-batch-delete-dialog.html',
-                controller: 'PositionBatchDeleteDialogController',
+                templateUrl: 'app/entities/congress/selectable-values-batch-delete-dialog.html',
+                controller: 'SelectableValuesBatchDeleteDialogController',
                 controllerAs: 'vm',
                 size: 'md',
-                windowClass: 'position-batch-modal-window',
-                backdropClass: 'position-batch-modal-backdrop',
+                windowClass: 'stacked-modal-window',
+                backdropClass: 'stacked-modal-backdrop',
                 resolve: {
                     onlineRegConfig: function () {
                         return vm.onlineRegConfig;
+                    },
+                    fieldPrefix: function () {
+                        return fieldPrefix;
                     }
                 }
             });
