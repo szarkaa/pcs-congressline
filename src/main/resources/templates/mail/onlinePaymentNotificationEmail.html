@@ -1,38 +1,56 @@
 <!doctype html>
-<html xmlns:th="http://www.thymeleaf.org" xmlns:font-family="http://www.w3.org/1999/xhtml" th:lang="${#locale.language}" lang="en">
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}" lang="en" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
 <head>
-    <title th:text="#{online.payment.notification.email.subject(${paymentStatusText}, ${meetingCode})}">{0} fizetés - Online regisztráció - {1}</title>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
-    <link rel="icon" th:href="@{|${baseUrl}/favicon.ico|}"/>
+<meta charset="utf-8"/>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="x-apple-disable-message-reformatting"/>
+<meta name="color-scheme" content="light"/>
+<meta name="supported-color-schemes" content="light"/>
+<title th:text="#{online.payment.notification.email.subject(${paymentStatusText}, ${meetingCode})}">{0} fizetés - Online regisztráció - {1}</title>
+<link rel="icon" th:href="@{|${baseUrl}/favicon.ico|}"/>
+<!--[if mso]><xml><o:OfficeDocumentSettings><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml><![endif]-->
+<style>
+body,table,td,a{-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%}table,td{mso-table-lspace:0pt;mso-table-rspace:0pt}table{border-collapse:collapse}body{margin:0;padding:0;width:100%!important}a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important} @media only screen and (max-width:620px){.outer-pad{padding:12px 8px!important}.content-pad{padding:24px 20px!important}.heading{font-size:24px!important}.stack{display:block!important;width:100%!important;box-sizing:border-box!important}}
+</style>
 </head>
-<body>
-    <b th:text="#{online.payment.notification.email.header(${name})}">Tisztelt {0}!</b>
-    <br/>
-    <p th:text="#{online.payment.notification.email.content1(${meetingCode}, ${paymentStatusText})}">Ezúton tájékoztatjuk, hogy a(z) {0} kongresszus online regisztrációs oldaláról érkezett {1} fizetési tranzakciót rögzítettük.</p>
-    <p th:text="#{online.payment.notification.email.transactionDetails}">Tranzakció részleteit az alábbiakban tekintheti meg:</p>
-    <p>
-        <span th:text="#{online.payment.notification.email.transactionStatus(${paymentTrxStatus})}">Tranzakció státusz: {0}</span><br>
-        <span th:text="#{online.payment.notification.email.transactionResponse(${paymentTrxResponse})}">Tranzakció válasz: {0}</span><br>
-        <span th:text="#{online.payment.notification.email.transactionId(${paymentTrxId})}">Tranzakció azonosító: {0}</span><br>
-        <span th:text="#{online.payment.notification.email.transactionDate(${paymentTrxDate})}">Tranzakció dátuma: {0}</span><br>
-        <span th:text="#{online.payment.notification.email.total(${total}, ${currency})}">Fizetett összeg: {7} {8}</span><br>
-        <span th:text="#{online.payment.notification.email.serviceName}">Szolgáltatás megnevezése: on-line regisztráció</span><br>
-        <span th:text="#{online.payment.notification.email.companyName(${companyName})}">Kereskedő: {0}</span><br>
-        <span><span th:text="#{online.payment.notification.email.companyWebsite}">Kereskedő internet címe:</span><a th:href="${companyWebsite}" th:text="${companyWebsite}">companyWebsite</a></span><br>
-    </p>
-    <p><b th:text="#{online.payment.notification.email.customerDetails}">Az Ön adatai:</b><br>
-        <span th:text="#{online.payment.notification.email.customerName(${nameWithTitle})}">Név: {0}</span><br>
-        <span th:text="#{online.payment.notification.email.customerEmail(${email})}">Email: <a href="${email}">${email}</a></span>
-    </p>
-    <br><p th:text="#{online.payment.notification.email.noReplyWarning}">Tájékoztatjuk, hogy jelen e-mail egy automatikusan generált üzenet.</p>
-    <p>
-        <span th:text="#{online.reg.notification.email.regards}">Üdvözlettel,</span>
-        <br/>
-        <em th:text="#{online.reg.notification.email.signature}">CongressLine Kft.</em>
-    </p>
-    <p>
-        <span th:text="#{online.payment.notification.email.footer}" style="font-size:7.0pt; font-family: Arial, sans-serif">Jelen elektronikus levélben rögzített információ csak és kizárólag a címzett természetes, illetve jogi személynek szól. A levél, és csatolmányai bizalmas, illetve jogszabály által védett információt tartalmazhatnak. Az eredeti címzetteknek szánt információk bármilyen formájú illetéktelen felhasználása, megismertetése, publikálása, továbbítása, vagy az azzal végzett bármely más művelet szigorúan tilos. Amennyiben ezt a levelet sérülten kapta meg vagy nem Ön annak valós címzettje kérjük, haladéktalanul tájékoztassa erről a feladót (Congressline Kft. • 1065 Budapest, Révay köz 2., Tel: (+36-1) 429-0146, (+36-1) 312-1582 • Fax: (+36-1) 429-0147 • e-mail: info@congressline.hu. • Adószám: 14038905-2-42 ) és a levelet törölje</span>
-    </p>
+<body style="margin:0;padding:0;background-color:#F3F4F5;font-family:Arial,Helvetica,sans-serif;color:#24282B;">
+<div style="display:none;font-size:1px;line-height:1px;color:#F3F4F5;max-height:0;max-width:0;opacity:0;overflow:hidden;mso-hide:all;" th:text="#{online.payment.notification.email.content1(${meetingCode}, ${paymentStatusText})}">Ezúton tájékoztatjuk, hogy a(z) {0} kongresszus online regisztrációs oldaláról érkezett {1} fizetési tranzakciót rögzítettük.</div>
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="#F3F4F5"><tr><td class="outer-pad" align="center" style="padding:28px 12px;">
+<!--[if mso]><table role="presentation" width="600" align="center" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="#FFFFFF" style="max-width:600px;width:100%;background-color:#FFFFFF;">
+<tr><td bgcolor="#F5A000" height="4" style="height:4px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td style="padding:24px 28px 20px;border-bottom:1px solid #DADDE0;"><a href="https://www.congressline.hu/" style="font-family:Arial,Helvetica,sans-serif;font-size:25px;line-height:30px;font-weight:bold;text-decoration:none;color:#24282B;">Congress<span style="color:#B87500;">Line</span></a><div style="font-size:11px;line-height:16px;color:#626970;">when your event smiles</div></td></tr>
+<tr><td class="content-pad" style="padding:30px 28px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:23px;color:#24282B;overflow-wrap:break-word;">
+<p style="margin:0 0 14px;"><b th:text="#{online.payment.notification.email.header(${name})}">Tisztelt {0}!</b></p>
+<p style="margin:0 0 16px;" th:text="#{online.payment.notification.email.content1(${meetingCode}, ${paymentStatusText})}">Ezúton tájékoztatjuk, hogy a(z) {0} kongresszus online regisztrációs oldaláról érkezett {1} fizetési tranzakciót rögzítettük.</p>
+<p style="margin:0 0 8px;" th:text="#{online.payment.notification.email.transactionDetails}">Tranzakció részleteit az alábbiakban tekintheti meg:</p>
+<p style="margin:0 0 20px;line-height:21px;">
+    <span th:text="#{online.payment.notification.email.transactionStatus(${paymentTrxStatus})}">Tranzakció státusz: {0}</span><br/>
+    <span th:text="#{online.payment.notification.email.transactionResponse(${paymentTrxResponse})}">Tranzakció válasz: {0}</span><br/>
+    <span th:text="#{online.payment.notification.email.transactionId(${paymentTrxId})}">Tranzakció azonosító: {0}</span><br/>
+    <span th:text="#{online.payment.notification.email.transactionDate(${paymentTrxDate})}">Tranzakció dátuma: {0}</span><br/>
+    <span th:text="#{online.payment.notification.email.total(${total}, ${currency})}">Fizetett összeg: {7} {8}</span><br/>
+    <span th:text="#{online.payment.notification.email.serviceName}">Szolgáltatás megnevezése: on-line regisztráció</span><br/>
+    <span th:text="#{online.payment.notification.email.companyName(${companyName})}">Kereskedő: {0}</span><br/>
+    <span th:text="#{online.payment.notification.email.companyWebsite}">Kereskedő internet címe:</span> <a th:href="${companyWebsite}" th:text="${companyWebsite}" style="color:#B87500;text-decoration:underline;">companyWebsite</a>
+</p>
+<p style="margin:0 0 20px;line-height:21px;"><b th:text="#{online.payment.notification.email.customerDetails}">Az Ön adatai:</b><br/>
+    <span th:text="#{online.payment.notification.email.customerName(${nameWithTitle})}">Név: {0}</span><br/>
+    <span th:text="#{online.payment.notification.email.customerEmail(${email})}">Email: {0}</span>
+</p>
+<p style="margin:0 0 24px;" th:text="#{online.payment.notification.email.noReplyWarning}">Tájékoztatjuk, hogy jelen e-mail egy automatikusan generált üzenet.</p>
+<p style="margin:0 0 20px;"><span th:text="#{online.reg.notification.email.regards}">Üdvözlettel,</span><br/><strong th:text="#{online.reg.notification.email.signature}">CongressLine Kft.</strong></p>
+<p style="margin:0;font-size:9px;line-height:14px;color:#8A9096;" th:text="#{online.payment.notification.email.footer}">Jelen elektronikus levélben rögzített információ csak és kizárólag a címzett természetes, illetve jogi személynek szól.</p>
+</td></tr>
+<tr><td bgcolor="#F3F4F5" style="padding:20px 28px;border-top:2px solid #F5A000;">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"><tr>
+<td class="stack" valign="top" width="50%" style="font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:17px;color:#41484D;"><strong style="font-size:13px;color:#24282B;">CongressLine Kft.</strong><br/>Révay köz 2.<br/>H-1065 Budapest, Hungary<br/><a href="https://www.congressline.hu/" style="color:#41484D;text-decoration:underline;">www.congressline.hu</a></td>
+<td class="stack" valign="top" width="50%" style="font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:17px;color:#41484D;padding-left:12px;"><strong style="font-size:13px;color:#24282B;">Contact</strong><br/><a href="mailto:office@congressline.hu" style="color:#41484D;text-decoration:underline;">office@congressline.hu</a><br/><a href="tel:+3614290146" style="color:#41484D;text-decoration:none;">+36 1 429 0146</a><br/><a href="tel:+3613121582" style="color:#41484D;text-decoration:none;">+36 1 312 1582</a></td>
+</tr></table>
+</td></tr>
+</table>
+<!--[if mso]></td></tr></table><![endif]-->
+</td></tr></table>
 </body>
 </html>
-
