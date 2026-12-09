@@ -19,6 +19,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.stream.Collectors;
 
 import hu.congressline.pcs.domain.ChargeableItem;
 import hu.congressline.pcs.domain.Congress;
@@ -45,7 +46,9 @@ import lombok.extern.slf4j.Slf4j;
 @Service
 public class GroupDiscountInvoiceXlsService extends XlsReportService {
 
-    private static final String[] TITLES = new String[]{"Registration ID", "Name", "Registration Support", "Accomodation Support", "Ordered Services Support"};
+    @SuppressWarnings("MultipleStringLiterals")
+    private static final String[] TITLES = new String[]{"Registration ID", "Name", "Registration Support", "Accomodation Support", "Ordered Services Support",
+        "Hotel name", "Room type", "Room mates"};
 
     private final DiscountService discountService;
     private final GroupDiscountInvoiceHistoryRepository groupDiscountInvoiceHistoryRepository;
@@ -152,6 +155,9 @@ public class GroupDiscountInvoiceXlsService extends XlsReportService {
             addCell(row, wrappingCellStyle, 2, details.getRegistrationDiscount().intValue());
             addCell(row, wrappingCellStyle, 3, details.getAccomodationDiscount().intValue());
             addCell(row, wrappingCellStyle, 4, details.getOrderedServiceDiscount().intValue());
+            addCell(row, wrappingCellStyle, 5, details.getHotelName());
+            addCell(row, wrappingCellStyle, 6, details.getRoomType());
+            addCell(row, wrappingCellStyle, 7, details.getRoomMates());
             rowIndex.getAndIncrement();
         });
 
@@ -209,6 +215,9 @@ public class GroupDiscountInvoiceXlsService extends XlsReportService {
             addCell(row, wrappingCellStyle, 2, details.getRegistrationDiscount().intValue());
             addCell(row, wrappingCellStyle, 3, details.getAccomodationDiscount().intValue());
             addCell(row, wrappingCellStyle, 4, details.getOrderedServiceDiscount().intValue());
+            addCell(row, wrappingCellStyle, 5, details.getHotelName());
+            addCell(row, wrappingCellStyle, 6, details.getRoomType());
+            addCell(row, wrappingCellStyle, 7, details.getRoomMates());
             rowIndex.getAndIncrement();
         });
 
@@ -247,6 +256,9 @@ public class GroupDiscountInvoiceXlsService extends XlsReportService {
 
             }
             details.addAccomodationDiscount(discountService.getAmountOfDiscount(rrr));
+            details.setHotelName(rrr.getRoomReservation().getRoom().getCongressHotel().getHotel().getName());
+            details.setRoomType(rrr.getRoomReservation().getRoom().getRoomType());
+            details.setRoomMates(buildRoomMates(rrr));
         }
 
         for (ChargeableItem item : optionalServiceList) {
@@ -263,6 +275,20 @@ public class GroupDiscountInvoiceXlsService extends XlsReportService {
         return map;
     }
 
+    private String buildRoomMates(RoomReservationRegistration rrr) {
+        List<RoomReservationRegistration> roomMates = rrr.getRoomReservation().getRoomReservationRegistrations();
+        if (roomMates == null) {
+            return "";
+        }
+        return roomMates.stream()
+                .map(RoomReservationRegistration::getRegistration)
+                .filter(mate -> !mate.equals(rrr.getRegistration()))
+                .distinct()
+                .sorted(Comparator.comparing(Registration::getLastName).thenComparing(Registration::getFirstName))
+                .map(mate -> mate.getLastName() + " " + mate.getFirstName())
+                .collect(Collectors.joining(", "));
+    }
+
     @Getter
     private static class GroupDiscountInvoiceDetails {
         private final Integer registrationId;
@@ -270,10 +296,25 @@ public class GroupDiscountInvoiceXlsService extends XlsReportService {
         private BigDecimal accomodationDiscount = BigDecimal.ZERO;
         private BigDecimal registrationDiscount = BigDecimal.ZERO;
         private BigDecimal orderedServiceDiscount = BigDecimal.ZERO;
+        private String hotelName = "";
+        private String roomType = "";
+        private String roomMates = "";
 
         public GroupDiscountInvoiceDetails(Integer registrationId, String name) {
             this.registrationId = registrationId;
             this.name = name;
+        }
+
+        public void setHotelName(String hotelName) {
+            this.hotelName = hotelName;
+        }
+
+        public void setRoomType(String roomType) {
+            this.roomType = roomType;
+        }
+
+        public void setRoomMates(String roomMates) {
+            this.roomMates = roomMates;
         }
 
         public void addAccomodationDiscount(BigDecimal discount) {
