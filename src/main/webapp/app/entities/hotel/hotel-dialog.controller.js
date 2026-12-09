@@ -5,14 +5,21 @@
         .module('pcsApp')
         .controller('HotelDialogController', HotelDialogController);
 
-    HotelDialogController.$inject = ['$timeout', '$scope', '$stateParams', '$uibModalInstance', 'entity', 'Hotel'];
+    HotelDialogController.$inject = ['$timeout', '$scope', '$stateParams', '$uibModalInstance', 'entity', 'Hotel', 'Country'];
 
-    function HotelDialogController ($timeout, $scope, $stateParams, $uibModalInstance, entity, Hotel) {
+    function HotelDialogController ($timeout, $scope, $stateParams, $uibModalInstance, entity, Hotel, Country) {
         var vm = this;
 
         vm.hotel = entity;
         vm.clear = clear;
         vm.save = save;
+        vm.countries = Country.query(function (result) {
+            if (!vm.hotel.id && !vm.hotel.country) {
+                vm.hotel.country = result.find(function (country) {
+                    return country.code === 'HU';
+                });
+            }
+        });
 
         $timeout(function (){
             angular.element('.form-group:eq(0)>input').focus();

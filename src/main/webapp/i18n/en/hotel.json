@@ -17,6 +17,8 @@
                 "title": "Hotel"
             },
             "name": "Name",
+            "country": "Country",
+            "state": "State",
             "code": "Code",
             "city": "City",
             "street": "Street",

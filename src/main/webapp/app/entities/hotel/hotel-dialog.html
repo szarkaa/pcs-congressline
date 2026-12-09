@@ -45,6 +45,35 @@
             </div>
         </div>
         <div class="form-group">
+            <label class="control-label" data-translate="pcsApp.hotel.country" for="field_country">Country</label>
+            <ui-select ng-model="vm.hotel.country" name="country" id="field_country" theme="bootstrap" required>
+                <ui-select-match placeholder="{{ 'global.form.please.select' | translate }}">
+                    <span ng-bind="$select.selected.name"></span>
+                </ui-select-match>
+                <ui-select-choices repeat="country in (vm.countries | filter: $select.search) track by country.id">
+                    <div ng-bind-html="country.name | highlight: $select.search"></div>
+                </ui-select-choices>
+            </ui-select>
+            <div ng-show="editForm.country.$invalid">
+                <p class="error-block"
+                   ng-show="editForm.country.$error.required" data-translate="entity.validation.required">
+                    This field is required.
+                </p>
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="control-label" data-translate="pcsApp.hotel.state" for="field_state">State</label>
+            <input type="text" class="form-control" name="state" id="field_state" autocomplete="off"
+                    ng-model="vm.hotel.state"
+                    ng-maxlength="256" />
+            <div ng-show="editForm.state.$invalid">
+                <p class="error-block"
+                    ng-show="editForm.state.$error.maxlength" data-translate="entity.validation.maxlength" translate-value-max="256">
+                    This field cannot be longer than 256 characters.
+                </p>
+            </div>
+        </div>
+        <div class="form-group">
             <label class="control-label" data-translate="pcsApp.hotel.city" for="field_city">City</label>
             <input type="text" class="form-control" name="city" id="field_city" autocomplete="off"
                     ng-model="vm.hotel.city"

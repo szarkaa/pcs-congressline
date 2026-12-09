@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="2026-12-09-hotel-add-column-country-state-1" author="aszarka">
+        <addColumn tableName="hotel">
+            <column name="country_id" type="BIGINT(20)"/>
+            <column name="state" type="VARCHAR(256)"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="2026-12-09-hotel-add-column-country-state-2" author="aszarka">
+        <update tableName="hotel">
+            <column name="country_id" valueComputed="(select id from country where code = 'HU')"/>
+            <where>country_id is null</where>
+        </update>
+    </changeSet>
+
+    <changeSet id="2026-12-09-hotel-add-column-country-state-3" author="aszarka">
+        <addNotNullConstraint tableName="hotel" columnName="country_id" columnDataType="BIGINT(20)"/>
+    </changeSet>
+
+    <changeSet id="2026-12-09-hotel-add-column-country-state-4" author="aszarka">
+        <createIndex tableName="hotel" indexName="idx_hotel_country_id">
+            <column name="country_id"/>
+        </createIndex>
+    </changeSet>
+
+    <changeSet id="2026-12-09-hotel-add-column-country-state-5" author="aszarka">
+        <addForeignKeyConstraint constraintName="fk_hotel_country_id"
+                                 baseTableName="hotel"
+                                 baseColumnNames="country_id"
+                                 referencedTableName="country"
+                                 referencedColumnNames="id"/>
+    </changeSet>
+
+</databaseChangeLog>

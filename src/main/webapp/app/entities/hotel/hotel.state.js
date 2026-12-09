@@ -105,6 +105,8 @@
                         entity: function () {
                             return {
                                 name: null,
+                                country: null,
+                                state: null,
                                 code: null,
                                 city: null,
                                 street: null,
