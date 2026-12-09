@@ -52,6 +52,7 @@
                 var errorHeader = httpResponse.headers('X-pcsApp-error');
                 var constraintViolationHeader = httpResponse.headers('X-pcsApp-constraint-violation');
                 var entityKey = httpResponse.headers('X-pcsApp-params');
+                entityKey = entityKey ? decodeURIComponent(entityKey) : entityKey;
                 var translate = httpResponse.headers('X-pcsApp-translate');
                 if (errorHeader) {
                     var entityName = translate ? $translate.instant('global.menu.entities.' + entityKey) : entityKey;

@@ -257,8 +257,20 @@
             <label class="control-label" data-translate="pcsApp.congress.migrateHotel">Migrate hotels</label>
             <div class="switch">
                 <div class="onoffswitch">
-                    <input type="checkbox" name="migrate_hotel" id="field_migrate_hotel" ng-model="vm.migrateHotel" class="onoffswitch-checkbox"/>
+                    <input type="checkbox" name="migrate_hotel" id="field_migrate_hotel" ng-model="vm.migrateHotel" ng-change="vm.onMigrateHotelChange()" class="onoffswitch-checkbox"/>
                     <label class="onoffswitch-label" for="field_migrate_hotel">
+                        <span class="onoffswitch-inner"></span>
+                        <span class="onoffswitch-switch"></span>
+                    </label>
+                </div>
+            </div>
+        </div>
+        <div class="form-group" ng-if="vm.migrateFromCongress.id">
+            <label class="control-label" data-translate="pcsApp.congress.migrateRoom">Migrate rooms</label>
+            <div class="switch">
+                <div class="onoffswitch">
+                    <input type="checkbox" name="migrate_room" id="field_migrate_room" ng-model="vm.migrateRoom" ng-change="vm.onMigrateRoomChange()" class="onoffswitch-checkbox"/>
+                    <label class="onoffswitch-label" for="field_migrate_room">
                         <span class="onoffswitch-inner"></span>
                         <span class="onoffswitch-switch"></span>
                     </label>

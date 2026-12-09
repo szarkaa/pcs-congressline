@@ -4,6 +4,9 @@ import org.hibernate.exception.ConstraintViolationException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpHeaders;
 
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
+
 import hu.congressline.pcs.service.util.MessageUtil;
 import lombok.extern.slf4j.Slf4j;
 
@@ -18,11 +21,15 @@ public final class HeaderUtil {
     private HeaderUtil() {
     }
 
+    private static String encode(String value) {
+        return value != null ? URLEncoder.encode(value, StandardCharsets.UTF_8) : null;
+    }
+
     @SuppressWarnings("MissingJavadocMethod")
     public static HttpHeaders createAlert(String message, String param) {
         HttpHeaders headers = new HttpHeaders();
         headers.add(X_ALERT, message);
-        headers.add(X_PARAM, param);
+        headers.add(X_PARAM, encode(param));
         return headers;
     }
 
@@ -51,7 +58,7 @@ public final class HeaderUtil {
         log.error("Entity creation failed, {}", defaultMessage);
         HttpHeaders headers = new HttpHeaders();
         headers.add("X-pcsApp-error", "error." + errorKey);
-        headers.add(X_PARAM, entityName);
+        headers.add(X_PARAM, encode(entityName));
         if (translate) {
             headers.add("X-pcsApp-translate", "true");
         }
@@ -73,10 +80,10 @@ public final class HeaderUtil {
         HttpHeaders headers = new HttpHeaders();
         if (className == null || referenceName == null) {
             headers.add(X_CONSTRAINT_VIOLATION, "error.constraintsviolationexists");
-            headers.add(X_PARAM, entityName);
+            headers.add(X_PARAM, encode(entityName));
         } else {
             headers.add(X_CONSTRAINT_VIOLATION, "error.constraintsviolationdetailed");
-            headers.add(X_PARAM, className);
+            headers.add(X_PARAM, encode(className));
         }
 
         return headers;
