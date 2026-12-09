@@ -24,6 +24,7 @@
             resolve: {
                 translatePartialLoader: ['$translate', '$translatePartialLoader', function ($translate, $translatePartialLoader) {
                     $translatePartialLoader.addPart('reset');
+                    $translatePartialLoader.addPart('login');
                     return $translate.refresh();
                 }]
             }
