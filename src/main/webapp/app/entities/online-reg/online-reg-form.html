@@ -31,7 +31,7 @@
                     <div class="ibox-title" ng-style="vm.headerStyle()">
                         <h2 data-translate="pcsApp.onlineReg.home.mainTitle">Online registration</h2>
                     </div>
-                    <div class="ibox-content text-center p-md">
+                    <div ng-if="vm.hasVisibleText('browserRemark')" class="ibox-content text-center p-md">
                         <div ng-bind-html="vm.getValueByLanguage('browserRemark')"></div>
                     </div>
                 </div>

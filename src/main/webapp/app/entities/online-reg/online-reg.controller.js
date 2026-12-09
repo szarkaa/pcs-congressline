@@ -101,6 +101,7 @@
         vm.checkDiscountCode = checkDiscountCode;
         vm.hasDiscount = hasDiscount;
         vm.getValueByLanguage = getValueByLanguage;
+        vm.hasVisibleText = hasVisibleText;
         vm.getCustomerInformationFilename = getCustomerInformationFilename;
         vm.getPrivacyPolicyFilename = getPrivacyPolicyFilename;
 
@@ -922,6 +923,15 @@
                     text = vm.config[fieldName + 'Hu'];
             }
             return text;
+        }
+
+        function hasVisibleText(fieldName) {
+            var html = getValueByLanguage(fieldName);
+            if (!html) {
+                return false;
+            }
+            var text = html.replace(/<[^>]*>/g, '').replace(/&nbsp;/gi, ' ').trim();
+            return text.length > 0;
         }
 
         function getCustomerInformationFilename() {
