@@ -180,12 +180,16 @@ public class GeneralRegistrationReportService extends XlsReportService {
             stringBuilder.append("where pgi.paying_group_id = ").append(id).append(")\n");
         }
 
-        if (!reportFilter.getOptionalServices().isEmpty()) {
+        if (Boolean.TRUE.equals(reportFilter.getNoOptionalService())) {
+            stringBuilder.append("and oos.optional_service_id is null").append(endline);
+        } else if (!reportFilter.getOptionalServices().isEmpty()) {
             final String ids = reportFilter.getOptionalServices().stream().map(Objects::toString).collect(Collectors.joining(","));
             stringBuilder.append("and oos.optional_service_id in (").append(ids).append(")").append(endline);
         }
 
-        if (reportFilter.getHotelId() != null) {
+        if (Boolean.TRUE.equals(reportFilter.getNoHotel())) {
+            stringBuilder.append("and ch.hotel_id is null").append(endline);
+        } else if (reportFilter.getHotelId() != null) {
             final String id = reportFilter.getHotelId().toString();
             stringBuilder.append("and ch.hotel_id = ").append(id).append(endline);
         }

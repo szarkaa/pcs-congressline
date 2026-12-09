@@ -47,6 +47,8 @@
 
         vm.search = search;
         vm.clear = clear;
+        vm.onNoOptionalServiceChange = onNoOptionalServiceChange;
+        vm.onNoHotelChange = onNoHotelChange;
         vm.toggleRegIdSelection = toggleRegIdSelection;
         vm.toggleAllRegIdSelection = toggleAllRegIdSelection;
         vm.isAnyRegIdSelected = isAnyRegIdSelected;
@@ -77,7 +79,9 @@
             vm.reportFilter.country = null;
             vm.reportFilter.payingGroup = null;
             vm.reportFilter.optionalServices = [];
+            vm.reportFilter.noOptionalService = false;
             vm.reportFilter.hotel = null;
+            vm.reportFilter.noHotel = false;
             vm.reportFilter.countryNegation = false;
             vm.reportFilter.presenter = null;
             vm.reportFilter.etiquette = null;
@@ -86,6 +90,18 @@
             vm.reportFilter.onSpot = null;
             vm.reportFilter.cancelled = null;
             search();
+        }
+
+        function onNoOptionalServiceChange() {
+            if (vm.reportFilter.noOptionalService) {
+                vm.reportFilter.optionalServices = [];
+            }
+        }
+
+        function onNoHotelChange() {
+            if (vm.reportFilter.noHotel) {
+                vm.reportFilter.hotel = null;
+            }
         }
 
         function buildReportFilter(reportFilter) {
@@ -103,7 +119,9 @@
                 workplace: reportFilter.workplace ? reportFilter.workplace.id : null,
                 payingGroup: reportFilter.payingGroup ? reportFilter.payingGroup.id : null,
                 optionalServices: reportFilter.optionalServices && reportFilter.optionalServices.length ? reportFilter.optionalServices.map(o => o.id) : [],
+                noOptionalService: reportFilter.noOptionalService,
                 hotelId: reportFilter.hotel ? reportFilter.hotel.hotelId : null,
+                noHotel: reportFilter.noHotel,
                 country: reportFilter.country ? reportFilter.country.id : null,
                 countryNegation: reportFilter.countryNegation,
                 presenter: reportFilter.presenter,
@@ -214,7 +232,9 @@
             vm.reportFilter.country ||
             vm.reportFilter.payingGroup ||
             vm.reportFilter.optionalServices ||
+            vm.reportFilter.noOptionalService ||
             vm.reportFilter.hotel ||
+            vm.reportFilter.noHotel ||
             vm.reportFilter.presenter ||
             vm.reportFilter.etiquette ||
             vm.reportFilter.noShow ||

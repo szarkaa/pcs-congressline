@@ -152,7 +152,7 @@
             "reset": "Reset",
             "submit": "Submit registration",
             "congressWebsiteButton": "Back to the Event site",
-            "footer": "<strong>Congressline Ltd. • 1065 Budapest, Révay köz 2.</strong><br><strong>Tel:</strong> (+36-1) 429-0146, (+36-1) 312-1582 <strong> • Web:</strong> <a href=\"http://www.congressline.hu\" target=\"_blank\">www.congressline.hu</a><br><strong>Registered No.:</strong> 01-09-886050 registered by Budapest Capital Regional Court<strong> • Tax No.:</strong> 14038905-2-42, <strong> • EU Tax No.:</strong> HU14038905"
+            "footer": "<strong>Congressline Ltd. • 1065 Budapest, Révay köz 2.</strong><br><strong>Tel:</strong> (+36-1) 429-0146, (+36-1) 312-1582 <strong> • Web:</strong> <a href=\"http://www.congressline.hu\" target=\"_blank\">www.congressline.hu</a> <strong> • Email:</strong> <a href=\"mailto:info@congressline.hu\">info@congressline.hu</a><br><strong>Registered No.:</strong> 01-09-886050 registered by Budapest Capital Regional Court<strong> • Tax No.:</strong> 14038905-2-42, <strong> • EU Tax No.:</strong> HU14038905"
         }
     }
 }
