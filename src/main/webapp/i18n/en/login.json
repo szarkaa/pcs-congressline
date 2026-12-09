@@ -1,6 +1,10 @@
 {
     "login": {
         "title": "Sign in",
+        "brand": {
+            "tagline": "when your event smiles",
+            "heading": "Professional Congress System"
+        },
         "form": {
             "password": "Password",
             "password.placeholder": "Your password",

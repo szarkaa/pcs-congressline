@@ -1,19 +1,23 @@
 {
     "login": {
-        "title": "Hitelesítés",
+        "title": "Sign in",
+        "brand": {
+            "tagline": "when your event smiles",
+            "heading": "Professional Congress System"
+        },
         "form": {
-            "password": "Jelszó",
-            "password.placeholder": "Az Ön jelszava",
-            "rememberme": "Automatikus belépés",
-            "button": "Belépés"
+            "password": "Password",
+            "password.placeholder": "Your password",
+            "rememberme": "Remember me",
+            "button": "Sign in"
         },
         "messages": {
             "error": {
-                "authentication": "<strong>Hitelesítés nem sikerült!</strong> Kérjük ellenörizze, hogy helyesen adta meg nevét és jelszavát, és próbálja újra."
+                "authentication": "<strong>Failed to sign in!</strong> Please check your credentials and try again."
             }
         },
         "password" : {
-            "forgot": "Elfelejtette a jelszavát?"
+            "forgot": "Did you forget your password?"
         }
     }
 }
