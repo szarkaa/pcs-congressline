@@ -221,6 +221,11 @@ public class OnlineRegistration implements Serializable {
     @Column(name = "discount_percentage")
     private Integer discountPercentage;
 
+    @Min(1)
+    @Max(1_000_000)
+    @Column(name = "discount_amount")
+    private Integer discountAmount;
+
     @Enumerated(EnumType.STRING)
     @Column(name = "discount_type")
     private ChargeableItemType discountType;

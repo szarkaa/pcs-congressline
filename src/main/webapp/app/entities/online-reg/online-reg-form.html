@@ -772,8 +772,9 @@
                                                ng-model="vm.discountCodeText" ng-keyup="vm.checkDiscountCode()" />
                                     </td>
                                     <td>
-                                        <span class="text-info" ng-if="vm.registration.discountCode" data-translate="pcsApp.onlineReg.message.discountCodeMessage" data-translate-values="{ discountPercentage: '{{ vm.registration.discountPercentage }}'}"></span>
-                                        <span class="text-warning" ng-if="!vm.registration.discountCode">No valid code provided yet</span>
+                                        <span class="text-info" ng-if="vm.registration.discountCode && vm.registration.discountPercentage" data-translate="pcsApp.onlineReg.message.discountCodeMessage" data-translate-values="{ discountPercentage: '{{ vm.registration.discountPercentage }}'}"></span>
+                                        <span class="text-info" ng-if="vm.registration.discountCode && vm.registration.discountAmount" data-translate="pcsApp.onlineReg.message.discountCodeAmountMessage" data-translate-values="{ discountAmount: '{{ vm.registration.discountAmount }}', currency: '{{ vm.getCurrency() }}'}"></span>
+                                        <span class="text-warning" ng-if="!vm.registration.discountCode" data-translate="pcsApp.onlineReg.message.noValidDiscountCode">No valid code provided yet</span>
                                     </td>
                                 </tr>
                                 </tbody>
@@ -795,34 +796,34 @@
                             <thead>
                             <tr>
                                 <th data-translate="pcsApp.onlineReg.paymentType">Type</th>
-                                <th ng-if="vm.registration.discountPercentage" data-translate="pcsApp.onlineReg.paymentAmount">Amount</th>
-                                <th ng-if="vm.registration.discountPercentage" data-translate="pcsApp.onlineReg.discountAmount">Discount</th>
+                                <th ng-if="vm.hasDiscount()" data-translate="pcsApp.onlineReg.paymentAmount">Amount</th>
+                                <th ng-if="vm.hasDiscount()" data-translate="pcsApp.onlineReg.discountAmount">Discount</th>
                                 <th data-translate="pcsApp.onlineReg.totalAmount">Amount</th>
                             </tr>
                             </thead>
                             <tbody>
                             <tr ng-if="vm.calculateRTTotal()">
                                 <td data-translate="pcsApp.onlineReg.rtSubTotal">Registration subtotal</td>
-                                <td ng-if="vm.registration.discountPercentage">{{vm.displayRTSubTotal()}}</td>
-                                <td ng-if="vm.registration.discountPercentage">{{vm.displayRTSubTotalDiscount()}}</td>
+                                <td ng-if="vm.hasDiscount()">{{vm.displayRTSubTotal()}}</td>
+                                <td ng-if="vm.hasDiscount()">{{vm.displayRTSubTotalDiscount()}}</td>
                                 <td>{{vm.displayRTTotal()}}</td>
                             </tr>
                             <tr ng-if="vm.calculateHRTotal()">
                                 <td data-translate="pcsApp.onlineReg.hrSubTotal">Accomodation subtotal</td>
-                                <td ng-if="vm.registration.discountPercentage">{{vm.displayHRSubTotal()}}</td>
-                                <td ng-if="vm.registration.discountPercentage">{{vm.displayHRSubTotalDiscount()}}</td>
+                                <td ng-if="vm.hasDiscount()">{{vm.displayHRSubTotal()}}</td>
+                                <td ng-if="vm.hasDiscount()">{{vm.displayHRSubTotalDiscount()}}</td>
                                 <td>{{vm.displayHRTotal()}}</td>
                             </tr>
                             <tr ng-if="vm.calculateOSTotal()">
                                 <td data-translate="pcsApp.onlineReg.osSubTotal">Programmes subtotal</td>
-                                <td ng-if="vm.registration.discountPercentage">{{vm.displayOSSubTotal()}}</td>
-                                <td ng-if="vm.registration.discountPercentage">{{vm.displayOSSubTotalDiscount()}}</td>
+                                <td ng-if="vm.hasDiscount()">{{vm.displayOSSubTotal()}}</td>
+                                <td ng-if="vm.hasDiscount()">{{vm.displayOSSubTotalDiscount()}}</td>
                                 <td>{{vm.displayOSTotal()}}</td>
                             </tr>
                             <tr>
                                 <td data-translate="pcsApp.onlineReg.grandTotal" class="font-bold">TOTAL PAYABLE</td>
-                                <td ng-if="vm.registration.discountPercentage">{{vm.displayGrandTotal()}}</td>
-                                <td ng-if="vm.registration.discountPercentage">{{vm.displayGrandTotalDiscount()}}</td>
+                                <td ng-if="vm.hasDiscount()">{{vm.displayGrandTotal()}}</td>
+                                <td ng-if="vm.hasDiscount()">{{vm.displayGrandTotalDiscount()}}</td>
                                 <td class="font-bold">{{vm.displayGrandTotalWithDiscount()}}</td>
                             </tr>
                             </tbody>

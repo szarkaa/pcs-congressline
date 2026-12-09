@@ -30,12 +30,21 @@ public class OnlineRegDiscountCodeService {
 
     @SuppressWarnings("MissingJavadocMethod")
     public OnlineRegDiscountCode save(@NonNull OnlineRegDiscountCodeVM viewModel) {
+        validateDiscountFields(viewModel);
         OnlineRegDiscountCode discountCode = viewModel.getId() != null ? getById(viewModel.getId()) : new OnlineRegDiscountCode();
         discountCode.update(viewModel);
         if (discountCode.getCongress() == null) {
             discountCode.setCongress(congressService.getById(viewModel.getCongressId()));
         }
         return repository.save(discountCode);
+    }
+
+    private void validateDiscountFields(OnlineRegDiscountCodeVM viewModel) {
+        boolean percentageSet = viewModel.getDiscountPercentage() != null;
+        boolean amountSet = viewModel.getDiscountAmount() != null;
+        if (percentageSet == amountSet) {
+            throw new IllegalArgumentException("Exactly one of discount percentage or discount amount must be set");
+        }
     }
 
     @SuppressWarnings("MissingJavadocMethod")

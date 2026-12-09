@@ -39,11 +39,15 @@ public class OnlineRegDiscountCode implements Serializable {
     @Column(name = "code", length = 32, nullable = false)
     private String code;
 
-    @NotNull
     @Min(0)
     @Max(100)
     @Column(name = "discount_percentage")
     private Integer discountPercentage;
+
+    @Min(1)
+    @Max(1_000_000)
+    @Column(name = "discount_amount")
+    private Integer discountAmount;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "discount_type", nullable = false)
@@ -56,6 +60,7 @@ public class OnlineRegDiscountCode implements Serializable {
     public void update(@NonNull OnlineRegDiscountCodeVM viewModel) {
         this.code = viewModel.getCode();
         this.discountPercentage = viewModel.getDiscountPercentage();
+        this.discountAmount = viewModel.getDiscountAmount();
         this.discountType = viewModel.getDiscountType();
     }
 

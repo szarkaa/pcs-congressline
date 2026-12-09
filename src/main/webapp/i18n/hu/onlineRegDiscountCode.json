@@ -14,7 +14,11 @@
             },
             "code": "Code",
             "discountType": "Discount type",
-            "discountPercentage": "Discount percentage"
+            "discountPercentage": "Discount percentage",
+            "discountAmount": "Discount amount",
+            "validation": {
+                "required": "Either discount percentage or discount amount must be filled out."
+            }
         }
     }
 }

@@ -387,6 +387,7 @@ public class OnlineRegService {
         or.setDateOfApp(LocalDateTime.now());
         or.setDiscountCode(vm.getDiscountCode());
         or.setDiscountPercentage(vm.getDiscountPercentage());
+        or.setDiscountAmount(vm.getDiscountAmount());
         or.setDiscountType(vm.getDiscountType());
         or.setCongress(congress);
 
@@ -706,11 +707,8 @@ public class OnlineRegService {
         }).reduce(BigDecimal.ZERO, BigDecimal::add);
         total = total.add(orrtSubTotal);
 
-        if (registration.getDiscountPercentage() != null && registration.getDiscountPercentage() > 0) {
-            BigDecimal discountMultiplier = BigDecimal.valueOf(registration.getDiscountPercentage().doubleValue() / 100);
-            if (registration.getDiscountType() == null || ChargeableItemType.REGISTRATION.equals(registration.getDiscountType())) {
-                total = total.subtract(total.multiply(discountMultiplier).setScale(0, RoundingMode.HALF_UP));
-            }
+        if (registration.getDiscountType() == null || ChargeableItemType.REGISTRATION.equals(registration.getDiscountType())) {
+            total = applyDiscount(total, registration);
         }
 
         return total;
@@ -722,11 +720,8 @@ public class OnlineRegService {
         if (registration.getRoom() != null) {
             final Room room = roomService.getById(registration.getRoom().getId());
             BigDecimal subTotal = room.getPrice().multiply(BigDecimal.valueOf(DAYS.between(registration.getArrivalDate(), registration.getDepartureDate())));
-            if (registration.getDiscountPercentage() != null && registration.getDiscountPercentage() > 0) {
-                BigDecimal discountMultiplier = BigDecimal.valueOf(registration.getDiscountPercentage().doubleValue() / 100);
-                if (registration.getDiscountType() == null || ChargeableItemType.HOTEL.equals(registration.getDiscountType())) {
-                    subTotal = subTotal.subtract(subTotal.multiply(discountMultiplier).setScale(0, RoundingMode.HALF_UP));
-                }
+            if (registration.getDiscountType() == null || ChargeableItemType.HOTEL.equals(registration.getDiscountType())) {
+                subTotal = applyDiscount(subTotal, registration);
             }
             total = total.add(subTotal);
         }
@@ -741,15 +736,23 @@ public class OnlineRegService {
         if (!orosList.isEmpty()) {
             BigDecimal subTotal = orosList.stream().map(oros -> oros.getOptionalService().getPrice().multiply(new BigDecimal(oros.getParticipant())))
                     .reduce(BigDecimal.ZERO, BigDecimal::add);
-            if (registration.getDiscountPercentage() != null && registration.getDiscountPercentage() > 0) {
-                BigDecimal discountMultiplier = BigDecimal.valueOf(registration.getDiscountPercentage().doubleValue() / 100);
-                if (registration.getDiscountType() == null || ChargeableItemType.OPTIONAL_SERVICE.equals(registration.getDiscountType())) {
-                    subTotal = subTotal.subtract(subTotal.multiply(discountMultiplier).setScale(0, RoundingMode.HALF_UP));
-                }
+            if (registration.getDiscountType() == null || ChargeableItemType.OPTIONAL_SERVICE.equals(registration.getDiscountType())) {
+                subTotal = applyDiscount(subTotal, registration);
             }
             total = total.add(subTotal);
         }
         return total;
+    }
+
+    private BigDecimal applyDiscount(BigDecimal amount, OnlineRegistration registration) {
+        if (registration.getDiscountPercentage() != null && registration.getDiscountPercentage() > 0) {
+            BigDecimal discountMultiplier = BigDecimal.valueOf(registration.getDiscountPercentage().doubleValue() / 100);
+            return amount.subtract(amount.multiply(discountMultiplier).setScale(0, RoundingMode.HALF_UP));
+        }
+        if (registration.getDiscountAmount() != null && registration.getDiscountAmount() > 0) {
+            return amount.subtract(BigDecimal.valueOf(registration.getDiscountAmount()).min(amount));
+        }
+        return amount;
     }
 
     @SuppressWarnings("MissingJavadocMethod")

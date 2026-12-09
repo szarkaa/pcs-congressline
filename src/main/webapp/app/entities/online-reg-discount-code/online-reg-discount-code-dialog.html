@@ -33,10 +33,11 @@
         <div class="form-group">
             <label class="control-label" data-translate="pcsApp.onlineRegDiscountCode.discountPercentage" for="field_discountPercentage">Amount Percentage</label>
             <input type="number" class="form-control" name="discountPercentage" id="field_discountPercentage"
-                   ng-model="vm.discountCode.discountPercentage" autocomplete="off" min="0" max="100" required/>
+                   ng-model="vm.discountCode.discountPercentage" autocomplete="off" min="0" max="100"
+                   ng-required="!vm.hasAmount()" ng-disabled="vm.hasAmount()"/>
             <div ng-show="editForm.discountPercentage.$invalid">
-                <p class="error-block" ng-show="editForm.discountPercentage.$error.required" data-translate="entity.validation.required">
-                    This field is required.
+                <p class="error-block" ng-show="editForm.discountPercentage.$error.required" data-translate="pcsApp.onlineRegDiscountCode.validation.required">
+                    Either discount percentage or discount amount must be filled out.
                 </p>
                 <p class="error-block"
                    ng-show="editForm.discountPercentage.$error.min" data-translate="entity.validation.min" translate-value-min="0">
@@ -48,6 +49,29 @@
                 </p>
                 <p class="error-block"
                    ng-show="editForm.discountPercentage.$error.number" data-translate="entity.validation.number">
+                    This field should be a number.
+                </p>
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="control-label" data-translate="pcsApp.onlineRegDiscountCode.discountAmount" for="field_discountAmount">Discount amount</label>
+            <input type="number" class="form-control" name="discountAmount" id="field_discountAmount"
+                   ng-model="vm.discountCode.discountAmount" autocomplete="off" min="1" max="1000000"
+                   ng-required="!vm.hasPercentage()" ng-disabled="vm.hasPercentage()"/>
+            <div ng-show="editForm.discountAmount.$invalid">
+                <p class="error-block" ng-show="editForm.discountAmount.$error.required" data-translate="pcsApp.onlineRegDiscountCode.validation.required">
+                    Either discount percentage or discount amount must be filled out.
+                </p>
+                <p class="error-block"
+                   ng-show="editForm.discountAmount.$error.min" data-translate="entity.validation.min" translate-value-min="1">
+                    This field should be more than 1.
+                </p>
+                <p class="error-block"
+                   ng-show="editForm.discountAmount.$error.max" data-translate="entity.validation.max" translate-value-max="1000000">
+                    This field cannot be more than 1000000.
+                </p>
+                <p class="error-block"
+                   ng-show="editForm.discountAmount.$error.number" data-translate="entity.validation.number">
                     This field should be a number.
                 </p>
             </div>

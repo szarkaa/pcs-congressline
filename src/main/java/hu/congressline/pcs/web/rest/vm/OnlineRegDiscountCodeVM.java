@@ -24,10 +24,13 @@ public class OnlineRegDiscountCodeVM implements Serializable {
     @Size(min = 5, max = 32)
     private String code;
 
-    @NotNull
     @Min(0)
     @Max(100)
     private Integer discountPercentage;
+
+    @Min(1)
+    @Max(1_000_000)
+    private Integer discountAmount;
 
     private OnlineDiscountCodeType discountType;
 

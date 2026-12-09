@@ -59,6 +59,7 @@ public class OnlineRegistrationVM implements Serializable {
     private Long countryId;
     private String discountCode;
     private Integer discountPercentage;
+    private Integer discountAmount;
     private ChargeableItemType discountType;
     @NotNull
     private String currency;

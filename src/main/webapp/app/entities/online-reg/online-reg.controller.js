@@ -99,6 +99,7 @@
         vm.getWorkplaceSelectableValues = getWorkplaceSelectableValues;
         vm.getTitleSelectableValues = getTitleSelectableValues;
         vm.checkDiscountCode = checkDiscountCode;
+        vm.hasDiscount = hasDiscount;
         vm.getValueByLanguage = getValueByLanguage;
         vm.getCustomerInformationFilename = getCustomerInformationFilename;
         vm.getPrivacyPolicyFilename = getPrivacyPolicyFilename;
@@ -172,6 +173,7 @@
                 termsAndConditions: vm.registration.termsAndConditions,
                 discountCode: vm.registration.discountCode,
                 discountPercentage: vm.registration.discountPercentage,
+                discountAmount: vm.registration.discountAmount,
                 discountType: vm.registration.discountType,
                 gdpr: vm.registration.gdpr,
                 newsletter: vm.registration.newsletter,
@@ -450,17 +452,19 @@
         }
 
         function calculateRTSubTotalDiscount() {
-            if (vm.registration.discountCode && vm.registration.discountPercentage &&
+            if (vm.registration.discountCode && vm.hasDiscount() &&
                 (!vm.registration.discountType || vm.registration.discountType === 'REGISTRATION' || vm.registration.discountType === 'NORMAL_REGISTRATION' || vm.registration.discountType === 'EXTRA_REGISTRATION')) {
                 var normalSubTotal = calculateNormalRTSubTotal();
                 var extraSubTotal = calculateExtraRTSubTotal();
+                var base;
                 if (vm.registration.discountType === 'NORMAL_REGISTRATION') {
-                    return Math.round(normalSubTotal * (vm.registration.discountPercentage / 100));
+                    base = normalSubTotal;
                 } else if (vm.registration.discountType === 'EXTRA_REGISTRATION') {
-                    return Math.round(extraSubTotal * (vm.registration.discountPercentage / 100));
+                    base = extraSubTotal;
                 } else {
-                    return Math.round((normalSubTotal + extraSubTotal) * (vm.registration.discountPercentage / 100));
+                    base = normalSubTotal + extraSubTotal;
                 }
+                return calculateDiscountAmount(base);
             }
             return 0;
         }
@@ -475,10 +479,9 @@
         }
 
         function calculateHRSubTotalDiscount() {
-            if (vm.registration.discountCode && vm.registration.discountPercentage &&
+            if (vm.registration.discountCode && vm.hasDiscount() &&
                 (!vm.registration.discountType || vm.registration.discountType === 'HOTEL')) {
-                var subTotal = calculateHRSubTotal();
-                return Math.round(subTotal * (vm.registration.discountPercentage / 100));
+                return calculateDiscountAmount(calculateHRSubTotal());
             }
             return 0;
         }
@@ -500,12 +503,25 @@
         }
 
         function calculateOSSubTotalDiscount() {
-            if (vm.registration.discountCode && vm.registration.discountPercentage &&
+            if (vm.registration.discountCode && vm.hasDiscount() &&
                 (!vm.registration.discountType || vm.registration.discountType === 'OPTIONAL_SERVICE')) {
-                var subTotal = calculateOSSubTotal();
-                return Math.round(subTotal * (vm.registration.discountPercentage / 100));
+                return calculateDiscountAmount(calculateOSSubTotal());
             }
             return 0;
+        }
+
+        function calculateDiscountAmount(subTotal) {
+            if (vm.registration.discountPercentage) {
+                return Math.round(subTotal * (vm.registration.discountPercentage / 100));
+            }
+            if (vm.registration.discountAmount) {
+                return Math.min(subTotal, vm.registration.discountAmount);
+            }
+            return 0;
+        }
+
+        function hasDiscount() {
+            return !!(vm.registration.discountPercentage || vm.registration.discountAmount);
         }
 
         function calculateOSTotal() {
@@ -674,6 +690,7 @@
             vm.registration.termsAndConditions = null;
             vm.registration.discountCode = null;
             vm.registration.discountPercentage = null;
+            vm.registration.discountAmount = null;
             vm.registration.discountType = null;
             vm.registration.gdpr = null;
             vm.registration.newsletter = null;
@@ -875,10 +892,12 @@
                 OnlineReg.getDiscountCode({uuid: vm.congress.uuid, code: vm.discountCodeText}).$promise.then(function (result) {
                     vm.registration.discountCode = result.code;
                     vm.registration.discountPercentage = result.discountPercentage;
+                    vm.registration.discountAmount = result.discountAmount;
                     vm.registration.discountType = result.discountType;
                 }, function (error) {
                     vm.registration.discountCode = null;
                     vm.registration.discountPercentage = null;
+                    vm.registration.discountAmount = null;
                     vm.registration.discountType = null;
                 });
             }
