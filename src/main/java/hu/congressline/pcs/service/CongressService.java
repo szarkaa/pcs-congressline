@@ -312,6 +312,6 @@ public class CongressService {
 
     @SuppressWarnings("MissingJavadocMethod")
     public Set<Currency> getOnlineRegCurrenciesByCongressId(Long id) {
-        return findById(id).map(Congress::getOnlineRegCurrencies).orElse(new HashSet<>());
+        return new HashSet<>(getEagerById(id).getOnlineRegCurrencies());
     }
 }

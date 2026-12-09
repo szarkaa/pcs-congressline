@@ -281,15 +281,15 @@ class CongressServiceTest {
         Congress congress = new Congress();
         Currency currency = new Currency();
         congress.setOnlineRegCurrencies(new HashSet<>(Set.of(currency)));
-        when(congressRepository.findById(CONGRESS_ID)).thenReturn(Optional.of(congress));
+        when(congressRepository.findOneEagerlyById(CONGRESS_ID)).thenReturn(Optional.of(congress));
 
         assertThat(congressService.getOnlineRegCurrenciesByCongressId(CONGRESS_ID)).containsExactly(currency);
     }
 
     @Test
-    void getOnlineRegCurrenciesByCongressId_whenNotFound_returnsEmptySet() {
-        when(congressRepository.findById(CONGRESS_ID)).thenReturn(Optional.empty());
+    void getOnlineRegCurrenciesByCongressId_whenNotFound_throwsIllegalArgumentException() {
+        when(congressRepository.findOneEagerlyById(CONGRESS_ID)).thenReturn(Optional.empty());
 
-        assertThat(congressService.getOnlineRegCurrenciesByCongressId(CONGRESS_ID)).isEmpty();
+        assertThrows(IllegalArgumentException.class, () -> congressService.getOnlineRegCurrenciesByCongressId(CONGRESS_ID));
     }
 }

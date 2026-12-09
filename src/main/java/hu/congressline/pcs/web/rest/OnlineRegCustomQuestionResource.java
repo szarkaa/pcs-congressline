@@ -45,7 +45,7 @@ public class OnlineRegCustomQuestionResource {
 
         OnlineRegCustomQuestion result = service.save(viewModel);
         return ResponseEntity.created(new URI("/api/congresses/online/custom-questions/" + result.getId()))
-                .headers(HeaderUtil.createEntityCreationAlert(ENTITY_NAME, viewModel.getId().toString()))
+                .headers(HeaderUtil.createEntityCreationAlert(ENTITY_NAME, result.getId().toString()))
                 .body(new OnlineRegCustomQuestionDTO(result));
     }
 
