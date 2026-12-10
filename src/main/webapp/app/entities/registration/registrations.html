@@ -277,6 +277,33 @@
             </div>
 
             <div class="ibox">
+                <div class="ibox-title ibox-title-centered float-e-margins">
+                    <strong>{{'pcsApp.registration.total.title' | translate}}</strong>
+                    <div ibox-tools></div>
+                </div>
+                <div class="ibox-content">
+                    <table id="total-datatable" class="table table-striped table-bordered table-hover">
+                        <thead>
+                        <tr>
+                            <th><span translate="pcsApp.registrationRegistrationType.home.title">Registration types</span></th>
+                            <th><span translate="pcsApp.roomReservation.home.title">Room reservations</span></th>
+                            <th><span translate="pcsApp.orderedOptionalService.home.title">Optional services</span></th>
+                            <th><span translate="pcsApp.registration.total.grandTotal">Grand total</span></th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td>{{ (vm.registrationRegistrationTypes | sumByKey: 'chargeableItemPrice') + ' ' + vm.registrationRegistrationTypes[0].chargeableItemCurrency }}</td>
+                            <td>{{ (vm.roomReservations | sumByKey: 'chargeableItemPrice') + ' ' + vm.roomReservations[0].chargeableItemCurrency }}</td>
+                            <td>{{ (vm.orderedOptionalServices | sumByKey: 'chargeableItemPrice') + ' ' + vm.orderedOptionalServices[0].chargeableItemCurrency }}</td>
+                            <td><strong>{{ (vm.registrationRegistrationTypes | sumByKey: 'chargeableItemPrice') + (vm.roomReservations | sumByKey: 'chargeableItemPrice') + (vm.orderedOptionalServices | sumByKey: 'chargeableItemPrice') + ' ' + (vm.registrationRegistrationTypes[0].chargeableItemCurrency || vm.roomReservations[0].chargeableItemCurrency || vm.orderedOptionalServices[0].chargeableItemCurrency) }}</strong></td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="ibox">
                 <div class="ibox-title ibox-title-reg float-e-margins">
                     <div class="ibox-title-button-block">
                         <button class="btn btn-primary btn-sm" type="submit" ui-sref="charged-service.new">

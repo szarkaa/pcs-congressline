@@ -367,6 +367,13 @@ PCS custom classes
     padding-top: 9px !important;
 }
 
+.ibox-title-centered {
+    display: flex !important;
+    align-items: center;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+}
+
 .ibox-tools {
     float: right !important;
 }
