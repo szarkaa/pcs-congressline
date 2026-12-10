@@ -1,15 +1,64 @@
 <div ng-cloak>
     <div class="row">
         <div class="col-md-12">
-            <h1 data-translate="home.title">Welcome to the Professional Congress System+!</h1>
-            <!--<p class="lead" data-translate="home.subtitle">This is your homepage</p>-->
 
-            <div ng-switch="vm.isAuthenticated()">
-                <div class="alert alert-success" ng-switch-when="true" data-translate="home.logged.message" translate-values="{username: '{{vm.account.login}}'}">
-                    You are logged in as user "{{vm.account.login}}".
+            <div class="cl-hero">
+                <h1 translate="{{vm.greetingKey()}}" translate-values="{firstName: '{{vm.account.firstName}}'}">Welcome</h1>
+                <p ng-if="vm.isCongressSelected()" data-translate="home.heroSubtitleCongress" translate-values="{congressName: '{{vm.selectedCongress().name}}'}">You're currently working in a congress.</p>
+                <p ng-if="!vm.isCongressSelected()" data-translate="home.heroSubtitleNoCongress">Select a congress from the top bar to get started.</p>
+            </div>
+
+            <div ng-if="vm.isCongressSelected()">
+                <div class="cl-kpi-grid" ng-if="vm.summary">
+                    <div class="cl-kpi">
+                        <div class="cl-kpi__badge cl-kpi__badge--orange"><i class="fa fa-users"></i></div>
+                        <div class="cl-kpi__num">{{vm.summary.registered || 0}}</div>
+                        <div class="cl-kpi__lbl" data-translate="home.kpi.registered">Total registrations</div>
+                    </div>
+                    <div class="cl-kpi">
+                        <div class="cl-kpi__badge cl-kpi__badge--teal"><i class="fa fa-map-marker"></i></div>
+                        <div class="cl-kpi__num">{{vm.summary.onSpot || 0}}</div>
+                        <div class="cl-kpi__lbl" data-translate="home.kpi.onSpot">On-site registrations</div>
+                    </div>
+                    <div class="cl-kpi">
+                        <div class="cl-kpi__badge cl-kpi__badge--pink"><i class="fa fa-user-plus"></i></div>
+                        <div class="cl-kpi__num">{{vm.summary.accPeople || 0}}</div>
+                        <div class="cl-kpi__lbl" data-translate="home.kpi.accPeople">Accompanying people</div>
+                    </div>
                 </div>
             </div>
 
+            <div class="cl-card" ng-if="vm.isCongressSelected()">
+                <div class="cl-card__head">
+                    <h3><i class="fa fa-history"></i> <span data-translate="home.recentRegistrations.title">Recent registrations</span></h3>
+                    <a class="cl-link" ui-sref="general-registration-report" has-any-authority="ROLE_ADVANCED_USER,ROLE_ADMIN" data-translate="home.recentRegistrations.viewAll">View all</a>
+                </div>
+
+                <table class="cl-table" ng-if="vm.recentRegistrations.length">
+                    <thead>
+                    <tr>
+                        <th><span data-translate="pcsApp.registration.regId">Reg ID</span></th>
+                        <th><span data-translate="pcsApp.registration.name">Name</span></th>
+                        <th><span data-translate="pcsApp.registration.workplace">Workplace</span></th>
+                        <th><span data-translate="pcsApp.registration.dateOfApp">Date of app</span></th>
+                        <th></th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr ng-repeat="reg in vm.recentRegistrations track by reg.id" ui-sref="registration({registrationId: reg.id})">
+                        <td>{{reg.regId}}</td>
+                        <td>{{reg.title}} {{reg.lastName}}, {{reg.firstName}}</td>
+                        <td>{{reg.workplace.name}}</td>
+                        <td>{{reg.dateOfApp | date:'mediumDate'}}</td>
+                        <td><span class="cl-pill" ng-class="vm.registrationStatus(reg).cssClass" translate="{{vm.registrationStatus(reg).labelKey}}"></span></td>
+                    </tr>
+                    </tbody>
+                </table>
+
+                <p class="cl-empty" ng-if="!vm.recentRegistrations.length" data-translate="home.recentRegistrations.empty">No registrations yet for this congress.</p>
+            </div>
+
+            <p class="cl-empty" ng-if="!vm.isCongressSelected()" data-translate="home.recentRegistrations.selectCongress">Select a congress to see recent registrations.</p>
         </div>
     </div>
 </div>

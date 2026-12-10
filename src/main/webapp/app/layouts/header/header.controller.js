@@ -21,6 +21,8 @@
         vm.selectedCongress = CongressSelector.getSelectedCongress();
         vm.selectCongress = selectCongress;
         vm.congresses = [];
+        vm.account = null;
+        vm.initials = initials;
 
         function logout() {
             CongressSelector.setSelectedCongress(null);
@@ -30,6 +32,7 @@
         }
 
         Principal.identity().then(function (account) {
+            vm.account = account;
             User.get({login: account.login}, function(user) {
                 vm.congresses = user.congresses;
                 if (vm.congresses) {
@@ -47,6 +50,15 @@
                 }
             });
         });
+
+        function initials() {
+            if (!vm.account) {
+                return '';
+            }
+            var first = vm.account.firstName ? vm.account.firstName.charAt(0) : '';
+            var last = vm.account.lastName ? vm.account.lastName.charAt(0) : '';
+            return (first + last).toUpperCase();
+        }
 
         function selectCongress(congress) {
             vm.selectedCongress = congress;

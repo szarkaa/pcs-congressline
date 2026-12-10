@@ -1,40 +1,20 @@
-<div class="row border-bottom">
-    <nav class="navbar navbar-static-top" role="navigation" style="margin-bottom: 0">
-        <div class="navbar-header">
-            <span minimaliza-sidebar></span>
+<header class="cl-topbar" role="navigation">
+    <div class="cl-topbar-left" uib-dropdown>
+        <a class="cl-congress-pill" href uib-dropdown-toggle><i class="fa fa-calendar-check-o"></i> {{hd.selectedCongress ? hd.selectedCongress.name : 'Please select a congress!'}} <i class="fa fa-chevron-down cl-congress-pill-chev"></i></a>
+        <ul uib-dropdown-menu class="cl-congress-dropdown animated fadeInRight m-t-xs">
+            <li ng-repeat="congress in hd.congresses track by congress.id" ng-class="{active: hd.selectedCongress.id === congress.id}">
+                <a href="" ng-click="hd.selectCongress(congress)">{{congress.meetingCode}}</a>
+            </li>
+        </ul>
+    </div>
+
+    <div class="cl-topbar-right">
+        <div class="cl-user-pill">
+            <span class="cl-avatar">{{hd.initials()}}</span>
+            {{hd.account.firstName}} {{hd.account.lastName}}
         </div>
-        <ul class="nav navbar-top-links navbar-left">
-            <li uib-dropdown>
-                <a class="count-info" href uib-dropdown-toggle>{{hd.selectedCongress ? hd.selectedCongress.name : 'Please select a congress!'}}</a>
-
-                <ul uib-dropdown-menu class="animated fadeInRight m-t-xs">
-                    <li active-menu="{{congress}}" ng-repeat="congress in hd.congresses track by congress.id">
-                        <a href="" ng-click="hd.selectCongress(congress)">{{congress.meetingCode}}</a>
-                    </li>
-                </ul>
-            </li>
-        </ul>
-
-        <ul class="nav navbar-top-links navbar-right">
-<!--
-            <li uib-dropdown ng-controller="JhiLanguageController as languageVm">
-                <a class="count-info" href uib-dropdown-toggle>
-                    Language
-                </a>
-                <ul uib-dropdown-menu class="animated fadeInRight m-t-xs" ng-if="languageVm.languages.length > 1">
-                    <li active-menu="{{language}}" ng-repeat="language in languageVm.languages">
-                        <a href="" ng-click="languageVm.changeLanguage(language);">{{language | findLanguageFromKey}}</a>
-                    </li>
-                </ul>
-            </li>
--->
-            <li>
-                <a href="" ng-click="hd.logout()">
-                    <i class="fa fa-sign-out"></i> Log out
-                </a>
-            </li>
-        </ul>
-
-    </nav>
-</div>
-
+        <a class="cl-logout-link" href="" ng-click="hd.logout()">
+            <i class="fa fa-sign-out"></i> Log out
+        </a>
+    </div>
+</header>

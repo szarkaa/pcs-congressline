@@ -5,6 +5,25 @@
         "logged": {
             "message": "You are logged in as user \"{{username}}\"."
         },
+        "greeting": {
+            "morning": "Good morning, {{firstName}}",
+            "afternoon": "Good afternoon, {{firstName}}",
+            "evening": "Good evening, {{firstName}}"
+        },
+        "heroSubtitleCongress": "You're currently working in {{congressName}}. Here's what's happening today.",
+        "heroSubtitleNoCongress": "Select a congress from the top bar to get started.",
+        "kpi": {
+            "registered": "Total registrations",
+            "onSpot": "On-site registrations",
+            "accPeople": "Accompanying people"
+        },
+        "recentRegistrations": {
+            "title": "Recent registrations",
+            "viewAll": "View all",
+            "empty": "No registrations yet for this congress.",
+            "selectCongress": "Select a congress to see recent registrations.",
+            "statusOpen": "Open"
+        },
         "question": "If you have any question on JHipster:",
         "link": {
             "homepage": "JHipster homepage",

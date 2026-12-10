@@ -1,23 +1,28 @@
-<nav class="navbar-default navbar-static-side" role="navigation">
-    <div class="sidebar-collapse">
-        <ul side-navigation class="nav metismenu" id="side-menu">
-            <li class="nav-header">
-                <div class="profile-element">
-                    <span class="clear">
-                        <span class="block m-t-xs">
-                            <h1 style="margin-top: 0px; font-weight: 700;">PCS+</h1>
-                        </span>
-                        <span class="text-muted text-xs block">{{vm.account.firstName}} {{vm.account.lastName}}</span>
-                    </span>
-                </div>
-                <div class="logo-element">
-                    PCS+
-                </div>
-            </li>
+<nav class="cl-sidebar" role="navigation">
+    <div class="cl-brand">
+        <span class="cl-brand-mark">P+</span>
+        <span class="cl-brand-text">
+            <span class="cl-brand-company">congress<span class="cl-brand-accent">line</span></span>
+            <h1 class="cl-brand-product">PCS+</h1>
+        </span>
+    </div>
 
-            <li ng-class="{active: $state.includes('administration')}" ng-show="vm.isCongressSelected()" has-any-authority="ROLE_USER,ROLE_ADVANCED_USER,ROLE_ADMIN">
-                <a href=""><i class="fa fa-edit"></i> <span class="nav-label" translate="global.menu.administration.main">Administration</span> <span class="fa arrow"></span></a>
-                <ul class="nav nav-second-level collapse" ng-class="{in: $state.includes('administration')}">
+    <div class="cl-nav-group">
+        <a class="cl-nav-item" ui-sref="home" ui-sref-active="active">
+            <span class="cl-nav-chip cl-nav-chip--orange"><i class="fa fa-home"></i></span>
+            <span translate="global.menu.home">Home</span>
+        </a>
+    </div>
+
+    <div class="cl-nav-folder" ng-class="{active: $state.includes('administration'), open: vm.isFolderOpen('administration')}" ng-show="vm.isCongressSelected()" has-any-authority="ROLE_USER,ROLE_ADVANCED_USER,ROLE_ADMIN">
+        <div class="cl-nav-folder-head" ng-click="vm.toggleFolder('administration')">
+            <span class="cl-nav-chip cl-nav-chip--pink"><i class="fa fa-edit"></i></span>
+            <span class="cl-nav-label" translate="global.menu.administration.main">Administration</span>
+            <i class="fa fa-chevron-down cl-nav-chev"></i>
+        </div>
+        <div class="cl-nav-submenu-wrap">
+            <div class="cl-nav-submenu-inner">
+                <ul class="cl-nav-submenu">
                     <li ui-sref-active="active"><a ui-sref="registration" translate="global.menu.administration.registration">Registration</a></li>
                     <li ui-sref-active="active"><a ui-sref="backend-online-reg" translate="global.menu.administration.onlineReg">Online Reg</a></li>
                     <li ui-sref-active="active"><a ui-sref="workplace" translate="global.menu.administration.workplace">Workplace</a></li>
@@ -33,11 +38,19 @@
                     <li ui-sref-active="active"><a ui-sref="congress-vat-info({congressSpecific: true})" translate="global.menu.administration.vatInfo">VAT Info</a></li>
                     <li ui-sref-active="active"><a ui-sref="optional-text" translate="global.menu.administration.optionalText">Optional text</a></li>
                 </ul>
-            </li>
+            </div>
+        </div>
+    </div>
 
-            <li ng-class="{active: $state.includes('report')}" ng-show="vm.isCongressSelected()" has-any-authority="ROLE_ADVANCED_USER,ROLE_ADMIN" >
-                <a href=""><i class="fa fa-bar-chart-o"></i> <span class="nav-label" translate="global.menu.report.main">Report</span> <span class="fa arrow"></span></a>
-                <ul class="nav nav-second-level collapse" ng-class="{in: $state.includes('report')}">
+    <div class="cl-nav-folder" ng-class="{active: $state.includes('report'), open: vm.isFolderOpen('report')}" ng-show="vm.isCongressSelected()" has-any-authority="ROLE_ADVANCED_USER,ROLE_ADMIN">
+        <div class="cl-nav-folder-head" ng-click="vm.toggleFolder('report')">
+            <span class="cl-nav-chip cl-nav-chip--teal"><i class="fa fa-bar-chart-o"></i></span>
+            <span class="cl-nav-label" translate="global.menu.report.main">Report</span>
+            <i class="fa fa-chevron-down cl-nav-chev"></i>
+        </div>
+        <div class="cl-nav-submenu-wrap">
+            <div class="cl-nav-submenu-inner">
+                <ul class="cl-nav-submenu">
                     <li ui-sref-active="active"><a ui-sref="general-registration-report" translate="global.menu.report.generalRegistrationReport">Registration Report</a></li>
                     <li ui-sref-active="active"><a ui-sref="financial-report" translate="global.menu.report.financialReport">Financial Report</a></li>
                     <li ui-sref-active="active"><a ui-sref="hotel-general-report" translate="global.menu.report.hotelGeneralReport">Hotel General Report</a></li>
@@ -51,11 +64,19 @@
                     <li ui-sref-active="active"><a ui-sref="regfee-details" translate="global.menu.report.regFeeDetails">Regfee details</a></li>
                     <li ui-sref-active="active"><a ui-sref="online-reg-custom-answer-report" translate="global.menu.report.onlineRegCustomAnswerReport">Online reg custom answer report</a></li>
                 </ul>
-            </li>
+            </div>
+        </div>
+    </div>
 
-            <li ng-class="{active: $state.includes('maintenance')}" has-any-authority="ROLE_ACCOUNTANT,ROLE_ADVANCED_USER,ROLE_ADMIN">
-                <a href=""><i class="fa fa-th-large"></i> <span class="nav-label" translate="global.menu.maintenance.main">Maintenance</span> <span class="fa arrow"></span></a>
-                <ul class="nav nav-second-level collapse" ng-class="{in: $state.includes('maintenance')}">
+    <div class="cl-nav-folder" ng-class="{active: $state.includes('maintenance'), open: vm.isFolderOpen('maintenance')}" has-any-authority="ROLE_ACCOUNTANT,ROLE_ADVANCED_USER,ROLE_ADMIN">
+        <div class="cl-nav-folder-head" ng-click="vm.toggleFolder('maintenance')">
+            <span class="cl-nav-chip cl-nav-chip--gold"><i class="fa fa-th-large"></i></span>
+            <span class="cl-nav-label" translate="global.menu.maintenance.main">Maintenance</span>
+            <i class="fa fa-chevron-down cl-nav-chev"></i>
+        </div>
+        <div class="cl-nav-submenu-wrap">
+            <div class="cl-nav-submenu-inner">
+                <ul class="cl-nav-submenu">
                     <li has-authority="ROLE_ADMIN" ui-sref-active="active"><a ui-sref="congress" translate="global.menu.maintenance.congress">Congress</a></li>
                     <li has-any-authority="ROLE_ADVANCED_USER,ROLE_ADMIN" ui-sref-active="active"><a ui-sref="hotel" translate="global.menu.maintenance.hotel">Hotel</a></li>
                     <li has-any-authority="ROLE_ACCOUNTANT,ROLE_ADMIN" ui-sref-active="active"><a ui-sref="invoice-report" translate="global.menu.maintenance.invoiceReport">Invoice Report</a></li>
@@ -68,32 +89,40 @@
                     <li has-authority="ROLE_ADMIN" ui-sref-active="active"><a ui-sref="country" translate="global.menu.maintenance.country">Country</a></li>
                     <li has-authority="ROLE_ADMIN" ui-sref-active="active"><a ui-sref="company" translate="global.menu.maintenance.companyProfile">Company Profile</a></li>
                 </ul>
-            </li>
+            </div>
+        </div>
+    </div>
 
-            <li ng-class="{active: $state.includes('account')}">
-                <a href=""><i class="fa fa-user"></i> <span class="nav-label" translate="global.menu.account.main">Account</span> <span class="fa arrow"></span></a>
-                <ul class="nav nav-second-level collapse" ng-class="{in: $state.includes('account')}">
+    <div class="cl-nav-folder" ng-class="{active: $state.includes('account'), open: vm.isFolderOpen('account')}">
+        <div class="cl-nav-folder-head" ng-click="vm.toggleFolder('account')">
+            <span class="cl-nav-chip cl-nav-chip--indigo"><i class="fa fa-user"></i></span>
+            <span class="cl-nav-label" translate="global.menu.account.main">Account</span>
+            <i class="fa fa-chevron-down cl-nav-chev"></i>
+        </div>
+        <div class="cl-nav-submenu-wrap">
+            <div class="cl-nav-submenu-inner">
+                <ul class="cl-nav-submenu">
                     <li ui-sref-active="active"><a ui-sref="settings" translate="global.menu.account.settings">Settings</a></li>
                     <li ui-sref-active="active"><a ui-sref="password" translate="global.menu.account.password">Password</a></li>
-                    <li ng-hide="true" ui-sref-active="active"><a ui-sref="sessions" translate="global.menu.account.sessions">Sessions</a></li>
                 </ul>
-            </li>
+            </div>
+        </div>
+    </div>
 
-            <li ng-class="{active: $state.includes('system')}" has-authority="ROLE_ADMIN">
-                <a href=""><i class="fa fa-cogs"></i> <span class="nav-label" translate="global.menu.admin.main">Administration</span> <span class="fa arrow"></span></a>
-                <ul class="nav nav-second-level collapse" ng-class="{in: $state.includes('system')}">
+    <div class="cl-nav-folder" ng-class="{active: $state.includes('system'), open: vm.isFolderOpen('system')}" has-authority="ROLE_ADMIN">
+        <div class="cl-nav-folder-head" ng-click="vm.toggleFolder('system')">
+            <span class="cl-nav-chip cl-nav-chip--orange"><i class="fa fa-cogs"></i></span>
+            <span class="cl-nav-label" translate="global.menu.admin.main">Administration</span>
+            <i class="fa fa-chevron-down cl-nav-chev"></i>
+        </div>
+        <div class="cl-nav-submenu-wrap">
+            <div class="cl-nav-submenu-inner">
+                <ul class="cl-nav-submenu">
                     <li ui-sref-active="active"><a ui-sref="user-management" translate="global.menu.admin.user-management">User management</a></li>
                     <li ui-sref-active="active"><a ui-sref="currency" translate="global.menu.admin.currency">Currency</a></li>
                     <li ui-sref-active="active"><a ui-sref="provider-health" translate="global.menu.admin.providerHealth">Provider health</a></li>
-                    <li ng-hide="true" ui-sref-active="active"><a ui-sref="jhi-metrics" translate="global.menu.admin.metrics">Metrics</a></li>
-                    <li ng-hide="true" ui-sref-active="active"><a ui-sref="jhi-health" translate="global.menu.admin.health">Health</a></li>
-                    <li ng-hide="true" ui-sref-active="active"><a ui-sref="jhi-configuration" translate="global.menu.admin.configuration">Configuration</a></li>
-                    <li ng-hide="true" ui-sref-active="active"><a ui-sref="audits" translate="global.menu.admin.audits">Audits</a></li>
-                    <li ng-hide="true" ui-sref-active="active"><a ui-sref="logs" translate="global.menu.admin.logs">Logs</a></li>
                 </ul>
-            </li>
-
-        </ul>
-
+            </div>
+        </div>
     </div>
 </nav>

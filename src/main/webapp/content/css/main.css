@@ -689,6 +689,7 @@ of the app's Bootstrap/Inspinia-based screens.
 ========================================================================== */
 .cl-auth {
     position: relative;
+    width: 100%;
     min-height: 100vh;
     display: flex;
     align-items: center;
@@ -951,6 +952,550 @@ of the app's Bootstrap/Inspinia-based screens.
     .cl-auth:before, .cl-auth:after {
         display: none;
     }
+}
+
+/* ==========================================================================
+Redesign system (Concept A) — reusable card/table/pill primitives
+Ported from congressline/mockups/concept-a.html, using the colors pulled
+from the real corporate site CSS. These are page-agnostic building blocks —
+reuse .cl-card/.cl-table/.cl-pill for later redesign work (registration
+detail panels, report results, workplace list) instead of one-off styles.
+Note: this intentionally does not match the earlier .cl-auth login redesign
+above (#f5a000/Arial/4px radius), which predates the corporate CSS extract.
+========================================================================== */
+:root {
+    --cl-orange: #ED972D;
+    --cl-orange-dark: #d57e12;
+    --cl-pink: #f0506e;
+    --cl-teal: #32d296;
+    --cl-ink-soft: #6b6b6b;
+    --cl-border: #ebebeb;
+    --cl-radius: 14px;
+    --cl-shadow: 0 2px 10px rgba(30, 30, 40, .06), 0 1px 2px rgba(30, 30, 40, .04);
+}
+
+.cl-card {
+    background: #fff;
+    border-radius: var(--cl-radius);
+    box-shadow: var(--cl-shadow);
+    padding: 20px 22px;
+}
+
+.cl-card__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.cl-card__head h3 {
+    margin: 0;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.cl-card__head h3 i {
+    color: var(--cl-orange);
+}
+
+.cl-link {
+    color: var(--cl-orange-dark);
+    font-weight: 600;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.cl-link:hover {
+    text-decoration: underline;
+    color: var(--cl-orange-dark);
+}
+
+.cl-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.cl-table th {
+    text-align: left;
+    color: var(--cl-ink-soft);
+    font-weight: 700;
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--cl-border);
+}
+
+.cl-table td {
+    padding: 11px 10px;
+    border-bottom: 1px solid #f4f4f5;
+    vertical-align: middle;
+}
+
+.cl-table tbody tr {
+    cursor: pointer;
+}
+
+.cl-table tbody tr:hover td {
+    background: #fbfaf8;
+}
+
+.cl-pill {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.cl-pill--orange {
+    background: #fde9d2;
+    color: var(--cl-orange-dark);
+}
+
+.cl-pill--teal {
+    background: #d8f6ea;
+    color: #1f9d6e;
+}
+
+.cl-pill--pink {
+    background: #ffe1e6;
+    color: var(--cl-pink);
+}
+
+.cl-empty {
+    color: var(--cl-ink-soft);
+    font-size: 13px;
+    text-align: center;
+    padding: 30px 10px;
+    margin: 0;
+}
+
+.cl-hero {
+    border-radius: 20px;
+    padding: 34px 36px;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(120deg, #e14a6b 0%, var(--cl-orange) 55%, #ffb648 100%);
+    margin-bottom: 22px;
+}
+
+.cl-hero h1 {
+    margin: 0 0 6px;
+    font-size: 26px;
+}
+
+.cl-hero p {
+    margin: 0;
+    opacity: .92;
+    font-size: 14px;
+    max-width: 560px;
+}
+
+.cl-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+.cl-kpi {
+    background: #fff;
+    border-radius: var(--cl-radius);
+    box-shadow: var(--cl-shadow);
+    padding: 18px 20px;
+}
+
+.cl-kpi__badge {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.cl-kpi__badge--orange {
+    background: #fde9d2;
+    color: var(--cl-orange-dark);
+}
+
+.cl-kpi__badge--teal {
+    background: #d8f6ea;
+    color: #1f9d6e;
+}
+
+.cl-kpi__badge--pink {
+    background: #ffe1e6;
+    color: var(--cl-pink);
+}
+
+.cl-kpi__num {
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.cl-kpi__lbl {
+    font-size: 12.5px;
+    color: var(--cl-ink-soft);
+    font-weight: 600;
+}
+
+/* ==========================================================================
+Redesign system (Concept A) — app shell, sidebar & header
+Replaces the Inspinia-based sidebar/header (navbar.html, header.html) and
+the #wrapper/#page-wrapper layout mechanics with a clean implementation
+built entirely on the .cl- component system (no Inspinia classes, no
+metisMenu/mini-navbar JS — see navbar.controller.js for the expand/collapse
+logic this now relies on instead). Other pages still use content/inspinia
+(.ibox, .wrapper-content, etc.) for their own layout and are unaffected,
+since this only targets #wrapper/#page-wrapper (shared shell) and the two
+templates above.
+========================================================================== */
+body {
+    background-color: #fff;
+}
+
+#wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+#wrapper > div[ui-view="navbar"] {
+    display: contents;
+}
+
+#page-wrapper {
+    flex: 1;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: #f5f6f8;
+}
+
+#page-wrapper > div[ui-view="content"] {
+    flex: 1;
+    padding: 26px 30px 60px;
+}
+
+#page-wrapper .footer {
+    position: static;
+    background: #fff;
+}
+
+/* ---- sidebar ---- */
+.cl-sidebar {
+    flex: 0 0 248px;
+    background: #fff;
+    border-right: 1px solid var(--cl-border);
+    padding: 20px 14px;
+    overflow-y: auto;
+}
+
+.cl-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 10px 22px;
+}
+
+.cl-brand-mark {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, var(--cl-pink), var(--cl-orange));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 800;
+    font-size: 13px;
+    flex: none;
+}
+
+.cl-brand-company {
+    display: block;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: .2px;
+    color: #2b2b2b;
+}
+
+.cl-brand-accent {
+    color: var(--cl-orange);
+}
+
+.cl-brand-product {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: .2px;
+    color: #2b2b2b;
+}
+
+.cl-nav-group {
+    margin-bottom: 18px;
+}
+
+.cl-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 9px 10px;
+    border-radius: 10px;
+    color: var(--cl-ink-soft);
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+    margin-bottom: 2px;
+}
+
+.cl-nav-item:hover,
+.cl-nav-item:focus {
+    background: #f7f3ec;
+    color: #2b2b2b;
+    text-decoration: none;
+}
+
+.cl-nav-item.active {
+    background: #fdf0de;
+    color: var(--cl-orange-dark);
+}
+
+.cl-nav-folder {
+    margin-bottom: 2px;
+}
+
+.cl-nav-folder-head {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 9px 10px;
+    border-radius: 10px;
+    border-left: 4px solid transparent;
+    color: #2b2b2b;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    user-select: none;
+}
+
+.cl-nav-folder-head:hover {
+    background: #f7f3ec;
+}
+
+.cl-nav-folder.active > .cl-nav-folder-head {
+    border-left-color: var(--cl-orange);
+    background: #fdf0de;
+    color: var(--cl-orange-dark);
+}
+
+.cl-nav-label {
+    flex: 1;
+}
+
+.cl-nav-chev {
+    font-size: 10px;
+    color: #c2c2c2;
+    transition: transform .2s;
+}
+
+.cl-nav-folder.open .cl-nav-chev {
+    transform: rotate(180deg);
+}
+
+.cl-nav-chip {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    flex: none;
+}
+
+.cl-nav-chip--pink {
+    background: #ffe1e6;
+    color: var(--cl-pink);
+}
+
+.cl-nav-chip--teal {
+    background: #d8f6ea;
+    color: #1f9d6e;
+}
+
+.cl-nav-chip--gold {
+    background: #fff1dd;
+    color: #c97a16;
+}
+
+.cl-nav-chip--indigo {
+    background: #e6e9ff;
+    color: #4b5fd6;
+}
+
+.cl-nav-chip--orange {
+    background: #fde9d2;
+    color: var(--cl-orange-dark);
+}
+
+.cl-nav-submenu-wrap {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows .22s ease;
+}
+
+.cl-nav-folder.open .cl-nav-submenu-wrap {
+    grid-template-rows: 1fr;
+}
+
+.cl-nav-submenu-inner {
+    overflow: hidden;
+}
+
+.cl-nav-submenu {
+    list-style: none;
+    margin: 2px 0 6px;
+    padding: 0;
+    border-left: 2px solid #f1eee8;
+    margin-left: 32px;
+}
+
+.cl-nav-submenu li a {
+    display: block;
+    padding: 7px 12px;
+    border-radius: 8px;
+    color: var(--cl-ink-soft);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    margin: 1px 0;
+}
+
+.cl-nav-submenu li a:hover,
+.cl-nav-submenu li a:focus {
+    background: #f7f3ec;
+    color: #2b2b2b;
+    text-decoration: none;
+}
+
+.cl-nav-submenu li.active > a {
+    background: #fdf0de;
+    color: var(--cl-orange-dark);
+    font-weight: 700;
+}
+
+/* ---- header / topbar ---- */
+.cl-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fff;
+    border-bottom: 1px solid var(--cl-border);
+    padding: 14px 26px;
+}
+
+.cl-topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.cl-user-pill {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #2b2b2b;
+}
+
+.cl-avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--cl-teal), #1f9d6e);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    flex: none;
+}
+
+.cl-congress-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #f7f3ec;
+    border: 1px solid #f0e2cd;
+    padding: 7px 16px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 13px;
+    color: #8a5a12;
+    text-decoration: none;
+}
+
+.cl-congress-pill-chev {
+    font-size: 10px;
+    margin-left: 4px;
+}
+
+.cl-congress-pill:hover,
+.cl-congress-pill:focus {
+    color: #8a5a12;
+    text-decoration: none;
+}
+
+.cl-congress-dropdown {
+    border: none;
+    border-radius: 10px;
+    box-shadow: var(--cl-shadow);
+    padding: 6px;
+    min-width: 180px;
+}
+
+.cl-congress-dropdown > li > a {
+    border-radius: 7px;
+    padding: 8px 12px;
+    color: #2b2b2b;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.cl-congress-dropdown > li > a:hover,
+.cl-congress-dropdown > li > a:focus {
+    background-color: #f7f3ec;
+    text-decoration: none;
+}
+
+.cl-congress-dropdown > li.active > a {
+    background-color: var(--cl-orange);
+    color: #fff;
+}
+
+.cl-logout-link {
+    color: var(--cl-ink-soft);
+    font-weight: 600;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.cl-logout-link:hover,
+.cl-logout-link:focus {
+    color: var(--cl-orange-dark);
+    text-decoration: none;
 }
 
 /* jhipster-needle-css-add-main JHipster will add new css style */
