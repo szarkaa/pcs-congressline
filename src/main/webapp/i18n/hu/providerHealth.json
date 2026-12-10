@@ -10,6 +10,11 @@
             "NAV": "NAV (online invoicing)",
             "KH": "KH Bank (card payment)",
             "STRIPE": "Stripe"
-        }
+        },
+        "status": {
+            "healthy": "Healthy",
+            "unhealthy": "Unhealthy"
+        },
+        "empty": "No provider status available."
     }
 }

@@ -1,20 +1,14 @@
 
-<form name="editForm" role="form" novalidate ng-submit="vm.save()" show-validation>
+<form name="editForm" role="form" novalidate ng-submit="vm.save()" show-validation class="cl-dialog">
 
     <div class="modal-header">
+        <h4 class="modal-title" id="myCurrencyLabel"><i class="fa fa-money"></i> <span data-translate="pcsApp.currency.home.createOrEditLabel">Create or edit a Currency</span></h4>
         <button type="button" class="close" data-dismiss="modal" aria-hidden="true"
-                ng-click="vm.clear()">&times;</button>
-        <h4 class="modal-title" id="myCurrencyLabel" data-translate="pcsApp.currency.home.createOrEditLabel">Create or edit a Currency</h4>
+                ng-click="vm.clear()"><i class="fa fa-times"></i></button>
     </div>
     <div class="modal-body">
         <jhi-alert-error></jhi-alert-error>
-<!--
-        <div class="form-group" ng-show="vm.currency.id">
-            <label for="id" data-translate="global.field.id">ID</label>
-            <input type="text" class="form-control" id="id" name="id"
-                    ng-model="vm.currency.id" readonly />
-        </div>
--->
+
         <div class="form-group">
             <label class="control-label" data-translate="pcsApp.currency.currency" for="field_currency">Currency</label>
             <input type="text" class="form-control" name="currency" id="field_currency" autocomplete="off"
@@ -42,11 +36,11 @@
 
     </div>
     <div class="modal-footer">
-        <button type="button" class="btn btn-default" data-dismiss="modal" ng-click="vm.clear()">
-            <span class="glyphicon glyphicon-ban-circle"></span>&nbsp;<span data-translate="entity.action.cancel">Cancel</span>
+        <button type="button" class="cl-btn cl-btn--ghost" data-dismiss="modal" ng-click="vm.clear()">
+            <span data-translate="entity.action.cancel">Cancel</span>
         </button>
-        <button type="submit" ng-disabled="editForm.$invalid || vm.isSaving" class="btn btn-primary">
-            <span class="glyphicon glyphicon-save"></span>&nbsp;<span data-translate="entity.action.save">Save</span>
+        <button type="submit" ng-disabled="editForm.$invalid || vm.isSaving" class="cl-btn cl-btn--primary">
+            <i class="fa fa-save"></i> <span data-translate="entity.action.save">Save</span>
         </button>
     </div>
 </form>

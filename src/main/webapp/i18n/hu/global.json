@@ -3,7 +3,7 @@
         "title": "PCS+",
         "browsehappy": "You are using an <strong>outdated</strong> browser. Please <a href=\"http://browsehappy.com/?locale=en\">upgrade your browser</a> to improve your experience.",
         "menu": {
-            "home": "Kezdőlap",
+            "home": "Home",
             "jhipster-needle-menu-add-element": "JHipster will add additional menu entries here (do not translate!)",
             "entities": {
                 "main": "Entities",
@@ -15,7 +15,7 @@
                 "payingGroup": "Paying Group",
                 "payingGroupItem": "Paying Group Item",
                 "congressHotel": "Congress Hotel",
-                "miscInvoiceItem": "Misc Invoice Item",
+                "miscInvoiceItem": "Misc invoice Item",
                 "registrationRegistrationType": "Registration Registration Type",
                 "roomReservation": "Room Reservation",
                 "roomReservationRegistration": "Room Reservation Registration",
@@ -60,7 +60,7 @@
                 "charged_service_invoice_history": "Registration/Invoice",
                 "misc_service": "Misc service",
                 "misc_invoice": "Misc invoice",
-                "misc_invoice_item": "Misc invoice/item",
+                "misc_invoice_item": "Misc invoice/Item",
                 "online_reg": "Online registration"
             },
             "administration": {
@@ -245,7 +245,6 @@
         "constraintsviolationexists": "Item can not be deleted, has one or more reference on it.",
         "constraintsviolationdetailed": "Item can not be deleted, {{ entityName }} has a reference on it.",
         "countrycodeexists": "Country code already exists!",
-        "roomtypeexists": "Room type already exists!",
         "noAvailableRoom": "No more available room left, on the following days: {{ entityName }}. Please change dates accordingly or select another room type."
     }
 }

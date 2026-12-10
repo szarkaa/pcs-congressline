@@ -13,7 +13,7 @@
         vm.updating = true;
         vm.providers = [];
         vm.refresh = refresh;
-        vm.dotClass = dotClass;
+        vm.statusClass = statusClass;
 
         vm.refresh();
 
@@ -28,8 +28,8 @@
             });
         }
 
-        function dotClass (healthy) {
-            return healthy ? 'status-healthy' : 'status-unhealthy';
+        function statusClass (healthy) {
+            return healthy ? 'cl-pill--teal' : 'cl-pill--pink';
         }
     }
 })();
