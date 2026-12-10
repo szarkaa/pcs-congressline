@@ -20,6 +20,10 @@
             "optionalText": {
                 "title": "Optional text"
             },
+            "total": {
+                "title": "Total",
+                "grandTotal": "Grand total"
+            },
             "confirmation": {
                 "title": "Confirmation management of {{ name }}",
                 "sendConfirmationByMail": "Send confirmation by mail",

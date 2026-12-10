@@ -9,6 +9,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
@@ -30,6 +31,14 @@ public class Hotel implements Serializable {
     @Size(max = 255)
     @Column(name = "name", length = 255, nullable = false)
     private String name;
+
+    @NotNull
+    @ManyToOne
+    private Country country;
+
+    @Size(max = 256)
+    @Column(name = "state", length = 256)
+    private String state;
 
     @NotNull
     @Size(min = 3, max = 16)

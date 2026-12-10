@@ -154,7 +154,7 @@
                                     <label class="control-label control-label" data-translate="pcsApp.generalRegistrationReport.country"
                                            for="country"></label>
                                     <div class="input-group">
-                                        <span class="input-group-addon">
+                                        <span class="input-group-addon" tooltip-placement="top" uib-tooltip="Check to exclude the selected country instead of filtering to it">
                                             <input type="checkbox" name="countryNegation" id="countryNegation" ng-model="vm.reportFilter.countryNegation" class="ng-valid ng-dirty ng-valid-parse ng-empty ng-touched">
                                         </span>
                                         <ui-select ng-model="vm.reportFilter.country" name="country" id="country" theme="bootstrap">
@@ -206,24 +206,34 @@
                             <div class="col-lg-4 col-md-6 col-sm-4">
                                 <div class="form-group full-width">
                                     <label class="control-label" data-translate="pcsApp.generalRegistrationReport.optionalService" for="optionalService"></label>
-                                    <ui-select multiple ng-model="vm.reportFilter.optionalServices" name="optionalService" id="optionalService" theme="bootstrap">
-                                        <ui-select-match placeholder="{{ 'global.form.please.select' | translate }}">{{$item.name}}</ui-select-match>
-                                        <ui-select-choices repeat="optionalService in (vm.optionalServices | filter: $select.search) track by optionalService.id">
-                                            <div ng-bind-html="optionalService.name | highlight: $select.search"></div>
-                                        </ui-select-choices>
-                                    </ui-select>
+                                    <div class="input-group">
+                                        <span class="input-group-addon" tooltip-placement="top" uib-tooltip="Check to list registrations with no optional service purchased">
+                                            <input type="checkbox" name="noOptionalService" id="noOptionalService" ng-model="vm.reportFilter.noOptionalService" ng-change="vm.onNoOptionalServiceChange()">
+                                        </span>
+                                        <ui-select multiple ng-model="vm.reportFilter.optionalServices" name="optionalService" id="optionalService" theme="bootstrap" ng-disabled="vm.reportFilter.noOptionalService">
+                                            <ui-select-match placeholder="{{ 'global.form.please.select' | translate }}">{{$item.name}}</ui-select-match>
+                                            <ui-select-choices repeat="optionalService in (vm.optionalServices | filter: $select.search) track by optionalService.id">
+                                                <div ng-bind-html="optionalService.name | highlight: $select.search"></div>
+                                            </ui-select-choices>
+                                        </ui-select>
+                                    </div>
                                 </div>
                                 <div class="hr-line-dashed"></div>
                                 <div class="form-group full-width">
                                     <label class="control-label" data-translate="pcsApp.generalRegistrationReport.hotelNames" for="hotel"></label>
-                                    <ui-select ng-model="vm.reportFilter.hotel" name="hotel" id="hotel" theme="bootstrap">
-                                        <ui-select-match allow-clear="true" placeholder="{{ 'global.form.please.select' | translate }}">
-                                            <span ng-bind="$select.selected.name"></span>
-                                        </ui-select-match>
-                                        <ui-select-choices repeat="hotel in (vm.hotels | filter: $select.search) track by hotel.hotelId">
-                                            <div ng-bind-html="hotel.name | highlight: $select.search"></div>
-                                        </ui-select-choices>
-                                    </ui-select>
+                                    <div class="input-group">
+                                        <span class="input-group-addon" tooltip-placement="top" uib-tooltip="Check to list registrations with no hotel purchased">
+                                            <input type="checkbox" name="noHotel" id="noHotel" ng-model="vm.reportFilter.noHotel" ng-change="vm.onNoHotelChange()">
+                                        </span>
+                                        <ui-select ng-model="vm.reportFilter.hotel" name="hotel" id="hotel" theme="bootstrap" ng-disabled="vm.reportFilter.noHotel">
+                                            <ui-select-match allow-clear="true" placeholder="{{ 'global.form.please.select' | translate }}">
+                                                <span ng-bind="$select.selected.name"></span>
+                                            </ui-select-match>
+                                            <ui-select-choices repeat="hotel in (vm.hotels | filter: $select.search) track by hotel.hotelId">
+                                                <div ng-bind-html="hotel.name | highlight: $select.search"></div>
+                                            </ui-select-choices>
+                                        </ui-select>
+                                    </div>
                                 </div>
                                 <div class="hr-line-dashed"></div>
                                 <div class="form-group full-width clearfix">

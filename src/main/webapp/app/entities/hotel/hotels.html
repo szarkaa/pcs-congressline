@@ -23,9 +23,11 @@
                         <tr>
                             <th><span translate="pcsApp.hotel.code">Code</span></th>
                             <th><span translate="pcsApp.hotel.name">Name</span></th>
+                            <th><span translate="pcsApp.hotel.country">Country</span></th>
+                            <th><span translate="pcsApp.hotel.state">State</span></th>
+                            <th><span translate="pcsApp.hotel.zipCode">Zip code</span></th>
                             <th><span translate="pcsApp.hotel.city">City</span></th>
                             <th><span translate="pcsApp.hotel.street">Street</span></th>
-                            <th><span translate="pcsApp.hotel.zipCode">Zip code</span></th>
                             <th><span translate="pcsApp.hotel.phone">Phone</span></th>
                             <th><span translate="pcsApp.hotel.email">Email</span></th>
                             <th><span translate="pcsApp.hotel.contactName">Contact name</span></th>
@@ -36,6 +38,8 @@
                         <tr ng-repeat="hotel in vm.hotels track by hotel.id">
                             <td>{{hotel.code}}</td>
                             <td>{{hotel.name}}</td>
+                            <td>{{hotel.country.name}}</td>
+                            <td>{{hotel.state}}</td>
                             <td>{{hotel.city}}</td>
                             <td>{{hotel.street}}</td>
                             <td>{{hotel.zipCode}}</td>

@@ -18,6 +18,7 @@ import hu.congressline.pcs.repository.OnlineRegConfigRepository;
 import hu.congressline.pcs.repository.OnlineRegCustomQuestionRepository;
 import hu.congressline.pcs.repository.OnlineRegDiscountCodeRepository;
 import hu.congressline.pcs.repository.OptionalServiceRepository;
+import hu.congressline.pcs.repository.OptionalTextRepository;
 import hu.congressline.pcs.repository.RegistrationTypeRepository;
 import hu.congressline.pcs.repository.UserRepository;
 import hu.congressline.pcs.repository.WorkplaceRepository;
@@ -46,6 +47,7 @@ public class CongressService {
     private final RegistrationTypeRepository registrationTypeRepository;
     private final OptionalServiceRepository optionalServiceRepository;
     private final WorkplaceRepository workplaceRepository;
+    private final OptionalTextRepository optionalTextRepository;
 
     @SuppressWarnings("MissingJavadocMethod")
     public List<Congress> findAllCongresses() {
@@ -89,7 +91,7 @@ public class CongressService {
         onlineRegDiscountCodeRepository.deleteAllByCongressId(id);
         onlineRegCustomQuestionRepository.deleteAllByCongressId(id);
         onlineRegConfigRepository.deleteAllByCongressId(id);
-
+        optionalTextRepository.deleteAllByCongressId(id);
         userRepository.findAllEagerlyByCongressId(id).forEach(u -> {
             boolean removed = u.getCongresses().removeIf(congress -> congress.getId().equals(id));
             if (removed) {
@@ -312,6 +314,6 @@ public class CongressService {
 
     @SuppressWarnings("MissingJavadocMethod")
     public Set<Currency> getOnlineRegCurrenciesByCongressId(Long id) {
-        return findById(id).map(Congress::getOnlineRegCurrencies).orElse(new HashSet<>());
+        return new HashSet<>(getEagerById(id).getOnlineRegCurrencies());
     }
 }

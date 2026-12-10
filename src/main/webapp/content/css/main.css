@@ -367,6 +367,13 @@ PCS custom classes
     padding-top: 9px !important;
 }
 
+.ibox-title-centered {
+    display: flex !important;
+    align-items: center;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+}
+
 .ibox-tools {
     float: right !important;
 }
@@ -408,45 +415,6 @@ PCS custom classes
     width: 1%;
     white-space: nowrap;
     text-align: left;
-}
-
-.browser-check ul {
-    overflow: hidden;
-    list-style: none;
-    text-align: center;
-    margin: 0;
-    padding: 0;
-}
-
-.browser-check ul li {
-    display: inline-block;
-    margin: 0 10px;
-}
-
-.browser-check ul li a {
-    text-indent: -119988px;
-    overflow: hidden;
-    text-align: left;
-    width: 70px;
-    height: 70px;
-    display: block;
-    text-decoration: none;
-}
-
-.browser-check ul li a.sf {
-    background: url('/content/images/safari.png') center center no-repeat;
-}
-
-.browser-check ul li a.ch {
-    background: url('/content/images/chrome.png') center center no-repeat;
-}
-
-.browser-check ul li a.ff {
-    background: url('/content/images/firefox.png') center center no-repeat;
-}
-
-.browser-check ul li a.edge {
-    background: url('/content/images/edge.png') center center no-repeat;
 }
 
 .chargeable-item.table td {

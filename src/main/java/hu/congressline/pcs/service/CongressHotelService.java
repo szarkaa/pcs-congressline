@@ -84,7 +84,7 @@ public class CongressHotelService {
 
     @SuppressWarnings("MissingJavadocMethod")
     @Transactional
-    public void migrate(Long fromCongressId, Long toCongressId) {
+    public void migrate(Long fromCongressId, Long toCongressId, boolean migrateRoom) {
         Congress toCongress = congressRepository.findById(toCongressId).orElseThrow(() -> new IllegalArgumentException(CONGRESS_NOT_FOUND + toCongressId));
         final List<CongressHotel> congressHotels = repository.findByCongressId(fromCongressId);
         congressHotels.forEach(congressHotel -> {
@@ -92,12 +92,14 @@ public class CongressHotelService {
             copyCongressHotel.setCongress(toCongress);
             copyCongressHotel.setHotel(congressHotel.getHotel());
             final CongressHotel resultCongressHotel = repository.save(copyCongressHotel);
-            roomRepository.findAllByCongressHotelCongressId(fromCongressId).stream().filter(room -> toCongress.getCurrencies().contains(room.getCurrency()))
-                .forEach(room -> {
-                    Room copyRoom = Room.copy(room);
-                    copyRoom.setCongressHotel(resultCongressHotel);
-                    roomRepository.save(copyRoom);
-                });
+            if (migrateRoom) {
+                roomRepository.findAllByCongressHotelId(congressHotel.getId()).stream().filter(room -> toCongress.getCurrencies().contains(room.getCurrency()))
+                    .forEach(room -> {
+                        Room copyRoom = Room.copy(room);
+                        copyRoom.setCongressHotel(resultCongressHotel);
+                        roomRepository.save(copyRoom);
+                    });
+            }
         });
     }
 }

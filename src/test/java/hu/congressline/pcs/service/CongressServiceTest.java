@@ -26,6 +26,7 @@ import hu.congressline.pcs.repository.OnlineRegConfigRepository;
 import hu.congressline.pcs.repository.OnlineRegCustomQuestionRepository;
 import hu.congressline.pcs.repository.OnlineRegDiscountCodeRepository;
 import hu.congressline.pcs.repository.OptionalServiceRepository;
+import hu.congressline.pcs.repository.OptionalTextRepository;
 import hu.congressline.pcs.repository.RegistrationTypeRepository;
 import hu.congressline.pcs.repository.UserRepository;
 import hu.congressline.pcs.repository.WorkplaceRepository;
@@ -71,6 +72,8 @@ class CongressServiceTest {
     @Mock
     private OptionalServiceRepository optionalServiceRepository;
     @Mock
+    private OptionalTextRepository optionalTextRepository;
+    @Mock
     private WorkplaceRepository workplaceRepository;
 
     private CongressService congressService;
@@ -79,7 +82,7 @@ class CongressServiceTest {
     void setUp() {
         congressService = new CongressService(congressRepository, congressHotelService, onlineRegConfigRepository, onlineRegCustomQuestionRepository,
             onlineRegDiscountCodeRepository, bankAccountRepository, currencyService, countryRepository, userRepository, registrationTypeRepository,
-            optionalServiceRepository, workplaceRepository);
+            optionalServiceRepository, workplaceRepository, optionalTextRepository);
     }
 
     private CongressVM baseViewModel() {
@@ -281,15 +284,15 @@ class CongressServiceTest {
         Congress congress = new Congress();
         Currency currency = new Currency();
         congress.setOnlineRegCurrencies(new HashSet<>(Set.of(currency)));
-        when(congressRepository.findById(CONGRESS_ID)).thenReturn(Optional.of(congress));
+        when(congressRepository.findOneEagerlyById(CONGRESS_ID)).thenReturn(Optional.of(congress));
 
         assertThat(congressService.getOnlineRegCurrenciesByCongressId(CONGRESS_ID)).containsExactly(currency);
     }
 
     @Test
-    void getOnlineRegCurrenciesByCongressId_whenNotFound_returnsEmptySet() {
-        when(congressRepository.findById(CONGRESS_ID)).thenReturn(Optional.empty());
+    void getOnlineRegCurrenciesByCongressId_whenNotFound_throwsIllegalArgumentException() {
+        when(congressRepository.findOneEagerlyById(CONGRESS_ID)).thenReturn(Optional.empty());
 
-        assertThat(congressService.getOnlineRegCurrenciesByCongressId(CONGRESS_ID)).isEmpty();
+        assertThrows(IllegalArgumentException.class, () -> congressService.getOnlineRegCurrenciesByCongressId(CONGRESS_ID));
     }
 }

@@ -11,6 +11,7 @@ public class CongressMigrateItemVM {
     private boolean migrateWorkplace;
     private boolean migrateRegType;
     private boolean migrateHotel;
+    private boolean migrateRoom;
     private boolean migrateOptionalService;
     private boolean migrateOptionalText;
 }

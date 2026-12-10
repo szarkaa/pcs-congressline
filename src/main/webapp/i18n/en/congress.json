@@ -17,7 +17,14 @@
                 "title": "Congress"
             },
             "migrate": {
-                "created": "Workplaces have been migrated successfully from {{ param }}!"
+                "created": "Congress items have been migrated successfully from {{ param }}!",
+                "items": "Migrated items: {{ items }}",
+                "itemWorkplace": "workplaces",
+                "itemRegType": "registration types",
+                "itemHotel": "hotels",
+                "itemRoom": "rooms",
+                "itemOptionalService": "optional services",
+                "itemOptionalText": "optional texts"
             },
             "meetingCode": "Meeting code",
             "name": "Name",
@@ -37,6 +44,7 @@
             "migrateWorkplace": "Migrate workplaces",
             "migrateRegType": "Migrate registration types",
             "migrateHotel": "Migrate hotels",
+            "migrateRoom": "Migrate rooms",
             "migrateOptionalService": "Migrate optional services",
             "migrateOptionalText": "Migrate optional texts",
             "message" : {

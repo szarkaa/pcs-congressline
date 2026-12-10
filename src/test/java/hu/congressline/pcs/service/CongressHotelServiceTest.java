@@ -125,7 +125,7 @@ class CongressHotelServiceTest {
     void migrate_whenToCongressNotFound_throws() {
         when(congressRepository.findById(99L)).thenReturn(Optional.empty());
 
-        assertThrows(IllegalArgumentException.class, () -> congressHotelService.migrate(1L, 99L));
+        assertThrows(IllegalArgumentException.class, () -> congressHotelService.migrate(1L, 99L, true));
     }
 
     @Test
@@ -156,11 +156,30 @@ class CongressHotelServiceTest {
         Room nonMatchingRoom = new Room();
         nonMatchingRoom.setId(2L);
         nonMatchingRoom.setCurrency(usd);
-        when(roomRepository.findAllByCongressHotelCongressId(1L)).thenReturn(List.of(matchingRoom, nonMatchingRoom));
+        when(roomRepository.findAllByCongressHotelId(sourceCongressHotel.getId())).thenReturn(List.of(matchingRoom, nonMatchingRoom));
 
-        congressHotelService.migrate(1L, 99L);
+        congressHotelService.migrate(1L, 99L, true);
 
         verify(repository).save(any(CongressHotel.class));
         verify(roomRepository, times(1)).save(any(Room.class));
+    }
+
+    @Test
+    void migrate_whenMigrateRoomFalse_doesNotCopyRooms() {
+        Congress toCongress = new Congress();
+        toCongress.setId(99L);
+        when(congressRepository.findById(99L)).thenReturn(Optional.of(toCongress));
+
+        CongressHotel sourceCongressHotel = new CongressHotel();
+        sourceCongressHotel.setId(1L);
+        sourceCongressHotel.setHotel(new Hotel());
+        when(repository.findByCongressId(1L)).thenReturn(List.of(sourceCongressHotel));
+        when(repository.save(any(CongressHotel.class))).thenReturn(new CongressHotel());
+
+        congressHotelService.migrate(1L, 99L, false);
+
+        verify(repository).save(any(CongressHotel.class));
+        verify(roomRepository, never()).findAllByCongressHotelId(any());
+        verify(roomRepository, never()).save(any(Room.class));
     }
 }

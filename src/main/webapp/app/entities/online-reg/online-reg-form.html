@@ -31,15 +31,8 @@
                     <div class="ibox-title" ng-style="vm.headerStyle()">
                         <h2 data-translate="pcsApp.onlineReg.home.mainTitle">Online registration</h2>
                     </div>
-                    <div class="ibox-content text-center p-md browser-check">
+                    <div ng-if="vm.hasVisibleText('browserRemark')" class="ibox-content text-center p-md">
                         <div ng-bind-html="vm.getValueByLanguage('browserRemark')"></div>
-                        <ul>
-                            <li><a target="_blank" class="ff" href="https://www.mozilla.org/en-US/firefox/all/">firefox</a> Firefox</li>
-                            <li><a target="_blank" class="ch" href="https://www.google.com/intl/hu/chrome/browser/">chrome</a> Chrome</li>
-                            <li><a target="_blank" class="sf" href="https://support.apple.com/downloads/safari">safari</a> Safari</li>
-                            <li><a target="_blank" class="edge" href="https://www.microsoft.com/en-us/edge">edge</a> Edge</li>
-                        </ul>
-
                     </div>
                 </div>
             </div>

@@ -5,9 +5,9 @@
         .module('pcsApp')
         .controller('CongressDialogController', CongressDialogController);
 
-    CongressDialogController.$inject = ['$timeout', '$scope', '$stateParams', '$uibModalInstance', 'entity', 'Congress', 'Country', 'Currency', 'BankAccount', 'User'];
+    CongressDialogController.$inject = ['$timeout', '$scope', '$stateParams', '$uibModalInstance', 'entity', 'Congress', 'Country', 'Currency', 'BankAccount', 'User', 'AlertService', '$translate'];
 
-    function CongressDialogController ($timeout, $scope, $stateParams, $uibModalInstance, entity, Congress, Country, Currency, BankAccount, User) {
+    function CongressDialogController ($timeout, $scope, $stateParams, $uibModalInstance, entity, Congress, Country, Currency, BankAccount, User, AlertService, $translate) {
         var vm = this;
 
         vm.congress = {
@@ -34,6 +34,7 @@
         vm.migrateWorkplace = true;
         vm.migrateRegType = false;
         vm.migrateHotel = false;
+        vm.migrateRoom = false;
         vm.migrateOptionalService = false;
         vm.migrateOptionalText = false;
 
@@ -48,6 +49,8 @@
         vm.clear = clear;
         vm.openCalendar = openCalendar;
         vm.setCongressEndDate = setCongressEndDate;
+        vm.onMigrateHotelChange = onMigrateHotelChange;
+        vm.onMigrateRoomChange = onMigrateRoomChange;
         vm.save = save;
 
         initBankAccountsForCurrencies();
@@ -101,8 +104,9 @@
             $scope.$emit('pcsApp:congressUpdate', result);
             if (vm.migrateFromCongress) {
                 Congress.migrateItems({from: vm.migrateFromCongress.id, to: result.id, migrateWorkplace: vm.migrateWorkplace, migrateRegType: vm.migrateRegType,
-                        migrateHotel: vm.migrateHotel, migrateOptionalService: vm.migrateOptionalService, migrateOptionalText: vm.migrateOptionalText},
+                        migrateHotel: vm.migrateHotel, migrateRoom: vm.migrateRoom, migrateOptionalService: vm.migrateOptionalService, migrateOptionalText: vm.migrateOptionalText},
                     function () {
+                        notifyMigratedItems();
                         vm.congressFromCopyWp = null;
                     }, function () {
                         vm.congressFromCopyWp = null;
@@ -127,6 +131,35 @@
             if (!vm.congress.endDate) {
                 vm.congress.endDate = vm.congress.startDate;
             }
+        }
+
+        function onMigrateHotelChange() {
+            if (!vm.migrateHotel) {
+                vm.migrateRoom = false;
+            }
+        }
+
+        function onMigrateRoomChange() {
+            if (vm.migrateRoom) {
+                vm.migrateHotel = true;
+            }
+        }
+
+        function notifyMigratedItems() {
+            var migratedItemKeys = [];
+            if (vm.migrateWorkplace) { migratedItemKeys.push('pcsApp.congress.migrate.itemWorkplace'); }
+            if (vm.migrateRegType) { migratedItemKeys.push('pcsApp.congress.migrate.itemRegType'); }
+            if (vm.migrateHotel) { migratedItemKeys.push('pcsApp.congress.migrate.itemHotel'); }
+            if (vm.migrateRoom) { migratedItemKeys.push('pcsApp.congress.migrate.itemRoom'); }
+            if (vm.migrateOptionalService) { migratedItemKeys.push('pcsApp.congress.migrate.itemOptionalService'); }
+            if (vm.migrateOptionalText) { migratedItemKeys.push('pcsApp.congress.migrate.itemOptionalText'); }
+            if (migratedItemKeys.length === 0) {
+                return;
+            }
+            var items = migratedItemKeys.map(function (key) {
+                return $translate.instant(key);
+            }).join(', ');
+            AlertService.success('pcsApp.congress.migrate.items', {items: items});
         }
     }
 })();

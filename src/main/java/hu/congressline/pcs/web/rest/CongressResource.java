@@ -108,7 +108,7 @@ public class CongressResource {
             registrationTypeService.migrate(vm.getFrom(), vm.getTo());
         }
         if (vm.isMigrateHotel()) {
-            congressHotelService.migrate(vm.getFrom(), vm.getTo());
+            congressHotelService.migrate(vm.getFrom(), vm.getTo(), vm.isMigrateRoom());
         }
         if (vm.isMigrateOptionalService()) {
             optionalServiceService.migrate(vm.getFrom(), vm.getTo());

@@ -209,6 +209,10 @@ public class BackendOnlineRegResource {
     @GetMapping("/backend-online-regs/{id}/download")
     public ResponseEntity<byte[]> downloadAttachment(@PathVariable Long id) {
         log.debug("REST request to get GdqsFile : {}", id);
+        OnlineRegistration onlineReg = onlineRegService.findById(id).orElse(null);
+        if (onlineReg == null) {
+            return ResponseEntity.notFound().build();
+        }
         PcsFile pcsFile = pcsFileService.findAllByOnlineRegistrationId(id).stream().findFirst().orElse(null);
         if (pcsFile == null) {
             return ResponseEntity.notFound().build();
@@ -218,10 +222,9 @@ public class BackendOnlineRegResource {
         headers.add("Cache-Control", "no-cache, no-store, must-revalidate");
         headers.add("Pragma", "no-cache");
         headers.add("Expires", "0");
-        String fileName = normalizeForFilename(pcsFile.getName());
+        String fileName = buildAttachmentEntryName(onlineReg, pcsFile, new HashSet<>());
 
-        headers.add("Content-Disposition", "attachment; filename=" + fileName + "."
-            + pcsFile.getFileContentType().substring(Math.max(0, pcsFile.getFileContentType().lastIndexOf("/") + 1)));
+        headers.add("Content-Disposition", "attachment; filename=" + fileName);
 
         return ResponseEntity.ok().headers(headers).contentLength(pcsFile.getFile().length)
             .contentType(MediaType.parseMediaType(pcsFile.getFileContentType())).body(pcsFile.getFile());

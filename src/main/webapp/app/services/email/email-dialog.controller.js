@@ -10,7 +10,7 @@
     function EmailDialogController ($timeout, $scope, registrationEmail, $uibModalInstance, Email, CongressSelector) {
         var vm = this;
 
-        vm.mail = { congressId: CongressSelector.getSelectedCongress().id, lastName: registrationEmail.lastName, firstName: registrationEmail.firstName, email: registrationEmail.email, body: null };
+        vm.mail = { congressId: CongressSelector.getSelectedCongress().id, lastName: registrationEmail.lastName, firstName: registrationEmail.firstName, email: registrationEmail.email, topic: null, body: null };
 
         vm.summerNoteConfig = {
             height: 300,

@@ -16,5 +16,7 @@ public class EmailVM {
     private String firstName;
     @NotNull
     private String email;
+    @NotNull
+    private String topic;
     private String body;
 }

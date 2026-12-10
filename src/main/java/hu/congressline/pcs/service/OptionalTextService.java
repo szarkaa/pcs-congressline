@@ -58,6 +58,11 @@ public class OptionalTextService {
     }
 
     @SuppressWarnings("MissingJavadocMethod")
+    public void deleteAllByCongressId(Long congressId) {
+        repository.deleteAllByCongressId(congressId);
+    }
+
+    @SuppressWarnings("MissingJavadocMethod")
     public List<OptionalText> findAllByCongressId(Long id) {
         return repository.findAllByCongressId(id);
     }

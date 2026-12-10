@@ -19,7 +19,8 @@
                 var alertKey = response.headers('X-pcsApp-alert');
                 if (angular.isString(alertKey)) {
                     var AlertService = $injector.get('AlertService');
-                    AlertService.success(alertKey, {param: response.headers('X-pcsApp-params')});
+                    var paramHeader = response.headers('X-pcsApp-params');
+                    AlertService.success(alertKey, {param: paramHeader ? decodeURIComponent(paramHeader) : paramHeader});
                 }
             }
             return response;

@@ -8,6 +8,8 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.NonNull;
 
+import static java.util.Objects.nonNull;
+
 @NoArgsConstructor
 @Data
 public class HotelDTO implements Serializable {
@@ -17,6 +19,8 @@ public class HotelDTO implements Serializable {
 
     protected Long id;
     protected String name;
+    protected CountryDTO country;
+    protected String state;
     protected String code;
     protected String city;
     protected String street;
@@ -28,6 +32,8 @@ public class HotelDTO implements Serializable {
     public HotelDTO(@NonNull Hotel hotel) {
         this.id = hotel.getId();
         this.name = hotel.getName();
+        this.country = nonNull(hotel.getCountry()) ? new CountryDTO(hotel.getCountry()) : null;
+        this.state = hotel.getState();
         this.code = hotel.getCode();
         this.city = hotel.getCity();
         this.street = hotel.getStreet();

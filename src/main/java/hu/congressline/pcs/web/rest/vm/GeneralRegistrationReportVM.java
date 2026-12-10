@@ -24,7 +24,9 @@ public class GeneralRegistrationReportVM extends GeneralReportVM {
     private Long workplace;
     private Long payingGroup;
     private Set<Long> optionalServices = new HashSet<>();
+    private Boolean noOptionalService;
     private Long hotelId;
+    private Boolean noHotel;
     private Long country;
     private Boolean countryNegation;
     private Boolean presenter;

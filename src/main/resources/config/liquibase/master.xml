@@ -97,4 +97,5 @@
     <include file="/config/liquibase/changelog/2026-12-07-remove-hotel-fax.xml" relativeToChangelogFile="false"/>
     <include file="/config/liquibase/changelog/2026-12-07-remove-workplace-fax.xml" relativeToChangelogFile="false"/>
     <include file="/config/liquibase/changelog/2026-12-09-online_reg_discount_code-add-discount-amount.xml" relativeToChangelogFile="false"/>
+    <include file="/config/liquibase/changelog/2026-12-09-hotel-add-column-country-state.xml" relativeToChangelogFile="false"/>
 </databaseChangeLog>
