@@ -5,7 +5,8 @@
                 "title": "Currencies",
                 "createLabel": "Create a new currency",
                 "createOrEditLabel": "Create or edit a currency",
-                "search": "Search for currency"
+                "search": "Search for currency",
+                "notFound": "No currencies found."
             },
             "created": "A new currency has been created successfully",
             "updated": "A currency has been updated successfully",

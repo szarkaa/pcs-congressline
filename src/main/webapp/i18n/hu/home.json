@@ -6,23 +6,24 @@
             "message": "You are logged in as user \"{{username}}\"."
         },
         "greeting": {
-            "morning": "Jó reggelt, {{firstName}}",
-            "afternoon": "Jó napot, {{firstName}}",
-            "evening": "Jó estét, {{firstName}}"
+            "morning": "Good morning, {{firstName}}",
+            "afternoon": "Good afternoon, {{firstName}}",
+            "evening": "Good evening, {{firstName}}"
         },
-        "heroSubtitleCongress": "Jelenleg a(z) {{congressName}} kongresszusban dolgozik. Íme a mai napi áttekintés.",
-        "heroSubtitleNoCongress": "Válasszon kongresszust a felső sávban a kezdéshez.",
+        "heroToday": "Here's what's happening today.",
+        "heroSubtitleCongress": "You're currently working in {{congressName}}.",
+        "heroSubtitleNoCongress": "Select a congress from the top bar to get started.",
         "kpi": {
-            "registered": "Jelentkezések száma",
-            "onSpot": "Helyszíni jelentkezések",
-            "accPeople": "Kísérők száma"
+            "registered": "Total registrations",
+            "onSpot": "On-site registrations",
+            "accPeople": "Accompanying people"
         },
         "recentRegistrations": {
-            "title": "Legutóbbi jelentkezések",
-            "viewAll": "Összes megtekintése",
-            "empty": "Ehhez a kongresszushoz még nincs jelentkezés.",
-            "selectCongress": "Válasszon kongresszust a legutóbbi jelentkezések megtekintéséhez.",
-            "statusOpen": "Nyitott"
+            "title": "Recent registrations",
+            "viewAll": "View all",
+            "empty": "No registrations yet for this congress.",
+            "selectCongress": "Select a congress to see recent registrations.",
+            "statusOpen": "Open"
         },
         "question": "If you have any question on JHipster:",
         "link": {

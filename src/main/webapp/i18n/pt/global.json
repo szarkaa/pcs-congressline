@@ -15,7 +15,7 @@
                 "payingGroup": "Paying Group",
                 "payingGroupItem": "Paying Group Item",
                 "congressHotel": "Congress Hotel",
-                "miscInvoiceItem": "Misc Invoice Item",
+                "miscInvoiceItem": "Misc invoice Item",
                 "registrationRegistrationType": "Registration Registration Type",
                 "roomReservation": "Room Reservation",
                 "roomReservationRegistration": "Room Reservation Registration",
@@ -60,7 +60,7 @@
                 "charged_service_invoice_history": "Registration/Invoice",
                 "misc_service": "Misc service",
                 "misc_invoice": "Misc invoice",
-                "misc_invoice_item": "Misc invoice/item",
+                "misc_invoice_item": "Misc invoice/Item",
                 "online_reg": "Online registration"
             },
             "administration": {

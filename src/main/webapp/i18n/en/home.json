@@ -10,7 +10,8 @@
             "afternoon": "Good afternoon, {{firstName}}",
             "evening": "Good evening, {{firstName}}"
         },
-        "heroSubtitleCongress": "You're currently working in {{congressName}}. Here's what's happening today.",
+        "heroToday": "Here's what's happening today.",
+        "heroSubtitleCongress": "You're currently working in {{congressName}}.",
         "heroSubtitleNoCongress": "Select a congress from the top bar to get started.",
         "kpi": {
             "registered": "Total registrations",

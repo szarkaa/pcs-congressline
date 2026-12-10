@@ -5,6 +5,7 @@
             <div class="cl-hero">
                 <h1 translate="{{vm.greetingKey()}}" translate-values="{firstName: '{{vm.account.firstName}}'}">Welcome</h1>
                 <p ng-if="vm.isCongressSelected()" data-translate="home.heroSubtitleCongress" translate-values="{congressName: '{{vm.selectedCongress().name}}'}">You're currently working in a congress.</p>
+                <p data-translate="home.heroToday">Here's what's happening today.</p>
                 <p ng-if="!vm.isCongressSelected()" data-translate="home.heroSubtitleNoCongress">Select a congress from the top bar to get started.</p>
             </div>
 
