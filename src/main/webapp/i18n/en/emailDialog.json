@@ -6,6 +6,7 @@
                 "createLabel": "Sending email to {{ lastName }} {{ firstName }}"
             },
             "created": "Email successfully sent [email: {{ param }}].",
+            "topic": "Topic",
             "body": "Email body"
         }
     }

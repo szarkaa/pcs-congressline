@@ -33,7 +33,7 @@ public class EmailResource {
         log.debug("REST request to send email: {}", email);
         final Congress congress = congressService.getById(Long.valueOf(email.getCongressId()));
         mailService.sendGeneralEmail(congress.getContactEmail(), email.getEmail(), congress.getContactEmail(),
-            "Congressline - " + congress.getName(), email.getBody(), Locale.forLanguageTag("hu"));
+            email.getTopic(), email.getBody(), Locale.forLanguageTag("hu"));
         return ResponseEntity.ok()
                 .headers(HeaderUtil.createEntityCreationAlert("emailDialog", email.getEmail())).build();
     }

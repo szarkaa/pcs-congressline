@@ -8,6 +8,20 @@
     <div class="modal-body">
         <jhi-alert-error></jhi-alert-error>
         <div class="form-group">
+            <label class="control-label" data-translate="pcsApp.emailDialog.topic" for="field_topic">Topic</label>
+            <input type="text" class="form-control" name="topic" id="field_topic" ng-model="vm.mail.topic" required maxlength="255"/>
+            <div ng-show="editForm.topic.$invalid">
+                <p class="help-block"
+                    ng-show="editForm.topic.$error.required" data-translate="entity.validation.required">
+                    This field is required.
+                </p>
+                <p class="help-block"
+                    ng-show="editForm.topic.$error.maxlength" data-translate="entity.validation.maxlength" translate-value-max="255">
+                    This field cannot be longer than 255 characters.
+                </p>
+            </div>
+        </div>
+        <div class="form-group">
             <label class="control-label" data-translate="pcsApp.emailDialog.body" for="field_body">Email body</label>
             <summernote id="field_body" ng-model="vm.mail.body" ng-required="true" config="vm.summerNoteConfig"></summernote>
             <div ng-show="editForm.body.$invalid">
