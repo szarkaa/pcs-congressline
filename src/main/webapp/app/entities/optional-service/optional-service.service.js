@@ -16,6 +16,11 @@
                 url: 'api/optional-services/congress/:id',
                 isArray: true
             },
+            'queryPage': {
+                method: 'GET',
+                url: 'api/optional-services/congress/:congressId/page',
+                isArray: true
+            },
             'get': {
                 method: 'GET',
                 transformResponse: function (data) {

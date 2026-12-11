@@ -1,5 +1,7 @@
 package hu.congressline.pcs.service;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -61,6 +63,13 @@ public class RegistrationTypeService {
         List<RegistrationType> result = repository.findByCongressId(id);
         result.sort(Comparator.comparing(RegistrationType::getName));
         return result;
+    }
+
+    @SuppressWarnings("MissingJavadocMethod")
+    @Transactional(readOnly = true)
+    public Page<RegistrationType> findPageByCongressId(Long congressId, String keyword, Pageable pageable) {
+        log.debug("Request to get a page of registration types by congress id: {}, keyword: {}", congressId, keyword);
+        return repository.searchByCongressId(congressId, keyword == null ? "" : keyword, pageable);
     }
 
     @SuppressWarnings("MissingJavadocMethod")

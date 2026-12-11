@@ -5,18 +5,29 @@
         .module('pcsApp')
         .controller('RegistrationTypeController', RegistrationTypeController);
 
-    RegistrationTypeController.$inject = ['$scope', '$state', 'RegistrationType', 'CongressSelector'];
+    RegistrationTypeController.$inject = ['$scope', '$state', 'RegistrationType', 'ClTable', 'CongressSelector'];
 
-    function RegistrationTypeController ($scope, $state, RegistrationType, CongressSelector) {
+    function RegistrationTypeController ($scope, $state, RegistrationType, ClTable, CongressSelector) {
         var vm = this;
-        
-        vm.registrationTypes = [];
 
-        loadAll();
+        vm.table = ClTable.createState({
+            key: 'registration-type',
+            defaultSortField: 'name',
+            defaultSortDir: 'asc',
+            fetch: fetchPage
+        });
 
-        function loadAll() {
-            RegistrationType.queryByCongress({id: CongressSelector.getSelectedCongress().id}, function(result) {
-                vm.registrationTypes = result;
+        vm.table.load();
+
+        function fetchPage (params) {
+            RegistrationType.queryPage({
+                congressId: CongressSelector.getSelectedCongress().id,
+                page: params.page,
+                size: params.size,
+                sort: params.sort,
+                keyword: params.keyword
+            }, function (result, headers) {
+                vm.table.applyResult(result, Number(headers('X-Total-Count')));
             });
         }
     }

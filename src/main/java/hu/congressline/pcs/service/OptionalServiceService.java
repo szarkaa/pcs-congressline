@@ -1,5 +1,7 @@
 package hu.congressline.pcs.service;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -79,6 +81,13 @@ public class OptionalServiceService {
     public List<OptionalService> findByCongressId(Long id) {
         log.debug("Request to get all optional services by congress id: {}", id);
         return repository.findByCongressIdOrderByName(id);
+    }
+
+    @SuppressWarnings("MissingJavadocMethod")
+    @Transactional(readOnly = true)
+    public Page<OptionalService> findPageByCongressId(Long congressId, String keyword, Pageable pageable) {
+        log.debug("Request to get a page of optional services by congress id: {}, keyword: {}", congressId, keyword);
+        return repository.searchByCongressId(congressId, keyword == null ? "" : keyword, pageable);
     }
 
     @SuppressWarnings("MissingJavadocMethod")
