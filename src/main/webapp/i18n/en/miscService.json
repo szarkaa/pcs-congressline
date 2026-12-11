@@ -5,7 +5,8 @@
                 "title": "Misc services",
                 "createLabel": "Create a new misc service",
                 "createOrEditLabel": "Create or edit a misc service",
-                "search": "Search for MiscService"
+                "search": "Search for misc service",
+                "notFound": "No misc services found."
             },
             "created": "A new misc service has been created successfully",
             "updated": "A misc service has been updated successfully",

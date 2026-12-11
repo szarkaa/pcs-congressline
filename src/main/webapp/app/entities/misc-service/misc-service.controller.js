@@ -5,18 +5,29 @@
         .module('pcsApp')
         .controller('MiscServiceController', MiscServiceController);
 
-    MiscServiceController.$inject = ['$scope', '$state', 'MiscService', 'CongressSelector'];
+    MiscServiceController.$inject = ['$scope', '$state', 'MiscService', 'ClTable', 'CongressSelector'];
 
-    function MiscServiceController ($scope, $state, MiscService, CongressSelector) {
+    function MiscServiceController ($scope, $state, MiscService, ClTable, CongressSelector) {
         var vm = this;
-        
-        vm.miscServices = [];
 
-        loadAll();
+        vm.table = ClTable.createState({
+            key: 'misc-service',
+            defaultSortField: 'name',
+            defaultSortDir: 'asc',
+            fetch: fetchPage
+        });
 
-        function loadAll() {
-            MiscService.queryByCongress({id: CongressSelector.getSelectedCongress().id}, function(result) {
-                vm.miscServices = result;
+        vm.table.load();
+
+        function fetchPage (params) {
+            MiscService.queryPage({
+                congressId: CongressSelector.getSelectedCongress().id,
+                page: params.page,
+                size: params.size,
+                sort: params.sort,
+                keyword: params.keyword
+            }, function (result, headers) {
+                vm.table.applyResult(result, Number(headers('X-Total-Count')));
             });
         }
     }
