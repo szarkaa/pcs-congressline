@@ -5,7 +5,8 @@
                 "title": "Partners",
                 "createLabel": "Create a new partner",
                 "createOrEditLabel": "Create or edit a partner",
-                "search": "Search for partner"
+                "search": "Search for partner",
+                "notFound": "No partners found."
             },
             "created": "A new partner has been created successfully",
             "updated": "A partner has been updated successfully",

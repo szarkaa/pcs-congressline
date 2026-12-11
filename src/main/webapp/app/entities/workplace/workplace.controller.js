@@ -5,39 +5,32 @@
         .module('pcsApp')
         .controller('WorkplaceController', WorkplaceController);
 
-    WorkplaceController.$inject = ['$scope', '$state', 'Workplace', 'DTOptionsBuilder', 'DTColumnDefBuilder', 'CongressSelector', 'isPartner'];
+    WorkplaceController.$inject = ['$scope', '$state', 'Workplace', 'ClTable', 'CongressSelector', 'isPartner'];
 
-    function WorkplaceController ($scope, $state, Workplace, DTOptionsBuilder, DTColumnDefBuilder, CongressSelector, isPartner) {
+    function WorkplaceController ($scope, $state, Workplace, ClTable, CongressSelector, isPartner) {
         var vm = this;
-        vm.dtOptions = DTOptionsBuilder.newOptions()
-            .withDOM('<"html5buttons"B>ltfgitp')
-            .withButtons([
-                {extend: 'excel', title: 'workplaces'},
-                {extend: 'pdf', title: 'workplaces'}
-            ]);
 
-        vm.dtOptions.withOption('stateSave', true);
-        vm.dtColumnDefs = [
-            DTColumnDefBuilder.newColumnDef(-1).notSortable()
-        ];
-
-        vm.workplaces = [];
         vm.isPartner = isPartner;
+        vm.table = ClTable.createState({
+            key: isPartner ? 'partner' : 'workplace',
+            defaultSortField: 'name',
+            defaultSortDir: 'asc',
+            fetch: fetchPage
+        });
 
-        loadAll();
+        vm.table.load();
 
-        function loadAll() {
-            if (!isPartner) {
-                Workplace.queryByCongress({ id: CongressSelector.getSelectedCongress().id }, function(result) {
-                    vm.workplaces = result;
-                });
-            }
-            else {
-                Workplace.queryByCongress({ id: 0 }, function(result) {
-                    vm.workplaces = result;
-                });
-            }
-
+        function fetchPage (params) {
+            var congressId = isPartner ? 0 : CongressSelector.getSelectedCongress().id;
+            Workplace.queryPage({
+                congressId: congressId,
+                page: params.page,
+                size: params.size,
+                sort: params.sort,
+                keyword: params.keyword
+            }, function (result, headers) {
+                vm.table.applyResult(result, Number(headers('X-Total-Count')));
+            });
         }
     }
 })();

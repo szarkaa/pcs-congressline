@@ -5,47 +5,43 @@
         .module('pcsApp')
         .controller('WorkplaceMergeController', WorkplaceMergeController);
 
-    WorkplaceMergeController.$inject = ['$scope', 'entity', 'selectedWorkplaces', 'Workplace', 'CongressSelector', 'DTOptionsBuilder', 'DTColumnDefBuilder'];
+    WorkplaceMergeController.$inject = ['entity', 'selectedWorkplaces', 'Workplace', 'ClTable', 'CongressSelector'];
 
-    function WorkplaceMergeController ($scope, entity, selectedWorkplaces, Workplace, CongressSelector, DTOptionsBuilder, DTColumnDefBuilder) {
+    function WorkplaceMergeController (entity, selectedWorkplaces, Workplace, ClTable, CongressSelector) {
         var vm = this;
-        vm.dtOptions = DTOptionsBuilder.newOptions();
-        //vm.dtOptions.withOption('stateSave', true);
-        vm.dtOptions.withOption('order', [1, 'asc']);
-        vm.dtColumnDefs = [
-            DTColumnDefBuilder.newColumnDef(0).notSortable()
-        ];
 
         vm.workplace = entity;
         vm.selectedWorkplaces = selectedWorkplaces;
-        vm.workplaces = [];
         vm.isAnyWorkplaceSelected = isAnyWorkplaceSelected;
-        vm.toggleWorkplaceSelection = toggleWorkplaceSelection;
+        vm.table = ClTable.createState({
+            key: 'workplace-merge',
+            defaultSortField: 'name',
+            defaultSortDir: 'asc',
+            fetch: fetchPage
+        });
 
-        function loadAllWorkplaces() {
-            Workplace.queryByCongress({ id: CongressSelector.getSelectedCongress().id }, function(result) {
-                vm.workplaces = result;
-                for (var i = 0; i < vm.workplaces.length; i++) {
-                    if (vm.workplaces[i].id === vm.workplace.id) {
-                        vm.workplaces.splice(i, 1);
-                        break;
-                    }
-                }
+        vm.table.load();
+
+        function fetchPage (params) {
+            Workplace.queryPageExcluding({
+                congressId: CongressSelector.getSelectedCongress().id,
+                excludeId: vm.workplace.id,
+                page: params.page,
+                size: params.size,
+                sort: params.sort,
+                keyword: params.keyword
+            }, function (result, headers) {
+                vm.table.applyResult(result, Number(headers('X-Total-Count')));
             });
         }
 
-        loadAllWorkplaces();
-
-        function isAnyWorkplaceSelected() {
+        function isAnyWorkplaceSelected () {
             for (var prop in vm.selectedWorkplaces) {
                 if (vm.selectedWorkplaces.hasOwnProperty(prop)) {
                     return true;
                 }
             }
             return false;
-        }
-
-        function toggleWorkplaceSelection (workplaceId) {
         }
     }
 })();

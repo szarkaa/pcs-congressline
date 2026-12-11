@@ -6,7 +6,8 @@
                 "mergeTitle": "Merging workplaces into {{ workplaceName }}",
                 "createLabel": "Create a new Workplace",
                 "createOrEditLabel": "Create or edit a Workplace",
-                "search": "Search for Workplace"
+                "search": "Search for Workplace",
+                "notFound": "No workplaces found."
             },
             "created": "A new workplace has been created successfully",
             "updated": "A workplace has been updated successfully",

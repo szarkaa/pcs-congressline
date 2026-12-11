@@ -1,5 +1,7 @@
 package hu.congressline.pcs.service;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -92,6 +94,25 @@ public class WorkplaceService {
             result = repository.findByCongressIdOrderByName(id);
         }
         return result;
+    }
+
+    @SuppressWarnings("MissingJavadocMethod")
+    @Transactional(readOnly = true)
+    public Page<Workplace> findPageByCongressId(Long id, String keyword, Pageable pageable) {
+        log.debug("Request to get a page of Workplaces by congress id: {}, keyword: {}", id, keyword);
+        String effectiveKeyword = keyword == null ? "" : keyword.trim();
+        if (id == null || id.equals(0L)) {
+            return repository.searchByCongressIsNull(effectiveKeyword, pageable);
+        }
+        return repository.searchByCongressId(id, effectiveKeyword, pageable);
+    }
+
+    @SuppressWarnings("MissingJavadocMethod")
+    @Transactional(readOnly = true)
+    public Page<Workplace> findPageByCongressIdExcluding(Long congressId, Long excludeId, String keyword, Pageable pageable) {
+        log.debug("Request to get a page of Workplaces by congress id: {} excluding id: {}, keyword: {}", congressId, excludeId, keyword);
+        String effectiveKeyword = keyword == null ? "" : keyword.trim();
+        return repository.searchByCongressIdExcluding(congressId, excludeId, effectiveKeyword, pageable);
     }
 
     @SuppressWarnings("MissingJavadocMethod")

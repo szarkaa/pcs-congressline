@@ -15,6 +15,16 @@
                 url: 'api/workplaces/congress/:id',
                 isArray: true
             },
+            'queryPage': {
+                method: 'GET',
+                url: 'api/workplaces/congress/:congressId/page',
+                isArray: true
+            },
+            'queryPageExcluding': {
+                method: 'GET',
+                url: 'api/workplaces/congress/:congressId/page/excluding/:excludeId',
+                isArray: true
+            },
             'queryForCongress': {
                 method: 'GET',
                 url: 'api/workplaces/all/congress/:id'

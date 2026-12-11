@@ -1,6 +1,10 @@
 package hu.congressline.pcs.web.rest;
 
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -10,6 +14,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.net.URI;
@@ -21,6 +26,7 @@ import hu.congressline.pcs.service.WorkplaceService;
 import hu.congressline.pcs.service.dto.WorkplaceDTO;
 import hu.congressline.pcs.service.dto.WorkplaceMergeDTO;
 import hu.congressline.pcs.web.rest.util.HeaderUtil;
+import hu.congressline.pcs.web.rest.util.PaginationUtil;
 import hu.congressline.pcs.web.rest.vm.WorkplaceVM;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -32,6 +38,7 @@ import lombok.extern.slf4j.Slf4j;
 @RequestMapping("/api")
 public class WorkplaceResource {
     private static final String ENTITY_NAME = "workplace";
+    private static final String WORKPLACES_CONGRESS_PATH = "/api/workplaces/congress/";
 
     private final WorkplaceService workplaceService;
 
@@ -69,6 +76,34 @@ public class WorkplaceResource {
     public List<WorkplaceDTO> getAllOnlyByCongressId(@PathVariable Long congressId) {
         log.debug("REST request to get all workplaces by congress id: {}", congressId);
         return workplaceService.findByCongressId(congressId).stream().map(WorkplaceDTO::new).toList();
+    }
+
+    @SuppressWarnings("MissingJavadocMethod")
+    @GetMapping("/workplaces/congress/{congressId}/page")
+    public ResponseEntity<List<WorkplaceDTO>> getPageByCongressId(
+            @PathVariable Long congressId,
+            @RequestParam(required = false) String keyword,
+            @PageableDefault(size = 20, sort = "name") Pageable pageable) throws URISyntaxException {
+        log.debug("REST request to get a page of workplaces by congress id: {}, keyword: {}", congressId, keyword);
+        Page<Workplace> page = workplaceService.findPageByCongressId(congressId, keyword, pageable);
+        List<WorkplaceDTO> dtos = page.getContent().stream().map(WorkplaceDTO::new).toList();
+        HttpHeaders headers = PaginationUtil.generatePaginationHttpHeaders(page, WORKPLACES_CONGRESS_PATH + congressId + "/page");
+        return new ResponseEntity<>(dtos, headers, HttpStatus.OK);
+    }
+
+    @SuppressWarnings("MissingJavadocMethod")
+    @GetMapping("/workplaces/congress/{congressId}/page/excluding/{excludeId}")
+    public ResponseEntity<List<WorkplaceDTO>> getPageByCongressIdExcluding(
+            @PathVariable Long congressId,
+            @PathVariable Long excludeId,
+            @RequestParam(required = false) String keyword,
+            @PageableDefault(size = 20, sort = "name") Pageable pageable) throws URISyntaxException {
+        log.debug("REST request to get a page of workplaces by congress id: {} excluding id: {}, keyword: {}", congressId, excludeId, keyword);
+        Page<Workplace> page = workplaceService.findPageByCongressIdExcluding(congressId, excludeId, keyword, pageable);
+        List<WorkplaceDTO> dtos = page.getContent().stream().map(WorkplaceDTO::new).toList();
+        HttpHeaders headers = PaginationUtil.generatePaginationHttpHeaders(
+            page, WORKPLACES_CONGRESS_PATH + congressId + "/page/excluding/" + excludeId);
+        return new ResponseEntity<>(dtos, headers, HttpStatus.OK);
     }
 
     @SuppressWarnings("MissingJavadocMethod")

@@ -198,7 +198,11 @@
             "ok": "OK",
             "merge": "Merge",
             "refund": "Refund",
-            "accept": "Accept"
+            "accept": "Accept",
+            "first": "First page",
+            "previous": "Previous page",
+            "next": "Next page",
+            "last": "Last page"
         },
         "detail": {
             "field": "Field",
