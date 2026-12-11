@@ -25,6 +25,7 @@
 
         function save () {
             vm.isSaving = true;
+            vm.errorMessage = null;
             if (vm.optionalText.id !== null) {
                 OptionalText.update(vm.optionalText, onSaveSuccess, onSaveError);
             } else {
@@ -38,8 +39,10 @@
             //vm.isSaving = false;
         }
 
-        function onSaveError () {
+        function onSaveError (httpResponse) {
             vm.isSaving = false;
+            var errorKey = httpResponse && httpResponse.headers && httpResponse.headers('X-pcsApp-error');
+            vm.errorMessage = errorKey || 'error.internalServerError';
         }
 
 

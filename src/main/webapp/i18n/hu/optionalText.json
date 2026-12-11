@@ -5,7 +5,8 @@
                 "title": "Optional texts",
                 "createLabel": "Create a new optional text",
                 "createOrEditLabel": "Create or edit an optional text",
-                "search": "Search for optional text"
+                "search": "Search for optional text",
+                "notFound": "No optional texts found."
             },
             "created": "A new optional text has been created successfully",
             "updated": "An optional text has been updated successfully",
