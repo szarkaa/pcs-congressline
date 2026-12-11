@@ -12,7 +12,6 @@ import java.net.URISyntaxException;
 
 import hu.congressline.pcs.domain.Company;
 import hu.congressline.pcs.service.CompanyService;
-import hu.congressline.pcs.web.rest.util.HeaderUtil;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -33,9 +32,7 @@ public class CompanyResource {
         company.setInvoiceNumber(oldCompany.getInvoiceNumber());
         company.setProFormaInvoiceNumber(oldCompany.getProFormaInvoiceNumber());
         Company result = companyService.save(company);
-        return ResponseEntity.ok()
-                .headers(HeaderUtil.createEntityUpdateAlert("company", company.getId().toString()))
-                .body(result);
+        return ResponseEntity.ok(result);
     }
 
     @SuppressWarnings("MissingJavadocMethod")

@@ -5,31 +5,23 @@
         .module('pcsApp')
         .controller('CountryController', CountryController);
 
-    CountryController.$inject = ['$scope', '$state', 'Country', 'DTOptionsBuilder', 'DTColumnDefBuilder'];
+    CountryController.$inject = ['$scope', '$state', 'Country', 'ClTable'];
 
-    function CountryController ($scope, $state, Country, DTOptionsBuilder, DTColumnDefBuilder) {
+    function CountryController ($scope, $state, Country, ClTable) {
         var vm = this;
-        vm.dtOptions = DTOptionsBuilder.newOptions()
-            .withDOM('<"html5buttons"B>ltfgitp')
-            .withButtons([
-                {extend: 'excel', title: 'countries'},
-                {extend: 'pdf', title: 'countries'}
-            ]);
 
-        vm.dtOptions.withOption('stateSave', true);
-        vm.dtOptions.withOption('order', [1, 'asc']);
-        vm.dtColumnDefs = [
-            // negative int calculated from the right of the columns
-            DTColumnDefBuilder.newColumnDef(-1).notSortable()
-        ];
+        vm.table = ClTable.createState({
+            key: 'country',
+            defaultSortField: 'name',
+            defaultSortDir: 'asc',
+            fetch: fetchPage
+        });
 
-        vm.countries = [];
+        vm.table.load();
 
-        loadAll();
-
-        function loadAll() {
-            Country.query(function(result) {
-                vm.countries = result;
+        function fetchPage (params) {
+            Country.queryPage(params, function (result, headers) {
+                vm.table.applyResult(result, Number(headers('X-Total-Count')));
             });
         }
     }

@@ -1277,6 +1277,13 @@ above (#f5a000/Arial/4px radius), which predates the corporate CSS extract.
     grid-column: 1 / 3;
 }
 
+.cl-dialog .cl-form-grid .form-row--quad {
+    grid-column: 1 / 3;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px 14px;
+}
+
 .cl-card__actions {
     display: flex;
     justify-content: flex-end;

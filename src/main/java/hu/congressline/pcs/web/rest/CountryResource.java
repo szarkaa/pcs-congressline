@@ -1,6 +1,10 @@
 package hu.congressline.pcs.web.rest;
 
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -9,6 +13,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.net.URI;
@@ -19,6 +24,7 @@ import java.util.Optional;
 import hu.congressline.pcs.domain.Country;
 import hu.congressline.pcs.repository.CountryRepository;
 import hu.congressline.pcs.web.rest.util.HeaderUtil;
+import hu.congressline.pcs.web.rest.util.PaginationUtil;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -82,6 +88,17 @@ public class CountryResource {
     public List<Country> getAll() {
         log.debug("REST request to get all Countries");
         return countryRepository.findAll();
+    }
+
+    @SuppressWarnings("MissingJavadocMethod")
+    @GetMapping("/countries/page")
+    public ResponseEntity<List<Country>> getPage(@RequestParam(required = false) String keyword,
+            @PageableDefault(size = 15, sort = "name") Pageable pageable) throws URISyntaxException {
+        log.debug("REST request to get a page of Countries, keyword: {}", keyword);
+        String effectiveKeyword = keyword == null ? "" : keyword;
+        Page<Country> page = countryRepository.search(effectiveKeyword, pageable);
+        HttpHeaders headers = PaginationUtil.generatePaginationHttpHeaders(page, "/api/countries/page");
+        return new ResponseEntity<>(page.getContent(), headers, HttpStatus.OK);
     }
 
     @SuppressWarnings("MissingJavadocMethod")

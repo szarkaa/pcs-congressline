@@ -24,6 +24,7 @@
 
         function save () {
             vm.isSaving = true;
+            vm.errorMessage = null;
             if (vm.country.id !== null) {
                 Country.update(vm.country, onSaveSuccess, onSaveError);
             } else {
@@ -37,8 +38,13 @@
             //vm.isSaving = false;
         }
 
-        function onSaveError () {
+        function onSaveError (httpResponse) {
             vm.isSaving = false;
+            var errorKey = httpResponse && httpResponse.headers && httpResponse.headers('X-pcsApp-error');
+            if (errorKey === 'error.countrycodeexists') {
+                $scope.editForm.code.$setValidity('unique', false);
+            }
+            vm.errorMessage = errorKey || 'error.internalServerError';
         }
 
 

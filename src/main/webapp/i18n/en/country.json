@@ -5,7 +5,8 @@
                 "title": "Countries",
                 "createLabel": "Create a new country",
                 "createOrEditLabel": "Create or edit a country",
-                "search": "Search for country"
+                "search": "Search for country",
+                "notFound": "No countries found."
             },
             "created": "A new country has been created successfully",
             "updated": "A country has been updated successfully",
