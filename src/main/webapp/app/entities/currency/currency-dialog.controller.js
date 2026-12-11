@@ -25,6 +25,7 @@
 
         function save () {
             vm.isSaving = true;
+            vm.errorMessage = null;
             if (vm.currency.id !== null) {
                 Currency.update(vm.currency, onSaveSuccess, onSaveError);
             } else {
@@ -38,8 +39,13 @@
             //vm.isSaving = false;
         }
 
-        function onSaveError () {
+        function onSaveError (httpResponse) {
             vm.isSaving = false;
+            var errorKey = httpResponse && httpResponse.headers && httpResponse.headers('X-pcsApp-error');
+            if (errorKey === 'error.currencyexists') {
+                $scope.editForm.currency.$setValidity('unique', false);
+            }
+            vm.errorMessage = errorKey || 'error.internalServerError';
         }
 
 

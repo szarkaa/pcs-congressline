@@ -1150,6 +1150,20 @@ above (#f5a000/Arial/4px radius), which predates the corporate CSS extract.
     font-weight: 600;
 }
 
+.cl-dialog .cl-server-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: #fdecef;
+    border: 1px solid #f8c4cf;
+    color: #b3233f;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 18px;
+}
+
 .cl-dialog .form-group {
     margin-bottom: 16px;
 }
