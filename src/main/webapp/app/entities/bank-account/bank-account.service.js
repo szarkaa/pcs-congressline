@@ -11,6 +11,11 @@
 
         return $resource(resourceUrl, {}, {
             'query': { method: 'GET', isArray: true},
+            'queryPage': {
+                method: 'GET',
+                url: 'api/bank-accounts/page',
+                isArray: true
+            },
             'get': {
                 method: 'GET',
                 transformResponse: function (data) {

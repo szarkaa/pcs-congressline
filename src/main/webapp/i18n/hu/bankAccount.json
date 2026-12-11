@@ -5,7 +5,8 @@
                 "title": "Bank accounts",
                 "createLabel": "Create a new bank account",
                 "createOrEditLabel": "Create or edit a bank account",
-                "search": "Search for bank account"
+                "search": "Search for bank account",
+                "notFound": "No bank accounts found."
             },
             "created": "A new bank account has been created successfully",
             "updated": "A bank account has been updated successfully",

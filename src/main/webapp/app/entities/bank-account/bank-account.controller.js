@@ -5,24 +5,23 @@
         .module('pcsApp')
         .controller('BankAccountController', BankAccountController);
 
-    BankAccountController.$inject = ['$scope', '$state', 'BankAccount', 'DTOptionsBuilder', 'DTColumnDefBuilder'];
+    BankAccountController.$inject = ['$scope', '$state', 'BankAccount', 'ClTable'];
 
-    function BankAccountController ($scope, $state, BankAccount, DTOptionsBuilder, DTColumnDefBuilder) {
+    function BankAccountController ($scope, $state, BankAccount, ClTable) {
         var vm = this;
-        $scope.dtOptions = DTOptionsBuilder.newOptions();
-        $scope.dtOptions.withOption('stateSave', true);
-        $scope.dtColumnDefs = [
-            // negative int calculated from the right of the columns
-            DTColumnDefBuilder.newColumnDef(-1).notSortable()
-        ];
 
-        vm.bankAccounts = [];
+        vm.table = ClTable.createState({
+            key: 'bank-account',
+            defaultSortField: 'name',
+            defaultSortDir: 'asc',
+            fetch: fetchPage
+        });
 
-        loadAll();
+        vm.table.load();
 
-        function loadAll() {
-            BankAccount.query(function(result) {
-                vm.bankAccounts = result;
+        function fetchPage (params) {
+            BankAccount.queryPage(params, function (result, headers) {
+                vm.table.applyResult(result, Number(headers('X-Total-Count')));
             });
         }
     }
