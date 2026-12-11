@@ -29,9 +29,8 @@
 
         <div class="form-group">
             <label translate="pcsApp.roomReservation.shared" for="field_shared">shared</label>
-            <div class="checkbox" style="margin-top: 0px; margin-bottom: 0px;">
-                <input type="checkbox" id="field_shared" name="shared" ng-model="vm.roomReservation.shared" ng-disabled="vm.roomReservation.id" />
-                <label style="cursor: default"></label>
+            <div>
+                <cl-toggle id="field_shared" model="vm.roomReservation.shared" disabled="vm.roomReservation.id"></cl-toggle>
             </div>
         </div>
 

@@ -41,8 +41,7 @@ public class ManagedUserDTO extends UserDTO {
         this.lastModifiedBy = user.getLastModifiedBy();
         this.lastModifiedDate = user.getLastModifiedDate();
         this.password = null;
-        this.congresses = user.getCongresses().stream()
-            .filter(congress -> !Boolean.TRUE.equals(congress.getArchive())).map(StrippedCongressDTO::new).collect(Collectors.toSet());
+        this.congresses = user.getCongresses().stream().map(StrippedCongressDTO::new).collect(Collectors.toSet());
     }
 
     @SuppressWarnings("ParameterNumber")

@@ -53,9 +53,8 @@
 
         <div class="form-group">
             <label translate="pcsApp.onlineRegCustomQuestion.required" for="field_required">Required</label>
-            <div class="checkbox" style="margin-top: 0px; margin-bottom: 0px;">
-                <input type="checkbox" ng-model="vm.onlineRegCustomQuestion.required" id="field_required" name="required" />
-                <label style="cursor: default"></label>
+            <div>
+                <cl-toggle id="field_required" model="vm.onlineRegCustomQuestion.required"></cl-toggle>
             </div>
         </div>
 

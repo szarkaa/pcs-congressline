@@ -49,8 +49,9 @@ public class UserService {
 
     @SuppressWarnings("MissingJavadocMethod")
     @Transactional(readOnly = true)
-    public Page<User> findAllEagerly(Pageable pageable) {
-        Page<Long> idPage = userRepository.findAllIds(pageable);
+    public Page<User> findAllEagerly(String keyword, Pageable pageable) {
+        String effectiveKeyword = keyword == null ? "" : keyword.trim();
+        Page<Long> idPage = userRepository.findAllIds(effectiveKeyword, pageable);
 
         if (idPage.isEmpty()) {
             return new PageImpl<>(List.of(), pageable, idPage.getTotalElements());

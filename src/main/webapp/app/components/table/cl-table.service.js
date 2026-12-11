@@ -18,7 +18,7 @@
      */
     function ClTable ($window) {
         var STORAGE_PREFIX = 'pcs.table.sort.';
-        var DEFAULT_PAGE_SIZE = 20;
+        var DEFAULT_PAGE_SIZE = 15;
         // In-memory only (not localStorage): a create/edit/delete dialog reloads the
         // state (new controller instance, see workplace.state.js's `reload: true`), and
         // the keyword the user had typed before opening it should survive that reload
@@ -57,7 +57,7 @@
          *   key:              unique id for this table, used as the localStorage key (required)
          *   defaultSortField: field sorted on when nothing is stored yet (required)
          *   defaultSortDir:   'asc' (default) or 'desc'
-         *   pageSize:         rows per page, defaults to 20
+         *   pageSize:         rows per page, defaults to 15
          *   fetch:            function (params) called whenever sort/keyword/page change
          *                      (and once on load()) - params = {page, size, sort, keyword};
          *                      must eventually call state.applyResult(rows, totalItems)

@@ -5,9 +5,9 @@
         .module('pcsApp')
         .controller('UserManagementDialogController',UserManagementDialogController);
 
-    UserManagementDialogController.$inject = ['$stateParams', '$uibModalInstance', 'entity', 'User', 'JhiLanguageService', 'Congress'];
+    UserManagementDialogController.$inject = ['$scope', '$stateParams', '$uibModalInstance', 'entity', 'User', 'JhiLanguageService', 'Congress'];
 
-    function UserManagementDialogController ($stateParams, $uibModalInstance, entity, User, JhiLanguageService, Congress) {
+    function UserManagementDialogController ($scope, $stateParams, $uibModalInstance, entity, User, JhiLanguageService, Congress) {
         var vm = this;
 
         vm.authorities = ['ROLE_ACCOUNTANT', 'ROLE_ADVANCED_USER', 'ROLE_USER', 'ROLE_ADMIN', ''];
@@ -36,14 +36,21 @@
             $uibModalInstance.close(result);
         }
 
-        function onSaveError () {
+        function onSaveError (httpResponse) {
             vm.isSaving = false;
+            var errorKey = httpResponse && httpResponse.headers && httpResponse.headers('X-pcsApp-error');
+            if (errorKey === 'error.userexists') {
+                $scope.editForm.login.$setValidity('unique', false);
+            } else if (errorKey === 'error.emailexists') {
+                $scope.editForm.email.$setValidity('unique', false);
+            }
+            vm.errorMessage = errorKey || 'error.internalServerError';
         }
 
         function save () {
             vm.isSaving = true;
+            vm.errorMessage = null;
             vm.user.congressIds = vm.user.congresses ? vm.user.congresses.map(c => c.id) : [];
-            delete vm.user.congresses;
             if (vm.user.id !== null) {
                 User.update(vm.user, onSaveSuccess, onSaveError);
             } else {

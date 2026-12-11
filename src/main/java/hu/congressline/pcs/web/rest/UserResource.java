@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.net.URI;
@@ -63,7 +64,7 @@ public class UserResource {
                 .body(null);
         } else if (userRepository.findOneByEmail(viewModel.getEmail()).isPresent()) {
             return ResponseEntity.badRequest()
-                .headers(HeaderUtil.createFailureAlert("currency", EMAIL_EXISTS, "Email already in use"))
+                .headers(HeaderUtil.createFailureAlert(ENTITY_NAME, EMAIL_EXISTS, "Email already in use"))
                 .body(null);
         } else {
             User newUser = userService.createUser(viewModel);
@@ -106,9 +107,9 @@ public class UserResource {
 
     @SuppressWarnings("MissingJavadocMethod")
     @GetMapping("/users")
-    public ResponseEntity<List<ManagedUserDTO>> getAll(Pageable pageable)
+    public ResponseEntity<List<ManagedUserDTO>> getAll(@RequestParam(required = false) String keyword, Pageable pageable)
         throws URISyntaxException {
-        Page<User> page = userService.findAllEagerly(pageable);
+        Page<User> page = userService.findAllEagerly(keyword, pageable);
         List<ManagedUserDTO> dtos = page.getContent().stream()
             .map(ManagedUserDTO::new)
             .collect(Collectors.toList());

@@ -3,7 +3,9 @@
         "home": {
             "title": "Users",
             "createLabel": "Create a new user",
-            "createOrEditLabel": "Create or edit a user"
+            "createOrEditLabel": "Create or edit a user",
+            "search": "Search for user",
+            "notFound": "No users found."
         },
         "created": "A new user has been created successfully with username: {{ param }}",
         "updated": "A user has been updated with username: {{ param }}",

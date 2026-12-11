@@ -14,6 +14,12 @@ import hu.congressline.pcs.domain.User;
 
 public interface UserRepository extends JpaRepository<User, Long> {
 
+    String KEYWORD_MATCH =
+        "lower(user.login) like lower(concat(:keyword, '%')) "
+        + "or lower(coalesce(user.firstName, '')) like lower(concat(:keyword, '%')) "
+        + "or lower(coalesce(user.lastName, '')) like lower(concat(:keyword, '%')) "
+        + "or lower(coalesce(user.email, '')) like lower(concat(:keyword, '%'))";
+
     Optional<User> findOneByActivationKey(String activationKey);
 
     List<User> findAllByActivatedIsFalseAndCreatedDateBefore(Instant dateTime);
@@ -26,8 +32,9 @@ public interface UserRepository extends JpaRepository<User, Long> {
 
     Optional<User> findOneById(Long userId);
 
-    @Query(value = "select user.id from User user", countQuery = "select count(user) from User user")
-    Page<Long> findAllIds(Pageable pageable);
+    @Query(value = "select user.id from User user where user.login <> 'anonymoususer' and (" + KEYWORD_MATCH + ")",
+        countQuery = "select count(user) from User user where user.login <> 'anonymoususer' and (" + KEYWORD_MATCH + ")")
+    Page<Long> findAllIds(@Param("keyword") String keyword, Pageable pageable);
 
     @Query("select distinct user from User user left join fetch user.authorities left join fetch user.congresses where user.id in :ids")
     List<User> findAllEagerlyByIdIn(@Param("ids") List<Long> ids);

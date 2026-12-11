@@ -100,7 +100,7 @@ public class WorkplaceService {
     @Transactional(readOnly = true)
     public Page<Workplace> findPageByCongressId(Long id, String keyword, Pageable pageable) {
         log.debug("Request to get a page of Workplaces by congress id: {}, keyword: {}", id, keyword);
-        String effectiveKeyword = keyword == null ? "" : keyword.trim();
+        String effectiveKeyword = keyword == null ? "" : keyword;
         if (id == null || id.equals(0L)) {
             return repository.searchByCongressIsNull(effectiveKeyword, pageable);
         }
@@ -111,7 +111,7 @@ public class WorkplaceService {
     @Transactional(readOnly = true)
     public Page<Workplace> findPageByCongressIdExcluding(Long congressId, Long excludeId, String keyword, Pageable pageable) {
         log.debug("Request to get a page of Workplaces by congress id: {} excluding id: {}, keyword: {}", congressId, excludeId, keyword);
-        String effectiveKeyword = keyword == null ? "" : keyword.trim();
+        String effectiveKeyword = keyword == null ? "" : keyword;
         return repository.searchByCongressIdExcluding(congressId, excludeId, effectiveKeyword, pageable);
     }
 

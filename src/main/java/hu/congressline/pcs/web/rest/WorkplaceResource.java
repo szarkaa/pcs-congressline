@@ -83,7 +83,7 @@ public class WorkplaceResource {
     public ResponseEntity<List<WorkplaceDTO>> getPageByCongressId(
             @PathVariable Long congressId,
             @RequestParam(required = false) String keyword,
-            @PageableDefault(size = 20, sort = "name") Pageable pageable) throws URISyntaxException {
+            @PageableDefault(size = 15, sort = "name") Pageable pageable) throws URISyntaxException {
         log.debug("REST request to get a page of workplaces by congress id: {}, keyword: {}", congressId, keyword);
         Page<Workplace> page = workplaceService.findPageByCongressId(congressId, keyword, pageable);
         List<WorkplaceDTO> dtos = page.getContent().stream().map(WorkplaceDTO::new).toList();
@@ -97,7 +97,7 @@ public class WorkplaceResource {
             @PathVariable Long congressId,
             @PathVariable Long excludeId,
             @RequestParam(required = false) String keyword,
-            @PageableDefault(size = 20, sort = "name") Pageable pageable) throws URISyntaxException {
+            @PageableDefault(size = 15, sort = "name") Pageable pageable) throws URISyntaxException {
         log.debug("REST request to get a page of workplaces by congress id: {} excluding id: {}, keyword: {}", congressId, excludeId, keyword);
         Page<Workplace> page = workplaceService.findPageByCongressIdExcluding(congressId, excludeId, keyword, pageable);
         List<WorkplaceDTO> dtos = page.getContent().stream().map(WorkplaceDTO::new).toList();
