@@ -1177,8 +1177,26 @@ above (#f5a000/Arial/4px radius), which predates the corporate CSS extract.
 .cl-dialog .form-control:focus,
 .cl-dialog select:focus {
     outline: none;
-    border-color: var(--cl-orange);
+    /* Inspinia's style.css forces `.form-control:focus { border-color: #1ab394 !important; }`
+       globally — that !important beats this rule on specificity alone, so we have to
+       match it here, scoped to .cl-dialog only. */
+    border-color: var(--cl-orange) !important;
     background: #fff;
+    box-shadow: none;
+}
+
+/* Firefox (and, per spec, other browsers going forward) paints a native
+   green/red box-shadow ring on required fields once they become valid/invalid
+   through user interaction — independent of :focus — which bleeds through as
+   a green "border" on top of the orange focus state above. Kill it. */
+.cl-dialog .form-control:-moz-ui-invalid,
+.cl-dialog .form-control:-moz-ui-valid,
+.cl-dialog select:-moz-ui-invalid,
+.cl-dialog select:-moz-ui-valid,
+.cl-dialog .form-control:user-invalid,
+.cl-dialog .form-control:user-valid,
+.cl-dialog select:user-invalid,
+.cl-dialog select:user-valid {
     box-shadow: none;
 }
 
