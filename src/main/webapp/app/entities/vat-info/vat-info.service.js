@@ -15,6 +15,11 @@
                 method: 'GET',
                 url: 'api/vat-infos/congress/:id'
                 ,isArray: true},
+            'queryPage': {
+                method: 'GET',
+                url: 'api/vat-infos/congress/:congressId/page',
+                isArray: true
+            },
             'queryForCongress': {
                 method: 'GET',
                 url: 'api/vat-infos/all/congress/:id'

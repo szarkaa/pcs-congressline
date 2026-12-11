@@ -6,7 +6,8 @@
                 "titleCustom": "VAT infos for congress ",
                 "createLabel": "Create a new VAT info",
                 "createOrEditLabel": "Create or edit a VAT info",
-                "search": "Search for VAT info"
+                "search": "Search for VAT info",
+                "notFound": "No VAT infos found."
             },
             "created": "A new VAT info has been created successfully",
             "updated": "A VAT info has been updated successfully",

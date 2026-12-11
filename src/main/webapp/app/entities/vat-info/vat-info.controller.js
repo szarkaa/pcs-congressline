@@ -5,30 +5,34 @@
         .module('pcsApp')
         .controller('VatInfoController', VatInfoController);
 
-    VatInfoController.$inject = ['$scope', '$state', '$stateParams', 'VatInfo', 'congressSpecific', 'CongressSelector'];
+    VatInfoController.$inject = ['$scope', '$state', 'VatInfo', 'congressSpecific', 'CongressSelector', 'ClTable'];
 
-    function VatInfoController ($scope, $state, $stateParams, VatInfo, congressSpecific, CongressSelector) {
+    function VatInfoController ($scope, $state, VatInfo, congressSpecific, CongressSelector, ClTable) {
         var vm = this;
-        vm.congressSpecific = $stateParams.congressSpecific;
-        vm.selectedCongressMeetingCode = vm.congressSpecific && CongressSelector.getSelectedCongress() ? CongressSelector.getSelectedCongress().meetingCode : "";
-        vm.vatInfos = [];
 
-        vm.vatInfos = [];
         vm.congressSpecific = congressSpecific;
+        vm.selectedCongressMeetingCode = vm.congressSpecific && CongressSelector.getSelectedCongress() ? CongressSelector.getSelectedCongress().meetingCode : "";
 
-        loadAll();
+        vm.table = ClTable.createState({
+            key: vm.congressSpecific ? 'congress-vat-info' : 'vat-info',
+            defaultSortField: 'name',
+            defaultSortDir: 'asc',
+            fetch: fetchPage
+        });
 
-        function loadAll() {
-            if (vm.congressSpecific) {
-                VatInfo.queryByCongress({id: CongressSelector.getSelectedCongress().id}, function(result) {
-                    vm.vatInfos = result;
-                });
-            }
-            else {
-                VatInfo.queryByCongress({id: 0}, function(result) {
-                    vm.vatInfos = result;
-                });
-            }
+        vm.table.load();
+
+        function fetchPage (params) {
+            var congressId = vm.congressSpecific ? CongressSelector.getSelectedCongress().id : 0;
+            VatInfo.queryPage({
+                congressId: congressId,
+                page: params.page,
+                size: params.size,
+                sort: params.sort,
+                keyword: params.keyword
+            }, function (result, headers) {
+                vm.table.applyResult(result, Number(headers('X-Total-Count')));
+            });
         }
     }
 })();

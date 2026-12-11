@@ -62,7 +62,7 @@
                                 vatRateType: null,
                                 vatExceptionReason: null,
                                 id: null,
-                                congress: congressSpecific ? CongressSelector.getSelectedCongress() : null
+                                congressId: congressSpecific ? CongressSelector.getSelectedCongress().id : null
                             };
                         }
                     }
@@ -175,7 +175,7 @@
                                 vatRateType: null,
                                 vatExceptionReason: null,
                                 id: null,
-                                congress: congressSpecific ? CongressSelector.getSelectedCongress() : null
+                                congressId: congressSpecific ? CongressSelector.getSelectedCongress().id : null
                             };
                         }
                     }
