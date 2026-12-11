@@ -5,30 +5,23 @@
         .module('pcsApp')
         .controller('HotelController', HotelController);
 
-    HotelController.$inject = ['$scope', '$state', 'Hotel', 'DTOptionsBuilder', 'DTColumnBuilder', 'DTColumnDefBuilder'];
+    HotelController.$inject = ['Hotel', 'ClTable'];
 
-    function HotelController ($scope, $state, Hotel, DTOptionsBuilder, DTColumnBuilder, DTColumnDefBuilder) {
+    function HotelController (Hotel, ClTable) {
         var vm = this;
-        vm.dtOptions = DTOptionsBuilder.newOptions()
-            .withDOM('<"html5buttons"B>ltfgitp')
-            .withButtons([
-                {extend: 'excel', title: 'hotels'},
-                {extend: 'pdf', title: 'hotels'}
-            ]);
 
-        vm.dtOptions.withOption('stateSave', true);
-        vm.dtColumnDefs = [
-            // negative int calculated from the right of the columns
-            DTColumnDefBuilder.newColumnDef(-1).notSortable()
-        ];
+        vm.table = ClTable.createState({
+            key: 'hotel',
+            defaultSortField: 'name',
+            defaultSortDir: 'asc',
+            fetch: fetchPage
+        });
 
-        vm.hotels = [];
+        vm.table.load();
 
-        loadAll();
-
-        function loadAll() {
-            Hotel.query(function(result) {
-                vm.hotels = result;
+        function fetchPage (params) {
+            Hotel.queryPage(params, function (result, headers) {
+                vm.table.applyResult(result, Number(headers('X-Total-Count')));
             });
         }
     }

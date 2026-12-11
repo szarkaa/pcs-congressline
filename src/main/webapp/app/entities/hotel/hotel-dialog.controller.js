@@ -5,9 +5,9 @@
         .module('pcsApp')
         .controller('HotelDialogController', HotelDialogController);
 
-    HotelDialogController.$inject = ['$timeout', '$scope', '$stateParams', '$uibModalInstance', 'entity', 'Hotel', 'Country'];
+    HotelDialogController.$inject = ['$timeout', '$uibModalInstance', 'entity', 'Hotel', 'Country'];
 
-    function HotelDialogController ($timeout, $scope, $stateParams, $uibModalInstance, entity, Hotel, Country) {
+    function HotelDialogController ($timeout, $uibModalInstance, entity, Hotel, Country) {
         var vm = this;
 
         vm.hotel = entity;
@@ -31,6 +31,7 @@
 
         function save () {
             vm.isSaving = true;
+            vm.errorMessage = null;
             if (vm.hotel.id !== null) {
                 Hotel.update(vm.hotel, onSaveSuccess, onSaveError);
             } else {
@@ -39,13 +40,14 @@
         }
 
         function onSaveSuccess (result) {
-            $scope.$emit('pcsApp:hotelUpdate', result);
             $uibModalInstance.close(result);
             //vm.isSaving = false;
         }
 
-        function onSaveError () {
+        function onSaveError (httpResponse) {
             vm.isSaving = false;
+            var errorKey = httpResponse && httpResponse.headers && httpResponse.headers('X-pcsApp-error');
+            vm.errorMessage = errorKey || 'error.internalServerError';
         }
 
 

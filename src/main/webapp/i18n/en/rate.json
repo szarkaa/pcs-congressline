@@ -5,7 +5,8 @@
                 "title": "Currency rates",
                 "createLabel": "Create a new rate",
                 "createOrEditLabel": "Create or edit a rate",
-                "search": "Search for rate"
+                "search": "Search for rate",
+                "notFound": "No currency rates found."
             },
             "created": "A new rate has been created successfully",
             "updated": "A rate has been updated successfully",

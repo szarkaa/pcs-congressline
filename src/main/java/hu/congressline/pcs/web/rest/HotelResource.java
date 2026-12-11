@@ -1,6 +1,10 @@
 package hu.congressline.pcs.web.rest;
 
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -10,6 +14,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.net.URI;
@@ -21,6 +26,7 @@ import hu.congressline.pcs.domain.Hotel;
 import hu.congressline.pcs.repository.HotelRepository;
 import hu.congressline.pcs.service.dto.HotelDTO;
 import hu.congressline.pcs.web.rest.util.HeaderUtil;
+import hu.congressline.pcs.web.rest.util.PaginationUtil;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -83,6 +89,18 @@ public class HotelResource {
     public List<HotelDTO> getAll() {
         log.debug("REST request to get all hotels");
         return hotelRepository.findAll().stream().map(HotelDTO::new).toList();
+    }
+
+    @SuppressWarnings("MissingJavadocMethod")
+    @GetMapping("/hotels/page")
+    public ResponseEntity<List<HotelDTO>> getPage(@RequestParam(required = false) String keyword,
+            @PageableDefault(size = 15, sort = "name") Pageable pageable) throws URISyntaxException {
+        log.debug("REST request to get a page of hotels, keyword: {}", keyword);
+        String effectiveKeyword = keyword == null ? "" : keyword;
+        Page<Hotel> page = hotelRepository.search(effectiveKeyword, pageable);
+        List<HotelDTO> dtos = page.getContent().stream().map(HotelDTO::new).toList();
+        HttpHeaders headers = PaginationUtil.generatePaginationHttpHeaders(page, "/api/hotels/page");
+        return new ResponseEntity<>(dtos, headers, HttpStatus.OK);
     }
 
     @SuppressWarnings("MissingJavadocMethod")

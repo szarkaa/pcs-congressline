@@ -1,7 +1,7 @@
 {
     "permissions": {
         "defaultMode": "acceptEdits",
-        "allow": ["Bash(mvn *)", "Bash(git status)", "Bash(git diff *)", "Bash(git commit *)"],
-        "deny": ["Read(./.env*)", "Bash(curl *)", "Bash(git push *)"]
+        "allow": ["Bash(mvn *)", "Bash(git status)", "Bash(git diff *)", "Bash(git commit *)", "Bash(curl http://localhost:*)", "Bash(curl http://127.0.0.1:*)"],
+        "deny": ["Read(./.env*)", "Bash(git push *)"]
     }
 }

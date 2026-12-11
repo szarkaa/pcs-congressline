@@ -1,7 +1,12 @@
 package hu.congressline.pcs.web.rest;
 
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -11,6 +16,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.net.URI;
@@ -22,6 +28,7 @@ import java.util.Optional;
 import hu.congressline.pcs.domain.Rate;
 import hu.congressline.pcs.repository.RateRepository;
 import hu.congressline.pcs.web.rest.util.HeaderUtil;
+import hu.congressline.pcs.web.rest.util.PaginationUtil;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -71,6 +78,17 @@ public class RateResource {
     public List<Rate> getAll() {
         log.debug("REST request to get all Rates");
         return rateRepository.findAll();
+    }
+
+    @SuppressWarnings("MissingJavadocMethod")
+    @GetMapping("/rates/page")
+    public ResponseEntity<List<Rate>> getPage(@RequestParam(required = false) String keyword,
+            @PageableDefault(size = 15, sort = "valid", direction = Sort.Direction.DESC) Pageable pageable) throws URISyntaxException {
+        log.debug("REST request to get a page of Rates, keyword: {}", keyword);
+        String effectiveKeyword = keyword == null ? "" : keyword;
+        Page<Rate> page = rateRepository.search(effectiveKeyword, pageable);
+        HttpHeaders headers = PaginationUtil.generatePaginationHttpHeaders(page, "/api/rates/page");
+        return new ResponseEntity<>(page.getContent(), headers, HttpStatus.OK);
     }
 
     @SuppressWarnings("MissingJavadocMethod")

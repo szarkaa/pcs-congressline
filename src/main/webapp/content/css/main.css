@@ -1220,6 +1220,222 @@ above (#f5a000/Arial/4px radius), which predates the corporate CSS extract.
     box-shadow: none;
 }
 
+/* ---- datepicker field (e.g. rate-dialog's "Valid"): a leading calendar
+   toggle fused with the text input into one control. Markup is
+   .cl-date-group > button.cl-icon-btn.cl-date-toggle + input.form-control.
+   Don't add Bootstrap's .input-group/.input-group-btn: their width:1% and
+   font-size:0 collapse the toggle inside this flex row, leaving the icon
+   hidden underneath the input. ---- */
+.cl-dialog .cl-date-group {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+}
+
+.cl-dialog .cl-date-group .form-control {
+    flex: 1;
+    min-width: 0;
+    border-radius: 0 9px 9px 0;
+}
+
+.cl-dialog .cl-date-toggle {
+    flex: none;
+    width: 42px;
+    height: auto;
+    border-radius: 9px 0 0 9px;
+    border: 1.5px solid var(--cl-border);
+    border-right: none;
+    background: #f7f7f8;
+    font-size: 14px;
+}
+
+.cl-dialog .cl-date-toggle:hover,
+.cl-dialog .cl-date-toggle:focus {
+    outline: none;
+    background: #f7f3ec;
+    color: var(--cl-orange-dark);
+}
+
+.cl-dialog .form-group.has-error .cl-date-toggle {
+    border-color: var(--cl-pink);
+}
+
+/* highlight both halves together, whichever one (or the popup) has focus */
+.cl-dialog .form-group .cl-date-group:focus-within > .cl-date-toggle,
+.cl-dialog .form-group .cl-date-group:focus-within > .form-control {
+    border-color: var(--cl-orange);
+}
+
+/* ---- datepicker calendar popup (uib-datepicker-popup renders it right after
+   the input, i.e. inside .cl-date-group). Covers the day/month/year views. ---- */
+.cl-date-group .uib-datepicker-popup {
+    margin-top: 6px;
+    padding: 14px;
+    border: 1px solid var(--cl-border);
+    border-radius: var(--cl-radius);
+    box-shadow: 0 10px 30px rgba(30, 30, 40, .14);
+    font-size: 13px;
+}
+
+.cl-date-group .uib-datepicker table {
+    width: 280px;
+    table-layout: fixed;
+}
+
+.cl-date-group .uib-datepicker th,
+.cl-date-group .uib-datepicker td {
+    padding: 1px;
+    text-align: center;
+}
+
+.cl-date-group .uib-datepicker th small {
+    display: block;
+    padding: 8px 0 4px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--cl-ink-soft);
+}
+
+/* week numbers */
+.cl-date-group .uib-datepicker td.h6 em {
+    font-size: 11px;
+    font-style: normal;
+    color: #b5b5b5;
+}
+
+.cl-date-group .uib-datepicker .btn {
+    min-width: 0;
+    height: 32px;
+    padding: 0;
+    border: none;
+    border-radius: 999px;
+    background: transparent;
+    box-shadow: none;
+    color: #2b2b2b;
+    font-size: 13px;
+    line-height: 32px;
+    transition: .15s;
+}
+
+.cl-date-group .uib-datepicker .uib-day .btn,
+.cl-date-group .uib-datepicker .uib-left,
+.cl-date-group .uib-datepicker .uib-right {
+    width: 32px;
+}
+
+.cl-date-group .uib-datepicker .uib-month .btn,
+.cl-date-group .uib-datepicker .uib-year .btn {
+    width: 100%;
+    height: 38px;
+    line-height: 38px;
+}
+
+.cl-date-group .uib-datepicker .uib-left,
+.cl-date-group .uib-datepicker .uib-right {
+    color: var(--cl-ink-soft);
+    font-size: 11px;
+}
+
+.cl-date-group .uib-datepicker .btn .text-muted {
+    color: #b5b5b5;
+}
+
+/* today */
+.cl-date-group .uib-datepicker .btn .text-info {
+    color: var(--cl-orange-dark);
+    font-weight: 700;
+}
+
+/* .active is the keyboard cursor, .btn-info the selected date */
+.cl-date-group .uib-datepicker .btn:hover,
+.cl-date-group .uib-datepicker .btn:focus,
+.cl-date-group .uib-datepicker .btn.active {
+    outline: none;
+    background: #fdf0df;
+    color: var(--cl-orange-dark);
+}
+
+.cl-date-group .uib-datepicker .btn.btn-info,
+.cl-date-group .uib-datepicker .btn.btn-info:hover,
+.cl-date-group .uib-datepicker .btn.btn-info:focus {
+    background: var(--cl-orange);
+    color: #fff;
+    font-weight: 700;
+}
+
+.cl-date-group .uib-datepicker .btn.btn-info span {
+    color: inherit;
+}
+
+.cl-date-group .uib-datepicker .btn[disabled] {
+    opacity: .4;
+}
+
+.cl-date-group .uib-datepicker .uib-title[disabled] {
+    opacity: 1;
+}
+
+.cl-date-group .uib-button-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 10px;
+    padding: 12px 0 0;
+    border-top: 1px solid var(--cl-border);
+}
+
+/* Bootstrap's clearfix pseudo-elements would become flex items */
+.cl-date-group .uib-button-bar:before,
+.cl-date-group .uib-button-bar:after {
+    content: none;
+}
+
+.cl-date-group .uib-button-bar .btn-group {
+    display: flex;
+    gap: 6px;
+}
+
+.cl-date-group .uib-button-bar .btn,
+.cl-date-group .uib-button-bar .btn-group > .btn {
+    margin: 0;
+    padding: 6px 12px;
+    border: 1px solid var(--cl-border);
+    border-radius: 999px !important; /* .btn-group squares off the inner corners */
+    background: #fff;
+    box-shadow: none;
+    color: #2b2b2b;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.cl-date-group .uib-button-bar .btn:hover,
+.cl-date-group .uib-button-bar .btn:focus {
+    border-color: #f0e2cd;
+    background: #f7f3ec;
+    color: var(--cl-orange-dark);
+}
+
+.cl-date-group .uib-button-bar .uib-clear:hover,
+.cl-date-group .uib-button-bar .uib-clear:focus {
+    border-color: #ffd9e0;
+    background: #fff5f7;
+    color: var(--cl-pink);
+}
+
+.cl-date-group .uib-button-bar .uib-close {
+    border-color: var(--cl-orange);
+    background: var(--cl-orange);
+    color: #fff;
+}
+
+.cl-date-group .uib-button-bar .uib-close:hover,
+.cl-date-group .uib-button-bar .uib-close:focus {
+    border-color: var(--cl-orange-dark);
+    background: var(--cl-orange-dark);
+    color: #fff;
+}
+
 /* ui-select's bootstrap theme renders the selected value/caret as floated
    children (Bootstrap's .pull-left/.pull-right) of a .form-control-classed
    <span>, which only looks right because Bootstrap's un-overridden
@@ -1297,6 +1513,20 @@ above (#f5a000/Arial/4px radius), which predates the corporate CSS extract.
     width: 100%;
     border-collapse: collapse;
     font-size: 13px;
+}
+
+/* Optional wrapper for many-column tables: scrolls the table inside its card
+   when it can't fit. width:0 + min-width:100% fills the card without letting
+   the table's own min-content width stretch the (flex) page wrapper. */
+.cl-table-scroll {
+    width: 0;
+    min-width: 100%;
+    overflow-x: auto;
+}
+
+/* long unbreakable values (emails) may wrap anywhere instead of widening the table */
+.cl-table .cl-cell-break {
+    overflow-wrap: anywhere;
 }
 
 .cl-table--static tbody tr {

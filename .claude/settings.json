@@ -50,7 +50,8 @@
             "Bash(mvn)",
             "Bash(docker compose *)",
             "Bash(docker ps*)",
-            "Bash(npx playwright install*)"
+            "Bash(npx playwright install*)",
+            "Bash(curl http://localhost:*)"
         ],
         "deny": [
             "Bash(git push --force*)",
@@ -75,7 +76,9 @@
                 "playwright-verizon.azureedge.net",
                 "cdn.playwright.dev",
                 "playwright.download.prss.microsoft.com",
-                "production.cloudfront.docker.com"
+                "production.cloudfront.docker.com",
+                "localhost",
+                "127.0.0.1"
             ]
         }
     }

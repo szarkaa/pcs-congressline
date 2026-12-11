@@ -5,16 +5,14 @@
                 "title": "Hotels",
                 "createLabel": "Create a new hotel",
                 "createOrEditLabel": "Create or edit a hotel",
-                "search": "Search for hotel"
+                "search": "Search for hotel",
+                "notFound": "No hotels found."
             },
             "created": "A new hotel has been created with successfully",
             "updated": "A hotel has been updated successfully",
             "deleted": "A hotel has been deleted successfully",
             "delete": {
                 "question": "Are you sure you want to delete {{ name }}?"
-            },
-            "detail": {
-                "title": "Hotel"
             },
             "name": "Name",
             "country": "Country",
@@ -23,8 +21,6 @@
             "city": "City",
             "street": "Street",
             "zipCode": "Zip code",
-            "latitude": "Latitude",
-            "longitude": "Longitude",
             "phone": "Phone",
             "email": "Email",
             "contactName": "Contact name"
