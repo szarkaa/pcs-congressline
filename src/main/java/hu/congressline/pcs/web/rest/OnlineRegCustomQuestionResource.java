@@ -1,6 +1,10 @@
 package hu.congressline.pcs.web.rest;
 
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -9,6 +13,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.net.URI;
@@ -19,6 +24,7 @@ import hu.congressline.pcs.domain.OnlineRegCustomQuestion;
 import hu.congressline.pcs.service.OnlineRegCustomQuestionService;
 import hu.congressline.pcs.service.dto.OnlineRegCustomQuestionDTO;
 import hu.congressline.pcs.web.rest.util.HeaderUtil;
+import hu.congressline.pcs.web.rest.util.PaginationUtil;
 import hu.congressline.pcs.web.rest.vm.OnlineRegCustomQuestionVM;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -68,6 +74,17 @@ public class OnlineRegCustomQuestionResource {
     public List<OnlineRegCustomQuestionDTO> getQuestionsByCongressId(@PathVariable Long id) {
         log.debug("REST request to get online reg custom question by congress id : {}", id);
         return service.findAllByCongressId(id).stream().map(OnlineRegCustomQuestionDTO::new).toList();
+    }
+
+    @SuppressWarnings("MissingJavadocMethod")
+    @GetMapping("/{id}/online/custom-questions/page")
+    public ResponseEntity<List<OnlineRegCustomQuestionDTO>> getPageByCongressId(@PathVariable Long id, @RequestParam(required = false) String keyword,
+            @PageableDefault(size = 15, sort = "questionOrder") Pageable pageable) throws URISyntaxException {
+        log.debug("REST request to get a page of online reg custom questions by congress id: {}, keyword: {}", id, keyword);
+        Page<OnlineRegCustomQuestion> page = service.findPageByCongressId(id, keyword, pageable);
+        List<OnlineRegCustomQuestionDTO> dtos = page.getContent().stream().map(OnlineRegCustomQuestionDTO::new).toList();
+        HttpHeaders headers = PaginationUtil.generatePaginationHttpHeaders(page, "/api/congresses/" + id + "/online/custom-questions/page");
+        return new ResponseEntity<>(dtos, headers, HttpStatus.OK);
     }
 
     @SuppressWarnings("MissingJavadocMethod")

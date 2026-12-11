@@ -5,26 +5,25 @@
         .module('pcsApp')
         .controller('OnlineRegCustomQuestionController', OnlineRegCustomQuestionController);
 
-    OnlineRegCustomQuestionController.$inject = ['$state', '$stateParams', 'Congress', 'congress', 'DTOptionsBuilder', 'DTColumnDefBuilder'];
+    OnlineRegCustomQuestionController.$inject = ['Congress', 'congress', 'ClTable'];
 
-    function OnlineRegCustomQuestionController ($state, $stateParams, Congress, congress, DTOptionsBuilder, DTColumnDefBuilder) {
+    function OnlineRegCustomQuestionController (Congress, congress, ClTable) {
         var vm = this;
-        vm.dtOptions = DTOptionsBuilder.newOptions();
-        vm.dtOptions.withOption('order', [1, 'asc']);
-        vm.dtOptions.withOption('stateSave', true);
-        vm.dtColumnDefs = [
-            // negative int calculated from the right of the columns
-            DTColumnDefBuilder.newColumnDef(-1).notSortable()
-        ];
 
         vm.congress = congress;
-        vm.questions = [];
 
-        loadAll();
+        vm.table = ClTable.createState({
+            key: 'online-reg-custom-question',
+            defaultSortField: 'questionOrder',
+            defaultSortDir: 'asc',
+            fetch: fetchPage
+        });
 
-        function loadAll() {
-            Congress.getOnlineRegCustomQuestions({id: $stateParams.congressId}, function(result) {
-                vm.questions = result;
+        vm.table.load();
+
+        function fetchPage (params) {
+            Congress.queryOnlineRegCustomQuestionsPage(angular.extend({id: congress.id}, params), function (result, headers) {
+                vm.table.applyResult(result, Number(headers('X-Total-Count')));
             });
         }
     }

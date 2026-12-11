@@ -5,7 +5,8 @@
                 "title": "Congresses",
                 "createLabel": "Create a new congress",
                 "createOrEditLabel": "Create or edit a congress",
-                "search": "Search for congress"
+                "search": "Search for congress",
+                "notFound": "No congresses found."
             },
             "created": "A new congress has been created successfully meeting code: {{ param }}",
             "updated": "A congress has been updated successfully meeting code: {{ param }}",
@@ -26,6 +27,12 @@
                 "itemOptionalService": "optional services",
                 "itemOptionalText": "optional texts"
             },
+            "action": {
+                "openOnlineReg": "Open online reg",
+                "onlineRegConfig": "Edit online registration config",
+                "customQuestions": "Edit online reg custom questions",
+                "discountCodes": "Edit online reg discount codes"
+            },
             "meetingCode": "Meeting code",
             "name": "Name",
             "startDate": "Start date",
@@ -36,11 +43,15 @@
             "programNumber": "Program number",
             "defaultCountry": "Default country",
             "archive": "Archive",
+            "archived": "Archived",
+            "onlineReg": "Online reg",
+            "migratedFrom": "Migrated from {{ code }}",
             "currencies": "Currencies",
             "onlineRegCurrencies": "Currencies for online reg",
             "additionalBillingTextHu": "Additional billing text (HU)",
             "additionalBillingTextEn": "Additional billing text (EN)",
             "bankAccounts": "Bank account for {{ currency }}",
+            "migrateFromCongress": "Migrate from congress",
             "migrateWorkplace": "Migrate workplaces",
             "migrateRegType": "Migrate registration types",
             "migrateHotel": "Migrate hotels",

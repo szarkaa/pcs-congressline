@@ -5,23 +5,25 @@
         .module('pcsApp')
         .controller('OnlineRegDiscountCodeController', OnlineRegDiscountCodeController);
 
-    OnlineRegDiscountCodeController.$inject = ['$scope', '$state', '$stateParams', 'OnlineRegDiscountCode', 'DTOptionsBuilder', 'DTColumnDefBuilder', 'congress'];
+    OnlineRegDiscountCodeController.$inject = ['OnlineRegDiscountCode', 'congress', 'ClTable'];
 
-    function OnlineRegDiscountCodeController ($scope, $state, $stateParams, OnlineRegDiscountCode, DTOptionsBuilder, DTColumnDefBuilder, congress) {
+    function OnlineRegDiscountCodeController (OnlineRegDiscountCode, congress, ClTable) {
         var vm = this;
-        vm.dtOptions = DTOptionsBuilder.newOptions();
-        vm.dtOptions.withOption('stateSave', true);
-        vm.dtColumnDefs = [
-            DTColumnDefBuilder.newColumnDef(-1).notSortable()
-        ];
 
         vm.congress = congress;
 
-        loadAll();
+        vm.table = ClTable.createState({
+            key: 'online-reg-discount-code',
+            defaultSortField: 'code',
+            defaultSortDir: 'asc',
+            fetch: fetchPage
+        });
 
-        function loadAll() {
-            OnlineRegDiscountCode.queryByCongressId({id: $stateParams.congressId}, function(result) {
-                vm.discountCodes = result;
+        vm.table.load();
+
+        function fetchPage (params) {
+            OnlineRegDiscountCode.queryPageByCongressId(angular.extend({id: congress.id}, params), function (result, headers) {
+                vm.table.applyResult(result, Number(headers('X-Total-Count')));
             });
         }
     }

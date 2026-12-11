@@ -1,5 +1,7 @@
 package hu.congressline.pcs.service;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -56,6 +58,12 @@ public class OnlineRegCustomQuestionService {
 
     public List<OnlineRegCustomQuestion> findAllByCongressId(Long id) {
         return repository.findAllByCongressIdOrderByQuestionOrder(id);
+    }
+
+    @SuppressWarnings("MissingJavadocMethod")
+    @Transactional(readOnly = true)
+    public Page<OnlineRegCustomQuestion> findPageByCongressId(Long congressId, String keyword, Pageable pageable) {
+        return repository.searchByCongressId(congressId, keyword == null ? "" : keyword, pageable);
     }
 
     public void delete(Long id) {

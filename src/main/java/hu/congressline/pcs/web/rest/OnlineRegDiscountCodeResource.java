@@ -1,6 +1,10 @@
 package hu.congressline.pcs.web.rest;
 
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -10,6 +14,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.net.URI;
@@ -20,6 +25,7 @@ import hu.congressline.pcs.domain.OnlineRegDiscountCode;
 import hu.congressline.pcs.service.OnlineRegDiscountCodeService;
 import hu.congressline.pcs.service.dto.OnlineRegDiscountCodeDTO;
 import hu.congressline.pcs.web.rest.util.HeaderUtil;
+import hu.congressline.pcs.web.rest.util.PaginationUtil;
 import hu.congressline.pcs.web.rest.vm.OnlineRegDiscountCodeVM;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -31,6 +37,7 @@ import lombok.extern.slf4j.Slf4j;
 @RequestMapping("/api")
 public class OnlineRegDiscountCodeResource {
     private static final String ENTITY_NAME = "onlineRegDiscountCode";
+    private static final String DISCOUNT_CODES_PATH = "/api/online-reg-discount-codes/";
 
     private final OnlineRegDiscountCodeService service;
 
@@ -45,7 +52,7 @@ public class OnlineRegDiscountCodeResource {
         }
 
         OnlineRegDiscountCode result = service.save(viewModel);
-        return ResponseEntity.created(new URI("/api/online-reg-discount-codes/" + result.getId()))
+        return ResponseEntity.created(new URI(DISCOUNT_CODES_PATH + result.getId()))
             .headers(HeaderUtil.createEntityCreationAlert(ENTITY_NAME, result.getId().toString()))
             .body(new OnlineRegDiscountCodeDTO(result));
     }
@@ -69,6 +76,17 @@ public class OnlineRegDiscountCodeResource {
     public List<OnlineRegDiscountCodeDTO> getAllByCongressId(@PathVariable Long id) {
         log.debug("REST request to get all online reg discount codes by congress id: {}", id);
         return service.findAllByCongressId(id).stream().map(OnlineRegDiscountCodeDTO::new).toList();
+    }
+
+    @SuppressWarnings("MissingJavadocMethod")
+    @GetMapping("/online-reg-discount-codes/{id}/congress/page")
+    public ResponseEntity<List<OnlineRegDiscountCodeDTO>> getPageByCongressId(@PathVariable Long id, @RequestParam(required = false) String keyword,
+            @PageableDefault(size = 15, sort = "code") Pageable pageable) throws URISyntaxException {
+        log.debug("REST request to get a page of online reg discount codes by congress id: {}, keyword: {}", id, keyword);
+        Page<OnlineRegDiscountCode> page = service.findPageByCongressId(id, keyword, pageable);
+        List<OnlineRegDiscountCodeDTO> dtos = page.getContent().stream().map(OnlineRegDiscountCodeDTO::new).toList();
+        HttpHeaders headers = PaginationUtil.generatePaginationHttpHeaders(page, DISCOUNT_CODES_PATH + id + "/congress/page");
+        return new ResponseEntity<>(dtos, headers, HttpStatus.OK);
     }
 
     @SuppressWarnings("MissingJavadocMethod")

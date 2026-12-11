@@ -1,6 +1,11 @@
 package hu.congressline.pcs.web.rest;
 
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -10,6 +15,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.net.URI;
@@ -33,6 +39,7 @@ import hu.congressline.pcs.service.dto.CurrencyDTO;
 import hu.congressline.pcs.service.dto.OnlineRegConfigDTO;
 import hu.congressline.pcs.service.dto.StrippedCongressDTO;
 import hu.congressline.pcs.web.rest.util.HeaderUtil;
+import hu.congressline.pcs.web.rest.util.PaginationUtil;
 import hu.congressline.pcs.web.rest.vm.CongressMigrateItemVM;
 import hu.congressline.pcs.web.rest.vm.CongressVM;
 import jakarta.validation.Valid;
@@ -128,6 +135,17 @@ public class CongressResource {
     public List<CongressDTO> getAll() {
         log.debug("REST request to get all congresses");
         return congressRepository.findAllWithEagerRelationships().stream().map(CongressDTO::new).toList();
+    }
+
+    @SuppressWarnings("MissingJavadocMethod")
+    @GetMapping("/congresses/page")
+    public ResponseEntity<List<CongressDTO>> getPage(@RequestParam(required = false) String keyword,
+            @PageableDefault(size = 15, sort = "meetingCode", direction = Sort.Direction.DESC) Pageable pageable) throws URISyntaxException {
+        log.debug("REST request to get a page of congresses, keyword: {}", keyword);
+        Page<Congress> page = congressService.findPage(keyword, pageable);
+        List<CongressDTO> dtos = page.getContent().stream().map(CongressDTO::new).toList();
+        HttpHeaders headers = PaginationUtil.generatePaginationHttpHeaders(page, "/api/congresses/page");
+        return new ResponseEntity<>(dtos, headers, HttpStatus.OK);
     }
 
     @SuppressWarnings("MissingJavadocMethod")

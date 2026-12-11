@@ -1,8 +1,9 @@
-<form name="editForm" role="form" novalidate ng-submit="vm.confirm()" show-validation>
+<form name="editForm" role="form" novalidate ng-submit="vm.confirm()" show-validation class="cl-dialog">
 
     <div class="modal-header">
-        <button type="button" class="close" data-dismiss="modal" aria-hidden="true" ng-click="vm.clear()">&times;</button>
-        <h4 class="modal-title" id="myLabel" data-translate="pcsApp.onlineRegConfig.batchUploadDialog.title">Batch upload selectable values</h4>
+        <h4 class="modal-title" id="myLabel"><i class="fa fa-upload"></i> <span data-translate="pcsApp.onlineRegConfig.batchUploadDialog.title">Batch upload selectable values</span></h4>
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true"
+                ng-click="vm.clear()"><i class="fa fa-times"></i></button>
     </div>
     <div class="modal-body">
         <div class="form-group">
@@ -35,11 +36,11 @@
         </div>
     </div>
     <div class="modal-footer">
-        <button type="button" class="btn btn-default" data-dismiss="modal" ng-click="vm.clear()">
-            <span class="glyphicon glyphicon-ban-circle"></span>&nbsp;<span data-translate="entity.action.cancel">Cancel</span>
+        <button type="button" class="cl-btn cl-btn--ghost" data-dismiss="modal" ng-click="vm.clear()">
+            <span data-translate="entity.action.cancel">Cancel</span>
         </button>
-        <button type="submit" ng-disabled="editForm.$invalid" class="btn btn-primary">
-            <span class="glyphicon glyphicon-ok"></span>&nbsp;<span data-translate="entity.action.ok">OK</span>
+        <button type="submit" ng-disabled="editForm.$invalid" class="cl-btn cl-btn--primary">
+            <i class="fa fa-check"></i> <span data-translate="entity.action.ok">OK</span>
         </button>
     </div>
 </form>

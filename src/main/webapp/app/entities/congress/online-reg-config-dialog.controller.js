@@ -35,6 +35,7 @@
 
         function save () {
             vm.isSaving = true;
+            vm.errorMessage = null;
             Congress.updateOnlineRegConfig(vm.onlineRegConfig, onSaveSuccess, onSaveError);
         }
 
@@ -44,8 +45,10 @@
             //vm.isSaving = false;
         }
 
-        function onSaveError () {
+        function onSaveError (httpResponse) {
             vm.isSaving = false;
+            var errorKey = httpResponse && httpResponse.headers && httpResponse.headers('X-pcsApp-error');
+            vm.errorMessage = errorKey || 'error.internalServerError';
         }
 
         vm.summerNoteConfig = {

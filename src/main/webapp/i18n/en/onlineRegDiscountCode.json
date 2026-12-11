@@ -4,7 +4,9 @@
             "home": {
                 "title": "Online reg discount codes for {{ congressName }}",
                 "createLabel": "Create a new online reg code",
-                "createOrEditLabel": "Create or edit a online reg discount code"
+                "createOrEditLabel": "Create or edit a online reg discount code",
+                "search": "Search for discount code",
+                "notFound": "No discount codes found."
             },
             "created": "A new Online reg discount code has been created successfully",
             "updated": "A Online reg discount code has been updated successfully",

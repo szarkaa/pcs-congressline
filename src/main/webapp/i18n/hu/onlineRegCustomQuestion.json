@@ -4,7 +4,9 @@
             "home": {
                 "title": "Online reg custom questions for {{ meetingCode }}",
                 "createLabel": "Create a new question",
-                "createOrEditLabel": "Create or edit a question"
+                "createOrEditLabel": "Create or edit a question",
+                "search": "Search for question",
+                "notFound": "No questions found."
             },
             "created": "A new online reg custom question has been created successfully",
             "updated": "Online reg custom question has been updated successfully",

@@ -411,12 +411,6 @@ PCS custom classes
     padding: 8px 0;
 }
 
-.online-reg-buttons {
-    width: 1%;
-    white-space: nowrap;
-    text-align: left;
-}
-
 .chargeable-item.table td {
     padding: .7em .8em;
     text-align: left;
@@ -1194,6 +1188,11 @@ above (#f5a000/Arial/4px radius), which predates the corporate CSS extract.
     box-shadow: none;
 }
 
+.cl-dialog .form-control[disabled] {
+    background: #f0f0f1;
+    color: var(--cl-ink-soft);
+}
+
 .cl-dialog .form-control:focus,
 .cl-dialog select:focus {
     outline: none;
@@ -1486,6 +1485,7 @@ above (#f5a000/Arial/4px radius), which predates the corporate CSS extract.
 }
 
 .cl-dialog .cl-form-grid .form-group {
+    min-width: 0;
     margin-bottom: 12px;
 }
 
@@ -1498,6 +1498,197 @@ above (#f5a000/Arial/4px radius), which predates the corporate CSS extract.
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 4px 14px;
+}
+
+/* ---- 12-column row for dense dialogs (see online-reg-config-dialog.html) ---- */
+.cl-dialog .cl-form-cols {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 4px 14px;
+}
+
+.cl-dialog .cl-form-cols > * {
+    min-width: 0;
+}
+
+.cl-col-2 { grid-column: span 2; }
+.cl-col-3 { grid-column: span 3; }
+.cl-col-4 { grid-column: span 4; }
+.cl-col-5 { grid-column: span 5; }
+.cl-col-6 { grid-column: span 6; }
+.cl-col-9 { grid-column: span 9; }
+.cl-col-12 { grid-column: span 12; }
+
+.cl-col--end {
+    align-self: center;
+    justify-self: end;
+}
+
+.cl-divider {
+    margin: 8px 0 20px;
+    border: 0;
+    border-top: 1px solid var(--cl-border);
+}
+
+/* ---- uib-tabset inside a dialog ---- */
+.cl-tabs .nav-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--cl-border);
+}
+
+.cl-tabs .nav-tabs:before,
+.cl-tabs .nav-tabs:after {
+    content: none;
+}
+
+.cl-tabs .nav-tabs > li {
+    float: none;
+    margin: 0;
+}
+
+.cl-tabs .nav-tabs > li > a,
+.cl-tabs .nav-tabs > li > a:hover,
+.cl-tabs .nav-tabs > li > a:focus {
+    margin: 0;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--cl-ink-soft);
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.cl-tabs .nav-tabs > li > a:focus {
+    outline: none;
+}
+
+.cl-tabs .nav-tabs > li > a:focus-visible {
+    box-shadow: 0 0 0 2px var(--cl-orange);
+}
+
+.cl-tabs .nav-tabs > li > a:hover {
+    background: #f7f3ec;
+    color: var(--cl-orange-dark);
+}
+
+.cl-tabs .nav-tabs > li.active > a,
+.cl-tabs .nav-tabs > li.active > a:hover,
+.cl-tabs .nav-tabs > li.active > a:focus {
+    background: #fdf0df;
+    color: var(--cl-orange-dark);
+}
+
+/* ---- file name + actions ---- */
+.cl-file-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.cl-file-group .form-control {
+    flex: 1;
+    min-width: 0;
+}
+
+.cl-file-group .cl-btn,
+.cl-file-group .cl-icon-btn {
+    flex: none;
+}
+
+/* ---- editable value lists (editable-text-value-cell) ---- */
+.cl-icon-btn--sm {
+    width: 26px;
+    height: 26px;
+    font-size: 11px;
+    flex: none;
+}
+
+.cl-value-lists {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 22px;
+    align-items: start;
+    margin-bottom: 16px;
+}
+
+.cl-value-table th:last-child,
+.cl-value-table td:last-child {
+    width: 1%;
+}
+
+.cl-value-table td {
+    padding: 6px 10px;
+}
+
+.cl-value-table td[editable-text-value-cell] {
+    cursor: text;
+    overflow-wrap: anywhere;
+}
+
+.cl-inline-edit {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.cl-dialog .cl-inline-edit .form-control {
+    flex: 1;
+    min-width: 0;
+    padding: 4px 8px;
+}
+
+/* ---- summernote ---- */
+.cl-dialog .note-editor.note-frame {
+    margin-bottom: 0;
+    border: 1.5px solid var(--cl-border);
+    border-radius: 9px;
+    box-shadow: none;
+    overflow: hidden;
+}
+
+.cl-dialog .note-editor .note-toolbar {
+    padding: 4px 8px 8px;
+    border-bottom: 1px solid var(--cl-border);
+    background: #f7f7f8;
+}
+
+.cl-dialog .note-editor .note-toolbar .note-btn {
+    border-color: var(--cl-border);
+    background: #fff;
+    color: var(--cl-ink-soft);
+}
+
+.cl-dialog .note-editor .note-toolbar .note-btn:hover,
+.cl-dialog .note-editor .note-toolbar .note-btn.active {
+    background: #fdf0df;
+    color: var(--cl-orange-dark);
+}
+
+.cl-dialog .note-editor .note-statusbar {
+    border-top-color: var(--cl-border);
+    background: #f7f7f8;
+}
+
+/* summernote's own popups (e.g. insert link) render inside the editor and put
+   the close button before the title */
+.cl-dialog .note-modal .modal-header {
+    flex-direction: row-reverse;
+}
+
+.cl-dialog .note-modal .modal-footer .btn {
+    padding: 9px 16px;
+    border: none;
+    border-radius: 999px;
+    background: var(--cl-orange);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
 }
 
 .cl-card__actions {
@@ -1515,6 +1706,37 @@ above (#f5a000/Arial/4px radius), which predates the corporate CSS extract.
     font-size: 13px;
 }
 
+.cl-table .cl-cell-note {
+    color: var(--cl-ink-soft);
+    font-size: 11.5px;
+}
+
+/* small inline select for use inside table rows */
+.cl-select {
+    height: 34px;
+    padding: 0 8px;
+    border: 1px solid var(--cl-border);
+    border-radius: 9px;
+    background: #fcfcfc;
+    font-size: 12.5px;
+}
+
+.cl-select:focus {
+    outline: none;
+    border-color: var(--cl-orange);
+}
+
+.cl-online-reg {
+    display: flex;
+    gap: 6px;
+}
+
+@media (max-width: 1400px) {
+    .cl-online-reg {
+        flex-wrap: wrap;
+    }
+}
+
 /* Optional wrapper for many-column tables: scrolls the table inside its card
    when it can't fit. width:0 + min-width:100% fills the card without letting
    the table's own min-content width stretch the (flex) page wrapper. */
@@ -1522,6 +1744,22 @@ above (#f5a000/Arial/4px radius), which predates the corporate CSS extract.
     width: 0;
     min-width: 100%;
     overflow-x: auto;
+}
+
+.cl-table-scroll .cl-sortable {
+    white-space: normal;
+}
+
+/* keep the row actions reachable without scrolling to the far right */
+.cl-table-scroll .cl-table th:last-child,
+.cl-table-scroll .cl-table td:last-child {
+    position: sticky;
+    right: 0;
+    background: #fff;
+}
+
+.cl-table-scroll .cl-table tbody tr:hover td:last-child {
+    background: #fbfaf8;
 }
 
 /* long unbreakable values (emails) may wrap anywhere instead of widening the table */

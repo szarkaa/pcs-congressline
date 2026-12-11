@@ -38,7 +38,7 @@
         vm.migrateOptionalService = false;
         vm.migrateOptionalText = false;
 
-            vm.datePickerOpenStatus = {};
+        vm.datePickerOpenStatus = {};
         vm.countries = Country.query();
         vm.currencies = Currency.query();
         vm.congresses = Congress.query();
@@ -85,6 +85,7 @@
 
         function save () {
             vm.isSaving = true;
+            vm.errorMessage = null;
             preProcessBankAccountsForCurrencies();
 
             vm.congress.currencyIds = vm.congress.currencies ? vm.congress.currencies.map(c => c.id) : [];
@@ -116,8 +117,10 @@
             //vm.isSaving = false;
         }
 
-        function onSaveError () {
+        function onSaveError (httpResponse) {
             vm.isSaving = false;
+            var errorKey = httpResponse && httpResponse.headers && httpResponse.headers('X-pcsApp-error');
+            vm.errorMessage = errorKey || 'error.internalServerError';
         }
 
         vm.datePickerOpenStatus.startDate = false;

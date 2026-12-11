@@ -11,6 +11,11 @@
 
         return $resource(resourceUrl, {}, {
                 'query': { method: 'GET', isArray: true},
+                'queryPage': {
+                    method: 'GET',
+                    url: 'api/congresses/page',
+                    isArray: true
+                },
                 'queryStripped': { url: 'api/stripped-congresses',
                     method: 'GET',
                     isArray: true,
@@ -46,6 +51,11 @@
             'getOnlineRegCustomQuestions': {
                 method: 'GET',
                 url: 'api/congresses/:id/online/custom-questions',
+                isArray: true
+            },
+            'queryOnlineRegCustomQuestionsPage': {
+                method: 'GET',
+                url: 'api/congresses/:id/online/custom-questions/page',
                 isArray: true
             },
             'update': {

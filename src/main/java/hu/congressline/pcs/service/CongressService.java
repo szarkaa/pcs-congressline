@@ -1,5 +1,7 @@
 package hu.congressline.pcs.service;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -52,6 +54,19 @@ public class CongressService {
     @SuppressWarnings("MissingJavadocMethod")
     public List<Congress> findAllCongresses() {
         return congressRepository.findAll();
+    }
+
+    /**
+     * Pages on the plain entity first, then initializes the lazy collections of just that page's (already managed)
+     * entities - fetch joining collections in the paged query itself would make Hibernate page in memory.
+     */
+    @Transactional(readOnly = true)
+    public Page<Congress> findPage(String keyword, Pageable pageable) {
+        Page<Congress> page = congressRepository.search(keyword == null ? "" : keyword, pageable);
+        if (page.hasContent()) {
+            congressRepository.findAllEagerlyByIdIn(page.map(Congress::getId).getContent());
+        }
+        return page;
     }
 
     @SuppressWarnings("MissingJavadocMethod")

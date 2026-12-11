@@ -16,6 +16,11 @@
                 url: resourceUrl +'/congress',
                 isArray: true
             },
+            'queryPageByCongressId': {
+                method: 'GET',
+                url: resourceUrl + '/congress/page',
+                isArray: true
+            },
             'get': {
                 method: 'GET',
                 transformResponse: function (data) {
