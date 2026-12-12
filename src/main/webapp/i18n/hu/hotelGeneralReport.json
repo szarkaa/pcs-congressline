@@ -2,7 +2,11 @@
     "pcsApp": {
         "hotelGeneralReport" : {
             "home": {
-                "title": "Hotel General Report"
+                "title": "Hotel General Report",
+                "count": "{{ count }} room reservations",
+                "search": "Search by name, email, hotel, room mates...",
+                "notFound": "No room reservations found.",
+                "noMatch": "No room reservations match the search."
             },
             "regId": "Reg Id",
             "name": "Name",
@@ -16,8 +20,10 @@
             "roomType": "Room type",
             "arrivalDate": "Arrival date",
             "departureDate": "Departure date",
-            "roomMates": "Room mates"
-
+            "roomMates": "Room mates",
+            "action": {
+                "downloadXls": "Download xls report"
+            }
         }
     }
 }
