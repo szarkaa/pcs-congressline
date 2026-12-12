@@ -3,10 +3,23 @@
         "onlineRegCustomAnswerReport" : {
             "home": {
                 "title": "Online reg custom answer report",
-                "detail": "Custom answers report details"
+                "detail": "Custom answers",
+                "count": "{{ count }} registrations",
+                "search": "Search by reg id, name or answer...",
+                "noCurrency": "This congress has no online registration currency, so there are no custom questions to report on.",
+                "notFound": "Nobody has answered the custom questions in {{ currency }} yet.",
+                "noMatch": "No registrations match the search.",
+                "noAnswers": "This registration has no custom answers."
             },
             "regId": "Reg Id",
-            "name": "Name"
+            "name": "Name",
+            "currency": "Currency",
+            "answered": "Answered",
+            "noAnswer": "No answer",
+            "action": {
+                "showAnswers": "Show answers",
+                "downloadXls": "Download xls report"
+            }
         }
     }
 }

@@ -28,26 +28,24 @@ import lombok.extern.slf4j.Slf4j;
 @RequestMapping("/api")
 public class CreditCardReportResource {
 
+    // card payments listed when the report is opened or searched without any criteria
+    private static final int LATEST_PAYMENT_COUNT = 20;
+
     private final CreditCardReportService service;
 
     @SuppressWarnings("MissingJavadocMethod")
     @GetMapping("/credit-card-report")
     public List<CreditCardReportDTO> get(@RequestParam String query) throws IOException {
         log.debug("REST request to get all CreditCardReportDTO");
-        ObjectMapper mapper = new ObjectMapper();
-        mapper.registerModule(new JavaTimeModule());
-        CreditCardReportVM reportFilter = mapper.readValue(new String(Base64.getDecoder().decode(query)), CreditCardReportVM.class);
-        return service.findAll(reportFilter);
+        return findReportDtos(parseFilter(query));
     }
 
     @SuppressWarnings("MissingJavadocMethod")
     @GetMapping("/credit-card-report/download-report")
     public ResponseEntity<byte[]> download(@RequestParam String query) throws IOException {
-        log.debug("REST request to download RoomReservationByRoomsReport");
+        log.debug("REST request to download CreditCardReport");
         byte[] reportXlsx = new byte[0];
-        ObjectMapper mapper = new ObjectMapper();
-        CreditCardReportVM reportFilter = mapper.readValue(new String(Base64.getDecoder().decode(query)), CreditCardReportVM.class);
-        final List<CreditCardReportDTO> dtos = service.findAll(reportFilter);
+        final List<CreditCardReportDTO> dtos = findReportDtos(parseFilter(query));
         if (dtos.isEmpty()) {
             return new ResponseEntity<>((byte[]) null, HttpStatus.NOT_FOUND);
         } else {
@@ -65,4 +63,18 @@ public class CreditCardReportResource {
         }
     }
 
+    private CreditCardReportVM parseFilter(String query) throws IOException {
+        final ObjectMapper mapper = new ObjectMapper();
+        mapper.registerModule(new JavaTimeModule());
+        return mapper.readValue(new String(Base64.getDecoder().decode(query)), CreditCardReportVM.class);
+    }
+
+    // the report's rows: every card payment matching the criteria, or, when none is given, only the latest ones;
+    // the list and the xls download both use it, so the download always holds what the table shows
+    private List<CreditCardReportDTO> findReportDtos(CreditCardReportVM reportFilter) {
+        if (CreditCardReportService.hasNoCriteria(reportFilter)) {
+            return service.findLatest(LATEST_PAYMENT_COUNT);
+        }
+        return service.findAll(reportFilter);
+    }
 }

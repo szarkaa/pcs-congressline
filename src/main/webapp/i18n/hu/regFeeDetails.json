@@ -2,7 +2,11 @@
     "pcsApp": {
         "regFeeDetails" : {
             "home": {
-                "title": "Reg fee payment details"
+                "title": "Reg fee payment details",
+                "count": "{{ count }} registration types",
+                "search": "Search by code, name, currency...",
+                "notFound": "This congress has no registration fees yet.",
+                "noMatch": "No registration types match the search."
             },
             "code": "Code",
             "name": "Name",
@@ -15,7 +19,11 @@
             "total": "Total",
             "paidByPerson": "Paid by person",
             "paidByGroup": "Paid by group",
-            "currency": "Currency"
+            "currency": "Currency",
+            "totalIn": "Total in {{ currency }}",
+            "action": {
+                "downloadXls": "Download xls report"
+            }
         }
     }
 }

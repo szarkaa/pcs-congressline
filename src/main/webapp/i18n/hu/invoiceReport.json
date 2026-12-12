@@ -3,7 +3,27 @@
         "invoiceReport" : {
             "home": {
                 "title": "Invoice report",
-                "search": "Search for Invoices"
+                "search": "Search for Invoices",
+                "results": "Invoices",
+                "latestOnly": "Showing the {{ count }} latest invoices. Use the filter above to find older ones.",
+                "count": "{{ count }} invoices",
+                "searchRows": "Search by invoice number, name, tax no., city, congress...",
+                "notFound": "No invoices match the filter.",
+                "noMatch": "No invoices match the search."
+            },
+            "filter": {
+                "regular": "Regular",
+                "proforma": "Pro forma"
+            },
+            "action": {
+                "clearFilters": "Clear filters",
+                "downloadXls": "Download xls report",
+                "downloadAccountantXls": "Download accountant xls report",
+                "downloadNavArchive": "Download NAV XML archive",
+                "downloadPdf": "Download invoice",
+                "sendEmail": "Resend invoice via email",
+                "sendToNav": "Send to NAV",
+                "navStatus": "NAV invoice sending status"
             },
             "sendToNavConfirmDialog": {
                 "title": "Confirm sending to NAV operation",
@@ -16,7 +36,8 @@
                 "errorCode": "Error code",
                 "validationType": "Type",
                 "validationSeverity": "Severity",
-                "message": "Message"
+                "message": "Message",
+                "none": "NAV returned no validation messages for this invoice."
             },
             "created": "Invoice ({{ param }}) posted to the NAV successfully",
             "congressName": "Congress name",
@@ -47,6 +68,12 @@
             "vatNettoTotal": "N. Total",
             "vatValueTotal": "V. Total",
             "navStatus": "NAV status",
+            "currency": "Currency",
+            "invoiceReportTypeOption": {
+                "N": "Normal",
+                "S": "Storno",
+                "X": "Cancelled"
+            },
             "billingMethodOption": {
                 "TRANSFER": "Transfer",
                 "CASH": "Cash",

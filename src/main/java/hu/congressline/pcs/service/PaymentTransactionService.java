@@ -4,6 +4,8 @@ import org.apache.poi.xssf.usermodel.XSSFCellStyle;
 import org.apache.poi.xssf.usermodel.XSSFRow;
 import org.apache.poi.xssf.usermodel.XSSFSheet;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
@@ -68,12 +70,38 @@ public class PaymentTransactionService extends XlsReportService {
                     .stream().map(PaymentTransactionReportDTO::new).toList());
         }
 
-        final Set<String> refundTrxIds = refundRepository.findByTransactionIdIn(paymentTransactionPayments
+        markRefunded(paymentTransactionPayments);
+        return paymentTransactionPayments;
+    }
+
+    /**
+     * True when the filter has no criteria (no transaction id, order number or date): the report then shows only the
+     * latest payment transactions instead of every one ever made.
+     */
+    public static boolean hasNoCriteria(PaymentTransactionReportVM reportFilter) {
+        return !StringUtils.hasText(reportFilter.getTransactionId()) && !StringUtils.hasText(reportFilter.getOrderNumber())
+            && reportFilter.getFromDate() == null && reportFilter.getToDate() == null;
+    }
+
+    /**
+     * The {@code limit} latest payment transactions, newest first.
+     */
+    @Transactional(readOnly = true)
+    public List<PaymentTransactionReportDTO> findLatest(int limit) {
+        log.debug("Request to get the latest {} PaymentTransactionReportDTO", limit);
+        final List<PaymentTransactionReportDTO> paymentTransactions = new ArrayList<>(repository
+            .findAll(PageRequest.of(0, limit, Sort.by(Sort.Direction.DESC, "paymentTrxDate", "id")))
+            .stream().map(PaymentTransactionReportDTO::new).toList());
+        markRefunded(paymentTransactions);
+        return paymentTransactions;
+    }
+
+    // flags the transactions that already have a refund transaction
+    private void markRefunded(List<PaymentTransactionReportDTO> paymentTransactions) {
+        final Set<String> refundTrxIds = refundRepository.findByTransactionIdIn(paymentTransactions
                 .stream().map(PaymentTransactionReportDTO::getTransactionId).collect(Collectors.toSet())).stream().map(PaymentRefundTransaction::getTransactionId)
                 .collect(Collectors.toSet());
-
-        paymentTransactionPayments.stream().filter(pt -> refundTrxIds.contains(pt.getTransactionId())).forEach(pt -> pt.setHasRefundTransaction(true));
-        return paymentTransactionPayments;
+        paymentTransactions.stream().filter(pt -> refundTrxIds.contains(pt.getTransactionId())).forEach(pt -> pt.setHasRefundTransaction(true));
     }
 
     @SuppressWarnings("MissingJavadocMethod")

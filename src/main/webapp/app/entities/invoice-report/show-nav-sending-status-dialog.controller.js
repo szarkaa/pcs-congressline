@@ -3,21 +3,30 @@
 
     angular
         .module('pcsApp')
-        .controller('ShowNavSendingStatusController',ShowNavSendingStatusController);
+        .controller('ShowNavSendingStatusController', ShowNavSendingStatusController);
 
-    ShowNavSendingStatusController.$inject = ['$uibModalInstance', 'DTOptionsBuilder', 'DTColumnDefBuilder', 'invoiceNavStatusArray'];
+    ShowNavSendingStatusController.$inject = ['$uibModalInstance', 'invoiceNavStatusArray'];
 
-    function ShowNavSendingStatusController($uibModalInstance, DTOptionsBuilder, DTColumnDefBuilder,invoiceNavStatusArray) {
+    function ShowNavSendingStatusController($uibModalInstance, invoiceNavStatusArray) {
         var vm = this;
-        vm.dtOptions = DTOptionsBuilder.newOptions();
-        vm.dtOptions.withOption('order', [0, 'asc']);
-        vm.dtOptions.withOption('scrollX', true);
 
         vm.invoiceNavStatusArray = invoiceNavStatusArray;
         vm.clear = clear;
+        vm.severityClass = severityClass;
 
         function clear () {
             $uibModalInstance.dismiss('cancel');
+        }
+
+        // NAV validation severities: CRITICAL, ERROR, WARN, INFO
+        function severityClass(severity) {
+            if (severity === 'CRITICAL' || severity === 'ERROR') {
+                return 'cl-pill--pink';
+            }
+            if (severity === 'WARN') {
+                return 'cl-pill--orange';
+            }
+            return 'cl-pill--teal';
         }
     }
 })();

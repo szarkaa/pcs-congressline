@@ -4,11 +4,18 @@
             "home": {
                 "title": "Hotel summary report",
                 "createLabel": "Hotel selection",
-                "createOrEditLabel": "Hotel selection"
+                "createOrEditLabel": "Hotel selection",
+                "count": "{{ count }} room nights",
+                "selectHotelFirst": "Select a hotel to see its summary.",
+                "notFound": "No room reservations in this hotel."
             },
             "reservationDate": "Reservation date",
             "total": "Total",
-            "hotel": "Hotel"
+            "hotel": "Hotel",
+            "action": {
+                "selectHotel": "Select hotel",
+                "downloadXls": "Download xls report"
+            }
         }
     }
 }

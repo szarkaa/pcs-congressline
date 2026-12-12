@@ -1,14 +1,12 @@
-<form name="editForm" role="form" novalidate ng-submit="vm.select()" show-validation>
-
+<form name="editForm" role="form" novalidate ng-submit="vm.select()" show-validation class="cl-dialog">
     <div class="modal-header">
+        <h4 class="modal-title" id="roomReservationByRoomLabel"><i class="fa fa-building"></i> <span data-translate="pcsApp.roomReservationByRoom.home.createOrEditLabel">Hotel selection</span></h4>
         <button type="button" class="close" data-dismiss="modal" aria-hidden="true"
-                ng-click="vm.clear()">&times;</button>
-        <h4 class="modal-title" id="roomReservationByRoomLabel" data-translate="pcsApp.roomReservationByRoom.home.createOrEditLabel">Create or edit a Group Discount Item</h4>
+                ng-click="vm.clear()"><i class="fa fa-times"></i></button>
     </div>
     <div class="modal-body">
-        <jhi-alert-error></jhi-alert-error>
         <div class="form-group">
-            <label data-translate="pcsApp.roomReservationByRoom.hotel" for="field_hotel">Hotel</label>
+            <label class="control-label" data-translate="pcsApp.roomReservationByRoom.hotel" for="field_hotel">Hotel</label>
             <ui-select ng-model="vm.listFilter.congressHotel" name="hotel" id="field_hotel" theme="bootstrap" required>
                 <ui-select-match placeholder="{{ 'global.form.please.select' | translate }}">
                     <span ng-bind="$select.selected.name"></span>
@@ -17,20 +15,19 @@
                     <div ng-bind-html="congressHotel.name | highlight: $select.search"></div>
                 </ui-select-choices>
             </ui-select>
-            <div ng-show="editForm.hotel.$invalid">
-                <p class="error-block"
-                   ng-show="editForm.hotel.$error.required" data-translate="entity.validation.required">
+            <div ng-show="editForm.hotel.$invalid && editForm.hotel.$dirty">
+                <p class="error-block" ng-show="editForm.hotel.$error.required" data-translate="entity.validation.required">
                     This field is required.
                 </p>
             </div>
         </div>
     </div>
     <div class="modal-footer">
-        <button type="button" class="btn btn-default" data-dismiss="modal" ng-click="vm.clear()">
-            <span class="glyphicon glyphicon-ban-circle"></span>&nbsp;<span data-translate="entity.action.cancel">Cancel</span>
+        <button type="button" class="cl-btn cl-btn--ghost" data-dismiss="modal" ng-click="vm.clear()">
+            <span data-translate="entity.action.cancel">Cancel</span>
         </button>
-        <button type="submit" ng-disabled="editForm.$invalid || vm.isSaving" class="btn btn-primary">
-            <span class="glyphicon glyphicon-save"></span>&nbsp;<span data-translate="entity.action.select">Select</span>
+        <button type="submit" ng-disabled="editForm.$invalid || vm.isSaving" class="cl-btn cl-btn--primary">
+            <i class="fa fa-check"></i> <span data-translate="entity.action.select">Select</span>
         </button>
     </div>
 </form>

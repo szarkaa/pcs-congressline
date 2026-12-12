@@ -4,8 +4,11 @@ import org.apache.poi.xssf.usermodel.XSSFCellStyle;
 import org.apache.poi.xssf.usermodel.XSSFRow;
 import org.apache.poi.xssf.usermodel.XSSFSheet;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.StringUtils;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -32,6 +35,26 @@ public class CreditCardReportService extends XlsReportService {
 
     private final ChargedServiceRepository repository;
 
+    /**
+     * True when the filter has no criteria (no transaction id, program number or date): the report then shows only the
+     * latest card payments instead of every one ever made.
+     */
+    public static boolean hasNoCriteria(CreditCardReportVM reportFilter) {
+        return !StringUtils.hasText(reportFilter.getTransactionId()) && !StringUtils.hasText(reportFilter.getProgramNumber())
+            && reportFilter.getFromDate() == null && reportFilter.getToDate() == null;
+    }
+
+    /**
+     * The {@code limit} latest card payments, newest first.
+     */
+    @Transactional(readOnly = true)
+    public List<CreditCardReportDTO> findLatest(int limit) {
+        log.debug("Request to get the latest {} CreditCardReportDTO", limit);
+        return repository.findAllByPaymentMode(ChargedServicePaymentMode.CARD,
+                PageRequest.of(0, limit, Sort.by(Sort.Direction.DESC, "dateOfPayment", "id")))
+            .stream().map(CreditCardReportDTO::new).toList();
+    }
+
     @SuppressWarnings("MissingJavadocMethod")
     @Transactional(readOnly = true)
     public List<CreditCardReportDTO> findAll(CreditCardReportVM reportFilter) {
@@ -45,17 +68,17 @@ public class CreditCardReportService extends XlsReportService {
         LocalDate toDate = reportFilter.getToDate() != null ? reportFilter.getToDate() : defaultToDate;
         if (programNumber == null && trxId == null) {
             creditCardPayments.addAll(repository.findAllByDateOfPaymentBetween(fromDate, toDate)
-                    .stream().filter(o -> o.getPaymentMode().equals(ChargedServicePaymentMode.CARD)).map(CreditCardReportDTO::new).collect(Collectors.toList()));
+                    .stream().filter(o -> ChargedServicePaymentMode.CARD.equals(o.getPaymentMode())).map(CreditCardReportDTO::new).collect(Collectors.toList()));
         } else {
             if (trxId == null) {
                 creditCardPayments.addAll(repository.findAllByDateOfPaymentBetweenAndRegistrationCongressProgramNumber(fromDate, toDate, programNumber)
-                        .stream().filter(o -> o.getPaymentMode().equals(ChargedServicePaymentMode.CARD)).map(CreditCardReportDTO::new).collect(Collectors.toList()));
+                        .stream().filter(o -> ChargedServicePaymentMode.CARD.equals(o.getPaymentMode())).map(CreditCardReportDTO::new).collect(Collectors.toList()));
             } else if (programNumber == null) {
                 creditCardPayments.addAll(repository.findAllByDateOfPaymentBetweenAndTransactionId(fromDate, toDate, trxId)
-                        .stream().filter(o -> o.getPaymentMode().equals(ChargedServicePaymentMode.CARD)).map(CreditCardReportDTO::new).collect(Collectors.toList()));
+                        .stream().filter(o -> ChargedServicePaymentMode.CARD.equals(o.getPaymentMode())).map(CreditCardReportDTO::new).collect(Collectors.toList()));
             } else {
                 creditCardPayments.addAll(repository.findAllByDateOfPaymentBetweenAndRegistrationCongressProgramNumberAndTransactionId(fromDate, toDate, programNumber, trxId)
-                        .stream().filter(o -> o.getPaymentMode().equals(ChargedServicePaymentMode.CARD)).map(CreditCardReportDTO::new).collect(Collectors.toList()));
+                        .stream().filter(o -> ChargedServicePaymentMode.CARD.equals(o.getPaymentMode())).map(CreditCardReportDTO::new).collect(Collectors.toList()));
             }
         }
 

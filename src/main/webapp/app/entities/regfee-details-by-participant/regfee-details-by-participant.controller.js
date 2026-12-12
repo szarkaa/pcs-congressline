@@ -5,55 +5,72 @@
         .module('pcsApp')
         .controller('RegFeeDetailsByParticipantController', RegFeeDetailsByParticipantController);
 
-    RegFeeDetailsByParticipantController.$inject = ['$scope', '$state', 'RegFeeDetailsByParticipant', 'RegistrationType', 'reportFilter',
-        'DTOptionsBuilder', 'DTColumnDefBuilder', 'CongressSelector', 'B64Encoder'];
+    RegFeeDetailsByParticipantController.$inject = ['$window', 'RegFeeDetailsByParticipant', 'reportFilter', 'ClTable',
+        'CongressSelector', 'B64Encoder'];
 
-    function RegFeeDetailsByParticipantController ($scope, $state, RegFeeDetailsByParticipant, RegistrationType, reportFilter,
-       DTOptionsBuilder, DTColumnDefBuilder, CongressSelector, B64Encoder) {
+    function RegFeeDetailsByParticipantController ($window, RegFeeDetailsByParticipant, reportFilter, ClTable,
+        CongressSelector, B64Encoder) {
         var vm = this;
-        vm.dtOptions = DTOptionsBuilder.newOptions();
-        vm.dtOptions.withOption('order', [1, 'asc']);
-        vm.dtOptions.withOption('stateSave', true);
-        vm.dtColumnDefs = [];
 
-        vm.registrationTypes = RegistrationType.queryByCongress({id: CongressSelector.getSelectedCongress().id});
         vm.reportFilter = reportFilter;
+        vm.reportList = [];
+        vm.isLoading = false;
 
-        vm.search = search;
-        vm.clear = clear;
-        vm.isAnyFilterSet = isAnyFilterSet;
+        vm.total = total;
         vm.downloadReportXls = downloadReportXls;
 
-        vm.reportList = [];
+        // each name is both the row property and its translation key
+        vm.columns = [
+            {name: 'regId'}, {name: 'name'},
+            {name: 'firstFee', amount: true}, {name: 'secondFee', amount: true}, {name: 'thirdFee', amount: true},
+            {name: 'paidByPerson', amount: true}, {name: 'payingGroupName'}, {name: 'paidByGroup', amount: true}
+        ];
 
-        function clear() {
-            vm.reportList = [];
-            vm.reportFilter.registrationTypeId = null;
-        }
+        // the report endpoint returns every participant of the type at once, so search, sort and paging run client-side
+        vm.table = ClTable.createLocalState({
+            key: 'regfee-details-by-participant',
+            defaultSortField: 'name',
+            pageSize: 20,
+            rows: function () {
+                return vm.reportList;
+            },
+            searchFields: ['regId', 'name', 'payingGroupName']
+        });
 
-        function buildReportFilter(reportFilter) {
-            return {
+        // the type comes from the selection dialog (remembered per congress)
+        search();
+
+        function encodedFilter() {
+            return B64Encoder.encode(angular.toJson({
                 congressId: CongressSelector.getSelectedCongress().id,
-                registrationTypeId: reportFilter.regType.id
-            };
+                registrationTypeId: vm.reportFilter.regType.id
+            }));
         }
 
         function search() {
-            RegFeeDetailsByParticipant.query({
-                    query: B64Encoder.encode(JSON.stringify(buildReportFilter(vm.reportFilter)))
-                },
-                function (result) {
-                    vm.reportList = result;
-                }
-            );
+            if (!vm.reportFilter.regType) {
+                return;
+            }
+            vm.isLoading = true;
+            RegFeeDetailsByParticipant.query({query: encodedFilter()}, function (result) {
+                vm.reportList = result;
+                vm.isLoading = false;
+                vm.table.page = 1;
+                vm.table.load();
+            }, function () {
+                vm.isLoading = false;
+            });
         }
 
-        function isAnyFilterSet() {
-            return vm.reportFilter.regType;
+        // sum of a column over every row matching the search (all pages)
+        function total(field) {
+            return (vm.table.filteredRows || []).reduce(function (sum, row) {
+                return sum + (row[field] || 0);
+            }, 0);
         }
 
         function downloadReportXls () {
-            window.location.href = '/api/regfee-details-by-participant/download-report?query=' + B64Encoder.encode(JSON.stringify(buildReportFilter(vm.reportFilter)));
+            $window.location.href = '/api/regfee-details-by-participant/download-report?query=' + encodedFilter();
         }
     }
 })();

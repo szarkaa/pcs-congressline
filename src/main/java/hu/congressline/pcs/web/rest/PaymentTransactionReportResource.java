@@ -36,6 +36,9 @@ import lombok.extern.slf4j.Slf4j;
 @RequestMapping("/api")
 public class PaymentTransactionReportResource {
 
+    // payment transactions listed when the report is opened or searched without any criteria
+    private static final int LATEST_TRANSACTION_COUNT = 20;
+
     private final PaymentTransactionService service;
     private final PaymentRefundService paymentRefundService;
 
@@ -51,10 +54,7 @@ public class PaymentTransactionReportResource {
     @GetMapping("/payment-transaction-report")
     public List<PaymentTransactionReportDTO> getAllReportRows(@RequestParam String query) throws IOException {
         log.debug("REST request to get all PaymentTransactionReportDTO");
-        ObjectMapper mapper = new ObjectMapper();
-        mapper.registerModule(new JavaTimeModule());
-        PaymentTransactionReportVM reportFilter = mapper.readValue(new String(Base64.getDecoder().decode(query)), PaymentTransactionReportVM.class);
-        return service.findAll(reportFilter);
+        return findReportDtos(parseFilter(query));
     }
 
     @SuppressWarnings("MissingJavadocMethod")
@@ -78,9 +78,7 @@ public class PaymentTransactionReportResource {
     public ResponseEntity<byte[]> downloadXls(@RequestParam String query) throws IOException {
         log.debug("REST request to download PaymentTransactionReport");
         byte[] reportXlsx = new byte[0];
-        ObjectMapper mapper = new ObjectMapper();
-        PaymentTransactionReportVM reportFilter = mapper.readValue(new String(Base64.getDecoder().decode(query)), PaymentTransactionReportVM.class);
-        final List<PaymentTransactionReportDTO> dtos = service.findAll(reportFilter);
+        final List<PaymentTransactionReportDTO> dtos = findReportDtos(parseFilter(query));
         try {
             reportXlsx = service.downloadReportXls(dtos);
             HttpHeaders headers = new HttpHeaders();
@@ -92,5 +90,20 @@ public class PaymentTransactionReportResource {
             log.error("An error occurred while creating general report XLSX", e);
             return new ResponseEntity<>(reportXlsx, HttpStatus.INTERNAL_SERVER_ERROR);
         }
+    }
+
+    private PaymentTransactionReportVM parseFilter(String query) throws IOException {
+        final ObjectMapper mapper = new ObjectMapper();
+        mapper.registerModule(new JavaTimeModule());
+        return mapper.readValue(new String(Base64.getDecoder().decode(query)), PaymentTransactionReportVM.class);
+    }
+
+    // the report's rows: every transaction matching the criteria, or, when none is given, only the latest ones;
+    // the list and the xls download both use it, so the download always holds what the table shows
+    private List<PaymentTransactionReportDTO> findReportDtos(PaymentTransactionReportVM reportFilter) {
+        if (PaymentTransactionService.hasNoCriteria(reportFilter)) {
+            return service.findLatest(LATEST_TRANSACTION_COUNT);
+        }
+        return service.findAll(reportFilter);
     }
 }

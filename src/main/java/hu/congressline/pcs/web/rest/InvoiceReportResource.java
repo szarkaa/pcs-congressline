@@ -38,6 +38,8 @@ import lombok.extern.slf4j.Slf4j;
 public class InvoiceReportResource {
     private static final String CONTENT_DISPOSITION = "Content-Disposition";
     private static final String XLSX_SUFFIX = ".xlsx";
+    // invoices listed when the report is opened or searched without any criteria
+    private static final int LATEST_INVOICE_COUNT = 20;
     private final InvoiceReportService service;
     private final NavOnlineService navOnlineService;
 
@@ -45,10 +47,7 @@ public class InvoiceReportResource {
     @GetMapping("/invoice-report")
     public List<InvoiceReportDTO> getReport(@RequestParam String query) throws IOException {
         log.debug("REST request to get all InvoiceReportDTO");
-        ObjectMapper mapper = new ObjectMapper();
-        mapper.registerModule(new JavaTimeModule());
-        InvoiceReportVM reportFilter = mapper.readValue(new String(Base64.getDecoder().decode(query)), InvoiceReportVM.class);
-        return service.findAllDTOS(reportFilter);
+        return findReportDtos(parseFilter(query));
     }
 
     @SuppressWarnings("MissingJavadocMethod")
@@ -62,9 +61,10 @@ public class InvoiceReportResource {
     @GetMapping("/invoice-report/download-nav-xml-archive")
     public ResponseEntity<byte[]> downloadNavXmlArchive(@RequestParam String query) throws IOException {
         log.debug("REST request to download Nav xml archive");
-        ObjectMapper mapper = new ObjectMapper();
-        InvoiceReportVM reportFilter = mapper.readValue(new String(Base64.getDecoder().decode(query)), InvoiceReportVM.class);
-        final List<Invoice> invoices = service.findAll(reportFilter);
+        final InvoiceReportVM reportFilter = parseFilter(query);
+        // without criteria the archive holds the same latest invoices the report lists
+        final List<Invoice> invoices = InvoiceReportService.hasNoCriteria(reportFilter)
+            ? service.findLatest(reportFilter, LATEST_INVOICE_COUNT) : service.findAll(reportFilter);
         if (invoices.isEmpty()) {
             return new ResponseEntity<>((byte[]) null, HttpStatus.NOT_FOUND);
         }
@@ -81,9 +81,7 @@ public class InvoiceReportResource {
     public ResponseEntity<byte[]> downloadReportXls(@RequestParam String query) throws IOException {
         log.debug("REST request to download invoice report");
         byte[] reportXlsx = new byte[0];
-        ObjectMapper mapper = new ObjectMapper();
-        InvoiceReportVM reportFilter = mapper.readValue(new String(Base64.getDecoder().decode(query)), InvoiceReportVM.class);
-        final List<InvoiceReportDTO> dtos = service.findAllDTOS(reportFilter);
+        final List<InvoiceReportDTO> dtos = findReportDtos(parseFilter(query));
         if (dtos.isEmpty()) {
             return new ResponseEntity<>((byte[]) null, HttpStatus.NOT_FOUND);
         } else {
@@ -103,9 +101,7 @@ public class InvoiceReportResource {
     public ResponseEntity<byte[]> downloadAccountantReportXls(@RequestParam String query) throws IOException {
         log.debug("REST request to download RoomReservationByRoomsReport");
         byte[] reportXlsx = new byte[0];
-        ObjectMapper mapper = new ObjectMapper();
-        InvoiceReportVM reportFilter = mapper.readValue(new String(Base64.getDecoder().decode(query)), InvoiceReportVM.class);
-        final List<InvoiceReportDTO> dtos = service.findAllDTOS(reportFilter);
+        final List<InvoiceReportDTO> dtos = findReportDtos(parseFilter(query));
         if (dtos.isEmpty()) {
             return new ResponseEntity<>((byte[]) null, HttpStatus.NOT_FOUND);
         } else {
@@ -159,7 +155,23 @@ public class InvoiceReportResource {
     }
 
     private String timestamp() {
-        return LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
+        // dashes only: browsers can't save ':' in a filename and turn it into '_'
+        return LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd-HH-mm-ss"));
+    }
+
+    private InvoiceReportVM parseFilter(String query) throws IOException {
+        final ObjectMapper mapper = new ObjectMapper();
+        mapper.registerModule(new JavaTimeModule());
+        return mapper.readValue(new String(Base64.getDecoder().decode(query)), InvoiceReportVM.class);
+    }
+
+    // the report's rows: every invoice matching the criteria, or, when none is given, only the latest ones;
+    // the list and both xls downloads use it, so a download always holds what the table shows
+    private List<InvoiceReportDTO> findReportDtos(InvoiceReportVM reportFilter) {
+        if (InvoiceReportService.hasNoCriteria(reportFilter)) {
+            return service.findLatestDTOS(reportFilter, LATEST_INVOICE_COUNT);
+        }
+        return service.findAllDTOS(reportFilter);
     }
 
 }

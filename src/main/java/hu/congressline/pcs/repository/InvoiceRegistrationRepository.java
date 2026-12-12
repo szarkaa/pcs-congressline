@@ -1,5 +1,6 @@
 package hu.congressline.pcs.repository;
 
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.time.LocalDate;
@@ -26,6 +27,8 @@ public interface InvoiceRegistrationRepository extends JpaRepository<InvoiceRegi
     List<InvoiceRegistration> findByRegistrationCongressId(Long id);
 
     List<InvoiceRegistration> findByInvoiceInvoiceTypeInAndInvoiceCreatedDateBetween(List<InvoiceType> invoiceTypes, LocalDate fromDate, LocalDate toDate);
+
+    List<InvoiceRegistration> findByInvoiceInvoiceTypeIn(List<InvoiceType> invoiceTypes, Pageable pageable);
 
     List<InvoiceRegistration> findByInvoiceInvoiceTypeInAndRegistrationCongressProgramNumberAndInvoiceCreatedDateBetweenAndInvoiceInvoiceNumberOrInvoiceStornoInvoiceNumber(
             List<InvoiceType> invoiceTypes, String programNumber, LocalDate fromDate, LocalDate toDate, String invoiceNumber, String stornoInvoiceNumber);

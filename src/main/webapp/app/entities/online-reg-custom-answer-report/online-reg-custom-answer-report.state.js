@@ -14,7 +14,7 @@
                 url: '/online-reg-custom-answer-report',
                 data: {
                     authorities: ['ROLE_ADVANCED_USER','ROLE_ADMIN'],
-                    pageTitle: 'pcsApp.onlineRegCustomAnswerReportController.home.title'
+                    pageTitle: 'pcsApp.onlineRegCustomAnswerReport.home.title'
                 },
                 views: {
                     'content@base': {
@@ -48,7 +48,7 @@
                         controller: 'OnlineRegCustomAnswerDetailDialogController',
                         controllerAs: 'vm',
                         backdrop: 'static',
-                        size: 'lg',
+                        size: 'md',
                         resolve: {
                         }
                     }).result.then(function () {

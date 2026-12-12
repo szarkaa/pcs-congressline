@@ -5,40 +5,65 @@
         .module('pcsApp')
         .controller('OptionalServiceApplicantController', OptionalServiceApplicantController);
 
-    OptionalServiceApplicantController.$inject = ['$scope', '$state', 'OptionalServiceApplicant', 'DTOptionsBuilder', 'DTColumnDefBuilder', 'CongressSelector', 'OptionalService', 'listFilter'];
+    OptionalServiceApplicantController.$inject = ['$window', 'OptionalServiceApplicant', 'ClTable', 'listFilter'];
 
-    function OptionalServiceApplicantController ($scope, $state, OptionalServiceApplicant, DTOptionsBuilder, DTColumnDefBuilder, CongressSelector, OptionalService, listFilter) {
+    function OptionalServiceApplicantController ($window, OptionalServiceApplicant, ClTable, listFilter) {
         var vm = this;
-        vm.dtOptions = DTOptionsBuilder.newOptions();
-        vm.dtOptions.withOption('order', [1, 'asc']);
-        vm.dtOptions.withOption('stateSave', true);
-        vm.dtColumnDefs = [];
-
-        OptionalService.queryByCongress({id: CongressSelector.getSelectedCongress().id}, function(result) {
-            vm.optionalServices = result;
-        });
 
         vm.listFilter = listFilter;
+        vm.rows = [];
+        vm.isLoading = false;
+        vm.hasSelection = hasSelection;
         vm.downloadReportXls = downloadReportXls;
 
-        vm.optionalServiceApplicants = [];
+        // name is the row property sorted by, label (when different) the translation key
+        vm.columns = [
+            {name: 'regId'}, {name: 'optionalService'}, {name: 'lastName'}, {name: 'firstName'}, {name: 'email'},
+            {name: 'numOfApplicants', label: 'applicants', amount: true}, {name: 'country'}, {name: 'currency'},
+            {name: 'orderedPrice', amount: true}, {name: 'paid', amount: true}, {name: 'hotel'},
+            {name: 'payingGroupName', label: 'payingGroup'}, {name: 'groupCost', amount: true}, {name: 'paidByGroup', amount: true}
+        ];
+
+        // the report endpoint returns every order at once, so search, sort and paging run client-side
+        vm.table = ClTable.createLocalState({
+            key: 'optional-service-applicant',
+            defaultSortField: 'optionalService',
+            pageSize: 20,
+            rows: function () {
+                return vm.rows;
+            },
+            searchFields: ['regId', 'optionalService', 'lastName', 'firstName', 'email', 'country', 'hotel', 'payingGroupName']
+        });
 
         loadAll();
 
+        function hasSelection() {
+            return !!(vm.listFilter.optionalServices && vm.listFilter.optionalServices.length);
+        }
+
+        function selectedIds() {
+            return vm.listFilter.optionalServices.map(function (service) {
+                return service.id;
+            }).join(',');
+        }
+
         function loadAll() {
-            if (vm.listFilter.optionalServices) {
-                OptionalServiceApplicant.query({
-                        optionalServiceIds: listFilter.optionalServices.map(u => u.id).join(',')
-                    },
-                    function (result) {
-                        vm.optionalServiceApplicants = result;
-                    }
-                );
+            if (!hasSelection()) {
+                return;
             }
+            vm.isLoading = true;
+            OptionalServiceApplicant.query({optionalServiceIds: selectedIds()}, function (result) {
+                vm.rows = result;
+                vm.isLoading = false;
+                vm.table.page = 1;
+                vm.table.load();
+            }, function () {
+                vm.isLoading = false;
+            });
         }
 
         function downloadReportXls () {
-            window.location.href = '/api/optional-service-applicants' + '/' + listFilter.optionalServices.map(u => u.id).join(',') + '/download-report';
+            $window.location.href = '/api/optional-service-applicants/' + selectedIds() + '/download-report';
         }
     }
 })();

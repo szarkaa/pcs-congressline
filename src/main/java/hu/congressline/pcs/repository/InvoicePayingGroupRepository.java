@@ -29,6 +29,8 @@ public interface InvoicePayingGroupRepository extends JpaRepository<InvoicePayin
 
     List<InvoicePayingGroup> findByInvoiceInvoiceTypeInAndInvoiceCreatedDateBetween(List<InvoiceType> invoiceTypes, LocalDate fromDate, LocalDate toDate);
 
+    List<InvoicePayingGroup> findByInvoiceInvoiceTypeIn(List<InvoiceType> invoiceTypes, Pageable pageable);
+
     List<InvoicePayingGroup> findByInvoiceInvoiceTypeInAndPayingGroupCongressProgramNumberAndInvoiceCreatedDateBetweenAndInvoiceInvoiceNumberOrInvoiceStornoInvoiceNumber(
             List<InvoiceType> invoiceTypes, String programNumber, LocalDate fromDate, LocalDate toDate, String invoiceNumber, String stornoInvoiceNumber);
 

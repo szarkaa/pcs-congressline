@@ -1,19 +1,22 @@
-<form name="confirmForm" ng-submit="vm.confirmSend(vm.invoiceId)">
+<form name="confirmForm" ng-submit="vm.confirmSend(vm.invoiceId)" class="cl-dialog">
     <div class="modal-header">
+        <h4 class="modal-title"><i class="fa fa-upload"></i> <span data-translate="pcsApp.invoiceReport.sendToNavConfirmDialog.title">Confirm sending to NAV operation</span></h4>
         <button type="button" class="close" data-dismiss="modal" aria-hidden="true"
-                ng-click="vm.clear()">&times;</button>
-        <h4 class="modal-title" data-translate="pcsApp.invoiceReport.sendToNavConfirmDialog.title">Confirm sending to NAV operation</h4>
+                ng-click="vm.clear()"><i class="fa fa-times"></i></button>
     </div>
     <div class="modal-body">
-        <jhi-alert-error></jhi-alert-error>
+        <div class="cl-server-alert" ng-if="vm.serverError">
+            <i class="fa fa-exclamation-triangle"></i>
+            <span translate="{{vm.serverError}}">An error occurred.</span>
+        </div>
         <p data-translate="pcsApp.invoiceReport.sendToNavConfirmDialog.question">Are you sure you want to send this invoice to NAV?</p>
     </div>
     <div class="modal-footer">
-        <button type="button" class="btn btn-default" data-dismiss="modal" ng-click="vm.clear()">
-            <span class="glyphicon glyphicon-ban-circle"></span>&nbsp;<span data-translate="entity.action.cancel">Cancel</span>
+        <button type="button" class="cl-btn cl-btn--ghost" data-dismiss="modal" ng-click="vm.clear()">
+            <span data-translate="entity.action.cancel">Cancel</span>
         </button>
-        <button type="submit" ng-disabled="confirmForm.$invalid" class="btn btn-danger">
-            <span class="fa fa-upload"></span>&nbsp;<span data-translate="entity.action.send">Send</span>
+        <button type="submit" ng-disabled="vm.isSending" class="cl-btn cl-btn--danger">
+            <i class="fa" ng-class="vm.isSending ? 'fa-spinner fa-spin' : 'fa-upload'"></i> <span data-translate="entity.action.send">Send</span>
         </button>
     </div>
 </form>

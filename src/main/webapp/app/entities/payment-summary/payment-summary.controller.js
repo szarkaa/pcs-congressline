@@ -5,30 +5,38 @@
         .module('pcsApp')
         .controller('PaymentSummaryController', PaymentSummaryController);
 
-    PaymentSummaryController.$inject = ['$scope', '$state', 'PaymentSummary', 'DTOptionsBuilder', 'DTColumnDefBuilder', 'CongressSelector'];
+    PaymentSummaryController.$inject = ['$window', 'PaymentSummary', 'CongressSelector'];
 
-    function PaymentSummaryController ($scope, $state, PaymentSummary, DTOptionsBuilder, DTColumnDefBuilder, CongressSelector) {
+    function PaymentSummaryController ($window, PaymentSummary, CongressSelector) {
         var vm = this;
-        vm.dtOptions = DTOptionsBuilder.newOptions();
-        vm.dtOptions.withOption('order', [0, 'asc']);
-        vm.dtOptions.withOption('stateSave', true);
-        vm.dtColumnDefs = [];
+        var BADGE_COLORS = ['orange', 'teal', 'pink'];
 
-        vm.downloadReportXls = downloadReportXls;
         vm.reportList = [];
+        vm.isLoading = false;
+        vm.downloadReportXls = downloadReportXls;
+        vm.badgeColor = badgeColor;
 
         loadReport();
 
+        // one row per currency, sorted by currency code
         function loadReport() {
-            PaymentSummary.query({congressId: CongressSelector.getSelectedCongress().id},
-                function (result) {
-                    vm.reportList = result;
-                }
-            );
+            vm.isLoading = true;
+            PaymentSummary.query({congressId: CongressSelector.getSelectedCongress().id}, function (result) {
+                vm.reportList = result.slice().sort(function (a, b) {
+                    return (a.currency || '').localeCompare(b.currency || '');
+                });
+                vm.isLoading = false;
+            }, function () {
+                vm.isLoading = false;
+            });
         }
 
         function downloadReportXls () {
-            window.location.href = '/api/payment-summary/' + CongressSelector.getSelectedCongress().id + '/download-report';
+            $window.location.href = '/api/payment-summary/' + CongressSelector.getSelectedCongress().id + '/download-report';
+        }
+
+        function badgeColor(index) {
+            return BADGE_COLORS[index % BADGE_COLORS.length];
         }
     }
 })();

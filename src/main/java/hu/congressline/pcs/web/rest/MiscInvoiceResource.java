@@ -141,7 +141,7 @@ public class MiscInvoiceResource {
         headers.add("Pragma", "no-cache");
         headers.add("Expires", "0");
         headers.add("Content-Disposition", "inline;filename=misc-invoice-"
-            + invoice.getInvoice().getInvoiceNumber().replace("/", "-") + ".pdf");
+            + invoice.getInvoice().getInvoiceNumber().replaceAll("[/_]", "-") + ".pdf");
 
         return ResponseEntity.ok().headers(headers).contentLength(pdfBytes.length).body(pdfBytes);
     }

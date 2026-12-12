@@ -14,7 +14,7 @@
                 url: '/regfee-details',
                 data: {
                     authorities: ['ROLE_ADVANCED_USER','ROLE_ADMIN'],
-                    pageTitle: 'pcsApp.regFeeDetailsController.home.title'
+                    pageTitle: 'pcsApp.regFeeDetails.home.title'
                 },
                 views: {
                     'content@base': {
@@ -24,11 +24,6 @@
                     }
                 },
                 resolve: {
-                    reportFilter: function () {
-                        return {
-                            regType: null
-                        };
-                    },
                     translatePartialLoader: ['$translate', '$translatePartialLoader', function ($translate, $translatePartialLoader) {
                         $translatePartialLoader.addPart('regFeeDetails');
                         $translatePartialLoader.addPart('global');

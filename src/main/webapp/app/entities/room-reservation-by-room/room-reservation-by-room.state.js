@@ -46,7 +46,7 @@
                         controller: 'RoomReservationByRoomSelectionDialogController',
                         controllerAs: 'vm',
                         backdrop: 'static',
-                        size: 'lg',
+                        size: 'md',
                         resolve: {
                             listFilter: function () {
                                 return listFilter;

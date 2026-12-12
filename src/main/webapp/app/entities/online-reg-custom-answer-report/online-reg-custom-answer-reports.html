@@ -1,67 +1,72 @@
-<div class="row wrapper border-bottom white-bg page-heading">
-    <div class="col-lg-10">
-        <h2 data-translate="pcsApp.onlineRegCustomAnswerReport.home.title">Online Reg Custom Answer Report</h2>
-    </div>
-    <div class="col-lg-2">
+<div ng-cloak>
+    <jhi-alert></jhi-alert>
 
-    </div>
-</div>
-<jhi-alert></jhi-alert>
-<div class="wrapper wrapper-content animated fadeInRight">
-    <div class="row">
-        <div class="col-lg-12">
-            <div class="ibox">
-                <div class="ibox-title float-e-margins">
-                    <div class="row">
-                        <div class="col-md-12">
-                            <div class="col-md-8"></div>
-                            <div class="col-md-4 input-group">
-                                <ui-select ng-model="vm.reportFilter.currency" name="currency" id="search_currency" theme="bootstrap">
-                                    <ui-select-match allow-clear="true" placeholder="{{ 'global.form.please.select' | translate }}">
-                                        <span ng-bind="$select.selected.currency"></span>
-                                    </ui-select-match>
-                                    <ui-select-choices repeat="currency in vm.currencies | filter: $select.search track by currency.id">
-                                        <div ng-bind-html="currency.currency | highlight: $select.search"></div>
-                                    </ui-select-choices>
-                                </ui-select>
-                                <span  class="input-group-btn width-min" >
-                                    <button class="btn btn-info" ng-click="vm.search()">
-                                        <span class="glyphicon glyphicon-search"></span>
-                                    </button>
-                                    <button class="btn btn-danger" ng-if="vm.reportList.length || vm.isAnyFilterSet()" ng-click="vm.clear()">
-                                        <span class="glyphicon glyphicon-trash"></span>
-                                    </button>
-                                    <button class="btn btn-primary" ng-if="vm.reportList.length" type="submit" ng-click="vm.downloadReportXls()">
-                                        <i class="fa fa-download"></i>
-                                    </button>
-                                </span>
-                            </div>
-                        </div>
-                    </div>
+    <div class="cl-card">
+        <div class="cl-card__head">
+            <h3><i class="fa fa-comments-o"></i> <span data-translate="pcsApp.onlineRegCustomAnswerReport.home.title">Online reg custom answer report</span></h3>
+            <div class="cl-row-actions">
+                <span class="cl-report-count" ng-if="vm.reportList.length"
+                      data-translate="pcsApp.onlineRegCustomAnswerReport.home.count" translate-values="{count: vm.reportList.length}">{{vm.reportList.length}} registrations</span>
+                <div class="cl-segmented" role="group" ng-if="vm.currencies.length > 1"
+                     aria-label="{{'pcsApp.onlineRegCustomAnswerReport.currency' | translate}}">
+                    <button type="button" ng-repeat="currency in vm.currencies track by currency.id"
+                            ng-class="{'cl-segmented--active': vm.currency === currency.currency}" aria-pressed="{{vm.currency === currency.currency}}"
+                            ng-click="vm.selectCurrency(currency.currency)">{{currency.currency}}</button>
                 </div>
-                <div class="ibox-content" ng-show="vm.reportList.length">
-                    <table datatable="ng" id="regfee-details-by-participant-datatable" dt-options="vm.dtOptions" dt-column-defs="vm.dtColumnDefs" class="table table-striped table-bordered table-hover datatable-with-operations">
-                        <thead>
-                        <tr>
-                            <th><span data-translate="pcsApp.onlineRegCustomAnswerReport.regId">Reg Id</span></th>
-                            <th><span data-translate="pcsApp.onlineRegCustomAnswerReport.name">Name</span></th>
-                            <th></th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        <tr ng-repeat="answer in vm.reportList track by answer.regId">
-                            <td>{{answer.regId}}</td>
-                            <td>{{answer.name}}</td>
-                            <td>
-                                <button class="btn btn-info" type="submit"
-                                        ui-sref="online-reg-custom-answer-report.detail({id:answer.registrationId})"><i class="glyphicon glyphicon-eye-open"></i></button>
-                            </td>
-
-                        </tr>
-                        </tbody>
-                    </table>
-                </div>
+                <span class="cl-pill cl-pill--orange" ng-if="vm.currencies.length === 1">{{vm.currency}}</span>
+                <button type="button" class="cl-icon-btn" ng-disabled="!vm.reportList.length" ng-click="vm.downloadReportXls()"
+                        uib-tooltip="{{'pcsApp.onlineRegCustomAnswerReport.action.downloadXls' | translate}}" tooltip-placement="left"
+                        aria-label="{{'pcsApp.onlineRegCustomAnswerReport.action.downloadXls' | translate}}">
+                    <i class="fa fa-file-excel-o"></i>
+                </button>
             </div>
         </div>
+
+        <cl-search-box ng-if="vm.reportList.length" state="vm.table" min-chars="1"
+                       placeholder="{{'pcsApp.onlineRegCustomAnswerReport.home.search' | translate}}"></cl-search-box>
+
+        <div class="cl-table-scroll" ng-if="vm.table.totalItems">
+            <table class="cl-table cl-table--static cl-table--report">
+                <thead>
+                <tr>
+                    <th cl-sort-th="regId" sort-state="vm.table">
+                        <span data-translate="pcsApp.onlineRegCustomAnswerReport.regId">Reg Id</span> <i class="fa cl-sort-icon"></i>
+                    </th>
+                    <th cl-sort-th="name" sort-state="vm.table">
+                        <span data-translate="pcsApp.onlineRegCustomAnswerReport.name">Name</span> <i class="fa cl-sort-icon"></i>
+                    </th>
+                    <th cl-sort-th="answeredCount" sort-state="vm.table" class="cl-num">
+                        <span data-translate="pcsApp.onlineRegCustomAnswerReport.answered">Answered</span> <i class="fa cl-sort-icon"></i>
+                    </th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr ng-repeat="row in vm.table.pageRows track by row.registrationId">
+                    <td><strong>{{row.regId}}</strong></td>
+                    <td><strong>{{row.name}}</strong></td>
+                    <td class="cl-num">{{row.answeredCount}} / {{row.answers.length}}</td>
+                    <td>
+                        <div class="cl-row-actions">
+                            <button type="button" class="cl-icon-btn" ui-sref="online-reg-custom-answer-report.detail({id: row.registrationId})"
+                                    uib-tooltip="{{'pcsApp.onlineRegCustomAnswerReport.action.showAnswers' | translate}}" tooltip-placement="left"
+                                    aria-label="{{'pcsApp.onlineRegCustomAnswerReport.action.showAnswers' | translate}}">
+                                <i class="fa fa-eye"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <cl-pager ng-if="vm.table.totalItems" state="vm.table"></cl-pager>
+
+        <p class="cl-empty" ng-if="vm.currencies && !vm.currencies.length"
+           data-translate="pcsApp.onlineRegCustomAnswerReport.home.noCurrency">This congress has no online registration currency, so there are no custom questions to report on.</p>
+        <p class="cl-empty" ng-if="vm.currency && !vm.isLoading && !vm.reportList.length"
+           data-translate="pcsApp.onlineRegCustomAnswerReport.home.notFound" translate-values="{currency: vm.currency}">Nobody has answered the custom questions in {{vm.currency}} yet.</p>
+        <p class="cl-empty" ng-if="vm.reportList.length && !vm.table.totalItems"
+           data-translate="pcsApp.onlineRegCustomAnswerReport.home.noMatch">No registrations match the search.</p>
     </div>
 </div>

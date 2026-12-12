@@ -5,9 +5,9 @@
         .module('pcsApp')
         .controller('OnlineRegCustomAnswerDetailDialogController', OnlineRegCustomAnswerDetailDialogController);
 
-    OnlineRegCustomAnswerDetailDialogController.$inject = ['$timeout', '$scope', '$stateParams', '$uibModalInstance', 'OnlineRegCustomAnswerReport'];
+    OnlineRegCustomAnswerDetailDialogController.$inject = ['$stateParams', '$uibModalInstance', 'OnlineRegCustomAnswerReport'];
 
-    function OnlineRegCustomAnswerDetailDialogController ($timeout, $scope, $stateParams, $uibModalInstance, OnlineRegCustomAnswerReport) {
+    function OnlineRegCustomAnswerDetailDialogController ($stateParams, $uibModalInstance, OnlineRegCustomAnswerReport) {
         var vm = this;
 
         vm.clear = clear;

@@ -109,6 +109,10 @@ public class RoomReservationRegistration extends ChargeableItem {
     @Override
     @JsonIgnore
     public String getChargeableItemCurrency() {
+        // legacy rows may have lost their room reservation; report "unknown" instead of failing every caller
+        if (getRoomReservation() == null || getRoomReservation().getRoom() == null || getRoomReservation().getRoom().getCurrency() == null) {
+            return null;
+        }
         return getRoomReservation().getRoom().getCurrency().getCurrency();
     }
 

@@ -1,44 +1,59 @@
-<div class="row wrapper border-bottom white-bg page-heading">
-    <div class="col-lg-10">
-        <h2 data-translate="pcsApp.hotelSummary.home.title">Room Reservation By Rooms</h2>
-    </div>
-    <div class="col-lg-2">
+<div ng-cloak>
+    <jhi-alert></jhi-alert>
 
-    </div>
-</div>
-<jhi-alert></jhi-alert>
-<div class="wrapper wrapper-content animated fadeInRight">
-    <div class="row">
-        <div class="col-lg-12">
-            <div class="ibox">
-                <div class="ibox-title float-e-margins">
-                    <button class="btn btn-primary" type="submit" ui-sref="hotel-summary.selection">
-                        <i class="fa fa-search-plus"></i>
-                    </button>
-                    <button class="btn btn-primary" type="submit" ng-show="vm.listFilter.congressHotel" ng-click="vm.downloadReportXls()">
-                        <i class="fa fa-download"></i>
-                    </button>&nbsp;&nbsp;
-                    <span ng-show="vm.listFilter.congressHotel">Hotel: <strong>{{vm.listFilter.congressHotel.name}}</strong>&nbsp;&nbsp;</span>
-                </div>
-                <div class="ibox-content" ng-show="vm.hotelSummary.cells.length">
-                    <table datatable="ng" id="hotel-summary-datatable" dt-options="vm.dtOptions" dt-column-defs="vm.dtColumnDefs" class="table table-striped table-bordered table-hover">
-                        <thead>
-                        <tr>
-                            <th><span data-translate="pcsApp.hotelSummary.reservationDate">Reservation date</span></th>
-                            <th ng-repeat="column in vm.hotelSummary.columns"><span>{{ column.roomType }}</span></th>
-                            <th><span data-translate="pcsApp.hotelSummary.total">Total</span></th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        <tr ng-repeat="rowDate in vm.hotelSummary.rows" ng-init="reservationDate = rowDate">
-                            <td>{{reservationDate | date: 'mediumDate'}}</td>
-                            <td ng-repeat="column in vm.hotelSummary.columns">{{vm.getNightFromCell(reservationDate, column.roomId)}}</td>
-                            <td>{{vm.getTotalByReservationDate(reservationDate)}}</td>
-                        </tr>
-                        </tbody>
-                    </table>
-                </div>
+    <div class="cl-card">
+        <div class="cl-card__head">
+            <h3><i class="fa fa-calendar"></i> <span data-translate="pcsApp.hotelSummary.home.title">Hotel summary report</span></h3>
+            <div class="cl-row-actions">
+                <span class="cl-pill cl-pill--teal" ng-if="vm.listFilter.congressHotel">{{vm.listFilter.congressHotel.name}}</span>
+                <span class="cl-report-count" ng-if="vm.matrix.rows.length"
+                      data-translate="pcsApp.hotelSummary.home.count" translate-values="{count: vm.matrix.grandTotal}">{{vm.matrix.grandTotal}} room nights</span>
+                <button type="button" class="cl-icon-btn" ui-sref="hotel-summary.selection"
+                        uib-tooltip="{{'pcsApp.hotelSummary.action.selectHotel' | translate}}"
+                        aria-label="{{'pcsApp.hotelSummary.action.selectHotel' | translate}}">
+                    <i class="fa fa-building"></i>
+                </button>
+                <button type="button" class="cl-icon-btn" ng-disabled="!vm.matrix.rows.length" ng-click="vm.downloadReportXls()"
+                        uib-tooltip="{{'pcsApp.hotelSummary.action.downloadXls' | translate}}" tooltip-placement="left"
+                        aria-label="{{'pcsApp.hotelSummary.action.downloadXls' | translate}}">
+                    <i class="fa fa-file-excel-o"></i>
+                </button>
             </div>
         </div>
+
+        <div class="cl-table-scroll" ng-if="vm.matrix.rows.length">
+            <table class="cl-table cl-table--static cl-table--report cl-table--matrix">
+                <thead>
+                <tr>
+                    <th><span data-translate="pcsApp.hotelSummary.reservationDate">Reservation date</span></th>
+                    <th class="cl-num" ng-repeat="column in vm.matrix.columns track by column.roomId">{{column.roomType}}</th>
+                    <th class="cl-num"><span data-translate="pcsApp.hotelSummary.total">Total</span></th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr ng-repeat="row in vm.matrix.rows track by $index">
+                    <td><strong>{{row.date | date: 'mediumDate'}}</strong></td>
+                    <td class="cl-num" ng-repeat="nights in row.nights track by $index" ng-class="{'cl-zero': !nights}">{{nights}}</td>
+                    <td class="cl-num"><strong>{{row.total}}</strong></td>
+                </tr>
+                </tbody>
+                <tfoot>
+                <tr>
+                    <td data-translate="pcsApp.hotelSummary.total">Total</td>
+                    <td class="cl-num" ng-repeat="total in vm.matrix.columnTotals track by $index">{{total}}</td>
+                    <td class="cl-num">{{vm.matrix.grandTotal}}</td>
+                </tr>
+                </tfoot>
+            </table>
+        </div>
+
+        <div class="cl-empty" ng-if="!vm.listFilter.congressHotel">
+            <p data-translate="pcsApp.hotelSummary.home.selectHotelFirst">Select a hotel to see its summary.</p>
+            <button type="button" class="cl-btn cl-btn--primary" ui-sref="hotel-summary.selection">
+                <i class="fa fa-building"></i> <span data-translate="pcsApp.hotelSummary.action.selectHotel">Select hotel</span>
+            </button>
+        </div>
+        <p class="cl-empty" ng-if="vm.listFilter.congressHotel && !vm.isLoading && !vm.matrix.rows.length"
+           data-translate="pcsApp.hotelSummary.home.notFound">No room reservations in this hotel.</p>
     </div>
 </div>

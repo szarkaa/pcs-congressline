@@ -37,6 +37,8 @@ public interface InvoiceCongressRepository extends JpaRepository<InvoiceCongress
 
     List<InvoiceCongress> findByInvoiceInvoiceTypeInAndInvoiceCreatedDateBetween(List<InvoiceType> invoiceTypes, LocalDate fromDate, LocalDate toDate);
 
+    List<InvoiceCongress> findByInvoiceInvoiceTypeIn(List<InvoiceType> invoiceTypes, Pageable pageable);
+
     List<InvoiceCongress> findByInvoiceInvoiceTypeInAndCongressProgramNumberAndInvoiceCreatedDateBetweenAndInvoiceInvoiceNumberOrInvoiceStornoInvoiceNumber(
             List<InvoiceType> invoiceTypes, String programNumber, LocalDate fromDate, LocalDate toDate, String invoiceNumber, String stornoInvoiceNumber);
 

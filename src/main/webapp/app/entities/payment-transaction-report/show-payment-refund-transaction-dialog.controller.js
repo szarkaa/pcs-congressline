@@ -3,14 +3,12 @@
 
     angular
         .module('pcsApp')
-        .controller('ShowPaymentRefundTransactionDialogController',ShowPaymentRefundTransactionDialogController);
+        .controller('ShowPaymentRefundTransactionDialogController', ShowPaymentRefundTransactionDialogController);
 
-    ShowPaymentRefundTransactionDialogController.$inject = ['$uibModalInstance', 'DTOptionsBuilder', 'DTColumnDefBuilder', 'refunds'];
+    ShowPaymentRefundTransactionDialogController.$inject = ['$uibModalInstance', 'refunds'];
 
-    function ShowPaymentRefundTransactionDialogController($uibModalInstance, DTOptionsBuilder, DTColumnDefBuilder, refunds) {
+    function ShowPaymentRefundTransactionDialogController($uibModalInstance, refunds) {
         var vm = this;
-        vm.dtOptions = DTOptionsBuilder.newOptions();
-        vm.dtOptions.withOption('order', [0, 'desc']);
 
         vm.refunds = refunds;
         vm.clear = clear;

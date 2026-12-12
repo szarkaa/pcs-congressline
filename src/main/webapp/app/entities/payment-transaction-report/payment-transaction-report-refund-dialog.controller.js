@@ -3,11 +3,11 @@
 
     angular
         .module('pcsApp')
-        .controller('PaymentTransactionRefundDialogController',PaymentTransactionRefundDialogController);
+        .controller('PaymentTransactionRefundDialogController', PaymentTransactionRefundDialogController);
 
-    PaymentTransactionRefundDialogController.$inject = ['$uibModalInstance', 'entity', 'PaymentTransactionReport'];
+    PaymentTransactionRefundDialogController.$inject = ['$rootScope', '$uibModalInstance', 'entity', 'PaymentTransactionReport'];
 
-    function PaymentTransactionRefundDialogController($uibModalInstance, entity, PaymentTransactionReport) {
+    function PaymentTransactionRefundDialogController($rootScope, $uibModalInstance, entity, PaymentTransactionReport) {
         var vm = this;
 
         vm.paymentTransaction = entity;
@@ -21,20 +21,25 @@
         }
 
         function confirm() {
+            vm.isSaving = true;
+            vm.serverError = null;
             PaymentTransactionReport.refund({
-                    txId: vm.paymentTransaction.transactionId,
-                    amount: vm.refundAmount,
-                    currency: vm.paymentTransaction.currency
-                },
-                function (result) {
-                    $uibModalInstance.close(true);
-                }
-            );
+                txId: vm.paymentTransaction.transactionId,
+                amount: vm.refundAmount,
+                currency: vm.paymentTransaction.currency
+            }, function () {
+                vm.isSaving = false;
+                $rootScope.$broadcast('pcsApp:paymentRefunded', vm.paymentTransaction.transactionId);
+                $uibModalInstance.close(true);
+            }, function (response) {
+                vm.isSaving = false;
+                vm.serverError = (response.headers && response.headers('X-pcs-error')) || 'error.internalServerError';
+            });
         }
 
+        // a payment waiting for settlement can only be reversed, which always returns the full amount
         function isReverse() {
-            return vm.paymentTransaction.paymentTrxStatus === 'PAYMENT_WAITING_FOR_SETTLEMENT'
+            return vm.paymentTransaction.paymentTrxStatus === 'PAYMENT_WAITING_FOR_SETTLEMENT';
         }
     }
-
 })();

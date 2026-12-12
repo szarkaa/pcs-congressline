@@ -2115,6 +2115,11 @@ form + .cl-card {
     margin: 0;
 }
 
+/* an empty state with a call to action under its message */
+div.cl-empty > p {
+    margin: 0 0 14px;
+}
+
 .cl-hero {
     border-radius: 20px;
     padding: 34px 36px;
@@ -2895,6 +2900,27 @@ body {
     flex-wrap: nowrap;
 }
 
+/* a one-line hint above a report table, e.g. "showing the latest 20 invoices" */
+.cl-report-note {
+    margin: 0 0 12px;
+    color: var(--cl-ink-soft);
+    font-size: 12.5px;
+}
+
+.cl-report-note .fa {
+    margin-right: 4px;
+}
+
+/* two text filters, then date from, date to and the actions (credit card and KH payment reports) */
+.cl-filter-quickbar--dates-last {
+    grid-template-columns: 1.2fr 1.2fr 1fr 1fr auto;
+}
+
+/* invoice report: program number, invoice number, date from, date to, actions */
+.cl-filter-quickbar--invoice {
+    grid-template-columns: 1.2fr 1.2fr 1fr 1fr auto;
+}
+
 .cl-icon-btn--primary,
 .cl-icon-btn--primary:hover,
 .cl-icon-btn--primary:focus {
@@ -3098,6 +3124,68 @@ body {
 
 .cl-table .cl-amount--over {
     color: #1f9d6e; /* the teal pill's text colour; --cl-teal is too light for text on white */
+}
+
+/* the active selection of a report (e.g. chosen optional services), under the card head */
+.cl-filter-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: -4px 0 14px;
+}
+
+/* capacity meter (e.g. optional service applicants / max capacity) */
+.cl-meter {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 140px;
+}
+
+.cl-meter__track {
+    flex: 1;
+    height: 6px;
+    border-radius: 999px;
+    background: #f0f0f1;
+    overflow: hidden;
+}
+
+.cl-meter__fill {
+    height: 100%;
+    max-width: 100%;
+    border-radius: 999px;
+    background: var(--cl-teal);
+}
+
+/* almost full */
+.cl-meter__fill--high {
+    background: var(--cl-orange);
+}
+
+/* full or overbooked */
+.cl-meter__fill--full {
+    background: var(--cl-pink);
+}
+
+.cl-meter__label {
+    min-width: 38px;
+    text-align: right;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--cl-ink-soft);
+    font-variant-numeric: tabular-nums;
+}
+
+/* pivot tables (e.g. hotel summary: dates x room types) */
+.cl-table--matrix .cl-zero,
+.cl-table--totals .cl-zero {
+    color: #c9c9c9;
+}
+
+.cl-table--matrix tfoot td,
+.cl-table--totals tfoot td {
+    font-weight: 800;
+    color: var(--cl-orange-dark);
 }
 
 .cl-table--report .cl-cell-clip {

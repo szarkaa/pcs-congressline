@@ -2,7 +2,13 @@
     "pcsApp": {
         "regFeeDetailsByParticipant" : {
             "home": {
-                "title": "Reg fee payment details by type by participant"
+                "title": "Reg fee payment details by type by participant",
+                "selectionLabel": "Registration type selection",
+                "count": "{{ count }} participants",
+                "search": "Search by reg id, name, group...",
+                "selectTypeFirst": "Select a registration type to see its fee payments by participant.",
+                "notFound": "Nobody has this registration type.",
+                "noMatch": "No participants match the search."
             },
             "regId": "Reg Id",
             "name": "Name",
@@ -11,7 +17,13 @@
             "thirdFee": "Order (3rd d.)",
             "paidByPerson": "Paid by person",
             "payingGroupName": "Group name",
-            "paidByGroup": "Paid by group"
+            "paidByGroup": "Paid by group",
+            "registrationType": "Registration type",
+            "total": "Total",
+            "action": {
+                "selectType": "Select registration type",
+                "downloadXls": "Download xls report"
+            }
         }
     }
 }

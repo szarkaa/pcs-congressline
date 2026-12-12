@@ -3,7 +3,13 @@
         "paymentTransactionReport" : {
             "home": {
                 "title": "Payment Transaction Report",
-                "refundTitle": "Confirm KH refund operation"
+                "refundTitle": "Confirm KH refund operation",
+                "results": "Payment transactions",
+                "count": "{{ count }} transactions",
+                "latestOnly": "Showing the {{ count }} latest transactions. Use the filter above to find older ones.",
+                "searchRows": "Search by name, order no, transaction id, status, congress...",
+                "notFound": "No payment transactions match the filter.",
+                "noMatch": "No payment transactions match the search."
             },
             "congressName": "Congress name",
             "programNumber": "Program number",
@@ -26,7 +32,16 @@
                 "paymentTrxResultMessage": "Result message",
                 "paymentTrxStatus": "Payment status",
                 "amount": "Amount",
-                "currency": "Currency"
+                "currency": "Currency",
+                "none": "This payment has no refund transactions."
+            },
+            "transactionStatus": "Status",
+            "reverseNote": "This payment is not settled yet, so it can only be reversed in full.",
+            "action": {
+                "clearFilters": "Clear filters",
+                "downloadXls": "Download xls report",
+                "refund": "Refund payment",
+                "refunds": "Payment refund transactions"
             }
         }
     }

@@ -51,7 +51,7 @@
                         controller: 'PaymentTransactionRefundDialogController',
                         controllerAs: 'vm',
                         backdrop: 'static',
-                        size: 'lg',
+                        size: 'md',
                         resolve: {
                             entity: ['PaymentTransactionReport', function(PaymentTransactionReport) {
                                 return PaymentTransactionReport.get({id : $stateParams.id}).$promise;

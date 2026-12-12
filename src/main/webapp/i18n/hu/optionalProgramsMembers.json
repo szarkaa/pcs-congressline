@@ -2,7 +2,11 @@
     "pcsApp": {
         "optionalProgramsMembers" : {
             "home": {
-                "title": "Optional service report"
+                "title": "Optional service report",
+                "count": "{{ count }} optional services",
+                "search": "Search by program or name...",
+                "notFound": "This congress has no optional services.",
+                "noMatch": "No optional services match the search."
             },
             "program": "Program",
             "name": "Name",
@@ -11,7 +15,12 @@
             "price": "Price",
             "currency": "Currency",
             "applicantsNumber": "Applicants no.",
-            "maxCapacity": "Max.capacity"
+            "maxCapacity": "Max.capacity",
+            "occupancy": "Occupancy",
+            "unlimited": "No limit",
+            "action": {
+                "downloadXls": "Download xls report"
+            }
         }
     }
 }

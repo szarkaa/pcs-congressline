@@ -1,34 +1,31 @@
-<form name="editForm" role="form" novalidate ng-submit="vm.select()" show-validation>
-
+<form name="editForm" role="form" novalidate ng-submit="vm.select()" show-validation class="cl-dialog">
     <div class="modal-header">
+        <h4 class="modal-title" id="optionalServiceApplicantLabel"><i class="fa fa-cubes"></i> <span data-translate="pcsApp.optionalServiceApplicant.home.createOrEditLabel">Optional service selection</span></h4>
         <button type="button" class="close" data-dismiss="modal" aria-hidden="true"
-                ng-click="vm.clear()">&times;</button>
-        <h4 class="modal-title" id="optionalServiceApplicantLabel" data-translate="pcsApp.optionalServiceApplicant.home.createOrEditLabel">Create or edit a Group Discount Item</h4>
+                ng-click="vm.clear()"><i class="fa fa-times"></i></button>
     </div>
     <div class="modal-body">
-        <jhi-alert-error></jhi-alert-error>
         <div class="form-group">
-            <label data-translate="pcsApp.optionalServiceApplicant.optionalService" for="field_optionalServices">Optional Service</label>
+            <label class="control-label" data-translate="pcsApp.optionalServiceApplicant.optionalService" for="field_optionalServices">Optional service</label>
             <ui-select multiple ng-model="vm.listFilter.optionalServices" name="optionalServices" id="field_optionalServices" theme="bootstrap" required>
                 <ui-select-match placeholder="{{ 'global.form.please.select' | translate }}">{{$item.name}}</ui-select-match>
                 <ui-select-choices repeat="optionalService in (vm.optionalServices | filter: $select.search) track by optionalService.id">
                     <div ng-bind-html="optionalService.name | highlight: $select.search"></div>
                 </ui-select-choices>
             </ui-select>
-            <div ng-show="editForm.optionalService.$invalid">
-                <p class="error-block"
-                   ng-show="editForm.optionalService.$error.required" data-translate="entity.validation.required">
+            <div ng-show="editForm.optionalServices.$invalid && editForm.optionalServices.$dirty">
+                <p class="error-block" ng-show="editForm.optionalServices.$error.required" data-translate="entity.validation.required">
                     This field is required.
                 </p>
             </div>
         </div>
     </div>
     <div class="modal-footer">
-        <button type="button" class="btn btn-default" data-dismiss="modal" ng-click="vm.clear()">
-            <span class="glyphicon glyphicon-ban-circle"></span>&nbsp;<span data-translate="entity.action.cancel">Cancel</span>
+        <button type="button" class="cl-btn cl-btn--ghost" data-dismiss="modal" ng-click="vm.clear()">
+            <span data-translate="entity.action.cancel">Cancel</span>
         </button>
-        <button type="submit" ng-disabled="editForm.$invalid || vm.isSaving" class="btn btn-primary">
-            <span class="glyphicon glyphicon-save"></span>&nbsp;<span data-translate="entity.action.select">Select</span>
+        <button type="submit" ng-disabled="editForm.$invalid || vm.isSaving" class="cl-btn cl-btn--primary">
+            <i class="fa fa-check"></i> <span data-translate="entity.action.select">Select</span>
         </button>
     </div>
 </form>

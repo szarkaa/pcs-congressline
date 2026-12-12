@@ -5,144 +5,136 @@
         .module('pcsApp')
         .controller('InvoiceReportController', InvoiceReportController);
 
-    InvoiceReportController.$inject = ['$scope', '$state', 'reportFilter', 'InvoiceReport', 'DTOptionsBuilder',
-        'DTColumnDefBuilder', 'DateUtils', 'B64Encoder', 'CongressSelector'];
+    InvoiceReportController.$inject = ['$scope', '$window', 'reportFilter', 'InvoiceReport', 'ClTable', 'DateUtils', 'B64Encoder'];
 
-    function InvoiceReportController ($scope, $state, reportFilter, InvoiceReport, DTOptionsBuilder,
-        DTColumnDefBuilder, DateUtils, B64Encoder, CongressSelector) {
+    function InvoiceReportController ($scope, $window, reportFilter, InvoiceReport, ClTable, DateUtils, B64Encoder) {
         var vm = this;
-        vm.dtOptions = DTOptionsBuilder.newOptions();
-        vm.dtOptions.withOption('order', [2, 'desc']);
-        vm.dtOptions.withOption('stateSave', true);
-        vm.dtOptions.withOption('scrollY', '500px');
-        vm.dtOptions.withOption('scrollX', true);
-
-        vm.dtColumnDefs = [
-            // negative int calculated from the right of the columns
-            DTColumnDefBuilder.newColumnDef(0).notSortable()
-        ];
-
-        vm.datePickerOpenStatus = {};
-        vm.datePickerOpenStatus.fromDate = false;
-        vm.datePickerOpenStatus.toDate = false;
-        vm.openCalendar = openCalendar;
-        vm.getInvoiceReportItemVatNettoValue = getInvoiceReportItemVatNettoValue;
-        vm.getInvoiceReportItemVatValue = getInvoiceReportItemVatValue;
-        vm.getInvoiceReportVatNettoTotal = getInvoiceReportVatNettoTotal;
-        vm.getInvoiceReportVatValueTotal = getInvoiceReportVatValueTotal;
-        vm.downloadPdf = downloadPdf;
-        vm.isSendToNavButtonVisible = isSendToNavButtonVisible;
-        vm.hasInvoiceSendingStatus = hasInvoiceSendingStatus;
-
-        vm.filterProforma = true;
 
         vm.reportFilter = reportFilter;
+        vm.reportList = [];
+        vm.vatRates = [];
+        vm.isLoading = false;
+        vm.searched = false;
+        vm.latestOnly = false;
+        vm.datePickerOpenStatus = {fromDate: false, toDate: false};
 
         vm.search = search;
         vm.clear = clear;
+        vm.setProforma = setProforma;
         vm.isAnyFilterSet = isAnyFilterSet;
+        vm.openCalendar = openCalendar;
+        vm.downloadPdf = downloadPdf;
         vm.downloadReportXls = downloadReportXls;
         vm.downloadAccountantReportXls = downloadAccountantReportXls;
         vm.downloadNavXmlArchive = downloadNavXmlArchive;
+        vm.isSendToNavButtonVisible = isSendToNavButtonVisible;
+        vm.hasInvoiceSendingStatus = hasInvoiceSendingStatus;
+        vm.navStatusClass = navStatusClass;
 
-        vm.reportList = [];
-        vm.reportListVatColumn = [];
+        // columns before the per-VAT-rate ones; name = row property and translation key (field overrides the property)
+        vm.columnsBeforeVat = [
+            {name: 'navStatus'}, {name: 'invoiceNumber'}, {name: 'stornoInvoiceNumber'}, {name: 'invoiceReportType'},
+            {name: 'invoiceType'}, {name: 'name1'}, {name: 'name2'}, {name: 'optionalName'},
+            {name: 'taxNumber', field: 'vatRegNumber'}, {name: 'zipCode'}, {name: 'city'}, {name: 'street'}, {name: 'country'},
+            {name: 'congressName'}, {name: 'programNumber'}, {name: 'createdDate'}, {name: 'dateOfFulfilment'},
+            {name: 'paymentDeadline'}, {name: 'billingMethod'}
+        ];
 
-        function getInvoiceReportItemByVat(invoiceReport, vat) {
-            var item;
-            for (var i = 0; i < invoiceReport.items.length; i++) {
-                if (invoiceReport.items[i].vat === vat) {
-                    item = invoiceReport.items[i];
-                }
+        // the server returns every matching invoice at once, so the keyword search, sort and paging run client-side
+        vm.table = ClTable.createLocalState({
+            key: 'invoice-report',
+            defaultSortField: 'invoiceNumber',
+            defaultSortDir: 'desc',
+            pageSize: 20,
+            rows: function () {
+                return vm.reportList;
+            },
+            searchFields: ['invoiceNumber', 'stornoInvoiceNumber', 'name1', 'name2', 'optionalName', 'vatRegNumber',
+                'city', 'country', 'congressName', 'programNumber']
+        });
+
+        // without criteria the server returns the latest invoices only, so the page can open with them
+        search();
+
+        // a successful "Send to NAV" changes the invoice's NAV status: refresh the list
+        $scope.$on('pcsApp:invoiceSentToNav', function () {
+            if (vm.searched) {
+                search();
             }
-            return item;
+        });
+
+        function encodedFilter() {
+            return B64Encoder.encode(angular.toJson({
+                programNumber: vm.reportFilter.programNumber || null,
+                invoiceNumber: vm.reportFilter.invoiceNumber || null,
+                fromDate: DateUtils.convertLocalDateToServer(vm.reportFilter.fromDate),
+                toDate: DateUtils.convertLocalDateToServer(vm.reportFilter.toDate),
+                filterProforma: vm.reportFilter.filterProforma
+            }));
         }
 
-        function getInvoiceReportItemVatNettoValue(invoiceReport, vat) {
-            var item = getInvoiceReportItemByVat(invoiceReport, vat);
-            return item ? item.vatBase : '';
+        function search() {
+            var latestOnly = !isAnyFilterSet();
+            var query = encodedFilter();
+            vm.isLoading = true;
+            InvoiceReport.query({query: query}, function (result) {
+                vm.latestOnly = latestOnly;
+                // downloads use the filter of the rows on screen, not fields edited since
+                vm.lastQuery = query;
+                var rates = {};
+                result.forEach(function (invoice) {
+                    prepareRow(invoice, rates);
+                });
+                vm.vatRates = Object.keys(rates).map(Number).sort(function (a, b) {
+                    return a - b;
+                });
+                vm.reportList = result;
+                vm.isLoading = false;
+                vm.searched = true;
+                vm.table.page = 1;
+                vm.table.load();
+            }, function () {
+                vm.isLoading = false;
+            });
         }
 
-        function getInvoiceReportItemVatValue(invoiceReport, vat) {
-            var item = getInvoiceReportItemByVat(invoiceReport, vat);
-            return item ? item.vatValue : '';
+        // per-rate netto/VAT values and the row totals, computed once so the table can show and sort them
+        function prepareRow(invoice, rates) {
+            invoice.vatBases = {};
+            invoice.vatValues = {};
+            invoice.nettoTotal = 0;
+            invoice.vatTotal = 0;
+            (invoice.items || []).forEach(function (item) {
+                rates[item.vat] = true;
+                invoice.vatBases[item.vat] = item.vatBase;
+                invoice.vatValues[item.vat] = item.vatValue;
+                invoice.nettoTotal += item.vatBase || 0;
+                invoice.vatTotal += item.vatValue || 0;
+                invoice.currency = invoice.currency || item.currency;
+            });
         }
 
-        function getInvoiceReportVatNettoTotal(invoiceReport) {
-            var value = 0.0;
-            for (var i = 0; i < invoiceReport.items.length; i++) {
-                value += invoiceReport.items[i].vatBase;
+        // switching between regular and pro forma invoices re-runs a search already made
+        function setProforma(regular) {
+            if (vm.reportFilter.filterProforma === regular) {
+                return;
             }
-            return value;
-        }
-
-        function getInvoiceReportVatValueTotal(invoiceReport) {
-            var value = 0.0;
-            for (var i = 0; i < invoiceReport.items.length; i++) {
-                value += invoiceReport.items[i].vatValue;
+            vm.reportFilter.filterProforma = regular;
+            if (vm.searched) {
+                search();
             }
-            return value;
-        }
-
-        function getInvoiceReportItemByVat(invoiceReport, vat) {
-            var item;
-            for (var i = 0; i < invoiceReport.items.length; i++) {
-                if (invoiceReport.items[i].vat === vat) {
-                    item = invoiceReport.items[i];
-                }
-            }
-            return item;
         }
 
         function clear() {
-            vm.reportList = [];
-            vm.reportListVatColumn = [];
             vm.reportFilter.programNumber = null;
             vm.reportFilter.invoiceNumber = null;
             vm.reportFilter.fromDate = null;
             vm.reportFilter.toDate = null;
-            vm.reportFilter.filterProforma = true;
-            // search();
+            search();
         }
 
-        function buildReportFilter(reportFilter) {
-            return {
-                programNumber: reportFilter.programNumber,
-                invoiceNumber: reportFilter.invoiceNumber,
-                fromDate: DateUtils.convertLocalDateToServer(reportFilter.fromDate),
-                toDate: DateUtils.convertLocalDateToServer(reportFilter.toDate),
-                filterProforma: reportFilter.filterProforma
-            };
-        }
-
-        function search() {
-            InvoiceReport.query({
-                    query: B64Encoder.encode(JSON.stringify(buildReportFilter(vm.reportFilter)))
-                },
-                function (result) {
-                    vm.reportList = result;
-                    var vatSet = new Set();
-                    for (var i = 0; i < vm.reportList.length; i++) {
-                        for (var j = 0; j < vm.reportList[i].items.length; j++) {
-                            vatSet.add(vm.reportList[i].items[j].vat);
-                        }
-                    }
-                    vm.reportListVatColumn = Array.from(vatSet);
-                    vm.reportListVatColumn.sort();
-                }
-            );
-        }
-
-        function downloadReportXls () {
-            window.location.href = '/api/invoice-report/download-report?query=' + B64Encoder.encode(JSON.stringify(buildReportFilter(vm.reportFilter)));
-        }
-
-        function downloadAccountantReportXls () {
-            window.location.href = '/api/invoice-report/download-accountant-report?query=' + B64Encoder.encode(JSON.stringify(buildReportFilter(vm.reportFilter)));
-        }
-
-        function downloadNavXmlArchive () {
-            window.location.href = '/api/invoice-report/download-nav-xml-archive?query=' + B64Encoder.encode(JSON.stringify(buildReportFilter(vm.reportFilter)));
+        function isAnyFilterSet() {
+            return !!(vm.reportFilter.programNumber || vm.reportFilter.invoiceNumber || vm.reportFilter.fromDate || vm.reportFilter.toDate);
         }
 
         function openCalendar (date) {
@@ -150,11 +142,19 @@
         }
 
         function downloadPdf (invoiceId) {
-            window.open('/api/invoice-report/' + invoiceId + '/pdf', '_blank');
+            $window.open('/api/invoice-report/' + invoiceId + '/pdf', '_blank');
         }
 
-        function isAnyFilterSet() {
-            return vm.reportFilter.programNumber || vm.reportFilter.invoiceNumber || vm.reportFilter.fromDate || vm.reportFilter.toDate;
+        function downloadReportXls () {
+            $window.location.href = '/api/invoice-report/download-report?query=' + vm.lastQuery;
+        }
+
+        function downloadAccountantReportXls () {
+            $window.location.href = '/api/invoice-report/download-accountant-report?query=' + vm.lastQuery;
+        }
+
+        function downloadNavXmlArchive () {
+            $window.location.href = '/api/invoice-report/download-nav-xml-archive?query=' + vm.lastQuery;
         }
 
         function isSendToNavButtonVisible(invoiceType, status) {
@@ -162,7 +162,17 @@
         }
 
         function hasInvoiceSendingStatus(status) {
-            return status == 'ABORTED' || status == 'DONE' || status == 'SAVED';
+            return status === 'ABORTED' || status === 'DONE' || status === 'SAVED';
+        }
+
+        function navStatusClass(status) {
+            if (status === 'DONE') {
+                return 'cl-pill--teal';
+            }
+            if (status === 'ABORTED') {
+                return 'cl-pill--pink';
+            }
+            return 'cl-pill--orange';
         }
     }
 })();

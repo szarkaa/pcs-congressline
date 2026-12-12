@@ -4,7 +4,12 @@
             "home": {
                 "title": "Ordered service by applicants report",
                 "createLabel": "Ordered service selection",
-                "createOrEditLabel": "Optional service selection"
+                "createOrEditLabel": "Optional service selection",
+                "count": "{{ count }} orders",
+                "search": "Search by name, email, service, hotel...",
+                "selectServicesFirst": "Select one or more optional services to see who ordered them.",
+                "notFound": "Nobody has ordered the selected optional services.",
+                "noMatch": "No orders match the search."
             },
             "regId": "Reg Id",
             "lastName": "Family name",
@@ -19,7 +24,11 @@
             "groupCost": "Group cost",
             "paidByGroup": "Paid by group",
             "payingGroup": "Paying group",
-            "optionalService": "Optional service"
+            "optionalService": "Optional service",
+            "action": {
+                "selectServices": "Select optional services",
+                "downloadXls": "Download xls report"
+            }
         }
     }
 }

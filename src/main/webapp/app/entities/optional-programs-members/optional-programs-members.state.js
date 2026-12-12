@@ -30,7 +30,7 @@
                         return $translate.refresh();
                     }]
                 }
-            })
+            });
     }
 
 

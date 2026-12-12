@@ -4,7 +4,12 @@
             "home": {
                 "title": "Room reservation by rooms report",
                 "createLabel": "Hotel selection",
-                "createOrEditLabel": "Hotel selection"
+                "createOrEditLabel": "Hotel selection",
+                "count": "{{ count }} rooms",
+                "search": "Search by name, email, room type, paying group...",
+                "selectHotelFirst": "Select a hotel to see its room reservations.",
+                "notFound": "No room reservations in this hotel.",
+                "noMatch": "No room reservations match the search."
             },
             "regId": "Reg Id",
             "name": "Name",
@@ -30,7 +35,11 @@
             "currency": "Currency",
             "payingGroupName": "Paying group",
             "comment": "Comment",
-            "hotel": "Hotel"
+            "hotel": "Hotel",
+            "action": {
+                "selectHotel": "Select hotel",
+                "downloadXls": "Download xls report"
+            }
         }
     }
 }

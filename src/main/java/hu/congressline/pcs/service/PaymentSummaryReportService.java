@@ -53,7 +53,7 @@ public class PaymentSummaryReportService extends XlsReportService {
     private final InvoiceCongressRepository icRepository;
     private final MiscInvoiceItemRepository miiRepository;
     private final InvoiceItemRepository iiRepository;
-    private RegistrationService registrationService;
+    private final RegistrationService registrationService;
 
     @SuppressWarnings({"MissingJavadocMethod", "MethodLength"})
     @Transactional(readOnly = true)
@@ -73,21 +73,21 @@ public class PaymentSummaryReportService extends XlsReportService {
 
             final BigDecimal registrationFee = chargedServices.stream()
                     .filter(cs -> cs.getChargeableItem() != null)
-                    .filter(cs -> currency.equals(cs.getChargeableItem().getChargeableItemCurrency()))
+                    .filter(cs -> currency.equals(chargedServiceCurrency(cs)))
                     .filter(cs -> ChargeableItemType.REGISTRATION.equals(cs.getChargeableItem().getChargeableItemType()))
                     .map(ChargedService::getAmount).reduce(BigDecimal.ZERO, BigDecimal::add);
             dto.setRegistrationFee(registrationFee);
 
             final BigDecimal reservationFee = chargedServices.stream()
                     .filter(cs -> cs.getChargeableItem() != null)
-                    .filter(cs -> currency.equals(cs.getChargeableItem().getChargeableItemCurrency()))
+                    .filter(cs -> currency.equals(chargedServiceCurrency(cs)))
                     .filter(cs -> ChargeableItemType.HOTEL.equals(cs.getChargeableItem().getChargeableItemType()))
                     .map(ChargedService::getAmount).reduce(BigDecimal.ZERO, BigDecimal::add);
             dto.setReservationFee(reservationFee);
 
             final BigDecimal optionalFee = chargedServices.stream()
                     .filter(cs -> cs.getChargeableItem() != null)
-                    .filter(cs -> currency.equals(cs.getChargeableItem().getChargeableItemCurrency()))
+                    .filter(cs -> currency.equals(chargedServiceCurrency(cs)))
                     .filter(cs -> ChargeableItemType.OPTIONAL_SERVICE.equals(cs.getChargeableItem().getChargeableItemType()))
                     .map(ChargedService::getAmount).reduce(BigDecimal.ZERO, BigDecimal::add);
             dto.setOptionalFee(optionalFee);
@@ -196,4 +196,12 @@ public class PaymentSummaryReportService extends XlsReportService {
             throw e;
         }
     }
+
+    // the paid item's currency; when it cannot be told (e.g. a room reservation registration that lost its
+    // room reservation), the payment is counted in the currency of its registration instead of being dropped
+    private String chargedServiceCurrency(ChargedService chargedService) {
+        final String currency = chargedService.getChargeableItem().getChargeableItemCurrency();
+        return currency != null ? currency : registrationService.getRegistrationCurrency(chargedService.getRegistration());
+    }
+
 }

@@ -4,8 +4,12 @@ import org.apache.poi.xssf.usermodel.XSSFCellStyle;
 import org.apache.poi.xssf.usermodel.XSSFRow;
 import org.apache.poi.xssf.usermodel.XSSFSheet;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.StringUtils;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -83,6 +87,67 @@ public class InvoiceReportService extends XlsReportService implements MonetarySe
     private final GroupDiscountInvoicePdfService payingGroupPdfService;
     private final MiscInvoicePdfService miscInvoicePdfService;
     private final InvoiceNavValidationRepository invoiceNavValidationRepository;
+
+    /**
+     * True when the filter has no criteria (no program number, invoice number or date): the report then shows only the
+     * latest invoices instead of every invoice ever made.
+     */
+    public static boolean hasNoCriteria(InvoiceReportVM reportFilter) {
+        return !StringUtils.hasText(reportFilter.getProgramNumber()) && !StringUtils.hasText(reportFilter.getInvoiceNumber())
+            && reportFilter.getFromDate() == null && reportFilter.getToDate() == null;
+    }
+
+    /**
+     * The {@code limit} most recently created invoices of the filter's kind (regular or pro forma), newest first.
+     */
+    @SuppressWarnings("AbbreviationAsWordInName")
+    @Transactional(readOnly = true)
+    public List<InvoiceReportDTO> findLatestDTOS(InvoiceReportVM reportFilter, int limit) {
+        log.debug("Request to get the latest {} InvoiceReportDTO", limit);
+        final List<InvoiceType> invoiceTypes = invoiceTypesOf(reportFilter);
+        final Pageable latest = latestPage(limit);
+        final List<InvoiceReportDTO> invoices = new ArrayList<>();
+        invoiceRegistrationRepository.findByInvoiceInvoiceTypeIn(invoiceTypes, latest).forEach(i -> invoices.add(new InvoiceReportDTO(i)));
+        invoicePayingGroupRepository.findByInvoiceInvoiceTypeIn(invoiceTypes, latest).forEach(i -> invoices.add(new InvoiceReportDTO(i)));
+        invoiceCongressRepository.findByInvoiceInvoiceTypeIn(invoiceTypes, latest).forEach(i -> invoices.add(new InvoiceReportDTO(i)));
+        invoices.sort(Comparator.comparing(InvoiceReportDTO::getCreatedDate, Comparator.nullsLast(Comparator.<LocalDate>reverseOrder()))
+            .thenComparing(InvoiceReportDTO::getId, Comparator.reverseOrder()));
+        final List<InvoiceReportDTO> result = new ArrayList<>(invoices.subList(0, Math.min(limit, invoices.size())));
+
+        final List<InvoiceItem> invoiceItemList = invoiceItemRepository.findAllByInvoiceIdIn(result.stream().map(InvoiceReportDTO::getId).toList());
+        result.forEach(invoice -> addInvoiceItemsToDTO(invoice, invoiceItemList));
+        return result;
+    }
+
+    /**
+     * The same invoices as {@link #findLatestDTOS(InvoiceReportVM, int)}, as entities (e.g. for the NAV XML archive).
+     */
+    @Transactional(readOnly = true)
+    public List<Invoice> findLatest(InvoiceReportVM reportFilter, int limit) {
+        log.debug("Request to get the latest {} Invoices", limit);
+        final List<InvoiceType> invoiceTypes = invoiceTypesOf(reportFilter);
+        final Pageable latest = latestPage(limit);
+        final List<Invoice> invoices = new ArrayList<>();
+        invoiceRegistrationRepository.findByInvoiceInvoiceTypeIn(invoiceTypes, latest).forEach(i -> invoices.add(i.getInvoice()));
+        invoicePayingGroupRepository.findByInvoiceInvoiceTypeIn(invoiceTypes, latest).forEach(i -> invoices.add(i.getInvoice()));
+        invoiceCongressRepository.findByInvoiceInvoiceTypeIn(invoiceTypes, latest).forEach(i -> invoices.add(i.getInvoice()));
+        invoices.sort(Comparator.comparing(Invoice::getCreatedDate, Comparator.nullsLast(Comparator.<LocalDate>reverseOrder()))
+            .thenComparing(Invoice::getId, Comparator.reverseOrder()));
+        return new ArrayList<>(invoices.subList(0, Math.min(limit, invoices.size())));
+    }
+
+    // regular (with prepayment) or pro forma invoices, as the filter's switch says
+    private static List<InvoiceType> invoiceTypesOf(InvoiceReportVM reportFilter) {
+        return Boolean.FALSE.equals(reportFilter.getFilterProforma())
+            ? List.of(InvoiceType.PRO_FORMA)
+            : List.of(InvoiceType.REGULAR, InvoiceType.PREPAYMENT);
+    }
+
+    // an invoice belongs to a registration, a paying group or a congress: each source gives its latest, then the
+    // callers merge them and keep the latest overall
+    private static Pageable latestPage(int limit) {
+        return PageRequest.of(0, limit, Sort.by(Sort.Direction.DESC, "invoice.createdDate", "invoice.id"));
+    }
 
     @SuppressWarnings({"MissingJavadocMethod", "AbbreviationAsWordInName"})
     @Transactional(readOnly = true)
@@ -266,7 +331,7 @@ public class InvoiceReportService extends XlsReportService implements MonetarySe
         ZipOutputStream zos = new ZipOutputStream(bos);
         try {
             invoices.stream().filter(i -> InvoiceNavStatus.DONE.equals(i.getNavStatus())).forEach(invoice -> {
-                String fileName = invoice.getInvoiceNumber().replace("/", "_") + "_" + invoice.getCreatedDate().format(DateTimeFormatter.ofPattern("yyyy-MM-dd"));
+                String fileName = invoice.getInvoiceNumber().replaceAll("[/_]", "-") + "-" + invoice.getCreatedDate().format(DateTimeFormatter.ofPattern("yyyy-MM-dd"));
                 try {
                     ZipEntry ze = new ZipEntry(fileName + ".xml");
                     zos.putNextEntry(ze);

@@ -1,4 +1,4 @@
- (function() {
+(function() {
     'use strict';
 
     angular
@@ -10,7 +10,8 @@
     function RoomReservationByParticipantSelectionDialogController ($timeout, $state, $scope, $stateParams, $uibModalInstance, listFilter, CongressHotel, CongressSelector, RoomReservationByParticipantFilter) {
         var vm = this;
 
-        vm.listFilter = listFilter;
+        // edit a copy, so cancelling leaves the page's current hotel untouched
+        vm.listFilter = angular.copy(listFilter);
         vm.clear = clear;
         vm.select = select;
         CongressHotel.queryByCongress({id: CongressSelector.getSelectedCongress().id}, function(result) {
@@ -28,7 +29,9 @@
 
         function select () {
             vm.isSaving = true;
-            RoomReservationByParticipantFilter.setRoomReservationByParticipantFilter(vm.listFilter);
+            // apply the choice to the filter the page holds (the dialog edited a copy), then store it and reload the page
+            listFilter.congressHotel = vm.listFilter.congressHotel;
+            RoomReservationByParticipantFilter.setRoomReservationByParticipantFilter(listFilter);
             $uibModalInstance.close();
             $state.go('room-reservation-by-participant', null, {reload: 'room-reservation-by-participant'});
             vm.isSaving = false;

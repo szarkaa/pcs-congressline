@@ -185,6 +185,8 @@
                     return direction * compare(fieldValue(a, state.sort.field), fieldValue(b, state.sort.field));
                 });
                 var start = params.page * params.size;
+                // every row matching the keyword (all pages), e.g. for a totals row
+                state.filteredRows = rows;
                 state.applyResult(rows.slice(start, start + params.size), rows.length);
             }
         }

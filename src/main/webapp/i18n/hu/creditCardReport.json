@@ -3,7 +3,13 @@
         "creditCardReport" : {
             "home": {
                 "title": "Credit card report",
-                "search": "Search for Credit Card Payments"
+                "search": "Search for Credit Card Payments",
+                "results": "Card payments",
+                "count": "{{ count }} payments",
+                "latestOnly": "Showing the {{ count }} latest card payments. Use the filter above to find older ones.",
+                "searchRows": "Search by reg id, name, card number, transaction id, congress...",
+                "notFound": "No card payments match the filter.",
+                "noMatch": "No card payments match the search."
             },
             "congressName": "Congress name",
             "programNumber": "Program number",
@@ -20,7 +26,11 @@
             "street": "Street",
             "phone": "Phone",
             "email": "Email",
-            "comment": "Comment"
+            "comment": "Comment",
+            "action": {
+                "clearFilters": "Clear filters",
+                "downloadXls": "Download xls report"
+            }
         }
     }
 }

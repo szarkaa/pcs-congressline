@@ -2,14 +2,19 @@
     "pcsApp": {
         "paymentSummary" : {
             "home": {
-                "title": "Payment summary"
+                "title": "Payment summary",
+                "notFound": "No payments have been recorded for this congress yet."
             },
             "currency": "Currency",
             "regFee": "Registration fee",
             "reservationFee": "Hotel fee",
             "optionalFee": "Optional service fee",
             "miscFee": "Misc fee",
-            "total": "Total"
+            "total": "Total",
+            "totalIn": "Total paid in {{ currency }}",
+            "action": {
+                "downloadXls": "Download xls report"
+            }
         }
     }
 }
