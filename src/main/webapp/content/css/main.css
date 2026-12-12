@@ -1021,6 +1021,12 @@ form + .cl-card {
     color: var(--cl-orange);
 }
 
+/* header tools of mixed heights (count label, segmented switch, icon buttons)
+   share one centre line instead of stretching to the tallest */
+.cl-card__head > .cl-row-actions {
+    align-items: center;
+}
+
 .cl-link {
     color: var(--cl-orange-dark);
     font-weight: 600;
@@ -2873,6 +2879,249 @@ body {
 
 .cl-total-due .cl-btn {
     margin-top: 0;
+}
+
+/* ---- report filter (registration report): quick bar + collapsible advanced panel,
+   ported from congressline/mockups/concept-a.html "REPORT FILTER". The filter card
+   also carries .cl-dialog to reuse the new-design form-control / label styles. ---- */
+.cl-filter-quickbar {
+    display: grid;
+    grid-template-columns: 90px 1.4fr 1.4fr 1.2fr 1.6fr auto;
+    gap: 10px;
+    align-items: center;
+}
+
+.cl-filter-quickbar .cl-row-actions {
+    flex-wrap: nowrap;
+}
+
+.cl-icon-btn--primary,
+.cl-icon-btn--primary:hover,
+.cl-icon-btn--primary:focus {
+    background: var(--cl-orange);
+    border-color: var(--cl-orange);
+    color: #fff;
+}
+
+.cl-icon-btn--primary:hover {
+    background: var(--cl-orange-dark);
+    border-color: var(--cl-orange-dark);
+}
+
+.cl-advanced-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin: 16px 0 4px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: var(--cl-orange-dark);
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.cl-advanced-toggle .fa-chevron-down {
+    font-size: 10px;
+    transition: transform .15s ease;
+}
+
+.cl-advanced-toggle--open .fa-chevron-down {
+    transform: rotate(180deg);
+}
+
+.cl-advanced-toggle__count {
+    margin-left: 2px;
+}
+
+.cl-advanced-panel {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 26px;
+    margin-top: 14px;
+    padding-top: 18px;
+    border-top: 1px dashed var(--cl-border);
+}
+
+.cl-filter-group-label {
+    margin: 0 0 10px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    color: #b2b2b2;
+}
+
+.cl-advanced-panel .form-group {
+    margin-bottom: 16px;
+}
+
+.cl-filter-pair {
+    display: flex;
+    gap: 8px;
+}
+
+.cl-filter-pair > div {
+    flex: 1;
+    min-width: 0;
+}
+
+/* a checkbox with its label on one line (e.g. "Exclude selected country") */
+.cl-dialog .cl-check-inline {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 6px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.cl-check-inline input[type=checkbox] {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: var(--cl-orange);
+}
+
+/* Any / Yes / No style choice */
+.cl-segmented {
+    display: inline-flex;
+    border: 1px solid var(--cl-border);
+    border-radius: 999px;
+    overflow: hidden;
+    background: #fff;
+}
+
+.cl-segmented button {
+    border: none;
+    border-left: 1px solid var(--cl-border);
+    background: #fff;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--cl-ink-soft);
+    cursor: pointer;
+}
+
+.cl-segmented button:first-child {
+    border-left: none;
+}
+
+.cl-segmented button:hover {
+    background: #fdf0df;
+    color: var(--cl-orange-dark);
+}
+
+.cl-segmented button.cl-segmented--active {
+    background: var(--cl-orange);
+    color: #fff;
+}
+
+.cl-segmented button:focus-visible {
+    outline: 2px solid var(--cl-orange-dark);
+    outline-offset: -2px;
+}
+
+.cl-filter-status {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 12px;
+}
+
+.cl-filter-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 8px;
+    padding-top: 16px;
+    border-top: 1px solid var(--cl-border);
+}
+
+.cl-dialog .cl-textarea-below {
+    margin-top: 8px;
+}
+
+.cl-report-count {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--cl-ink-soft);
+}
+
+/* wide report tables: keep cells on one line, clip long free text */
+.cl-table--report td {
+    white-space: nowrap;
+}
+
+/* header titles stay on one line (overrides .cl-table-scroll .cl-sortable's wrapping)
+   with the sort icon pinned to the right edge of the column, see below */
+.cl-table-scroll .cl-table--report th {
+    white-space: nowrap;
+}
+
+/* the icon sits in reserved right padding instead of floating, so it can never drop
+   under the title when the column is only as wide as its title */
+.cl-table--report th.cl-sortable {
+    position: relative;
+    padding-right: 26px;
+}
+
+.cl-table--report th.cl-sortable .cl-sort-icon {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    margin: 0;
+    transform: translateY(-50%);
+}
+
+/* report tables carry their row actions up front, so the last (data) column must not
+   stick to the right edge like the action column of the other lists */
+.cl-table-scroll .cl-table--report th:last-child,
+.cl-table-scroll .cl-table--report td:last-child {
+    position: relative; /* not sticky; still the sort icon's anchor */
+    background: transparent;
+}
+
+.cl-table-scroll .cl-table--report tbody tr:hover td:last-child {
+    background: none;
+}
+
+/* amounts: right aligned with digits lined up (header included) */
+.cl-table .cl-num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.cl-table .cl-amount--due {
+    color: var(--cl-pink);
+}
+
+.cl-table .cl-amount--over {
+    color: #1f9d6e; /* the teal pill's text colour; --cl-teal is too light for text on white */
+}
+
+.cl-table--report .cl-cell-clip {
+    max-width: 260px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+@media (max-width: 1200px) {
+    .cl-filter-quickbar {
+        grid-template-columns: 90px 1fr 1fr;
+    }
+
+    .cl-advanced-panel {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .cl-filter-quickbar,
+    .cl-advanced-panel,
+    .cl-filter-status {
+        grid-template-columns: 1fr;
+    }
 }
 
 /* jhipster-needle-css-add-main JHipster will add new css style */

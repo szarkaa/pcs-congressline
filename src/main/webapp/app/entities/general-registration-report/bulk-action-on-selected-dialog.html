@@ -1,41 +1,29 @@
-<div class="modal-header">
-    <button type="button" class="close" data-dismiss="modal" aria-hidden="true"
-            ng-click="vm.clear()">&times;</button>
-    <h4 class="modal-title" data-translate="pcsApp.bulkActionOnSelectedDialog.home.title">Bulk action on selected</h4>
-</div>
-<div class="modal-body">
-    <jhi-alert-error></jhi-alert-error>
-    <div class="form-group">
-        <label class="checkbox-inline">
-            <input ng-model="vm.properties.presenter" id="bulkPresenterCheckbox" ng-change="vm.toggleProperty('presenter')"
-                   ng-disabled="vm.isSaving" type="checkbox">
-            <strong data-translate="pcsApp.generalRegistrationReport.presenter">Presenter</strong></label>
-        <label class="checkbox-inline">
-            <input ng-model="vm.properties.etiquette" id="bulkEtiquetteCheckbox" ng-change="vm.toggleProperty('etiquette')"
-                   ng-disabled="vm.isSaving" type="checkbox">
-            <strong data-translate="pcsApp.generalRegistrationReport.etiquette">Etiquette</strong></label>
-        <label class="checkbox-inline">
-            <input ng-model="vm.properties.closed" id="bulkClosedCheckbox" ng-change="vm.toggleProperty('closed')"
-                   ng-disabled="vm.isSaving" type="checkbox">
-            <strong data-translate="pcsApp.generalRegistrationReport.closed">Closed</strong></label>
+<div class="cl-dialog">
+    <div class="modal-header">
+        <h4 class="modal-title"><i class="fa fa-bolt"></i> <span data-translate="pcsApp.bulkActionOnSelectedDialog.home.title">Bulk action on selected</span></h4>
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true"
+                ng-click="vm.clear()"><i class="fa fa-times"></i></button>
     </div>
-    <div class="form-group">
-        <label class="checkbox-inline">
-            <input ng-model="vm.properties.cancelled" id="bulkCancelledCheckbox" ng-change="vm.toggleProperty('cancelled')"
-                   ng-disabled="vm.isSaving" type="checkbox">
-            <strong data-translate="pcsApp.generalRegistrationReport.cancelled">Cancelled</strong></label>
-        <label class="checkbox-inline">
-            <input ng-model="vm.properties.onSpot" id="bulkOnSpotCheckbox" ng-change="vm.toggleProperty('onSpot')"
-                   ng-disabled="vm.isSaving" type="checkbox">
-            <strong data-translate="pcsApp.generalRegistrationReport.onSpot">On spot</strong></label>
-        <label class="checkbox-inline">
-            <input ng-model="vm.properties.noShow" id="bulkNoShowCheckbox" ng-change="vm.toggleProperty('noShow')"
-                   ng-disabled="vm.isSaving" type="checkbox">
-            <strong data-translate="pcsApp.generalRegistrationReport.noShow">No show</strong></label>
+    <div class="modal-body">
+        <div class="cl-server-alert" ng-if="vm.serverError">
+            <i class="fa fa-exclamation-triangle"></i>
+            <span translate="{{vm.serverError}}">Please correct the highlighted fields before saving.</span>
+        </div>
+
+        <p class="cl-cell-note" data-translate="pcsApp.bulkActionOnSelectedDialog.hint" translate-values="{count: vm.registrationIds.length}">
+            Switching a property on or off applies it right away to the selected registrations.
+        </p>
+
+        <div class="cl-tag-toggle-row">
+            <button type="button" class="cl-tag-toggle cl-tag-toggle--{{property.color}}" ng-repeat="property in vm.propertyList track by property.name"
+                    ng-class="{'cl-tag-toggle--on': vm.properties[property.name]}" aria-pressed="{{!!vm.properties[property.name]}}"
+                    ng-disabled="vm.isSaving" ng-click="vm.toggleProperty(property.name)"
+                    data-translate="pcsApp.generalRegistrationReport.{{property.name}}">{{property.name}}</button>
+        </div>
     </div>
-</div>
-<div class="modal-footer">
-    <button type="button" class="btn btn-default" data-dismiss="modal" ng-click="vm.clear()">
-        <span class="glyphicon glyphicon-ban-circle"></span>&nbsp;<span data-translate="entity.action.close">Close</span>
-    </button>
+    <div class="modal-footer">
+        <button type="button" class="cl-btn cl-btn--primary" data-dismiss="modal" ng-click="vm.clear()" ng-disabled="vm.isSaving">
+            <i class="fa" ng-class="vm.isSaving ? 'fa-spinner fa-spin' : 'fa-check'"></i> <span data-translate="entity.action.close">Close</span>
+        </button>
+    </div>
 </div>

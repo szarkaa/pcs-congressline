@@ -5,22 +5,25 @@
         .module('pcsApp')
         .controller('SendFinancialNoticeToSelectedDialogController', SendFinancialNoticeToSelectedDialogController);
 
-    SendFinancialNoticeToSelectedDialogController.$inject = ['$timeout', '$scope', '$uibModalInstance', 'Confirmation', 'OptionalText', 'CongressSelector', 'confirmationSettings'];
+    SendFinancialNoticeToSelectedDialogController.$inject = ['$timeout', '$scope', '$uibModalInstance', 'Confirmation', 'CongressSelector', 'confirmationSettings'];
 
-    function SendFinancialNoticeToSelectedDialogController ($timeout, $scope, $uibModalInstance, Confirmation, OptionalText, CongressSelector, confirmationSettings) {
+    function SendFinancialNoticeToSelectedDialogController ($timeout, $scope, $uibModalInstance, Confirmation, CongressSelector, confirmationSettings) {
         var vm = this;
-        vm.confirmationSettings = confirmationSettings;
-        vm.confirmationSettings.congressId = CongressSelector.getSelectedCongress().id;
 
-        OptionalText.queryByCongress({id: CongressSelector.getSelectedCongress().id}, function(result) {
-            vm.optionalTexts = result;
-        });
+        // each selected participant who still has to pay gets this email with their own confirmation PDF attached
+        vm.notice = {
+            congressId: CongressSelector.getSelectedCongress().id,
+            registrationIds: confirmationSettings.registrationIds,
+            topic: null,
+            emailBody: null
+        };
+        vm.registrationCount = (confirmationSettings.registrationIds || []).length;
 
         vm.clear = clear;
         vm.send = send;
-        vm.setOptionalTextMessage = setOptionalTextMessage;
-        $timeout(function (){
-            angular.element('.form-group:eq(1)>input').focus();
+
+        $timeout(function () {
+            angular.element('#field_topic').focus();
         });
 
         function clear () {
@@ -29,7 +32,8 @@
 
         function send () {
             vm.isSaving = true;
-            Confirmation.sendFinancialNoticeToSelected(vm.confirmationSettings, onSaveSuccess, onSaveError);
+            vm.serverError = null;
+            Confirmation.sendFinancialNoticeToSelected(vm.notice, onSaveSuccess, onSaveError);
         }
 
         function onSaveSuccess (result) {
@@ -38,12 +42,9 @@
             vm.isSaving = false;
         }
 
-        function onSaveError () {
+        function onSaveError (httpResponse) {
             vm.isSaving = false;
-        }
-
-        function setOptionalTextMessage(text) {
-            vm.confirmationSettings.optionalText = text;
+            vm.serverError = (httpResponse && httpResponse.headers && httpResponse.headers('X-pcsApp-error')) || 'error.internalServerError';
         }
     }
 })();

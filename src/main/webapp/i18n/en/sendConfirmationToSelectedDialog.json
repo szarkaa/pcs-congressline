@@ -7,7 +7,12 @@
             },
             "created": "Confirmation successfully sent to {{ param }} registration(s)",
             "language": "Language",
-            "optionalText": "Optional text"
+            "optionalText": "Optional text",
+            "recipients": "The confirmation is sent to each of the {{ count }} selected registrations.",
+            "languages": {
+                "hu": "Hungarian",
+                "en": "English"
+            }
         }
     }
 }

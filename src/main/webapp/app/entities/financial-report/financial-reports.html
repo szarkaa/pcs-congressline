@@ -1,114 +1,111 @@
-<div class="row wrapper border-bottom white-bg page-heading">
-    <div class="col-lg-10">
-        <h2 data-translate="pcsApp.financialReport.home.title">Financial Report</h2>
-    </div>
-    <div class="col-lg-2">
+<div ng-cloak>
+    <jhi-alert></jhi-alert>
 
-    </div>
-</div>
-<jhi-alert></jhi-alert>
-<div class="wrapper wrapper-content animated fadeInRight">
-    <div class="row">
-        <div class="col-lg-12">
-            <div class="ibox">
-                <div ng-if="vm.financialReports.length" class="ibox-title float-e-margins">
-                    <div class="row">
-                        <div class="col-lg-12">
-                            <div class="row">
-                                <div class="col-lg-12">
-                                    <div class="row">
-                                        <div class="col-md-12">
-                                            <div class="col-md-9 no-padding-left">
-                                                <send-financial-notice-to-selected-dialog ids="vm.getSelectedRegIds()">
-                                                    <button class="btn btn-info" type="button" ng-disabled="!vm.isAnyRegIdSelected()" data-translate="pcsApp.financialReport.sendFinancialNoticeToSelected">Send financial notice to selected</button>
-                                                </send-financial-notice-to-selected-dialog>
-                                            </div>
-                                            <div class="col-md-3 input-group">
-                                                <select class="form-control full-width" name="filterParticipantsToPay" ng-model="vm.reportFilter.participantsToPay"
-                                                        id="id_FilterParticipantsToPay" ng-change="vm.loadAll()">
-                                                    <option ng-selected="!vm.filterParticipantsToPay" ng-value="false">All rows</option>
-                                                    <option ng-selected="vm.filterParticipantsToPay" ng-value="true">Participants to pay</option>
-                                                </select>
-                                                <span  class="input-group-btn width-min" >
-                                                    <button class="btn btn-primary" type="submit" ng-click="vm.downloadReportXls()">
-                                                        <i class="fa fa-download"></i>
-                                                    </button>
-                                                </span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+    <div class="cl-card">
+        <div class="cl-card__head">
+            <h3><i class="fa fa-money"></i> <span data-translate="pcsApp.financialReport.home.title">Financial Report</span></h3>
+            <div class="cl-row-actions">
+                <span class="cl-report-count" ng-if="vm.financialReports.length"
+                      data-translate="pcsApp.financialReport.home.count" translate-values="{count: vm.financialReports.length}">{{vm.financialReports.length}} registrations</span>
+                <div class="cl-segmented" role="group">
+                    <button type="button" ng-class="{'cl-segmented--active': !vm.reportFilter.participantsToPay}" aria-pressed="{{!vm.reportFilter.participantsToPay}}"
+                            ng-click="vm.setParticipantsToPay(false)" data-translate="pcsApp.financialReport.filter.all">All rows</button>
+                    <button type="button" ng-class="{'cl-segmented--active': vm.reportFilter.participantsToPay}" aria-pressed="{{!!vm.reportFilter.participantsToPay}}"
+                            ng-click="vm.setParticipantsToPay(true)" data-translate="pcsApp.financialReport.filter.toPay">Participants to pay</button>
                 </div>
-                <div class="ibox-content" ng-show="vm.financialReports.length">
-                    <table datatable="ng" id="room-reservation-by-room-datatable" dt-options="vm.dtOptions" dt-column-defs="vm.dtColumnDefs" class="table table-striped table-bordered table-hover">
-                        <thead>
-                        <tr>
-                            <th></th>
-                            <th><input ng-model="vm.allRegIdSelected" ng-change="vm.toggleAllRegIdSelection()" type="checkbox" /></th>
-                            <th><span data-translate="pcsApp.financialReport.regId">Reg Id</span></th>
-                            <th><span data-translate="pcsApp.financialReport.name">Name</span></th>
-                            <th><span data-translate="pcsApp.financialReport.regTypes">Reg types</span></th>
-                            <th><span data-translate="pcsApp.financialReport.payingGroupName">Paying group</span></th>
-                            <th><span data-translate="pcsApp.financialReport.country">Country</span></th>
-                            <th><span data-translate="pcsApp.financialReport.city">City</span></th>
-                            <th><span data-translate="pcsApp.financialReport.workingPlace">Working place</span></th>
-                            <th><span data-translate="pcsApp.financialReport.phone">Phone</span></th>
-                            <th><span data-translate="pcsApp.financialReport.email">Email</span></th>
-                            <th><span data-translate="pcsApp.financialReport.personCost">P cost</span></th>
-                            <th><span data-translate="pcsApp.financialReport.personPaid">P paid</span></th>
-                            <th><span data-translate="pcsApp.financialReport.personToPay">P to pay</span></th>
-                            <th><span data-translate="pcsApp.financialReport.groupCost">G cost</span></th>
-                            <th><span data-translate="pcsApp.financialReport.groupPaid">G paid</span></th>
-                            <th><span data-translate="pcsApp.financialReport.groupToPay">G to pay</span></th>
-                            <th><span data-translate="pcsApp.financialReport.totalCost">T cost</span></th>
-                            <th><span data-translate="pcsApp.financialReport.totalPaid">T paid</span></th>
-                            <th><span data-translate="pcsApp.financialReport.totalToPay">T to pay</span></th>
-                            <th><span data-translate="pcsApp.financialReport.currency">Currency</span></th>
-                            <th><span data-translate="pcsApp.financialReport.remark">Remark</span></th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        <tr ng-repeat="financialReport in vm.financialReports track by financialReport.id">
-                            <td>
-                                <button class="btn btn-info m-b-xs" type="submit" tooltip-placement="right" uib-tooltip="Print confirmation"
-                                        ng-click="vm.printConfirmation(financialReport.id, financialReport.countryCode)"><i class="fa fa-paperclip"></i></button>
-                                <send-confirmation-dialog email="{{financialReport.email}}" reg-id="{{financialReport.id}}">
-                                    <button class="btn btn-info" type="submit" tooltip-placement="right" uib-tooltip="Send confirmation via email">
-                                        <i class="fa fa-envelope-square email-icon"></i>
-                                    </button>
-                                </send-confirmation-dialog>
-                            </td>
-                            <td>
-                                <input ng-model="vm.selectedRegIds[financialReport.id.toString()]" ng-change="vm.toggleRegIdSelection(financialReport.id)" type="checkbox" />
-                            </td>
-                            <td>{{financialReport.regId}}</td>
-                            <td>{{financialReport.name}}</td>
-                            <td>{{financialReport.regTypes}}</td>
-                            <td>{{financialReport.payingGroupName}}</td>
-                            <td>{{financialReport.country}}</td>
-                            <td>{{financialReport.city}}</td>
-                            <td>{{financialReport.workingPlace}}</td>
-                            <td>{{financialReport.phone}}</td>
-                            <td><email-dialog email="{{financialReport.email}}" last-name="{{financialReport.name}}" first-name="">{{financialReport.email}}</email-dialog></td>
-                            <td>{{financialReport.personCost}}</td>
-                            <td>{{financialReport.personPaid}}</td>
-                            <td>{{financialReport.personToPay}}</td>
-                            <td>{{financialReport.groupCost}}</td>
-                            <td>{{financialReport.groupPaid}}</td>
-                            <td>{{financialReport.groupToPay}}</td>
-                            <td>{{financialReport.totalCost}}</td>
-                            <td>{{financialReport.totalPaid}}</td>
-                            <td>{{financialReport.totalToPay}}</td>
-                            <td>{{financialReport.currency}}</td>
-                            <td>{{financialReport.remark}}</td>
-                        </tr>
-                        </tbody>
-                    </table>
-                </div>
+                <button type="button" class="cl-icon-btn" ng-disabled="!vm.financialReports.length" ng-click="vm.downloadReportXls()"
+                        uib-tooltip="{{'pcsApp.financialReport.action.downloadXls' | translate}}" tooltip-placement="left"
+                        aria-label="{{'pcsApp.financialReport.action.downloadXls' | translate}}">
+                    <i class="fa fa-file-excel-o"></i>
+                </button>
             </div>
         </div>
+
+        <div class="cl-selection-bar" ng-if="vm.isAnyRegIdSelected()">
+            <div class="cl-selection-bar__info">
+                <strong data-translate="pcsApp.financialReport.selection.count" translate-values="{count: vm.selectedCount()}">{{vm.selectedCount()}} selected</strong>
+                <a href="" class="cl-link" ng-if="vm.selectedCount() < vm.financialReports.length" ng-click="vm.selectAll()"
+                   data-translate="pcsApp.financialReport.selection.selectAll" translate-values="{total: vm.financialReports.length}">Select all {{vm.financialReports.length}}</a>
+                <a href="" class="cl-link" ng-click="vm.clearRegIdSelection()" data-translate="pcsApp.financialReport.selection.clear">Clear selection</a>
+            </div>
+            <div class="cl-row-actions">
+                <send-financial-notice-to-selected-dialog ids="vm.getSelectedRegIds()">
+                    <button type="button" class="cl-btn cl-btn--primary">
+                        <i class="fa fa-paper-plane"></i> <span data-translate="pcsApp.financialReport.sendFinancialNoticeToSelected">Send financial notice to selected</span>
+                    </button>
+                </send-financial-notice-to-selected-dialog>
+            </div>
+        </div>
+
+        <div class="cl-table-scroll" ng-if="vm.financialReports.length">
+            <table class="cl-table cl-table--static cl-table--report">
+                <thead>
+                <tr>
+                    <th class="cl-check-cell">
+                        <input type="checkbox" ng-checked="vm.isPageSelected()" ng-click="vm.togglePageSelection()"
+                               title="{{'pcsApp.financialReport.selection.page' | translate}}" />
+                    </th>
+                    <th></th>
+                    <th ng-repeat="column in vm.columns track by column.name" cl-sort-th="{{column.name}}" sort-state="vm.table"
+                        ng-class="{'cl-num': column.amount}">
+                        <span data-translate="pcsApp.financialReport.{{column.label || column.name}}">{{column.name}}</span>
+                        <i class="fa cl-sort-icon"></i>
+                    </th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr ng-repeat="financialReport in vm.table.pageRows track by financialReport.id">
+                    <td class="cl-check-cell">
+                        <input type="checkbox" ng-model="vm.selectedRegIds[financialReport.id.toString()]" />
+                    </td>
+                    <td>
+                        <div class="cl-row-actions">
+                            <button type="button" class="cl-icon-btn cl-icon-btn--sm" ng-click="vm.showRegistrationDetails(financialReport.id)"
+                                    uib-tooltip="{{'pcsApp.financialReport.action.details' | translate}}" tooltip-placement="right"
+                                    aria-label="{{'pcsApp.financialReport.action.details' | translate}}">
+                                <i class="fa fa-external-link"></i>
+                            </button>
+                            <button type="button" class="cl-icon-btn cl-icon-btn--sm" ng-click="vm.printConfirmation(financialReport.id, financialReport.countryCode)"
+                                    uib-tooltip="{{'pcsApp.financialReport.action.printConfirmation' | translate}}" tooltip-placement="right"
+                                    aria-label="{{'pcsApp.financialReport.action.printConfirmation' | translate}}">
+                                <i class="fa fa-print"></i>
+                            </button>
+                            <send-confirmation-dialog email="{{financialReport.email}}" reg-id="{{financialReport.id}}">
+                                <button type="button" class="cl-icon-btn cl-icon-btn--sm"
+                                        uib-tooltip="{{'pcsApp.financialReport.action.sendConfirmation' | translate}}" tooltip-placement="right"
+                                        aria-label="{{'pcsApp.financialReport.action.sendConfirmation' | translate}}">
+                                    <i class="fa fa-paper-plane"></i>
+                                </button>
+                            </send-confirmation-dialog>
+                        </div>
+                    </td>
+                    <td><strong>{{financialReport.regId}}</strong></td>
+                    <td><strong>{{financialReport.name}}</strong></td>
+                    <td class="cl-cell-clip" title="{{financialReport.regTypes}}">{{financialReport.regTypes}}</td>
+                    <td>{{financialReport.payingGroupName}}</td>
+                    <td>{{financialReport.country}}</td>
+                    <td>{{financialReport.city}}</td>
+                    <td class="cl-cell-clip" title="{{financialReport.workplace}}">{{financialReport.workplace}}</td>
+                    <td>{{financialReport.phone}}</td>
+                    <td><email-dialog ng-if="financialReport.email" email="{{financialReport.email}}" last-name="{{financialReport.name}}" first-name="">{{financialReport.email}}</email-dialog></td>
+                    <td class="cl-num">{{financialReport.personCost | number}}</td>
+                    <td class="cl-num">{{financialReport.personPaid | number}}</td>
+                    <td class="cl-num" ng-class="vm.balanceClass(financialReport.personToPay)">{{financialReport.personToPay | number}}</td>
+                    <td class="cl-num">{{financialReport.groupCost | number}}</td>
+                    <td class="cl-num">{{financialReport.groupPaid | number}}</td>
+                    <td class="cl-num" ng-class="vm.balanceClass(financialReport.groupToPay)">{{financialReport.groupToPay | number}}</td>
+                    <td class="cl-num"><strong>{{financialReport.totalCost | number}}</strong></td>
+                    <td class="cl-num"><strong>{{financialReport.totalPaid | number}}</strong></td>
+                    <td class="cl-num" ng-class="vm.balanceClass(financialReport.totalToPay)"><strong>{{financialReport.totalToPay | number}}</strong></td>
+                    <td>{{financialReport.currency}}</td>
+                    <td class="cl-cell-clip" title="{{financialReport.remark}}">{{financialReport.remark}}</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <cl-pager ng-if="vm.financialReports.length" state="vm.table"></cl-pager>
+
+        <p class="cl-empty" ng-if="!vm.financialReports.length && !vm.isLoading" data-translate="pcsApp.financialReport.home.notFound">No registrations found.</p>
     </div>
 </div>

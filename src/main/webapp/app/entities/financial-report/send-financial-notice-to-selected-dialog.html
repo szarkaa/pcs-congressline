@@ -1,36 +1,47 @@
-<form name="editForm" ng-submit="vm.send()">
+<form name="editForm" role="form" novalidate ng-submit="vm.send()" show-validation class="cl-dialog">
     <div class="modal-header">
+        <h4 class="modal-title" id="myLabel"><i class="fa fa-paper-plane"></i> <span data-translate="pcsApp.sendFinancialNoticeToSelectedDialog.home.createLabel">Send financial notice to selected</span></h4>
         <button type="button" class="close" data-dismiss="modal" aria-hidden="true"
-                ng-click="vm.clear()">&times;</button>
-        <h4 class="modal-title" data-translate="pcsApp.sendFinancialNoticeToSelectedDialog.home.createLabel">Send confirmation to selected</h4>
+                ng-click="vm.clear()"><i class="fa fa-times"></i></button>
     </div>
     <div class="modal-body">
-        <jhi-alert-error></jhi-alert-error>
+        <div class="cl-server-alert" ng-if="vm.serverError">
+            <i class="fa fa-exclamation-triangle"></i>
+            <span translate="{{vm.serverError}}">Please correct the highlighted fields before saving.</span>
+        </div>
+        <p class="cl-cell-note" data-translate="pcsApp.sendFinancialNoticeToSelectedDialog.recipients" translate-values="{count: vm.registrationCount}">Selected registrations</p>
+
         <div class="form-group">
-            <label class="control-label" data-translate="pcsApp.sendFinancialNoticeToSelectedDialog.language">Language</label>
-            <div><label><input ng-model="vm.confirmationSettings.language" value="hu" id="languageHu" name="language" type="radio"> Hungarian</label></div>
-            <div><label><input ng-model="vm.confirmationSettings.language" value="en" id="languageEn" name="language" type="radio"> English</label></div>
+            <label class="control-label" data-translate="pcsApp.sendFinancialNoticeToSelectedDialog.topic" for="field_topic">Topic</label>
+            <input type="text" class="form-control" name="topic" id="field_topic" autocomplete="off"
+                   ng-model="vm.notice.topic" required ng-maxlength="200" />
+            <div ng-show="editForm.topic.$invalid && editForm.topic.$dirty">
+                <p class="error-block" ng-show="editForm.topic.$error.required" data-translate="entity.validation.required">
+                    This field is required.
+                </p>
+                <p class="error-block" ng-show="editForm.topic.$error.maxlength" data-translate="entity.validation.maxlength" translate-value-max="200">
+                    This field cannot be longer than 200 characters.
+                </p>
+            </div>
         </div>
 
         <div class="form-group">
-            <label class="control-label" data-translate="pcsApp.sendFinancialNoticeToSelectedDialog.optionalText" for="field_optionalTextSelector">Optional text</label>
-            <ui-select ng-model="vm.selectedOptionalText" ng-change="vm.setOptionalTextMessage($select.selected.optionalText)" name="optionalTextSelector" id="field_optionalTextSelector" theme="bootstrap">
-                <ui-select-match allow-clear="true" placeholder="{{ 'global.form.please.select' | translate }}">
-                    <span ng-bind="$select.selected.name"></span>
-                </ui-select-match>
-                <ui-select-choices repeat="optionalText in (vm.optionalTexts | filter: $select.search) track by optionalText.id">
-                    <div ng-bind-html="optionalText.name | highlight: $select.search"></div>
-                </ui-select-choices>
-            </ui-select>
-            <textarea class="form-control m-t-sm" name="optionalText" id="field_optionalText" rows="10" autocomplete="off" ng-model="vm.confirmationSettings.optionalText"></textarea>
+            <label class="control-label" data-translate="pcsApp.sendFinancialNoticeToSelectedDialog.email" for="field_emailBody">Email</label>
+            <textarea class="form-control" name="emailBody" id="field_emailBody" rows="10" autocomplete="off"
+                      ng-model="vm.notice.emailBody" required></textarea>
+            <div ng-show="editForm.emailBody.$invalid && editForm.emailBody.$dirty">
+                <p class="error-block" ng-show="editForm.emailBody.$error.required" data-translate="entity.validation.required">
+                    This field is required.
+                </p>
+            </div>
         </div>
     </div>
     <div class="modal-footer">
-        <button type="button" class="btn btn-default" data-dismiss="modal" ng-click="vm.clear()">
-            <span class="glyphicon glyphicon-ban-circle"></span>&nbsp;<span data-translate="entity.action.cancel">Cancel</span>
+        <button type="button" class="cl-btn cl-btn--ghost" data-dismiss="modal" ng-click="vm.clear()">
+            <span data-translate="entity.action.cancel">Cancel</span>
         </button>
-        <button type="submit" ng-disabled="editForm.$invalid" class="btn btn-primary">
-            <span class="glyphicon glyphicon-save"></span>&nbsp;<span data-translate="entity.action.send">Send</span>
+        <button type="submit" ng-disabled="editForm.$invalid || vm.isSaving" class="cl-btn cl-btn--primary">
+            <i class="fa" ng-class="vm.isSaving ? 'fa-spinner fa-spin' : 'fa-paper-plane'"></i> <span data-translate="entity.action.send">Send</span>
         </button>
     </div>
 </form>

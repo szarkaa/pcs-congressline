@@ -1,383 +1,324 @@
-    <script>
-    $('.advanced_search_box_more').click(function(){
-        $(this).find('i').toggleClass('fa-chevron-down');
-        $('#advanced_search_box').toggleClass('hide');
-        // This toggle runs outside Angular's digest cycle, so ui-select's multi-select
-        // search input (which sizes itself via JS once its container becomes visible,
-        // see ui-select's sizeSearchInput) never gets a chance to re-measure itself and
-        // stays collapsed to a few px until something else triggers a digest. Firing a
-        // resize event nudges ui-select to redo that measurement right away.
-        $(window).trigger('resize');
-        return false;
-    });
-</script>
-<div class="row wrapper border-bottom white-bg page-heading">
-    <div class="col-lg-10">
-        <h2 data-translate="pcsApp.generalRegistrationReport.home.title">Registation Report</h2>
-    </div>
-    <div class="col-lg-2">
+<div ng-cloak>
+    <jhi-alert></jhi-alert>
 
-    </div>
-</div>
-<jhi-alert></jhi-alert>
-<div class="wrapper wrapper-content animated fadeInRight">
-    <div class="row">
-        <div class="col-lg-12">
-            <div class="ibox">
-                <div class="ibox-title">
-                    <div class="row">
-                        <div class="col-lg-12">
-                            <div class="row">
-                                <div class="col-lg-12">
-                                    <div class="row">
-                                        <div class="col-md-12">
-                                            <div class="col-md-1 no-padding-left">
-                                                <input type="text" class="form-control full-width" ng-model="vm.reportFilter.regId" autocomplete="off" id="regId" name="regId" placeholder="{{ 'pcsApp.generalRegistrationReport.regId' | translate }}">
-                                            </div>
-                                            <div class="col-md-3 no-padding-left">
-                                                <input type="text" class="form-control full-width" ng-model="vm.reportFilter.lastName" autocomplete="off" id="lastName" name="lastName" placeholder="{{ 'pcsApp.generalRegistrationReport.lastName' | translate }}">
-                                            </div>
-                                            <div class="col-md-3 no-padding-left">
-                                                <input type="text" class="form-control full-width" ng-model="vm.reportFilter.firstName" autocomplete="off" id="firstName" name="firstName" placeholder="{{ 'pcsApp.generalRegistrationReport.firstName' | translate }}">
-                                            </div>
-                                            <div class="col-md-2 no-padding-left">
-                                                <input type="text" class="form-control full-width" ng-model="vm.reportFilter.invoiceName" autocomplete="off" id="invoiceName" name="invoiceName" placeholder="{{ 'pcsApp.generalRegistrationReport.invoiceName' | translate }}">
-                                            </div>
-                                            <div class="col-md-3 input-group">
-                                                <input type="text" class="form-control full-width" ng-model="vm.reportFilter.email" autocomplete="off" id="email" name="email" placeholder="{{ 'pcsApp.generalRegistrationReport.email' | translate }}">
-                                                <span  class="input-group-btn width-min" >
-                                                    <button class="btn btn-info" ng-click="vm.search()">
-                                                        <span class="glyphicon glyphicon-search"></span>
-                                                    </button>
-                                                    <button class="btn btn-danger" ng-if="vm.isFiltered" ng-click="vm.clear()">
-                                                        <span class="glyphicon glyphicon-trash"></span>
-                                                    </button>
-                                                    <button class="btn btn-primary" ng-if="vm.reportList.length" type="submit" ng-click="vm.downloadReportXls()">
-                                                        <i class="fa fa-download"></i>
-                                                    </button>
-                                                    <button class="btn btn-success" ng-if="vm.reportList.length" type="submit" ng-click="vm.downloadReportXlsWithQRCode()">
-                                                        <i class="fa fa-qrcode"></i>
-                                                    </button>
-                                                </span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-md-12">
-                            <a href="#" class="advanced_search_box_more pull-right">
-                                <i class="fa fa-chevron-down fa-chevron-up"></i><span data-translate="pcsApp.generalRegistrationReport.advancedSearch">Advanced search</span>
-                            </a>
-                        </div>
-                    </div>
-                    <div id="advanced_search_box" class="hide">
-                        <div class="row">
-                            <div class="col-lg-4 col-md-6 col-sm-4">
-                                <div class="form-group full-width">
-                                    <label class="control-label control-label" data-translate="pcsApp.generalRegistrationReport.workplace"
-                                           for="workplace"></label>
-                                    <ui-select ng-model="vm.reportFilter.workplace" name="workplace" id="workplace" theme="bootstrap">
-                                        <ui-select-match allow-clear="true" placeholder="{{ 'global.form.please.select' | translate }}">
-                                            <span ng-bind="$select.selected.name"></span>
-                                        </ui-select-match>
-                                        <ui-select-choices repeat="workplace in (vm.workplaces | filter: $select.search) track by workplace.id">
-                                            <div ng-bind-html="workplace.name | highlight: $select.search"></div>
-                                        </ui-select-choices>
-                                    </ui-select>
-                                </div>
-                                <div class="hr-line-dashed"></div>
-                                <div class="form-group full-width">
-                                    <label class="control-label control-label" data-translate="pcsApp.generalRegistrationReport.registrationType"
-                                           for="registrationType"></label>
-                                    <ui-select ng-model="vm.reportFilter.registrationType" name="registrationType" id="registrationType" theme="bootstrap">
-                                        <ui-select-match allow-clear="true" placeholder="{{ 'global.form.please.select' | translate }}">
-                                            <span ng-bind="$select.selected.name"></span>
-                                        </ui-select-match>
-                                        <ui-select-choices repeat="registrationType in (vm.registrationTypes | filter: $select.search) track by registrationType.id">
-                                            <div ng-bind-html="registrationType.name | highlight: $select.search"></div>
-                                        </ui-select-choices>
-                                    </ui-select>
-                                </div>
-                                <div class="hr-line-dashed"></div>
-                                <div class="form-group full-width">
-                                    <label class="control-label" data-translate="pcsApp.generalRegistrationReport.position"></label>
-                                    <ui-select ng-model="vm.reportFilter.position" name="position" id="position" theme="bootstrap">
-                                        <ui-select-match allow-clear="true" placeholder="{{ 'global.form.please.select' | translate }}">
-                                            <span ng-bind="$select.selected"></span>
-                                        </ui-select-match>
-                                        <ui-select-choices repeat="position in (vm.positions | filter: $select.search) track by position">
-                                            <div ng-bind-html="position | highlight: $select.search"></div>
-                                        </ui-select-choices>
-                                    </ui-select>
-                                </div>
-                                <div class="hr-line-dashed"></div>
-                                <div class="form-group full-width">
-                                    <label class="control-label" data-translate="pcsApp.generalRegistrationReport.presenter"
-                                           for="presenter"></label>
-                                    <select class="form-control full-width" name="presenter" ng-model="vm.reportFilter.presenter" id="presenter">
-                                        <option value="" data-translate="global.form.please.select">Please select</option>
-                                        <option value="true">true</option>
-                                        <option value="false">false</option>
-                                    </select>
-                                </div>
-                                <div class="hr-line-dashed"></div>
-                                <div class="form-group full-width">
-                                    <label class="control-label" data-translate="pcsApp.generalRegistrationReport.onSpot"
-                                           for="on-spot"></label>
-                                    <select class="form-control full-width" name="on-spot" ng-model="vm.reportFilter.onSpot" id="on-spot">
-                                        <option value="" data-translate="global.form.please.select">Please select</option>
-                                        <option value="true">true</option>
-                                        <option value="false">false</option>
-                                    </select>
-                                </div>
-                                <div class="hr-line-dashed"></div>
-                            </div>
-                            <div class="col-lg-4 col-md-6 col-sm-4">
-                                <div class="form-group full-width">
-                                    <label class="control-label" data-translate="pcsApp.generalRegistrationReport.payingGroup"
-                                           for="payingGroup"></label>
-                                    <ui-select ng-model="vm.reportFilter.payingGroup" name="payingGroup" id="payingGroup" theme="bootstrap">
-                                        <ui-select-match allow-clear="true" placeholder="{{ 'global.form.please.select' | translate }}">
-                                            <span ng-bind="$select.selected.name"></span>
-                                        </ui-select-match>
-                                        <ui-select-choices repeat="payingGroup in (vm.payingGroups | filter: $select.search) track by payingGroup.id">
-                                            <div ng-bind-html="payingGroup.name | highlight: $select.search"></div>
-                                        </ui-select-choices>
-                                    </ui-select>
+    <form name="filterForm" class="cl-card cl-dialog" novalidate ng-submit="vm.search()">
+        <div class="cl-card__head">
+            <h3><i class="fa fa-bar-chart"></i> <span data-translate="pcsApp.generalRegistrationReport.home.title">Registration Report</span></h3>
+        </div>
 
-                                </div>
-                                <div class="hr-line-dashed"></div>
-                                <div class="form-group full-width">
-                                    <label class="control-label control-label" data-translate="pcsApp.generalRegistrationReport.country"
-                                           for="country"></label>
-                                    <div class="input-group">
-                                        <span class="input-group-addon" tooltip-placement="top" uib-tooltip="Check to exclude the selected country instead of filtering to it">
-                                            <input type="checkbox" name="countryNegation" id="countryNegation" ng-model="vm.reportFilter.countryNegation" class="ng-valid ng-dirty ng-valid-parse ng-empty ng-touched">
-                                        </span>
-                                        <ui-select ng-model="vm.reportFilter.country" name="country" id="country" theme="bootstrap">
-                                            <ui-select-match allow-clear="true" placeholder="{{ 'global.form.please.select' | translate }}">
-                                                <span ng-bind="$select.selected.name"></span>
-                                            </ui-select-match>
-                                            <ui-select-choices repeat="country in (vm.countries | filter: $select.search) track by country.id">
-                                                <div ng-bind-html="country.name | highlight: $select.search"></div>
-                                            </ui-select-choices>
-                                        </ui-select>
-                                    </div>
-                                </div>
-                                <div class="hr-line-dashed"></div>
-                                <div class="form-group full-width">
-                                    <label class="control-label" data-translate="pcsApp.generalRegistrationReport.otherData"></label>
-                                    <ui-select ng-model="vm.reportFilter.otherData" name="otherData" id="otherData" theme="bootstrap">
-                                        <ui-select-match allow-clear="true" placeholder="{{ 'global.form.please.select' | translate }}">
-                                            <span ng-bind="$select.selected"></span>
-                                        </ui-select-match>
-                                        <ui-select-choices repeat="otherData in (vm.otherDatas | filter: $select.search) track by otherData">
-                                            <div ng-bind-html="otherData | highlight: $select.search"></div>
-                                        </ui-select-choices>
-                                    </ui-select>
-                                </div>
-                                <div class="hr-line-dashed"></div>
-                                <div class="form-group full-width">
-                                    <label class="control-label" data-translate="pcsApp.generalRegistrationReport.etiquette"
-                                           for="etiquette"></label>
-                                    <select class="form-control full-width" name="etiquette" ng-model="vm.reportFilter.etiquette"
-                                            id="etiquette">
-                                        <option value="" data-translate="global.form.please.select">Please select</option>
-                                        <option value="true">true</option>
-                                        <option value="false">false</option>
-                                    </select>
-                                </div>
-                                <div class="hr-line-dashed"></div>
-                                <div class="form-group full-width">
-                                    <label class="control-label" data-translate="pcsApp.generalRegistrationReport.cancelled"
-                                           for="cancelled"></label>
-                                    <select class="form-control full-width" name="cancelled" ng-model="vm.reportFilter.cancelled"
-                                            id="cancelled">
-                                        <option value="" data-translate="global.form.please.select">Please select</option>
-                                        <option value="true">true</option>
-                                        <option value="false">false</option>
-                                    </select>
-                                </div>
-                                <div class="hr-line-dashed"></div>
-                            </div>
-                            <div class="col-lg-4 col-md-6 col-sm-4">
-                                <div class="form-group full-width">
-                                    <label class="control-label" data-translate="pcsApp.generalRegistrationReport.optionalService" for="optionalService"></label>
-                                    <div class="input-group">
-                                        <span class="input-group-addon" tooltip-placement="top" uib-tooltip="Check to list registrations with no optional service purchased">
-                                            <input type="checkbox" name="noOptionalService" id="noOptionalService" ng-model="vm.reportFilter.noOptionalService" ng-change="vm.onNoOptionalServiceChange()">
-                                        </span>
-                                        <ui-select multiple ng-model="vm.reportFilter.optionalServices" name="optionalService" id="optionalService" theme="bootstrap" ng-disabled="vm.reportFilter.noOptionalService">
-                                            <ui-select-match placeholder="{{ 'global.form.please.select' | translate }}">{{$item.name}}</ui-select-match>
-                                            <ui-select-choices repeat="optionalService in (vm.optionalServices | filter: $select.search) track by optionalService.id">
-                                                <div ng-bind-html="optionalService.name | highlight: $select.search"></div>
-                                            </ui-select-choices>
-                                        </ui-select>
-                                    </div>
-                                </div>
-                                <div class="hr-line-dashed"></div>
-                                <div class="form-group full-width">
-                                    <label class="control-label" data-translate="pcsApp.generalRegistrationReport.hotelNames" for="hotel"></label>
-                                    <div class="input-group">
-                                        <span class="input-group-addon" tooltip-placement="top" uib-tooltip="Check to list registrations with no hotel purchased">
-                                            <input type="checkbox" name="noHotel" id="noHotel" ng-model="vm.reportFilter.noHotel" ng-change="vm.onNoHotelChange()">
-                                        </span>
-                                        <ui-select ng-model="vm.reportFilter.hotel" name="hotel" id="hotel" theme="bootstrap" ng-disabled="vm.reportFilter.noHotel">
-                                            <ui-select-match allow-clear="true" placeholder="{{ 'global.form.please.select' | translate }}">
-                                                <span ng-bind="$select.selected.name"></span>
-                                            </ui-select-match>
-                                            <ui-select-choices repeat="hotel in (vm.hotels | filter: $select.search) track by hotel.hotelId">
-                                                <div ng-bind-html="hotel.name | highlight: $select.search"></div>
-                                            </ui-select-choices>
-                                        </ui-select>
-                                    </div>
-                                </div>
-                                <div class="hr-line-dashed"></div>
-                                <div class="form-group full-width clearfix">
-                                    <label class="control-label" data-translate="pcsApp.generalRegistrationReport.accPeople"></label>
-                                    <div class="col-lg-12">
-                                        <div class="row">
-                                            <div class="col-md-6 no-padding-left">
-                                                <input type="text" class="form-control full-width" ng-model="vm.reportFilter.accPeopleLastName" id="accPeopleLastName" name="accPeopleLastName" placeholder="{{ 'pcsApp.generalRegistrationReport.lastName' | translate }}"/>
-                                            </div>
-                                            <div class="col-md-6 no-padding">
-                                                <input type="text" class="form-control full-width" ng-model="vm.reportFilter.accPeopleFirstName" id="accPeopleFirstName" name="accPeopleFirstName" placeholder="{{ 'pcsApp.generalRegistrationReport.firstName' | translate }}"/>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="hr-line-dashed"></div>
-                                <div class="form-group full-width">
-                                    <label class="control-label" data-translate="pcsApp.generalRegistrationReport.closed" for="closed"></label>
-                                    <select class="form-control full-width" name="closed" ng-model="vm.reportFilter.closed" id="closed">
-                                        <option value="" data-translate="global.form.please.select">Please select</option>
-                                        <option value="true">true</option>
-                                        <option value="false">false</option>
-                                    </select>
-                                </div>
-                                <div class="hr-line-dashed"></div>
-                                <div class="form-group full-width">
-                                    <label class="control-label" data-translate="pcsApp.generalRegistrationReport.noShow"
-                                           for="noShow"></label>
-                                    <select class="form-control full-width" name="noShow" ng-model="vm.reportFilter.noShow"
-                                            id="noShow">
-                                        <option value="" data-translate="global.form.please.select">Please select</option>
-                                        <option value="true">true</option>
-                                        <option value="false">false</option>
-                                    </select>
-                                </div>
-                                <div class="hr-line-dashed"></div>
-                            </div>
-                        </div>
-                        <div class="row gutter_helper">
-                            <div class="col-md-12 form-group">
-                                <div class="col-sm-8 col-sm-offset-2 flex-btn-group-container-wrap">
-                                    <button class="btn btn-primary m-r-sm" ng-click="vm.search()" type="button" data-translate="entity.action.search">Search</button>
-                                    <send-confirmation-to-selected-dialog ids="vm.getSelectedRegIds()">
-                                        <button class="btn btn-info m-r-sm" type="button" ng-disabled="!vm.isAnyRegIdSelected()" data-translate="pcsApp.generalRegistrationReport.sendConfirmationToSelected">Send confirmation to selected</button>
-                                    </send-confirmation-to-selected-dialog>
-                                    <send-all-confirmation-to-email-dialog ids="vm.getSelectedRegIds()">
-                                        <button class="btn btn-info m-r-sm" type="button" ng-disabled="!vm.isAnyRegIdSelected()" data-translate="pcsApp.generalRegistrationReport.sendAllConfirmationToEmail">Send selected confirmations to email</button>
-                                    </send-all-confirmation-to-email-dialog>
-                                    <send-general-email-to-selected-dialog ids="vm.getSelectedRegIds()">
-                                        <button class="btn btn-info m-r-sm" type="button" ng-disabled="!vm.isAnyRegIdSelected()" data-translate="pcsApp.generalRegistrationReport.sendGeneralEmailToSelected">Send email to selected</button>
-                                    </send-general-email-to-selected-dialog>
-                                    <bulk-action-on-selected-dialog ids="vm.getSelectedRegIds()">
-                                        <button class="btn btn-warning" type="button" ng-disabled="!vm.isAnyRegIdSelected()" data-translate="pcsApp.generalRegistrationReport.bulkActionOnSelected">Bulk action on selected</button>
-                                    </bulk-action-on-selected-dialog>
-                                </div>
-                            </div>
+        <div class="cl-filter-quickbar">
+            <input type="text" class="form-control" ng-model="vm.reportFilter.regId" autocomplete="off" id="regId" name="regId"
+                   placeholder="{{ 'pcsApp.generalRegistrationReport.regId' | translate }}">
+            <input type="text" class="form-control" ng-model="vm.reportFilter.lastName" autocomplete="off" id="lastName" name="lastName"
+                   placeholder="{{ 'pcsApp.generalRegistrationReport.lastName' | translate }}">
+            <input type="text" class="form-control" ng-model="vm.reportFilter.firstName" autocomplete="off" id="firstName" name="firstName"
+                   placeholder="{{ 'pcsApp.generalRegistrationReport.firstName' | translate }}">
+            <input type="text" class="form-control" ng-model="vm.reportFilter.invoiceName" autocomplete="off" id="invoiceName" name="invoiceName"
+                   placeholder="{{ 'pcsApp.generalRegistrationReport.invoiceName' | translate }}">
+            <input type="text" class="form-control" ng-model="vm.reportFilter.email" autocomplete="off" id="email" name="email"
+                   placeholder="{{ 'pcsApp.generalRegistrationReport.email' | translate }}">
+            <div class="cl-row-actions">
+                <button type="submit" class="cl-icon-btn cl-icon-btn--primary" ng-disabled="vm.isLoading"
+                        uib-tooltip="{{'entity.action.search' | translate}}" aria-label="{{'entity.action.search' | translate}}">
+                    <i class="fa" ng-class="vm.isLoading ? 'fa-spinner fa-spin' : 'fa-search'"></i>
+                </button>
+                <button type="button" class="cl-icon-btn cl-icon-btn--danger" ng-if="vm.isFiltered" ng-click="vm.clear()"
+                        uib-tooltip="{{'pcsApp.generalRegistrationReport.action.clearFilters' | translate}}"
+                        aria-label="{{'pcsApp.generalRegistrationReport.action.clearFilters' | translate}}">
+                    <i class="fa fa-eraser"></i>
+                </button>
+                <button type="button" class="cl-icon-btn" ng-disabled="!vm.reportList.length" ng-click="vm.downloadReportXls()"
+                        uib-tooltip="{{'pcsApp.generalRegistrationReport.action.downloadXls' | translate}}"
+                        aria-label="{{'pcsApp.generalRegistrationReport.action.downloadXls' | translate}}">
+                    <i class="fa fa-file-excel-o"></i>
+                </button>
+                <button type="button" class="cl-icon-btn" ng-disabled="!vm.reportList.length" ng-click="vm.downloadReportXlsWithQRCode()"
+                        uib-tooltip="{{'pcsApp.generalRegistrationReport.action.downloadXlsWithQr' | translate}}" tooltip-placement="left"
+                        aria-label="{{'pcsApp.generalRegistrationReport.action.downloadXlsWithQr' | translate}}">
+                    <i class="fa fa-qrcode"></i>
+                </button>
+            </div>
+        </div>
+
+        <button type="button" class="cl-advanced-toggle" ng-class="{'cl-advanced-toggle--open': vm.showAdvanced}" ng-click="vm.toggleAdvanced()">
+            <i class="fa fa-sliders"></i>
+            <span data-translate="pcsApp.generalRegistrationReport.advancedSearch">Advanced search</span>
+            <span class="cl-pill cl-pill--orange cl-advanced-toggle__count" ng-if="vm.advancedFilterCount()">{{vm.advancedFilterCount()}}</span>
+            <i class="fa fa-chevron-down"></i>
+        </button>
+
+        <div class="cl-advanced-panel" ng-if="vm.showAdvanced">
+            <div>
+                <p class="cl-filter-group-label" data-translate="pcsApp.generalRegistrationReport.group.participant">Participant</p>
+                <div class="form-group">
+                    <label class="control-label" data-translate="pcsApp.generalRegistrationReport.workplace" for="workplace">Workplace</label>
+                    <ui-select ng-model="vm.reportFilter.workplace" name="workplace" id="workplace" theme="bootstrap">
+                        <ui-select-match allow-clear="true" placeholder="{{ 'global.form.please.select' | translate }}">
+                            <span ng-bind="$select.selected.name"></span>
+                        </ui-select-match>
+                        <ui-select-choices repeat="workplace in (vm.workplaces | filter: $select.search) track by workplace.id">
+                            <div ng-bind-html="workplace.name | highlight: $select.search"></div>
+                        </ui-select-choices>
+                    </ui-select>
+                </div>
+                <div class="form-group">
+                    <label class="control-label" data-translate="pcsApp.generalRegistrationReport.registrationType" for="registrationType">Registration Type</label>
+                    <ui-select ng-model="vm.reportFilter.registrationType" name="registrationType" id="registrationType" theme="bootstrap">
+                        <ui-select-match allow-clear="true" placeholder="{{ 'global.form.please.select' | translate }}">
+                            <span ng-bind="$select.selected.name"></span>
+                        </ui-select-match>
+                        <ui-select-choices repeat="registrationType in (vm.registrationTypes | filter: $select.search) track by registrationType.id">
+                            <div ng-bind-html="registrationType.name | highlight: $select.search"></div>
+                        </ui-select-choices>
+                    </ui-select>
+                </div>
+                <div class="form-group">
+                    <label class="control-label" data-translate="pcsApp.generalRegistrationReport.position" for="position">Position</label>
+                    <ui-select ng-model="vm.reportFilter.position" name="position" id="position" theme="bootstrap">
+                        <ui-select-match allow-clear="true" placeholder="{{ 'global.form.please.select' | translate }}">
+                            <span ng-bind="$select.selected"></span>
+                        </ui-select-match>
+                        <ui-select-choices repeat="position in (vm.positions | filter: $select.search) track by position">
+                            <div ng-bind-html="position | highlight: $select.search"></div>
+                        </ui-select-choices>
+                    </ui-select>
+                </div>
+                <div class="form-group">
+                    <label class="control-label" data-translate="pcsApp.generalRegistrationReport.otherData" for="otherData">Other data</label>
+                    <ui-select ng-model="vm.reportFilter.otherData" name="otherData" id="otherData" theme="bootstrap">
+                        <ui-select-match allow-clear="true" placeholder="{{ 'global.form.please.select' | translate }}">
+                            <span ng-bind="$select.selected"></span>
+                        </ui-select-match>
+                        <ui-select-choices repeat="otherData in (vm.otherDatas | filter: $select.search) track by otherData">
+                            <div ng-bind-html="otherData | highlight: $select.search"></div>
+                        </ui-select-choices>
+                    </ui-select>
+                </div>
+                <div class="form-group">
+                    <label class="control-label" data-translate="pcsApp.generalRegistrationReport.country" for="country">Country</label>
+                    <label class="cl-check-inline" for="countryNegation">
+                        <input type="checkbox" name="countryNegation" id="countryNegation" ng-model="vm.reportFilter.countryNegation">
+                        <span data-translate="pcsApp.generalRegistrationReport.excludeCountry">Exclude the selected country</span>
+                    </label>
+                    <ui-select ng-model="vm.reportFilter.country" name="country" id="country" theme="bootstrap">
+                        <ui-select-match allow-clear="true" placeholder="{{ 'global.form.please.select' | translate }}">
+                            <span ng-bind="$select.selected.name"></span>
+                        </ui-select-match>
+                        <ui-select-choices repeat="country in (vm.countries | filter: $select.search) track by country.id">
+                            <div ng-bind-html="country.name | highlight: $select.search"></div>
+                        </ui-select-choices>
+                    </ui-select>
+                </div>
+            </div>
+
+            <div>
+                <p class="cl-filter-group-label" data-translate="pcsApp.generalRegistrationReport.group.status">Status</p>
+                <div class="cl-filter-status">
+                    <div class="form-group" ng-repeat="status in vm.statusFilters track by status">
+                        <label class="control-label" data-translate="pcsApp.generalRegistrationReport.{{status}}">{{status}}</label>
+                        <div class="cl-segmented" role="group">
+                            <button type="button" ng-repeat="choice in vm.triStates track by choice.label"
+                                    ng-class="{'cl-segmented--active': vm.reportFilter[status] === choice.value}"
+                                    aria-pressed="{{vm.reportFilter[status] === choice.value}}"
+                                    ng-click="vm.reportFilter[status] = choice.value"
+                                    data-translate="pcsApp.generalRegistrationReport.choice.{{choice.label}}">{{choice.label}}</button>
                         </div>
                     </div>
                 </div>
-                <div class="ibox-content" ng-show="vm.reportList.length">
-                    <table datatable="ng" id="general-registration-report-datatable" dt-options="vm.dtOptions" dt-column-defs="vm.dtColumnDefs" class="table table-striped table-bordered table-hover datatable-selector">
-                        <thead>
-                        <tr>
-                            <th></th>
-                            <th><input ng-model="vm.allRegIdSelected" ng-change="vm.toggleAllRegIdSelection()" type="checkbox" /></th>
-                            <th><span data-translate="pcsApp.generalRegistrationReport.regId">Reg ID</span></th>
-                            <th><span data-translate="pcsApp.generalRegistrationReport.lastName">Family Name</span></th>
-                            <th><span data-translate="pcsApp.generalRegistrationReport.firstName">First Name</span></th>
-                            <th><span data-translate="pcsApp.generalRegistrationReport.shortName">Short Name</span></th>
-                            <th><span data-translate="pcsApp.generalRegistrationReport.invoiceName">Invoice Name</span></th>
-                            <th><span data-translate="pcsApp.generalRegistrationReport.title">Title</span></th>
-                            <th><span data-translate="pcsApp.generalRegistrationReport.position">Position</span></th>
-                            <th><span data-translate="pcsApp.generalRegistrationReport.zipCode">Zipcode</span></th>
-                            <th><span data-translate="pcsApp.generalRegistrationReport.city">City</span></th>
-                            <th><span data-translate="pcsApp.generalRegistrationReport.street">Street</span></th>
-                            <th><span data-translate="pcsApp.generalRegistrationReport.country">Country</span></th>
-                            <th><span data-translate="pcsApp.generalRegistrationReport.phone">Phone</span></th>
-                            <th><span data-translate="pcsApp.generalRegistrationReport.email">Email</span></th>
-                            <th><span data-translate="pcsApp.generalRegistrationReport.workplaceName">Wp. Name</span></th>
-                            <th><span data-translate="pcsApp.generalRegistrationReport.workplaceDepartment">Wp. Dept."</span></th>
-                            <th><span data-translate="pcsApp.generalRegistrationReport.workplaceZipCode">Wp. Zipcode</span></th>
-                            <th><span data-translate="pcsApp.generalRegistrationReport.workplaceCity">Wp. City</span></th>
-                            <th><span data-translate="pcsApp.generalRegistrationReport.workplaceStreet">Wp. Street</span></th>
-                            <th><span data-translate="pcsApp.generalRegistrationReport.workplaceCountry">Wp. Country</span></th>
-                            <th><span data-translate="pcsApp.generalRegistrationReport.workplacePhone">Wp. Phone</span></th>
-                            <th><span data-translate="pcsApp.generalRegistrationReport.workplaceEmail">Wp. Email</span></th>
-                            <th ng-repeat="regTypeColumn in vm.regTypeColumnList">
-                                <span data-translate="pcsApp.generalRegistrationReport.registrationTypeColName" data-translate-values="{colName: '{{ regTypeColumn }}'}">Reg. type {{regTypeColumn}}</span>
-                            </th>
-                            <th><span data-translate="pcsApp.generalRegistrationReport.accompanyingNum">Accompanying No.</span></th>
-                            <th><span data-translate="pcsApp.generalRegistrationReport.accompanyingNames">Accompanying Names</span></th>
-                            <th><span data-translate="pcsApp.generalRegistrationReport.otherData">Other data</span></th>
-                            <th><span data-translate="pcsApp.generalRegistrationReport.hotelNames">Hotel Names</span></th>
-                            <th><span data-translate="pcsApp.generalRegistrationReport.remark">Remark</span></th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        <tr ng-repeat="grr in vm.reportList track by grr.id">
-                            <td>
-                                <button class="btn btn-info m-b-xs" type="submit" tooltip-placement="right" uib-tooltip="Print confirmation"
-                                        ng-click="vm.printConfirmation(grr.id, grr.countryCode)"><i class="fa fa-paperclip"></i></button>
-                                <button class="btn btn-success m-b-xs" type="submit" tooltip-placement="right" uib-tooltip="Registration details"
-                                        ng-click="vm.showRegistrationDetails(grr.id)"><i class="fa fa-info-circle"></i></button>
-                                <send-confirmation-dialog email="{{grr.email}}" reg-id="{{grr.id}}">
-                                    <button class="btn btn-info m-b-xs" type="submit" tooltip-placement="right" uib-tooltip="Send confirmation via email">
-                                        <i class="fa fa-envelope-square email-icon"></i>
-                                    </button>
-                                </send-confirmation-dialog>
-                            </td>
-                            <td>
-                                <input ng-model="vm.selectedRegIds[grr.id.toString()]" ng-change="vm.toggleRegIdSelection(grr.id)" type="checkbox" />
-                            </td>
-                            <td>{{grr.regId}}</td>
-                            <td>{{grr.lastName}}</td>
-                            <td>{{grr.firstName}}</td>
-                            <td>{{grr.shortName}}</td>
-                            <td>{{grr.invoiceName}}</td>
-                            <td>{{grr.title}}</td>
-                            <td>{{grr.position}}</td>
-                            <td>{{grr.zipCode}}</td>
-                            <td>{{grr.city}}</td>
-                            <td>{{grr.street}}</td>
-                            <td>{{grr.country}}</td>
-                            <td>{{grr.phone}}</td>
-                            <td><email-dialog email="{{grr.email}}" last-name="{{grr.lastName}}" first-name="{{grr.firstName}}">{{grr.email}}</email-dialog></td>
-                            <td>{{grr.workplaceName}}</td>
-                            <td>{{grr.workplaceDepartment}}</td>
-                            <td>{{grr.workplaceZipCode}}</td>
-                            <td>{{grr.workplaceCity}}</td>
-                            <td>{{grr.workplaceStreet}}</td>
-                            <td>{{grr.workplaceCountry}}</td>
-                            <td>{{grr.workplacePhone}}</td>
-                            <td>{{grr.workplaceEmail}}</td>
-                            <td ng-repeat="regTypeColumn in vm.regTypeColumnList">{{vm.getAvailableRegType(grr, regTypeColumn)}}</td>
-                            <td>{{grr.accompanyingNum ? grr.accompanyingNum : ""}}</td>
-                            <td>{{grr.accompanyingNames}}</td>
-                            <td>{{grr.otherData}}</td>
-                            <td>{{grr.hotelNames}}</td>
-                            <td>{{grr.remark}}</td>
-                        </tr>
-                        </tbody>
-                    </table>
+            </div>
+
+            <div>
+                <p class="cl-filter-group-label" data-translate="pcsApp.generalRegistrationReport.group.services">Services &amp; hotel</p>
+                <div class="form-group">
+                    <label class="control-label" data-translate="pcsApp.generalRegistrationReport.payingGroup" for="payingGroup">Paying Group</label>
+                    <ui-select ng-model="vm.reportFilter.payingGroup" name="payingGroup" id="payingGroup" theme="bootstrap">
+                        <ui-select-match allow-clear="true" placeholder="{{ 'global.form.please.select' | translate }}">
+                            <span ng-bind="$select.selected.name"></span>
+                        </ui-select-match>
+                        <ui-select-choices repeat="payingGroup in (vm.payingGroups | filter: $select.search) track by payingGroup.id">
+                            <div ng-bind-html="payingGroup.name | highlight: $select.search"></div>
+                        </ui-select-choices>
+                    </ui-select>
+                </div>
+                <div class="form-group">
+                    <label class="control-label" data-translate="pcsApp.generalRegistrationReport.optionalService" for="optionalService">Optional Service</label>
+                    <label class="cl-check-inline" for="noOptionalService">
+                        <input type="checkbox" name="noOptionalService" id="noOptionalService" ng-model="vm.reportFilter.noOptionalService" ng-change="vm.onNoOptionalServiceChange()">
+                        <span data-translate="pcsApp.generalRegistrationReport.noOptionalService">No optional service purchased</span>
+                    </label>
+                    <ui-select multiple ng-model="vm.reportFilter.optionalServices" name="optionalService" id="optionalService" theme="bootstrap" ng-disabled="vm.reportFilter.noOptionalService">
+                        <ui-select-match placeholder="{{ 'global.form.please.select' | translate }}">{{$item.name}}</ui-select-match>
+                        <ui-select-choices repeat="optionalService in (vm.optionalServices | filter: $select.search) track by optionalService.id">
+                            <div ng-bind-html="optionalService.name | highlight: $select.search"></div>
+                        </ui-select-choices>
+                    </ui-select>
+                </div>
+                <div class="form-group">
+                    <label class="control-label" data-translate="pcsApp.generalRegistrationReport.hotelNames" for="hotel">Hotel</label>
+                    <label class="cl-check-inline" for="noHotel">
+                        <input type="checkbox" name="noHotel" id="noHotel" ng-model="vm.reportFilter.noHotel" ng-change="vm.onNoHotelChange()">
+                        <span data-translate="pcsApp.generalRegistrationReport.noHotel">No hotel purchased</span>
+                    </label>
+                    <ui-select ng-model="vm.reportFilter.hotel" name="hotel" id="hotel" theme="bootstrap" ng-disabled="vm.reportFilter.noHotel">
+                        <ui-select-match allow-clear="true" placeholder="{{ 'global.form.please.select' | translate }}">
+                            <span ng-bind="$select.selected.name"></span>
+                        </ui-select-match>
+                        <ui-select-choices repeat="hotel in (vm.hotels | filter: $select.search) track by hotel.hotelId">
+                            <div ng-bind-html="hotel.name | highlight: $select.search"></div>
+                        </ui-select-choices>
+                    </ui-select>
+                </div>
+                <div class="form-group">
+                    <label class="control-label" data-translate="pcsApp.generalRegistrationReport.accPeople" for="accPeopleLastName">Acc. People</label>
+                    <div class="cl-filter-pair">
+                        <div>
+                            <input type="text" class="form-control" ng-model="vm.reportFilter.accPeopleLastName" id="accPeopleLastName" name="accPeopleLastName" autocomplete="off"
+                                   placeholder="{{ 'pcsApp.generalRegistrationReport.lastName' | translate }}"/>
+                        </div>
+                        <div>
+                            <input type="text" class="form-control" ng-model="vm.reportFilter.accPeopleFirstName" id="accPeopleFirstName" name="accPeopleFirstName" autocomplete="off"
+                                   placeholder="{{ 'pcsApp.generalRegistrationReport.firstName' | translate }}"/>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
+
+        <div class="cl-filter-actions" ng-if="vm.showAdvanced">
+            <button type="button" class="cl-btn cl-btn--ghost" ng-if="vm.isFiltered" ng-click="vm.clear()">
+                <i class="fa fa-eraser"></i> <span data-translate="pcsApp.generalRegistrationReport.action.clearFilters">Clear filters</span>
+            </button>
+            <button type="submit" class="cl-btn cl-btn--primary" ng-disabled="vm.isLoading">
+                <i class="fa" ng-class="vm.isLoading ? 'fa-spinner fa-spin' : 'fa-search'"></i> <span data-translate="entity.action.search">Search</span>
+            </button>
+        </div>
+    </form>
+
+    <div class="cl-card">
+        <div class="cl-card__head">
+            <h3><i class="fa fa-list"></i> <span data-translate="pcsApp.generalRegistrationReport.home.results">Results</span></h3>
+            <span class="cl-report-count" ng-if="vm.reportList.length"
+                  data-translate="pcsApp.generalRegistrationReport.home.count" translate-values="{count: vm.reportList.length}">{{vm.reportList.length}} registrations</span>
+        </div>
+
+        <div class="cl-selection-bar" ng-if="vm.isAnyRegIdSelected()">
+            <div class="cl-selection-bar__info">
+                <strong data-translate="pcsApp.generalRegistrationReport.selection.count" translate-values="{count: vm.selectedCount()}">{{vm.selectedCount()}} selected</strong>
+                <a href="" class="cl-link" ng-if="vm.selectedCount() < vm.reportList.length" ng-click="vm.selectAll()"
+                   data-translate="pcsApp.generalRegistrationReport.selection.selectAll" translate-values="{total: vm.reportList.length}">Select all {{vm.reportList.length}}</a>
+                <a href="" class="cl-link" ng-click="vm.clearRegIdSelection()" data-translate="pcsApp.generalRegistrationReport.selection.clear">Clear selection</a>
+            </div>
+            <div class="cl-row-actions">
+                <send-confirmation-to-selected-dialog ids="vm.getSelectedRegIds()">
+                    <button type="button" class="cl-icon-btn" uib-tooltip="{{'pcsApp.generalRegistrationReport.sendConfirmationToSelected' | translate}}"
+                            aria-label="{{'pcsApp.generalRegistrationReport.sendConfirmationToSelected' | translate}}">
+                        <i class="fa fa-paper-plane"></i>
+                    </button>
+                </send-confirmation-to-selected-dialog>
+                <send-all-confirmation-to-email-dialog ids="vm.getSelectedRegIds()">
+                    <button type="button" class="cl-icon-btn" uib-tooltip="{{'pcsApp.generalRegistrationReport.sendAllConfirmationToEmail' | translate}}"
+                            aria-label="{{'pcsApp.generalRegistrationReport.sendAllConfirmationToEmail' | translate}}">
+                        <i class="fa fa-files-o"></i>
+                    </button>
+                </send-all-confirmation-to-email-dialog>
+                <send-general-email-to-selected-dialog ids="vm.getSelectedRegIds()">
+                    <button type="button" class="cl-icon-btn" uib-tooltip="{{'pcsApp.generalRegistrationReport.sendGeneralEmailToSelected' | translate}}"
+                            aria-label="{{'pcsApp.generalRegistrationReport.sendGeneralEmailToSelected' | translate}}">
+                        <i class="fa fa-envelope-o"></i>
+                    </button>
+                </send-general-email-to-selected-dialog>
+                <bulk-action-on-selected-dialog ids="vm.getSelectedRegIds()" on-close="vm.refresh()">
+                    <button type="button" class="cl-btn cl-btn--primary">
+                        <i class="fa fa-bolt"></i> <span data-translate="pcsApp.generalRegistrationReport.bulkActionOnSelected">Bulk action on selected</span>
+                    </button>
+                </bulk-action-on-selected-dialog>
+            </div>
+        </div>
+
+        <div class="cl-table-scroll" ng-if="vm.reportList.length">
+            <table class="cl-table cl-table--static cl-table--report">
+                <thead>
+                <tr>
+                    <th class="cl-check-cell">
+                        <input type="checkbox" ng-checked="vm.isPageSelected()" ng-click="vm.togglePageSelection()"
+                               title="{{'pcsApp.generalRegistrationReport.selection.page' | translate}}" />
+                    </th>
+                    <th></th>
+                    <th ng-repeat="column in vm.columnsBeforeRegTypes track by column" cl-sort-th="{{column}}" sort-state="vm.table">
+                        <span data-translate="pcsApp.generalRegistrationReport.{{column}}">{{column}}</span>
+                        <i class="fa cl-sort-icon"></i>
+                    </th>
+                    <th ng-repeat="regTypeColumn in vm.regTypeColumnList track by regTypeColumn">
+                        <span data-translate="pcsApp.generalRegistrationReport.registrationTypeColName" translate-values="{colName: '{{ regTypeColumn }}'}">Reg. type {{regTypeColumn}}</span>
+                    </th>
+                    <th ng-repeat="column in vm.columnsAfterRegTypes track by column" cl-sort-th="{{column}}" sort-state="vm.table">
+                        <span data-translate="pcsApp.generalRegistrationReport.{{column}}">{{column}}</span>
+                        <i class="fa cl-sort-icon"></i>
+                    </th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr ng-repeat="grr in vm.table.pageRows track by grr.id">
+                    <td class="cl-check-cell">
+                        <input type="checkbox" ng-model="vm.selectedRegIds[grr.id.toString()]" />
+                    </td>
+                    <td>
+                        <div class="cl-row-actions">
+                            <button type="button" class="cl-icon-btn cl-icon-btn--sm" ng-click="vm.showRegistrationDetails(grr.id)"
+                                    uib-tooltip="{{'pcsApp.generalRegistrationReport.action.details' | translate}}" tooltip-placement="right"
+                                    aria-label="{{'pcsApp.generalRegistrationReport.action.details' | translate}}">
+                                <i class="fa fa-external-link"></i>
+                            </button>
+                            <button type="button" class="cl-icon-btn cl-icon-btn--sm" ng-click="vm.printConfirmation(grr.id, grr.countryCode)"
+                                    uib-tooltip="{{'pcsApp.generalRegistrationReport.action.printConfirmation' | translate}}" tooltip-placement="right"
+                                    aria-label="{{'pcsApp.generalRegistrationReport.action.printConfirmation' | translate}}">
+                                <i class="fa fa-print"></i>
+                            </button>
+                            <send-confirmation-dialog email="{{grr.email}}" reg-id="{{grr.id}}">
+                                <button type="button" class="cl-icon-btn cl-icon-btn--sm"
+                                        uib-tooltip="{{'pcsApp.generalRegistrationReport.action.sendConfirmation' | translate}}" tooltip-placement="right"
+                                        aria-label="{{'pcsApp.generalRegistrationReport.action.sendConfirmation' | translate}}">
+                                    <i class="fa fa-paper-plane"></i>
+                                </button>
+                            </send-confirmation-dialog>
+                        </div>
+                    </td>
+                    <td><strong>{{grr.regId}}</strong></td>
+                    <td><strong>{{grr.lastName}}</strong></td>
+                    <td>{{grr.firstName}}</td>
+                    <td>{{grr.shortName}}</td>
+                    <td>{{grr.invoiceName}}</td>
+                    <td>{{grr.title}}</td>
+                    <td>{{grr.position}}</td>
+                    <td>{{grr.zipCode}}</td>
+                    <td>{{grr.city}}</td>
+                    <td>{{grr.street}}</td>
+                    <td>{{grr.country}}</td>
+                    <td>{{grr.phone}}</td>
+                    <td><email-dialog ng-if="grr.email" email="{{grr.email}}" last-name="{{grr.lastName}}" first-name="{{grr.firstName}}">{{grr.email}}</email-dialog></td>
+                    <td>{{grr.workplaceName}}</td>
+                    <td>{{grr.workplaceDepartment}}</td>
+                    <td>{{grr.workplaceZipCode}}</td>
+                    <td>{{grr.workplaceCity}}</td>
+                    <td>{{grr.workplaceStreet}}</td>
+                    <td>{{grr.workplaceCountry}}</td>
+                    <td>{{grr.workplacePhone}}</td>
+                    <td>{{grr.workplaceEmail}}</td>
+                    <td ng-repeat="regTypeColumn in vm.regTypeColumnList track by regTypeColumn">
+                        <span class="cl-pill cl-pill--teal" ng-if="vm.getAvailableRegType(grr, regTypeColumn)">{{regTypeColumn}}</span>
+                    </td>
+                    <td>{{grr.accompanyingNum ? grr.accompanyingNum : ""}}</td>
+                    <td class="cl-cell-clip" title="{{grr.accompanyingNames}}">{{grr.accompanyingNames}}</td>
+                    <td>{{grr.otherData}}</td>
+                    <td class="cl-cell-clip" title="{{grr.hotelNames}}">{{grr.hotelNames}}</td>
+                    <td class="cl-cell-clip" title="{{grr.remark}}">{{grr.remark}}</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <cl-pager ng-if="vm.reportList.length" state="vm.table"></cl-pager>
+
+        <p class="cl-empty" ng-if="!vm.reportList.length && !vm.isLoading" data-translate="pcsApp.generalRegistrationReport.home.notFound">No registrations match the filter.</p>
     </div>
 </div>

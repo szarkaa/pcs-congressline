@@ -11,9 +11,10 @@
         var directive = {
             transclude: true,
             restrict: 'EA',
-            template: '<a ng-click="open()" ng-transclude></a>',
+            template: '<span ng-click="open()" ng-transclude></span>',
             scope: {
-                ids: "&"
+                ids: "&",
+                onClose: "&"
             },
             link: linkFunc
         };
@@ -38,10 +39,9 @@
                             return $translate.refresh();
                         }]
                     }
-                }).result.then(function() {
-
-                }, function() {
-
+                }).result.finally(function() {
+                    // the toggles are saved immediately, so refresh the caller however the dialog was closed
+                    scope.onClose();
                 });
             };
         }

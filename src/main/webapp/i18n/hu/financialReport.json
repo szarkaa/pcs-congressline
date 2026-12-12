@@ -2,7 +2,9 @@
     "pcsApp": {
         "financialReport" : {
             "home": {
-                "title": "Financial Report"
+                "title": "Financial Report",
+                "count": "{{ count }} registrations",
+                "notFound": "No registrations found."
             },
             "regId": "Reg Id",
             "name": "Name",
@@ -25,7 +27,23 @@
             "currency": "Currency",
             "remark": "Remark",
             "sendFinancialNoticeToSelected": "Send financial notice to selected",
-            "created": "Financial notice successfully sent to {{ param }} registration(s)"
+            "created": "Financial notice successfully sent to {{ param }} registration(s)",
+            "filter": {
+                "all": "All rows",
+                "toPay": "Participants to pay"
+            },
+            "selection": {
+                "count": "{{ count }} selected",
+                "selectAll": "Select all {{ total }}",
+                "clear": "Clear selection",
+                "page": "Select all on this page"
+            },
+            "action": {
+                "downloadXls": "Download xls report",
+                "details": "Open registration in a new tab",
+                "printConfirmation": "Print confirmation",
+                "sendConfirmation": "Send confirmation via email"
+            }
         }
     }
 }

@@ -7,7 +7,10 @@
             },
             "created": "Notice successfully sent to {{ param }} registration(s)",
             "language": "Language",
-            "optionalText": "Optional text"
+            "optionalText": "Optional text",
+            "recipients": "Each of the {{ count }} selected registrations that still has to pay and has an email address gets this email, with its confirmation attached.",
+            "topic": "Topic",
+            "email": "Email"
         }
     }
 }

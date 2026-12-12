@@ -1,17 +1,24 @@
-<form name="editForm" ng-submit="vm.send()">
+<form name="editForm" role="form" novalidate ng-submit="vm.send()" show-validation class="cl-dialog">
     <div class="modal-header">
+        <h4 class="modal-title" id="myLabel"><i class="fa fa-paper-plane"></i> <span data-translate="pcsApp.sendConfirmationToSelectedDialog.home.createLabel">Send confirmation to selected</span></h4>
         <button type="button" class="close" data-dismiss="modal" aria-hidden="true"
-                ng-click="vm.clear()">&times;</button>
-        <h4 class="modal-title" data-translate="pcsApp.sendConfirmationToSelectedDialog.home.createLabel">Send confirmation to selected</h4>
+                ng-click="vm.clear()"><i class="fa fa-times"></i></button>
     </div>
     <div class="modal-body">
-        <jhi-alert-error></jhi-alert-error>
+        <div class="cl-server-alert" ng-if="vm.serverError">
+            <i class="fa fa-exclamation-triangle"></i>
+            <span translate="{{vm.serverError}}">Please correct the highlighted fields before saving.</span>
+        </div>
+        <p class="cl-cell-note" data-translate="pcsApp.sendConfirmationToSelectedDialog.recipients" translate-values="{count: vm.registrationCount}">Selected registrations</p>
         <div class="form-group">
             <label class="control-label" data-translate="pcsApp.sendConfirmationToSelectedDialog.language">Language</label>
-            <div><label><input ng-model="vm.confirmationSettings.language" value="hu" id="languageHu" name="language" type="radio"> Hungarian</label></div>
-            <div><label><input ng-model="vm.confirmationSettings.language" value="en" id="languageEn" name="language" type="radio"> English</label></div>
+            <div class="cl-segmented" role="group">
+                <button type="button" ng-class="{'cl-segmented--active': vm.confirmationSettings.language === 'hu'}" aria-pressed="{{vm.confirmationSettings.language === 'hu'}}"
+                        ng-click="vm.confirmationSettings.language = 'hu'" data-translate="pcsApp.sendConfirmationToSelectedDialog.languages.hu">Hungarian</button>
+                <button type="button" ng-class="{'cl-segmented--active': vm.confirmationSettings.language === 'en'}" aria-pressed="{{vm.confirmationSettings.language === 'en'}}"
+                        ng-click="vm.confirmationSettings.language = 'en'" data-translate="pcsApp.sendConfirmationToSelectedDialog.languages.en">English</button>
+            </div>
         </div>
-
         <div class="form-group">
             <label class="control-label" data-translate="pcsApp.sendConfirmationToSelectedDialog.optionalText" for="field_optionalTextSelector">Optional text</label>
             <ui-select ng-model="vm.selectedOptionalText" ng-change="vm.setOptionalTextMessage($select.selected.optionalText)" name="optionalTextSelector" id="field_optionalTextSelector" theme="bootstrap">
@@ -22,15 +29,15 @@
                     <div ng-bind-html="optionalText.name | highlight: $select.search"></div>
                 </ui-select-choices>
             </ui-select>
-            <textarea class="form-control m-t-sm" name="optionalText" id="field_optionalText" rows="10" autocomplete="off" ng-model="vm.confirmationSettings.optionalText"></textarea>
+            <textarea class="form-control cl-textarea-below" name="optionalText" id="field_optionalText" rows="8" autocomplete="off" ng-model="vm.confirmationSettings.optionalText"></textarea>
         </div>
     </div>
     <div class="modal-footer">
-        <button type="button" class="btn btn-default" data-dismiss="modal" ng-click="vm.clear()">
-            <span class="glyphicon glyphicon-ban-circle"></span>&nbsp;<span data-translate="entity.action.cancel">Cancel</span>
+        <button type="button" class="cl-btn cl-btn--ghost" data-dismiss="modal" ng-click="vm.clear()">
+            <span data-translate="entity.action.cancel">Cancel</span>
         </button>
-        <button type="submit" ng-disabled="editForm.$invalid" class="btn btn-primary">
-            <span class="glyphicon glyphicon-save"></span>&nbsp;<span data-translate="entity.action.send">Send</span>
+        <button type="submit" ng-disabled="editForm.$invalid || vm.isSaving" class="cl-btn cl-btn--primary">
+            <i class="fa" ng-class="vm.isSaving ? 'fa-spinner fa-spin' : 'fa-paper-plane'"></i> <span data-translate="entity.action.send">Send</span>
         </button>
     </div>
 </form>

@@ -4,7 +4,8 @@
             "home": {
                 "title": "Bulk action on selected"
             },
-            "created": "{{ param }} registration(s) successfully modified"
+            "created": "{{ param }} registration(s) successfully modified",
+            "hint": "Switching a property on or off applies it right away to the {{ count }} selected registration(s)."
         }
     }
 }

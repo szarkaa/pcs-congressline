@@ -22,6 +22,10 @@
             noShow: false
         };
 
+        // same order and colours as the Properties card on the registration page
+        vm.propertyList = [{name: 'presenter', color: 'orange'}, {name: 'etiquette', color: 'orange'}, {name: 'closed', color: 'teal'},
+            {name: 'cancelled', color: 'pink'}, {name: 'onSpot', color: 'teal'}, {name: 'noShow', color: 'pink'}];
+
         vm.clear = clear;
         vm.toggleProperty = toggleProperty;
 
@@ -30,7 +34,9 @@
         }
 
         function toggleProperty (property) {
+            vm.properties[property] = !vm.properties[property];
             vm.isSaving = true;
+            vm.serverError = null;
             GeneralRegistrationReport.bulkUpdateProperties({
                 congressId: vm.congressId,
                 registrationIds: vm.registrationIds,
@@ -44,9 +50,10 @@
         }
 
         function onSaveError (property) {
-            return function () {
+            return function (httpResponse) {
                 vm.isSaving = false;
                 vm.properties[property] = !vm.properties[property];
+                vm.serverError = (httpResponse && httpResponse.headers && httpResponse.headers('X-pcsApp-error')) || 'error.internalServerError';
             };
         }
     }

@@ -8,7 +8,12 @@
             "created": "{{ param }} confirmations successfully attached and sent",
             "language": "Language",
             "optionalText": "Optional text",
-            "email": "Email"
+            "email": "Email",
+            "recipients": "The confirmations of the {{ count }} selected registrations are attached to one email.",
+            "languages": {
+                "hu": "Hungarian",
+                "en": "English"
+            }
         }
     }
 }

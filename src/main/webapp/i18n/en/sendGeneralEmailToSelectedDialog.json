@@ -8,7 +8,8 @@
             "created": "{{ param }} email successfully sent to the selected registrations",
             "topic": "Topic",
             "emailBody": "Email body",
-            "email": "Email"
+            "email": "Email",
+            "recipients": "The email is sent to each of the {{ count }} selected registrations."
         }
     }
 }

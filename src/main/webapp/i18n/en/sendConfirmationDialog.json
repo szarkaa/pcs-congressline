@@ -8,7 +8,11 @@
             "created": "Confirmation successfully sent [email: {{ param }}].",
             "language": "Language",
             "optionalText": "Optional text",
-            "email": "Email"
+            "email": "Email",
+            "languages": {
+                "hu": "Hungarian",
+                "en": "English"
+            }
         }
     }
 }

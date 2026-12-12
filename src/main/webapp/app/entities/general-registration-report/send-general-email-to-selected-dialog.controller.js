@@ -14,12 +14,13 @@
         vm.registrationSettings.congressId = CongressSelector.getSelectedCongress().id;
         vm.registrationSettings.topic = null;
         vm.registrationSettings.emailBody = null;
+        vm.registrationCount = (registrationSettings.registrationIds || []).length;
 
         vm.clear = clear;
         vm.send = send;
 
         $timeout(function (){
-            angular.element('.form-group:eq(0)>input').focus();
+            angular.element('#field_topic').focus();
         });
 
         function clear () {
@@ -28,6 +29,7 @@
 
         function send () {
             vm.isSaving = true;
+            vm.serverError = null;
             GeneralRegistrationReport.sendGeneralEmailToSelected(createVM(), onSaveSuccess, onSaveError);
         }
 
@@ -37,8 +39,9 @@
             vm.isSaving = false;
         }
 
-        function onSaveError () {
+        function onSaveError (httpResponse) {
             vm.isSaving = false;
+            vm.serverError = (httpResponse && httpResponse.headers && httpResponse.headers('X-pcsApp-error')) || 'error.internalServerError';
         }
 
         function createVM() {

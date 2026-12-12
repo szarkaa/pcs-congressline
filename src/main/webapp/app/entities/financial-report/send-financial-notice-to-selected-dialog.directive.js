@@ -11,7 +11,7 @@
         var directive = {
             transclude: true,
             restrict: 'EA',
-            template: '<a ng-click="open()" ng-transclude>{{email}}</a>',
+            template: '<span ng-click="open()" ng-transclude></span>',
             scope: {
                 ids: "&"
             },
@@ -29,13 +29,7 @@
                     size: 'md',
                     resolve: {
                         confirmationSettings: function() {
-                            return {
-                                sendAllEmail: '',
-                                language: 'hu',
-                                optionalText: '',
-                                registrationIds: scope.ids(),
-                                congressId: null
-                            };
+                            return {registrationIds: scope.ids()};
                         },
                         translatePartialLoader: ['$translate', '$translatePartialLoader', function ($translate, $translatePartialLoader) {
                             $translatePartialLoader.addPart('sendFinancialNoticeToSelectedDialog');

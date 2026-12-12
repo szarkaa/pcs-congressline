@@ -3,10 +3,12 @@ package hu.congressline.pcs.web.rest;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.util.HtmlUtils;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -38,6 +40,8 @@ import lombok.extern.slf4j.Slf4j;
 @RestController
 @RequestMapping("/api/registrations/confirmation")
 public class ConfirmationResource {
+
+    private static final String FINANCIAL_NOTICE_DIALOG = "sendFinancialNoticeToSelectedDialog";
     private static final String MEDIA_TYPE = "application/octet-stream";
 
     private final ConfirmationPdfService service;
@@ -108,30 +112,40 @@ public class ConfirmationResource {
     @PostMapping("/notice-to-selected")
     public ResponseEntity<Void> sendFinancialNoticeToSelected(@RequestBody SendFinancialNoticeToSelectedVM vm) {
         log.debug("REST request to send financial notice to selected");
+        if (!StringUtils.hasText(vm.getTopic()) || !StringUtils.hasText(vm.getEmailBody())) {
+            return ResponseEntity.badRequest()
+                .headers(HeaderUtil.createFailureAlert(FINANCIAL_NOTICE_DIALOG, "financialnoticeempty", "Topic and email body are required")).build();
+        }
         final Congress congress = congressService.getById(Long.valueOf(vm.getCongressId()));
 
         FinancialReportVM filter = new FinancialReportVM();
         filter.setParticipantsToPay(true);
         filter.setCongressId(vm.getCongressId());
         filter.setRegistrationIds(vm.getRegistrationIds());
-        final List<FinancialReportDTO> reportDTOList = financialReportService.findAll(filter);
+        // the dialog sends plain text; the mail template renders HTML, so escape it and keep its line breaks
+        final String htmlBody = HtmlUtils.htmlEscape(vm.getEmailBody()).replaceAll("\r?\n", "<br/>");
+        // only the selected participants who still have to pay and have an email address
+        final List<FinancialReportDTO> reportDTOList = financialReportService.findAll(filter).stream()
+            .filter(dto -> StringUtils.hasText(dto.getEmail()))
+            .toList();
         reportDTOList.forEach(dto -> {
             ConfirmationPdfVM pdfVM = new ConfirmationPdfVM();
             pdfVM.setConfirmationTitleType(ConfirmationTitleType.CONFIRMATION);
-            pdfVM.setLanguage(vm.getLanguage());
+            // same rule as printing a confirmation from the report: Hungarian for Hungarian participants, English otherwise
+            pdfVM.setLanguage(dto.getCountryCode() != null && !"HU".equals(dto.getCountryCode()) ? "en" : "hu");
             pdfVM.setRegistrationId(dto.getId());
-            pdfVM.setOptionalText(vm.getOptionalText());
+            pdfVM.setOptionalText("");
             pdfVM.setCustomConfirmationEmail(dto.getEmail());
             pdfVM.setIgnoredChargeableItemIdList(new ArrayList<>());
             pdfVM.setIgnoredChargedServiceIdList(new ArrayList<>());
             ConfirmationPdfContext context = service.createContext(pdfVM);
             byte[] pdfBytes = service.generatePdf(context);
-            mailService.sendConfirmationPdfEmail(congress.getContactEmail(), pdfVM.getCustomConfirmationEmail(), null,
-                createConfirmationFilename(context), context.getConfirmationTitleType(), Locale.forLanguageTag(pdfVM.getLanguage()), context.getRegistration(), pdfBytes);
+            mailService.sendGeneralEmailWithPdf(congress.getContactEmail(), dto.getEmail(), null, vm.getTopic(), htmlBody,
+                Locale.forLanguageTag(pdfVM.getLanguage()), createConfirmationFilename(context), pdfBytes);
         });
 
         return ResponseEntity.ok()
-            .headers(HeaderUtil.createEntityCreationAlert("sendFinancialNoticeToSelectedDialog", String.valueOf(reportDTOList.size()))).build();
+            .headers(HeaderUtil.createEntityCreationAlert(FINANCIAL_NOTICE_DIALOG, String.valueOf(reportDTOList.size()))).build();
     }
 
     @SuppressWarnings("MissingJavadocMethod")

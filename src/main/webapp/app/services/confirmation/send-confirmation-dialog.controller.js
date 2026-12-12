@@ -23,7 +23,7 @@
         vm.setOptionalTextMessage = setOptionalTextMessage;
 
         $timeout(function (){
-            angular.element('.form-group:eq(1)>input').focus();
+            angular.element('#field_email').focus();
         });
 
         function clear () {

@@ -73,6 +73,18 @@ public class MailService {
         sendEmailFromTemplateSync(from, null, to, cc, null, subject, "mail/generalEmail", locale, contextVariables);
     }
 
+    @SuppressWarnings({"MissingJavadocMethod", "ParameterNumber", "MultipleStringLiterals"})
+    @Async
+    public void sendGeneralEmailWithPdf(String from, String to, String cc, String subject, String content, Locale locale, String fileName, byte[] pdfBytes) {
+        log.debug("Send general e-mail with pdf attachment[ to '{}']", to);
+        Map<String, Object> contextVariables = new HashMap<>();
+        contextVariables.put("locale", locale);
+        contextVariables.put("subject", subject);
+        contextVariables.put("content", content);
+        MailAttachment mailAttachment = MailAttachment.builder().fileName(fileName).fileExtension("pdf").content(pdfBytes).mimeType("application/pdf").build();
+        sendEmailFromTemplateSync(from, null, to, cc, null, subject, "mail/generalEmail", locale, contextVariables, mailAttachment);
+    }
+
     @Async
     public void sendEmailFromTemplate(User user, String templateName, String titleKey) {
         sendEmailFromTemplateSync(user, templateName, titleKey);

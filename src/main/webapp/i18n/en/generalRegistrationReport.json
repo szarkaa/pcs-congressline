@@ -3,7 +3,10 @@
         "generalRegistrationReport" : {
             "home": {
                 "title": "Registration Report",
-                "search": "Search for Registations"
+                "search": "Search for Registations",
+                "results": "Results",
+                "count": "{{ count }} registrations",
+                "notFound": "No registrations match the filter."
             },
             "regId": "Reg ID",
             "lastName": "Family Name",
@@ -48,7 +51,34 @@
             "sendConfirmationToSelected": "Send confirmation to selected",
             "sendAllConfirmationToEmail": "Send selected confirmations to email",
             "sendGeneralEmailToSelected": "Send email to selected",
-            "bulkActionOnSelected": "Bulk action on selected"
+            "bulkActionOnSelected": "Bulk action on selected",
+            "group": {
+                "participant": "Participant",
+                "status": "Status",
+                "services": "Services & hotel"
+            },
+            "choice": {
+                "any": "Any",
+                "yes": "Yes",
+                "no": "No"
+            },
+            "excludeCountry": "Exclude the selected country",
+            "noOptionalService": "No optional service purchased",
+            "noHotel": "No hotel purchased",
+            "selection": {
+                "count": "{{ count }} selected",
+                "selectAll": "Select all {{ total }}",
+                "clear": "Clear selection",
+                "page": "Select all on this page"
+            },
+            "action": {
+                "clearFilters": "Clear filters",
+                "downloadXls": "Download xls report",
+                "downloadXlsWithQr": "Download xls report with QR codes",
+                "details": "Open registration in a new tab",
+                "printConfirmation": "Print confirmation",
+                "sendConfirmation": "Send confirmation via email"
+            }
         }
     }
 }

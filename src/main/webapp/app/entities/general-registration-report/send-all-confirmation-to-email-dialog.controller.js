@@ -15,6 +15,7 @@
         vm.confirmationSettings.sendAllEmail = '';
         vm.confirmationSettings.language = 'hu';
         vm.confirmationSettings.optionalText = '';
+        vm.registrationCount = (confirmationSettings.registrationIds || []).length;
         OptionalText.queryByCongress({id: CongressSelector.getSelectedCongress().id}, function(result) {
             vm.optionalTexts = result;
         });
@@ -24,7 +25,7 @@
         vm.setOptionalTextMessage = setOptionalTextMessage;
 
         $timeout(function (){
-            angular.element('.form-group:eq(1)>input').focus();
+            angular.element('#field_email').focus();
         });
 
         function clear () {
@@ -33,6 +34,7 @@
 
         function send () {
             vm.isSaving = true;
+            vm.serverError = null;
             Confirmation.sendAllConfirmationToEmail(vm.confirmationSettings, onSaveSuccess, onSaveError);
         }
 
@@ -42,8 +44,9 @@
             vm.isSaving = false;
         }
 
-        function onSaveError () {
+        function onSaveError (httpResponse) {
             vm.isSaving = false;
+            vm.serverError = (httpResponse && httpResponse.headers && httpResponse.headers('X-pcsApp-error')) || 'error.internalServerError';
         }
 
         function setOptionalTextMessage(text) {
