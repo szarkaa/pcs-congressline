@@ -16,6 +16,11 @@
                 url: 'api/group-discount-invoices/congress/:id',
                 isArray: true
             },
+            'queryPage': {
+                method: 'GET',
+                url: 'api/group-discount-invoices/congress/:congressId/page',
+                isArray: true
+            },
             'get': {
                 method: 'GET',
                 transformResponse: function (data) {

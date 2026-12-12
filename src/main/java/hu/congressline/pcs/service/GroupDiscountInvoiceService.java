@@ -1,5 +1,7 @@
 package hu.congressline.pcs.service;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -267,6 +269,13 @@ public class GroupDiscountInvoiceService {
 
     public List<PayingGroupInvoiceDTO> findByCongressId(Long id) {
         return invoicePayingGroupRepository.findByPayingGroupCongressId(id).stream().map(PayingGroupInvoiceDTO::new).toList();
+    }
+
+    @SuppressWarnings("MissingJavadocMethod")
+    @Transactional(readOnly = true)
+    public Page<PayingGroupInvoiceDTO> findPageByCongressId(Long congressId, String keyword, Pageable pageable) {
+        log.debug("Request to get a page of group discount invoices by congress id: {}, keyword: {}", congressId, keyword);
+        return invoicePayingGroupRepository.searchByCongressId(congressId, keyword == null ? "" : keyword, pageable).map(PayingGroupInvoiceDTO::new);
     }
 
     @SuppressWarnings({"MissingJavadocMethod", "MultipleStringLiterals"})

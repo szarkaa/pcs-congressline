@@ -1,5 +1,9 @@
 package hu.congressline.pcs.web.rest;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -10,6 +14,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.io.IOException;
@@ -29,6 +34,7 @@ import hu.congressline.pcs.service.MailService;
 import hu.congressline.pcs.service.NavOnlineService;
 import hu.congressline.pcs.service.dto.PayingGroupInvoiceDTO;
 import hu.congressline.pcs.web.rest.util.HeaderUtil;
+import hu.congressline.pcs.web.rest.util.PaginationUtil;
 import hu.congressline.pcs.web.rest.vm.GroupDiscountInvoiceVM;
 import hu.congressline.pcs.web.rest.vm.SetPaymentDateVM;
 import jakarta.validation.Valid;
@@ -94,6 +100,16 @@ public class GroupDiscountInvoiceResource {
     public List<PayingGroupInvoiceDTO> getAllByCongressId(@PathVariable Long id) {
         log.debug("REST request to get all group discount invoices by congress id: {}", id);
         return invoiceService.findByCongressId(id);
+    }
+
+    @SuppressWarnings("MissingJavadocMethod")
+    @GetMapping("/group-discount-invoices/congress/{id}/page")
+    public ResponseEntity<List<PayingGroupInvoiceDTO>> getPageByCongressId(@PathVariable Long id, @RequestParam(required = false) String keyword,
+            @PageableDefault(size = 15, sort = "invoice.invoiceNumber", direction = Sort.Direction.DESC) Pageable pageable) throws URISyntaxException {
+        log.debug("REST request to get a page of group discount invoices by congress id: {}, keyword: {}", id, keyword);
+        Page<PayingGroupInvoiceDTO> page = invoiceService.findPageByCongressId(id, keyword, pageable);
+        HttpHeaders headers = PaginationUtil.generatePaginationHttpHeaders(page, "/api/group-discount-invoices/congress/" + id + "/page");
+        return new ResponseEntity<>(page.getContent(), headers, HttpStatus.OK);
     }
 
     @SuppressWarnings("MissingJavadocMethod")

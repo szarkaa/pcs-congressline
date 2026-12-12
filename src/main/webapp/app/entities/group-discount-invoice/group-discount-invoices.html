@@ -1,54 +1,81 @@
-<div class="row wrapper border-bottom white-bg page-heading">
-    <div class="col-lg-10">
-        <h2 data-translate="pcsApp.groupDiscountInvoice.home.title">Group Invoices</h2>
-    </div>
-    <div class="col-lg-2">
+<div ng-cloak>
+    <jhi-alert></jhi-alert>
 
-    </div>
-</div>
-<jhi-alert></jhi-alert>
-<div class="wrapper wrapper-content animated fadeInRight">
-    <div class="row">
-        <div class="col-lg-12">
-            <div class="ibox">
-                <div class="ibox-content">
-                    <table datatable="ng" id="group-discount-invoice-datatable" dt-options="vm.dtOptions" dt-column-defs="vm.dtColumnDefs" class="table table-striped table-bordered table-hover datatable-with-operations">
-                        <thead>
-                        <tr>
-                            <th><span data-translate="pcsApp.groupDiscountInvoice.invoiceNumber">Invoice Number</span></th>
-                            <th><span data-translate="pcsApp.groupDiscountInvoice.storno">Storno</span></th>
-                            <th><span data-translate="pcsApp.groupDiscountInvoice.stornoInvoiceNumber">Storno Invoice Number</span></th>
-                            <th><span data-translate="pcsApp.groupDiscountInvoice.name">Name</span></th>
-                            <th><span data-translate="pcsApp.groupDiscountInvoice.dateOfGroupPayment">Date Of Groug Payment</span></th>
-                            <th><span data-translate="pcsApp.groupDiscountInvoice.createdDate">Created Date</span></th>
-                            <th><span data-translate="pcsApp.groupDiscountInvoice.payingGroup">Paying Group</span></th>
-                            <th></th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        <tr ng-repeat="groupDiscountInvoice in vm.groupDiscountInvoices track by groupDiscountInvoice.invoicePayingGroupId">
-                            <td>{{groupDiscountInvoice.invoiceNumber}}</td>
-                            <td>{{groupDiscountInvoice.stornired}}</td>
-                            <td>{{groupDiscountInvoice.stornoInvoiceNumber}}</td>
-                            <td>{{groupDiscountInvoice.name1}}</td>
-                            <td>{{groupDiscountInvoice.dateOfGroupPayment | date:'mediumDate'}}</td>
-                            <td>{{groupDiscountInvoice.createdDate | date:'mediumDate'}}</td>
-                            <td>{{groupDiscountInvoice.payingGroupName}}</td>
-                            <td>
-                                <button class="btn btn-info" type="button" tooltip-placement="left" uib-tooltip="Download pdf"
-                                        ng-click="vm.downloadPdf(groupDiscountInvoice.invoicePayingGroupId)"><i class="fa fa-download"></i></button>
-                                <button class="btn btn-info" type="button" tooltip-placement="left" uib-tooltip="Download xls report"
-                                        ng-click="vm.downloadXls(groupDiscountInvoice.invoicePayingGroupId)"><i class="fa fa-file-excel-o"></i></button>
-                                <button class="btn btn-danger" type="submit" ng-hide="groupDiscountInvoice.storno || groupDiscountInvoice.stornired"
-                                        ui-sref="group-discount-invoice.storno({id: groupDiscountInvoice.invoicePayingGroupId})" tooltip-placement="left" uib-tooltip="Storno invoice"><i class="fa fa-undo"></i></button>
-                                <button class="btn btn-success" type="submit" ng-hide="groupDiscountInvoice.storno || groupDiscountInvoice.stornired"
-                                        ui-sref="group-discount-invoice.set-payment-date({id: groupDiscountInvoice.invoicePayingGroupId})" tooltip-placement="left" uib-tooltip="Set payment date"><i class="fa fa-calendar"></i></button>
-                            </td>
-                        </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
+    <div class="cl-card">
+        <div class="cl-card__head">
+            <h3><i class="fa fa-file-text-o"></i> <span data-translate="pcsApp.groupDiscountInvoice.home.title">Group invoices</span></h3>
         </div>
+
+        <cl-search-box state="vm.table" placeholder="{{'pcsApp.groupDiscountInvoice.home.search' | translate}}"></cl-search-box>
+
+        <div class="cl-table-scroll" ng-if="vm.table.totalItems">
+            <table class="cl-table">
+                <thead>
+                <tr>
+                    <th cl-sort-th="invoice.invoiceNumber" sort-state="vm.table">
+                        <span data-translate="pcsApp.groupDiscountInvoice.invoiceNumber">Invoice number</span>
+                        <i class="fa cl-sort-icon"></i>
+                    </th>
+                    <th cl-sort-th="invoice.stornired" sort-state="vm.table">
+                        <span data-translate="pcsApp.groupDiscountInvoice.storno">Storno</span>
+                        <i class="fa cl-sort-icon"></i>
+                    </th>
+                    <th cl-sort-th="invoice.stornoInvoiceNumber" sort-state="vm.table">
+                        <span data-translate="pcsApp.groupDiscountInvoice.stornoInvoiceNumber">Storno invoice number</span>
+                        <i class="fa cl-sort-icon"></i>
+                    </th>
+                    <th cl-sort-th="invoice.name1" sort-state="vm.table">
+                        <span data-translate="pcsApp.groupDiscountInvoice.name">Name</span>
+                        <i class="fa cl-sort-icon"></i>
+                    </th>
+                    <th cl-sort-th="dateOfGroupPayment" sort-state="vm.table">
+                        <span data-translate="pcsApp.groupDiscountInvoice.dateOfGroupPayment">Date of group payment</span>
+                        <i class="fa cl-sort-icon"></i>
+                    </th>
+                    <th cl-sort-th="invoice.createdDate" sort-state="vm.table">
+                        <span data-translate="pcsApp.groupDiscountInvoice.createdDate">Created date</span>
+                        <i class="fa cl-sort-icon"></i>
+                    </th>
+                    <th cl-sort-th="payingGroup.name" sort-state="vm.table">
+                        <span data-translate="pcsApp.groupDiscountInvoice.payingGroup">Paying group</span>
+                        <i class="fa cl-sort-icon"></i>
+                    </th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr ng-repeat="groupDiscountInvoice in vm.table.pageRows track by groupDiscountInvoice.invoicePayingGroupId">
+                    <td>{{groupDiscountInvoice.invoiceNumber}}</td>
+                    <td>
+                        <span class="cl-pill cl-pill--pink" ng-if="groupDiscountInvoice.storno" data-translate="pcsApp.groupDiscountInvoice.storno">Storno</span>
+                        <span class="cl-pill cl-pill--orange" ng-if="groupDiscountInvoice.stornired" data-translate="pcsApp.groupDiscountInvoice.stornired">Stornired</span>
+                    </td>
+                    <td>{{groupDiscountInvoice.stornoInvoiceNumber}}</td>
+                    <td>{{groupDiscountInvoice.name1}}</td>
+                    <td>{{groupDiscountInvoice.dateOfGroupPayment | date:'mediumDate'}}</td>
+                    <td>{{groupDiscountInvoice.createdDate | date:'mediumDate'}}</td>
+                    <td>{{groupDiscountInvoice.payingGroupName}}</td>
+                    <td>
+                        <div class="cl-row-actions">
+                            <button class="cl-icon-btn" type="button" title="{{'pcsApp.groupDiscountInvoice.action.downloadPdf' | translate}}"
+                                    ng-click="vm.downloadPdf(groupDiscountInvoice.invoicePayingGroupId)"><i class="fa fa-download"></i></button>
+                            <button class="cl-icon-btn" type="button" title="{{'pcsApp.groupDiscountInvoice.action.downloadXls' | translate}}"
+                                    ng-click="vm.downloadXls(groupDiscountInvoice.invoicePayingGroupId)"><i class="fa fa-file-excel-o"></i></button>
+                            <button class="cl-icon-btn" type="button" title="{{'pcsApp.groupDiscountInvoice.action.setPaymentDate' | translate}}"
+                                    ng-hide="groupDiscountInvoice.storno || groupDiscountInvoice.stornired"
+                                    ui-sref="group-discount-invoice.set-payment-date({id: groupDiscountInvoice.invoicePayingGroupId})"><i class="fa fa-calendar"></i></button>
+                            <button class="cl-icon-btn cl-icon-btn--danger" type="button" title="{{'pcsApp.groupDiscountInvoice.action.storno' | translate}}"
+                                    ng-hide="groupDiscountInvoice.storno || groupDiscountInvoice.stornired"
+                                    ui-sref="group-discount-invoice.storno({id: groupDiscountInvoice.invoicePayingGroupId})"><i class="fa fa-undo"></i></button>
+                        </div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <cl-pager ng-if="vm.table.totalItems" state="vm.table"></cl-pager>
+
+        <p class="cl-empty" ng-if="!vm.table.totalItems && !vm.table.loading" data-translate="pcsApp.groupDiscountInvoice.home.notFound">No group invoices found.</p>
     </div>
 </div>

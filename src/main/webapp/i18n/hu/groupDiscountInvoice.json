@@ -2,7 +2,7 @@
     "pcsApp": {
         "groupDiscountInvoice" : {
             "home": {
-                "title": "Group Invoices",
+                "title": "Group invoices",
                 "createLabel": "Create a new Group Invoice",
                 "setPaymentDateLabel": "Setting payment date",
                 "setupLabel": "Print setup of creating group invoice for {{name}}",
@@ -10,8 +10,8 @@
                 "invoiceSetupDateLabel": "Invoice setup changeable data",
                 "paymentMethodLabel": "Payment method",
                 "stornoLabel": "Confirm storno operation",
-                "search": "Search for Group Invoice",
-                "stornoLabel": "Confirm storno operation"
+                "search": "Search for invoice number, name or paying group",
+                "notFound": "No group invoices found."
             },
             "created": "A new Group Invoice is created with identifier {{ param }}",
             "updated": "A Group Invoice is updated with identifier {{ param }}",
@@ -55,6 +55,12 @@
                 "endDateLessThanStartDate": "End date must be later than Start date.",
                 "dateOfFulfilmentLessThanStartDate": "Date of fulfilment must be later than Start date.",
                 "emailResent": "Invoice has been successfully resent."
+            },
+            "action": {
+                "downloadPdf": "Download pdf",
+                "downloadXls": "Download xls report",
+                "storno": "Storno invoice",
+                "setPaymentDate": "Set payment date"
             },
             "confirmation": {
                 "email": "Email",

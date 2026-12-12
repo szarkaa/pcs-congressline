@@ -43,7 +43,7 @@
                         controller: 'GroupDiscountInvoiceSetPaymentDateDialogController',
                         controllerAs: 'vm',
                         backdrop: 'static',
-                        size: 'lg',
+                        size: 'md',
                         resolve: {
                             entity: function () {
                                 return {
@@ -81,7 +81,7 @@
                         $state.go('group-discount-invoice', null, { reload: 'group-discount-invoice' });
                     }, function() {
                         $state.go('^');
-                    })
+                    });
                 }]
             });
     }
