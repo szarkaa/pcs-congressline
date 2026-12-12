@@ -1,60 +1,94 @@
-<div class="row wrapper border-bottom white-bg page-heading">
-    <div class="col-lg-10">
-        <h2 translate="pcsApp.room.home.listTitle" translate-values="{hotelName: '{{vm.congressHotel.name}}'}">Rooms for {{vm.congressHotel.name}}</h2>
-    </div>
-    <div class="col-lg-2">
+<div ng-cloak>
+    <jhi-alert></jhi-alert>
 
-    </div>
-</div>
-<jhi-alert></jhi-alert>
-<div class="wrapper wrapper-content animated fadeInRight">
-    <div class="row">
-        <div class="col-lg-12">
-            <div class="ibox">
-                <div class="ibox-title float-e-margins">
-                    <button class="btn btn-primary" type="submit" ui-sref="room.new">
-                        <i class="fa fa-plus"></i>
-                    </button>
-
-                    <button class="btn btn-info" type="submit" ui-sref="congress-hotel">
-                        <i class="fa fa-arrow-left"></i>
-                    </button>
-                    <!--<div ibox-tools></div>-->
-                </div>
-                <div class="ibox-content">
-                    <table datatable="ng" id="room-datatable" dt-options="dtOptions" dt-column-defs="dtColumnDefs" class="table table-striped table-bordered table-hover datatable-with-operations">
-                        <thead>
-                        <tr>
-                            <th><span translate="pcsApp.room.roomType">RoomType</span></th>
-                            <th><span translate="pcsApp.room.bed">Bed</span></th>
-                            <th><span translate="pcsApp.room.quantity">Quantity</span></th>
-                            <th><span translate="pcsApp.room.reserved">Reserved</span></th>
-                            <th><span translate="pcsApp.room.price">Price</span></th>
-                            <th><span translate="pcsApp.room.currency">Currency</span></th>
-                            <th><span translate="pcsApp.room.vatInfo">Vat Info</span></th>
-                            <th></th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        <tr ng-repeat="room in vm.rooms track by room.id">
-                            <td>{{room.roomType}}</td>
-                            <td>{{room.bed}}</td>
-                            <td>{{room.quantity}}</td>
-                            <td><span ng-repeat="(reservationDate, reserved) in room.reservations">{{reservationDate | date: 'yyyy-MM-dd' }}: {{reserved }}<br></span></td>
-                            <td>{{room.price}}</td>
-                            <td>{{room.currency.currency}}</td>
-                            <td>{{room.vatInfo.name}}</td>
-                            <td>
-                                <button class="btn btn-info" type="submit"
-                                        ui-sref="room.edit({id: room.id})"><i class="fa fa-pencil-square-o"></i></button>
-                                <button class="btn btn-danger" type="submit"
-                                        ui-sref="room.delete({id: room.id})"><i class="fa fa-trash-o"></i></button>
-                            </td>
-                        </tr>
-                        </tbody>
-                    </table>
-                </div>
+    <div class="cl-card">
+        <div class="cl-card__head">
+            <h3><i class="fa fa-bed"></i> <span data-translate="pcsApp.room.home.listTitle" translate-values="{hotelName: '{{vm.congressHotel.name}}'}">Rooms for {{vm.congressHotel.name}}</span></h3>
+            <div class="cl-row-actions">
+                <button type="button" class="cl-icon-btn" title="{{'entity.action.back' | translate}}" ui-sref="congress-hotel">
+                    <i class="fa fa-arrow-left"></i>
+                </button>
+                <a class="cl-btn cl-btn--primary" ui-sref="room.new">
+                    <i class="fa fa-plus"></i>
+                    <span data-translate="pcsApp.room.home.createLabel">Create a new room</span>
+                </a>
             </div>
         </div>
+
+        <cl-search-box state="vm.table" placeholder="{{'pcsApp.room.home.search' | translate}}"></cl-search-box>
+
+        <div class="cl-table-scroll" ng-if="vm.table.totalItems">
+            <table class="cl-table">
+                <thead>
+                <tr>
+                    <th cl-sort-th="roomType" sort-state="vm.table">
+                        <span data-translate="pcsApp.room.roomType">Room type</span>
+                        <i class="fa cl-sort-icon"></i>
+                    </th>
+                    <th cl-sort-th="bed" sort-state="vm.table">
+                        <span data-translate="pcsApp.room.bed">Bed</span>
+                        <i class="fa cl-sort-icon"></i>
+                    </th>
+                    <th cl-sort-th="quantity" sort-state="vm.table">
+                        <span data-translate="pcsApp.room.quantity">Quantity</span>
+                        <i class="fa cl-sort-icon"></i>
+                    </th>
+                    <th><span data-translate="pcsApp.room.reserved">Reserved</span></th>
+                    <th cl-sort-th="price" sort-state="vm.table">
+                        <span data-translate="pcsApp.room.price">Price</span>
+                        <i class="fa cl-sort-icon"></i>
+                    </th>
+                    <th cl-sort-th="currency.currency" sort-state="vm.table">
+                        <span data-translate="pcsApp.room.currency">Currency</span>
+                        <i class="fa cl-sort-icon"></i>
+                    </th>
+                    <th cl-sort-th="vatInfo.name" sort-state="vm.table">
+                        <span data-translate="pcsApp.room.vatInfo">Vat info</span>
+                        <i class="fa cl-sort-icon"></i>
+                    </th>
+                    <th cl-sort-th="onlineVisibility" sort-state="vm.table">
+                        <span data-translate="pcsApp.room.onlineVisibility">Online visibility</span>
+                        <i class="fa cl-sort-icon"></i>
+                    </th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr ng-repeat="room in vm.table.pageRows track by room.id">
+                    <td>{{room.roomType}}</td>
+                    <td>{{room.bed}}</td>
+                    <td>{{room.quantity}}</td>
+                    <td>
+                        <div class="cl-occupancy" ng-if="vm.hasReservations(room)">
+                            <div class="cl-occupancy__day" ng-repeat="(reservationDate, reserved) in room.reservations"
+                                 ng-class="vm.occupancyLevel(reserved, room.quantity) ? 'cl-occupancy__day--' + vm.occupancyLevel(reserved, room.quantity) : ''"
+                                 title="{{reservationDate | date:'yyyy-MM-dd'}}: {{reserved}} / {{room.quantity}}">
+                                <span class="cl-occupancy__date">{{reservationDate | date:'MMM d'}}</span>
+                                <span class="cl-occupancy__count">{{reserved}}<span class="cl-occupancy__total"> / {{room.quantity}}</span></span>
+                                <span class="cl-occupancy__bar"><span class="cl-occupancy__fill" ng-style="{width: vm.occupancyPercent(reserved, room.quantity) + '%'}"></span></span>
+                            </div>
+                        </div>
+                        <span class="cl-occupancy__none" ng-if="!vm.hasReservations(room)">&ndash;</span>
+                    </td>
+                    <td>{{room.price}}</td>
+                    <td>{{room.currency.currency}}</td>
+                    <td>{{room.vatInfo.name}}</td>
+                    <td><span class="cl-pill" ng-if="room.onlineVisibility" ng-class="room.onlineVisibility === 'VISIBLE' ? 'cl-pill--teal' : 'cl-pill--orange'">{{'pcsApp.OnlineVisibility.' + room.onlineVisibility | translate}}</span></td>
+                    <td>
+                        <div class="cl-row-actions">
+                            <button class="cl-icon-btn" type="button" title="{{'entity.action.edit' | translate}}"
+                                    ui-sref="room.edit({id: room.id})"><i class="fa fa-pencil"></i></button>
+                            <button class="cl-icon-btn cl-icon-btn--danger" type="button" title="{{'entity.action.delete' | translate}}"
+                                    ui-sref="room.delete({id: room.id})"><i class="fa fa-trash"></i></button>
+                        </div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <cl-pager ng-if="vm.table.totalItems" state="vm.table"></cl-pager>
+
+        <p class="cl-empty" ng-if="!vm.table.totalItems && !vm.table.loading" data-translate="pcsApp.room.home.notFound">No rooms found.</p>
     </div>
 </div>

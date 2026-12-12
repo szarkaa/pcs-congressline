@@ -26,6 +26,8 @@
             congressHotelId: $stateParams.congressHotelId
         };
 
+        // reserved rooms per date ({'2026-05-01': 3, ...}); the quantity can't go below the busiest day
+        vm.reservations = entity.reservations || {};
         vm.vatInfos = [];
         vm.currencies = [];
         vm.congressHotel = congressHotel;
@@ -60,6 +62,7 @@
 
         function save () {
             vm.isSaving = true;
+            vm.errorMessage = null;
             if (vm.room.id !== null) {
                 Room.update(vm.room, onSaveSuccess, onSaveError);
             } else {
@@ -73,17 +76,19 @@
             //vm.isSaving = false;
         }
 
-        function onSaveError () {
+        function onSaveError (httpResponse) {
             vm.isSaving = false;
+            var errorKey = httpResponse && httpResponse.headers && httpResponse.headers('X-pcsApp-error');
+            vm.errorMessage = errorKey || 'error.internalServerError';
         }
 
         function getMaxReservedRoomNumber () {
             var reserved = 0;
-            for (var i = 0; i < vm.room.reservations && vm.room.reservations.length; i++) {
-                if (vm.room.reservations[i].reserved > reserved) {
-                    reserved = vm.room.reservations[i].reserved;
+            angular.forEach(vm.reservations, function (count) {
+                if (count > reserved) {
+                    reserved = count;
                 }
-            }
+            });
             return reserved;
         }
 

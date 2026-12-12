@@ -1,5 +1,7 @@
 package hu.congressline.pcs.service;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -83,6 +85,13 @@ public class RoomService {
     @Transactional(readOnly = true)
     public List<Room> findAllByCongressHotelId(Long id) {
         return repository.findAllByCongressHotelId(id);
+    }
+
+    @SuppressWarnings("MissingJavadocMethod")
+    @Transactional(readOnly = true)
+    public Page<Room> findPageByCongressHotelId(Long congressHotelId, String keyword, Pageable pageable) {
+        log.debug("Request to get a page of rooms by congress hotel id: {}, keyword: {}", congressHotelId, keyword);
+        return repository.searchByCongressHotelId(congressHotelId, keyword == null ? "" : keyword, pageable);
     }
 
     @SuppressWarnings("MissingJavadocMethod")

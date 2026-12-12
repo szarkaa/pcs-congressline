@@ -5,7 +5,10 @@
                 "title": "Selected hotels",
                 "createLabel": "Create a new selected hotel",
                 "createOrEditLabel": "Create or edit a selected hotel",
-                "search": "Search for selected hotel"
+                "search": "Search for code, name or city",
+                "notFound": "No hotels are selected for this congress yet.",
+                "selectLabel": "Select hotels",
+                "rooms": "Rooms"
             },
             "created": "A hotel is selected to the congress with hotel code: {{ param }}",
             "updated": "A selected hotel is updated with hotel code {{ param }}",
@@ -14,11 +17,14 @@
                 "question": "Are you sure you want to delete a selected Hotel {{ id }}?"
             },
             "selectHotel": {
-                "title": "Hotel Selection"
+                "title": "Hotel selection",
+                "selected": "Selected",
+                "hint": "Ticking or unticking a hotel adds it to or removes it from the congress right away."
             },
             "hotel": "Hotel",
             "code": "Code",
-            "name": "Name"
+            "name": "Name",
+            "city": "City"
         }
     }
 }

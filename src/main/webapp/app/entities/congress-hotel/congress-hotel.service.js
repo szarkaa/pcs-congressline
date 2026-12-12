@@ -16,6 +16,11 @@
                 url: 'api/congress-hotels/congress/:id',
                 isArray: true
             },
+            'queryPage': {
+                method: 'GET',
+                url: 'api/congress-hotels/congress/:congressId/page',
+                isArray: true
+            },
             'get': {
                 method: 'GET',
                 transformResponse: function (data) {

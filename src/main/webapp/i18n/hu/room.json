@@ -6,7 +6,8 @@
                 "listTitle": "Rooms for {{ hotelName }}",
                 "createLabel": "Create a new room",
                 "createOrEditLabel": "Create or edit a room for {{ name }}",
-                "search": "Search for room"
+                "search": "Search for room type, currency or vat info",
+                "notFound": "No rooms found."
             },
             "created": "A new room has been created successfully",
             "updated": "A room has been updated successfully",

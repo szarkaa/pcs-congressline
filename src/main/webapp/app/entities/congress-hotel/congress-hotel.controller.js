@@ -5,25 +5,29 @@
         .module('pcsApp')
         .controller('CongressHotelController', CongressHotelController);
 
-    CongressHotelController.$inject = ['$scope', '$state', 'CongressHotel', 'CongressSelector', 'DTOptionsBuilder', 'DTColumnDefBuilder'];
+    CongressHotelController.$inject = ['CongressHotel', 'CongressSelector', 'ClTable'];
 
-    function CongressHotelController ($scope, $state, CongressHotel, CongressSelector, DTOptionsBuilder, DTColumnDefBuilder) {
+    function CongressHotelController (CongressHotel, CongressSelector, ClTable) {
         var vm = this;
-        $scope.dtOptions = DTOptionsBuilder.newOptions();
-        $scope.dtOptions.withOption('order', [1, 'asc']);
-        $scope.dtOptions.withOption('stateSave', true);
-        $scope.dtColumnDefs = [
-            // negative int calculated from the right of the columns
-            DTColumnDefBuilder.newColumnDef(-1).notSortable()
-        ];
 
-        vm.congressHotels = [];
+        vm.table = ClTable.createState({
+            key: 'congress-hotel',
+            defaultSortField: 'hotel.name',
+            defaultSortDir: 'asc',
+            fetch: fetchPage
+        });
 
-        loadAll();
+        vm.table.load();
 
-        function loadAll() {
-            CongressHotel.queryByCongress({id: CongressSelector.getSelectedCongress().id}, function(result) {
-                vm.congressHotels = result;
+        function fetchPage (params) {
+            CongressHotel.queryPage({
+                congressId: CongressSelector.getSelectedCongress().id,
+                page: params.page,
+                size: params.size,
+                sort: params.sort,
+                keyword: params.keyword
+            }, function (result, headers) {
+                vm.table.applyResult(result, Number(headers('X-Total-Count')));
             });
         }
     }

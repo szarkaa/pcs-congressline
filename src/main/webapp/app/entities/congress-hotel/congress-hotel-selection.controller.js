@@ -5,49 +5,51 @@
         .module('pcsApp')
         .controller('CongressHotelSelectionController', CongressHotelSelectionController);
 
-    CongressHotelSelectionController.$inject = ['$scope', '$rootScope', '$stateParams', 'CongressHotel', 'CongressSelector', 'Hotel', 'DTOptionsBuilder', 'DTColumnDefBuilder'];
+    CongressHotelSelectionController.$inject = ['CongressHotel', 'CongressSelector', 'Hotel', 'ClTable'];
 
-    function CongressHotelSelectionController ($scope, $rootScope, $stateParams, CongressHotel, CongressSelector, Hotel, DTOptionsBuilder, DTColumnDefBuilder) {
+    function CongressHotelSelectionController (CongressHotel, CongressSelector, Hotel, ClTable) {
         var vm = this;
-        vm.dtOptions = DTOptionsBuilder.newOptions();
-        vm.dtOptions.withOption('order', [1, 'asc']);
-        vm.dtOptions.withOption('stateSave', true);
-        vm.dtColumnDefs = [
-            DTColumnDefBuilder.newColumnDef(0).notSortable()
-        ];
 
+        // checkbox state per hotel id; a hotel is selected when the congress has a congress hotel for it
         vm.selectedHotels = {};
-        vm.hotels = [];
         vm.congressHotels = [];
-        vm.loadAllHotel = loadAllHotel;
-        vm.loadAllCongressHotel = loadAllCongressHotel;
         vm.toggleHotelSelection = toggleHotelSelection;
 
-        function loadAllCongressHotel() {
-            CongressHotel.queryByCongress({ id: CongressSelector.getSelectedCongress().id }, function(result) {
-                vm.congressHotels = result;
-                initSelectedHotels();
+        // every hotel (paged, searchable, sortable) - the congress' own hotels are loaded in full once,
+        // they only drive the checkboxes
+        vm.table = ClTable.createState({
+            key: 'congress-hotel-selection',
+            defaultSortField: 'name',
+            defaultSortDir: 'asc',
+            fetch: fetchPage
+        });
+
+        CongressHotel.queryByCongress({id: CongressSelector.getSelectedCongress().id}, function (result) {
+            vm.congressHotels = result;
+            for (var i = 0; i < vm.congressHotels.length; i++) {
+                vm.selectedHotels[vm.congressHotels[i].hotelId.toString()] = true;
+            }
+        });
+
+        vm.table.load();
+
+        function fetchPage (params) {
+            Hotel.queryPage(params, function (result, headers) {
+                vm.table.applyResult(result, Number(headers('X-Total-Count')));
             });
         }
 
-        function loadAllHotel() {
-            Hotel.query(function(result) {
-                vm.hotels = result;
-                initSelectedHotels();
-            });
-        }
-
-        vm.loadAllCongressHotel();
-        vm.loadAllHotel();
-
+        // called after the checkbox already flipped its model - the real state is vm.congressHotels,
+        // and the checkbox is put back to it if the request fails
         function toggleHotelSelection(hotelId) {
-            if (isHotelIdSelected(hotelId)) {
-                CongressHotel.delete(getCongressHotel(CongressSelector.getSelectedCongress().id, hotelId),
-                    function (result) {
+            var congressHotel = getCongressHotel(hotelId);
+            if (congressHotel) {
+                CongressHotel.delete({id: congressHotel.id},
+                    function () {
                         removeCongressHotel(hotelId);
                         vm.selectedHotels[hotelId.toString()] = false;
                     },
-                    function (result) {
+                    function () {
                         vm.selectedHotels[hotelId.toString()] = true;
                     });
             } else {
@@ -56,15 +58,15 @@
                         vm.congressHotels.push(result);
                         vm.selectedHotels[hotelId.toString()] = true;
                     },
-                    function (result) {
+                    function () {
                         vm.selectedHotels[hotelId.toString()] = false;
                     });
             }
         }
 
-        function getCongressHotel(congressId, hotelId) {
+        function getCongressHotel(hotelId) {
             for (var i = 0; i < vm.congressHotels.length; i++) {
-                if (vm.congressHotels[i].congressId === congressId && vm.congressHotels[i].hotelId === hotelId) {
+                if (vm.congressHotels[i].hotelId === hotelId) {
                     return vm.congressHotels[i];
                 }
             }
@@ -77,28 +79,6 @@
                     vm.congressHotels.splice(i, 1);
                     break;
                 }
-            }
-        }
-
-        function isHotelIdSelected(hotelId) {
-            for (var i = 0; i < vm.congressHotels.length; i++) {
-                if (vm.congressHotels[i].hotelId === hotelId) {
-                    return true;
-                }
-            }
-            return false;
-        }
-
-        function initSelectedHotels() {
-            var i, hotelId;
-            for (i = 0; i < vm.hotels.length; i++) {
-                hotelId = vm.hotels[i].id;
-                vm.selectedHotels[hotelId.toString()] = false;
-            }
-
-            for (i = 0; i < vm.congressHotels.length; i++) {
-                hotelId = vm.congressHotels[i].hotelId;
-                vm.selectedHotels[hotelId.toString()] = true;
             }
         }
     }

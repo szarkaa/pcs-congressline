@@ -1717,6 +1717,85 @@ above (#f5a000/Arial/4px radius), which predates the corporate CSS extract.
     font-size: 11.5px;
 }
 
+/* ---- per-day occupancy chips (e.g. reserved rooms / room quantity) ---- */
+.cl-occupancy {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    max-width: 420px;
+}
+
+.cl-occupancy__day {
+    box-sizing: border-box;
+    min-width: 66px;
+    padding: 5px 8px 6px;
+    border-radius: 9px;
+    background: #eefbf5;
+    color: #1f9d6e;
+    line-height: 1.2;
+}
+
+.cl-occupancy__date {
+    display: block;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--cl-ink-soft);
+    white-space: nowrap;
+}
+
+.cl-occupancy__count {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.cl-occupancy__total {
+    font-weight: 600;
+    opacity: .65;
+}
+
+.cl-occupancy__bar {
+    display: block;
+    position: relative;
+    height: 4px;
+    margin-top: 4px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, .07);
+    overflow: hidden;
+}
+
+.cl-occupancy__fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    border-radius: 999px;
+    background: var(--cl-teal);
+}
+
+.cl-occupancy__day--high {
+    background: #fff4e6;
+    color: var(--cl-orange-dark);
+}
+
+.cl-occupancy__day--high .cl-occupancy__fill {
+    background: var(--cl-orange);
+}
+
+.cl-occupancy__day--full {
+    background: #ffeef1;
+    color: var(--cl-pink);
+}
+
+.cl-occupancy__day--full .cl-occupancy__fill {
+    background: var(--cl-pink);
+}
+
+.cl-occupancy__none {
+    color: var(--cl-ink-soft);
+}
+
 /* small inline select for use inside table rows */
 .cl-select {
     height: 34px;

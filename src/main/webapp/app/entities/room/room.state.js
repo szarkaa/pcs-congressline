@@ -27,9 +27,6 @@
                 congressHotel: ['$stateParams', 'CongressHotel', function ($stateParams, CongressHotel) {
                     return CongressHotel.get({id: $stateParams.congressHotelId}).$promise;
                 }],
-                rooms: ['$stateParams', 'Room', function ($stateParams, Room) {
-                    return Room.queryByCongressHotelId({id: $stateParams.congressHotelId});
-                }],
                 translatePartialLoader: ['$translate', '$translatePartialLoader', function ($translate, $translatePartialLoader) {
                     $translatePartialLoader.addPart('room');
                     $translatePartialLoader.addPart('onlineVisibility');
@@ -100,7 +97,7 @@
                         congressHotel: function () {
                             return congressHotel;
                         }
-                    },
+                    }
                 }).result.then(function() {
                     $state.go('room', null, { reload: 'room' });
                 }, function() {
