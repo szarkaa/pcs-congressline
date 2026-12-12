@@ -2,6 +2,8 @@ package hu.congressline.pcs.service;
 
 import org.apache.poi.ss.usermodel.DataFormatter;
 import org.apache.poi.xssf.usermodel.XSSFCell;
+import org.apache.poi.xssf.usermodel.XSSFCellStyle;
+import org.apache.poi.xssf.usermodel.XSSFFont;
 import org.apache.poi.xssf.usermodel.XSSFRow;
 import org.apache.poi.xssf.usermodel.XSSFSheet;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
@@ -10,6 +12,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
 
 import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -204,6 +207,35 @@ public class RegistrationService {
         oosService.deleteAllByRegistrationId(id);
         workplaceService.deleteByRegistrationId(id);
         repository.deleteById(id);
+    }
+
+    /**
+     * Blank registration upload file: a single sheet whose first row holds every column header
+     * {@link #processUploadedRegistrations(PcsBatchUploadVm)} accepts, in {@link RegistrationUploadHeader} order.
+     * Built from the enum, so the template always matches what the upload parser expects.
+     */
+    @Transactional(readOnly = true)
+    public byte[] createUploadTemplateXlsx() throws IOException {
+        try (XSSFWorkbook workbook = new XSSFWorkbook(); ByteArrayOutputStream out = new ByteArrayOutputStream()) {
+            final XSSFSheet sheet = workbook.createSheet("registrations");
+            final XSSFFont boldFont = workbook.createFont();
+            boldFont.setBold(true);
+            final XSSFCellStyle headerStyle = workbook.createCellStyle();
+            headerStyle.setFont(boldFont);
+
+            final XSSFRow headerRow = sheet.createRow(0);
+            final RegistrationUploadHeader[] headers = RegistrationUploadHeader.values();
+            for (int colIdx = 0; colIdx < headers.length; colIdx++) {
+                final XSSFCell cell = headerRow.createCell(colIdx);
+                cell.setCellValue(headers[colIdx].getHeaderName());
+                cell.setCellStyle(headerStyle);
+                sheet.autoSizeColumn(colIdx);
+            }
+            sheet.createFreezePane(0, 1);
+
+            workbook.write(out);
+            return out.toByteArray();
+        }
     }
 
     @SuppressWarnings("MissingJavadocMethod")

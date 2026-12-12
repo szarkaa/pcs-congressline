@@ -5,15 +5,16 @@
         .module('pcsApp')
         .controller('RegistrationUploadDialogController', RegistrationUploadDialogController);
 
-    RegistrationUploadDialogController.$inject = ['$scope', '$state', '$translate', 'uploadFile', 'DataUtils', 'Registration'];
+    RegistrationUploadDialogController.$inject = ['$scope', '$state', '$translate', '$window', 'uploadFile', 'DataUtils', 'Registration'];
 
-    function RegistrationUploadDialogController ($scope, $state, $translate, uploadFile, DataUtils, Registration) {
+    function RegistrationUploadDialogController ($scope, $state, $translate, $window, uploadFile, DataUtils, Registration) {
         var vm = this;
 
         vm.uploadFile = uploadFile;
         vm.back = back;
         vm.messages = [];
         vm.sendUpload = sendUpload;
+        vm.downloadTemplate = downloadTemplate;
 
         vm.setFile = setFile;
         vm.clearFile = clearFile;
@@ -30,6 +31,10 @@
                     });
                 });
             }
+        }
+
+        function downloadTemplate() {
+            $window.location.href = 'api/registrations/upload-template';
         }
 
         function back() {

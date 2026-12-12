@@ -1,7 +1,9 @@
 package hu.congressline.pcs.web.rest;
 
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -12,6 +14,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.io.IOException;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.util.List;
@@ -64,6 +67,22 @@ public class RegistrationResource {
         return ResponseEntity.ok()
             .headers(HeaderUtil.createEntityUpdateAlert(ENTITY_NAME, result.getRegId().toString()))
             .body(new RegistrationDTO(result));
+    }
+
+    @SuppressWarnings("MissingJavadocMethod")
+    @GetMapping("/registrations/upload-template")
+    public ResponseEntity<byte[]> downloadUploadTemplate() {
+        log.debug("REST request to download the blank registration upload template");
+        try {
+            final byte[] templateXlsx = registrationService.createUploadTemplateXlsx();
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(new MediaType("application", "vnd.openxmlformats-officedocument.spreadsheetml.sheet"));
+            headers.add(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"registration-upload-template.xlsx\"");
+            return new ResponseEntity<>(templateXlsx, headers, HttpStatus.OK);
+        } catch (IOException e) {
+            log.error("An error occurred while creating the registration upload template XLSX", e);
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        }
     }
 
     @SuppressWarnings("MissingJavadocMethod")

@@ -4,9 +4,16 @@
     <form name="editForm" role="form" novalidate class="cl-card">
         <div class="cl-card__head">
             <h3><i class="fa fa-upload"></i> <span data-translate="pcsApp.registration.home.uploadTitle">Registration upload</span></h3>
-            <button type="button" class="cl-icon-btn" title="{{'entity.action.back' | translate}}" ng-click="vm.back()">
-                <i class="fa fa-arrow-left"></i>
-            </button>
+            <div class="cl-row-actions">
+                <button type="button" class="cl-icon-btn" ng-click="vm.downloadTemplate()"
+                        uib-tooltip="{{'pcsApp.registration.action.downloadUploadTemplate' | translate}}" tooltip-placement="left"
+                        aria-label="{{'pcsApp.registration.action.downloadUploadTemplate' | translate}}">
+                    <i class="fa fa-download"></i>
+                </button>
+                <button type="button" class="cl-icon-btn" title="{{'entity.action.back' | translate}}" ng-click="vm.back()">
+                    <i class="fa fa-arrow-left"></i>
+                </button>
+            </div>
         </div>
 
         <p class="cl-cell-note" data-translate="pcsApp.registration.home.uploadHint">Select an .xlsx file with the registrations to import, then upload it.</p>

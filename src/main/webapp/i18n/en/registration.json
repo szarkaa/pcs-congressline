@@ -97,6 +97,7 @@
                 "confirmation": "Confirmation",
                 "invoices": "Invoices",
                 "upload": "Upload",
+                "downloadUploadTemplate": "Download blank xls upload file",
                 "copyWorkplaceAddress": "Copy the address of the workplace",
                 "newWorkplace": "New workplace",
                 "newCountry": "New country",
