@@ -4,14 +4,35 @@
             "home": {
                 "title": "Online registrations",
                 "createOrEditLabel": "Accept an online registration",
-                "search": "Search for online registration"
+                "search": "Search for name, address, phone, email or country",
+                "notFound": "No online registrations found."
+            },
+            "selection": {
+                "count": "{{ count }} selected",
+                "selectAll": "Select all {{ total }} matching",
+                "clear": "Clear selection",
+                "page": "Select all on this page"
+            },
+            "action": {
+                "accept": "Accept",
+                "acceptAll": "Accept selected",
+                "deleteAll": "Delete selected",
+                "downloadPdf": "Download pdf",
+                "downloadAttachment": "Download attachment",
+                "downloadAllPdf": "Download pdf of the selected",
+                "downloadAllAttachments": "Download attachments of the selected"
+            },
+            "section": {
+                "contact": "Address and contact",
+                "customAnswers": "Custom questions",
+                "none": "None"
             },
             "created": "A new online registration is created with identifier {{ param }}",
             "updated": "{{ param }} selected online registration is accepted successfully",
             "deletedAll": "{{ param }} selected online registration is deleted successfully",
             "deleted": "An online registration is deleted with identifier {{ param }}",
             "delete": {
-                "question": "Are you sure you want to delete online registration {{ id }}?"
+                "question": "Are you sure you want to delete the online registration of {{ name }}?"
             },
             "deleteAll": {
                 "question": "Are you sure you want to delete all the selected online registrations?"

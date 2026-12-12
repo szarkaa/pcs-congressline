@@ -1,255 +1,172 @@
-<div class="row wrapper border-bottom white-bg page-heading">
-    <div style="padding-left: 15px">
-        <h2 data-translate="pcsApp.backendOnlineReg.home.createOrEditLabel" translate-values="{lastName: '{{vm.backendOnlineReg.lastName}}', firstName: '{{vm.backendOnlineReg.firstName}}'}">Create a new registration for {{vm.backendOnlineReg.lastName + ', ' + vm.backendOnlineReg.firstName}}</h2>
-    </div>
-</div>
-<jhi-alert></jhi-alert>
-<div class="wrapper wrapper-content animated fadeInRight">
-    <div class="row">
-        <div class="col-lg-12">
-            <div class="ibox">
-                <div class="ibox-content">
-                    <div class="row m-b-sm">
-                        <div class="col-xs-2">
-                            <label class="control-label" data-translate="pcsApp.onlineReg.title" for="field_title">Title</label>
-                            <input type="text" class="form-control" name="title" id="field_title" autocomplete="off" disabled ng-value="vm.backendOnlineReg.title" />
-                        </div>
-                        <div class="col-xs-5">
-                            <label class="control-label" data-translate="pcsApp.onlineReg.lastName" for="field_lastName">Last name</label>
-                            <input type="text" class="form-control" name="lastName" id="field_lastName" autocomplete="off" disabled ng-value="vm.backendOnlineReg.lastName" />
-                        </div>
-                        <div class="col-xs-5">
-                            <label class="control-label" data-translate="pcsApp.onlineReg.firstName" for="field_firstName">First name</label>
-                            <input type="text" class="form-control" name="firstName" id="field_firstName" autocomplete="off" disabled ng-value="vm.backendOnlineReg.firstName" />
-                        </div>
-                    </div>
+<div ng-cloak>
+    <jhi-alert></jhi-alert>
 
-                    <div class="row m-b-sm">
-                        <div class="col-xs-6">
-                            <label class="control-label" data-translate="pcsApp.onlineReg.position" for="field_position">Position</label>
-                            <input type="text" class="form-control" name="position" id="field_position" autocomplete="off" disabled ng-value="vm.backendOnlineReg.position" />
-                        </div>
-                        <div class="col-xs-6">
-                            <label class="control-label" data-translate="pcsApp.onlineReg.department" for="field_department">Department</label>
-                            <input type="text" class="form-control" name="department" id="field_department" autocomplete="off" disabled ng-value="vm.backendOnlineReg.department" />
-                        </div>
-                    </div>
-                    <div class="row m-b-sm">
-                        <div class="col-xs-6">
-                            <label class="control-label" data-translate="pcsApp.onlineReg.workplace" for="field_workplace">Workplace</label>
-                            <input type="text" class="form-control" name="workplace" id="field_workplace" autocomplete="off" disabled ng-value="vm.backendOnlineReg.workplace" />
-                        </div>
-                        <div class="col-xs-6">
-                            <label class="control-label" data-translate="pcsApp.onlineReg.otherData" for="field_otherData">Other data</label>
-                            <input type="text" class="form-control" name="otherData" id="field_otherData" autocomplete="off" disabled ng-value="vm.backendOnlineReg.otherData" />
-                        </div>
-                    </div>
-                    <div class="row m-b-sm">
-                        <div class="col-xs-6">
-                            <label class="control-label" data-translate="pcsApp.onlineReg.custom1Data" for="field_custom1Data">Custom data1</label>
-                            <input type="text" class="form-control" name="custom1Data" id="field_custom1Data" autocomplete="off" disabled ng-value="vm.backendOnlineReg.custom1Data" />
-                        </div>
-                        <div class="col-xs-6">
-                            <label class="control-label" data-translate="pcsApp.onlineReg.custom2Data" for="field_custom2Data">Custom data1</label>
-                            <input type="text" class="form-control" name="custom2Data" id="field_custom2Data" autocomplete="off" disabled ng-value="vm.backendOnlineReg.custom2Data" />
-                        </div>
-                    </div>
-                    <div class="row m-b-sm">
-                        <div class="col-xs-2">
-                            <label class="control-label" data-translate="pcsApp.onlineReg.zipCode" for="field_zipCode">Zip code</label>
-                            <input type="text" class="form-control" name="zipCode" id="field_zipCode" autocomplete="off" disabled ng-value="vm.backendOnlineReg.zipCode" />
-                        </div>
-                        <div class="col-xs-4">
-                            <label class="control-label" data-translate="pcsApp.onlineReg.city" for="field_city">City</label>
-                            <input type="text" class="form-control" name="city" id="field_city" autocomplete="off" disabled ng-value="vm.backendOnlineReg.city" />
-                        </div>
-                        <div class="col-xs-4">
-                            <label class="control-label" data-translate="pcsApp.onlineReg.street" for="field_street">Street</label>
-                            <input type="text" class="form-control" name="street" id="field_street" autocomplete="off" disabled ng-value="vm.backendOnlineReg.street" />
-                        </div>
-                        <div class="col-xs-2">
-                            <label class="control-label" data-translate="pcsApp.onlineReg.country" for="field_country">Country</label>
-                            <input type="text" class="form-control" name="country" id="field_country" autocomplete="off" disabled ng-value="vm.backendOnlineReg.country.name" />
-                        </div>
-                    </div>
-                    <div class="row m-b-sm">
-                        <div class="col-xs-6">
-                            <label class="control-label" data-translate="pcsApp.onlineReg.phone" for="field_phone">Phone</label>
-                            <input type="text" class="form-control" name="phone" id="field_phone" autocomplete="off" disabled ng-value="vm.backendOnlineReg.phone" />
-                        </div>
-                        <div class="col-xs-6">
-                            <label class="control-label" data-translate="pcsApp.onlineReg.email" for="field_email">Email</label>
-                            <input type="text" class="form-control" name="email" id="field_email" autocomplete="off" disabled ng-value="vm.backendOnlineReg.email" />
-                        </div>
-                    </div>
-
-                    <div class="row m-b-sm" ng-if="vm.backendOnlineReg.attachmentFile">
-                        <div class="col-xs-12">
-                            <label class="control-label" data-translate="pcsApp.onlineReg.attachment" for="field_attachment">Attachment</label>
-                            <div class="input-group">
-                                <input type="text" ng-value="vm.backendOnlineReg.attachmentName + ' ' + vm.backendOnlineReg.attachmentContentType + ' ' + vm.byteSize(vm.backendOnlineReg.attachmentFile)"
-                                       autocomplete="off"  name="field_attachment" id="field_attachment" disabled class="form-control"/>
-                                <span class="input-group-btn">
-                                    <button type="button" class="btn btn-white" ng-click="vm.downloadAttachment(vm.backendOnlineReg.id)">Download</button>
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="row m-b-sm">
-                        <div class="col-xs-12">
-                            <label class="control-label" data-translate="pcsApp.onlineReg.registration" for="field_regType">Registration</label>
-                            <input type="text" class="form-control" name="regType" id="field_regType" autocomplete="off" disabled ng-value="vm.backendOnlineReg.registrationTypeName" />
-                        </div>
-                    </div>
-
-                    <div class="row m-b-sm">
-                        <div class="col-xs-12">
-                            <label class="control-label" data-translate="pcsApp.onlineReg.home.extraRegistration">Extra Registration(s)</label>
-                            <table class="table chargeable-item online-accept-table">
-                                <thead>
-                                <tr>
-                                    <th data-translate="pcsApp.onlineReg.type">Type</th>
-                                    <th data-translate="pcsApp.onlineReg.accompanies">Accompanies</th>
-                                </tr>
-                                </thead>
-                                <tbody>
-                                <tr ng-repeat="rt in vm.backendOnlineReg.extraRegTypes track by $index">
-                                    <td>
-                                        {{rt.registrationTypeName}}
-                                    </td>
-                                    <td>
-                                        <small ng-repeat="acc in rt.accompanies">{{!$first ? ', ' : ''}}{{acc.lastName + ' ' + acc.firstName}}</small>
-                                    </td>
-                                </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-
-                    <div class="row m-b-sm">
-                        <div class="col-xs-8">
-                            <label class="control-label" data-translate="pcsApp.onlineReg.room" for="field_room">Room</label>
-                            <input type="text" class="form-control" name="room" id="field_room" autocomplete="off" disabled ng-value="vm.backendOnlineReg.roomType ? vm.backendOnlineReg.roomType + ' - ' + vm.backendOnlineReg.hotelName : null" />
-                        </div>
-                        <div class="col-xs-2">
-                            <label class="control-label" data-translate="pcsApp.onlineReg.arrivalDate" for="field_arrivalDate">Arrival date</label>
-                            <input type="text" class="form-control" name="arrivalDate" id="field_arrivalDate" autocomplete="off" disabled ng-value="vm.backendOnlineReg.arrivalDate" />
-                        </div>
-                        <div class="col-xs-2">
-                            <label class="control-label" data-translate="pcsApp.onlineReg.departureDate" for="field_departureDate">Departure date</label>
-                            <input type="text" class="form-control" name="departureDate" id="field_departureDate" autocomplete="off" disabled ng-value="vm.backendOnlineReg.departureDate" />
-                        </div>
-                    </div>
-
-                    <div class="row m-b-sm">
-                        <div class="col-xs-12">
-                            <label class="control-label" data-translate="pcsApp.onlineReg.roommate" for="field_roommate">Roommate</label>
-                            <input type="text" class="form-control" name="roommate" id="field_roommate" autocomplete="off" disabled ng-value="vm.backendOnlineReg.roommate" />
-                        </div>
-                    </div>
-
-                    <div class="row m-b-sm">
-                        <div class="col-xs-12">
-                            <label class="control-label" data-translate="pcsApp.onlineReg.roomRemark" for="field_roomRemark">Room remark</label>
-                            <textarea class="form-control" name="roomRemark" id="field_roomRemark" row="5" autocomplete="off" disabled>{{vm.backendOnlineReg.roomRemark}}</textarea>
-                        </div>
-                    </div>
-
-                    <div class="row m-b-sm">
-                        <div class="col-xs-12">
-                            <label class="control-label" data-translate="pcsApp.onlineReg.home.optionalService">Optional services</label>
-                            <table class="table chargeable-item online-accept-table">
-                                <thead>
-                                <tr>
-                                    <th data-translate="pcsApp.onlineReg.osName">Name</th>
-                                    <th data-translate="pcsApp.onlineReg.osPax">Pax</th>
-                                </tr>
-                                </thead>
-                                <tbody>
-                                <tr ng-repeat="os in vm.backendOnlineReg.optionalServices track by $index">
-                                    <td>
-                                        {{os.optionalServiceName}} <small>{{os.optionalService.startDate | date: 'longDate'}}</small>
-                                    </td>
-                                    <td>
-                                        {{os.participants}}
-                                    </td>
-                                </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-
-                    <div class="row m-b-sm">
-                        <div class="col-xs-12">
-                            <label class="control-label" data-translate="pcsApp.onlineReg.paymentMethod" for="field_paymentMethod">Payment method</label>
-                            <input type="text" class="form-control" name="paymentMethod" id="field_paymentMethod" autocomplete="off" disabled ng-value="vm.backendOnlineReg.paymentMethod" />
-                        </div>
-                    </div>
-
-                    <div class="row m-b-sm">
-                        <div class="col-xs-8">
-                            <label class="control-label" data-translate="pcsApp.onlineReg.invoiceName" for="field_invoiceName">Invoice name</label>
-                            <input type="text" class="form-control" name="invoiceName" id="field_invoiceName" autocomplete="off" disabled ng-value="vm.backendOnlineReg.invoiceName" />
-                        </div>
-                        <div class="col-xs-4">
-                            <label class="control-label" data-translate="pcsApp.onlineReg.invoiceCountry" for="field_invoiceCountry">Invoice country</label>
-                            <input type="text" class="form-control" name="invoiceCountry" id="field_invoiceCountry" autocomplete="off" disabled ng-value="vm.backendOnlineReg.invoiceCountry.name" />
-                        </div>
-                    </div>
-                    <div class="row m-b-sm">
-                        <div class="col-xs-6">
-                            <label class="control-label" data-translate="pcsApp.onlineReg.invoiceZipCode" for="field_invoiceZipCode">Invoice zipcode</label>
-                            <input type="text" class="form-control" name="invoiceZipCode" id="field_invoiceZipCode" autocomplete="off" disabled ng-value="vm.backendOnlineReg.invoiceZipCode" />
-                        </div>
-                        <div class="col-xs-6">
-                            <label class="control-label" data-translate="pcsApp.onlineReg.invoiceCity" for="field_invoiceCity">Invoice address</label>
-                            <input type="text" class="form-control" name="invoiceAddress" id="field_invoiceCity" autocomplete="off" disabled ng-value="vm.backendOnlineReg.invoiceCity" />
-                        </div>
-                    </div>
-                    <div class="row m-b-sm">
-                        <div class="col-xs-12">
-                            <label class="control-label" data-translate="pcsApp.onlineReg.invoiceAddress" for="field_invoiceAddress">Invoice address</label>
-                            <input type="text" class="form-control" name="invoiceAddress" id="field_invoiceAddress" autocomplete="off" disabled ng-value="vm.backendOnlineReg.invoiceAddress" />
-                        </div>
-                    </div>
-                    <div class="row m-b-sm">
-                        <div class="col-xs-6">
-                            <label class="control-label" data-translate="pcsApp.onlineReg.invoiceReferenceNumberShort" for="field_invoiceReferenceNumber">Invoice ref number</label>
-                            <input type="text" class="form-control" name="invoiceReferenceNumber" id="field_invoiceReferenceNumber" autocomplete="off" disabled ng-value="vm.backendOnlineReg.invoiceReferenceNumber" />
-                        </div>
-                        <div class="col-xs-6">
-                            <label class="control-label" data-translate="pcsApp.onlineReg.invoiceTaxNumberShort" for="field_invoiceTaxNumber">Invoice tax number</label>
-                            <input type="text" class="form-control" name="invoiceTaxNumber" id="field_invoiceTaxNumber" autocomplete="off" disabled ng-value="vm.backendOnlineReg.invoiceTaxNumber" />
-                        </div>
-                    </div>
-                </div>
+    <div class="cl-card cl-detail-hero">
+        <div class="cl-card__head">
+            <h3>
+                <i class="fa fa-user-plus"></i>
+                <span data-translate="pcsApp.backendOnlineReg.home.createOrEditLabel">Accept an online registration</span>
+            </h3>
+            <div class="cl-row-actions">
+                <button type="button" class="cl-icon-btn" title="{{'entity.action.back' | translate}}" ng-click="vm.cancel()">
+                    <i class="fa fa-arrow-left"></i>
+                </button>
+                <button type="button" class="cl-icon-btn" title="{{'pcsApp.backendOnlineReg.action.downloadPdf' | translate}}" ng-click="vm.downloadPdf(vm.backendOnlineReg.id)">
+                    <i class="fa fa-file-pdf-o"></i>
+                </button>
+                <button type="button" class="cl-btn cl-btn--primary" ui-sref="backend-online-reg.accept-confirmation({id: vm.backendOnlineReg.id})">
+                    <i class="fa fa-user-plus"></i> <span data-translate="entity.action.accept">Accept</span>
+                </button>
             </div>
-
-            <div class="ibox" ng-if="vm.customAnswers.length">
-                <div class="ibox-content">
-                    <div class="row m-b-sm" ng-repeat="answer in vm.customAnswers track by answer.id">
-                        <div class="col-xs-12">
-                            <label class="control-label" for="field_custom_answer{{answer.id}}">{{answer.question.question}}</label>
-                            <input type="text" class="form-control" name="custom_answer{{answer.id}}"
-                                   id="field_custom_answer{{answer.id}}" autocomplete="off" disabled ng-value="answer.answer" />
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="ibox">
-                <div class="ibox-title float-e-margins">
-                    <button type="submit" ui-sref="backend-online-reg.accept-confirmation({id: vm.backendOnlineReg.id})" class="btn btn-primary">
-                        <span class="fa fa-group"></span>&nbsp;<span data-translate="entity.action.accept ">Accept</span>
-                    </button>
-                    <button type="button" class="btn btn-default" ng-click="vm.cancel()">
-                        <span class="glyphicon glyphicon-ban-circle"></span>&nbsp;<span data-translate="entity.action.cancel">Cancel</span>
-                    </button>
-                </div>
-            </div>
+        </div>
+        <div class="cl-detail-hero__name">
+            <span ng-if="vm.backendOnlineReg.title">{{vm.backendOnlineReg.title}}</span>
+            {{vm.backendOnlineReg.lastName}} {{vm.backendOnlineReg.firstName}}
+        </div>
+        <div class="cl-detail-hero__meta">
+            <span ng-if="vm.backendOnlineReg.email"><i class="fa fa-envelope"></i> {{vm.backendOnlineReg.email}}</span>
+            <span ng-if="vm.backendOnlineReg.phone"><i class="fa fa-phone"></i> {{vm.backendOnlineReg.phone}}</span>
+            <span ng-if="vm.backendOnlineReg.registrationTypeName" class="cl-pill cl-pill--orange">{{vm.backendOnlineReg.registrationTypeName}}</span>
+            <span ng-if="vm.paymentMethodKey" class="cl-pill cl-pill--teal">{{vm.paymentMethodKey | translate}}</span>
         </div>
     </div>
 
-</div>
+    <div class="cl-detail-layout">
+        <div class="cl-card">
+            <div class="cl-card__head">
+                <h3><i class="fa fa-user"></i> <span data-translate="pcsApp.onlineReg.home.personalData">Personal data</span></h3>
+            </div>
+            <dl class="cl-detail-grid">
+                <div><dt data-translate="pcsApp.onlineReg.title">Title</dt><dd>{{vm.backendOnlineReg.title || '–'}}</dd></div>
+                <div><dt data-translate="pcsApp.onlineReg.lastName">Last name</dt><dd>{{vm.backendOnlineReg.lastName || '–'}}</dd></div>
+                <div><dt data-translate="pcsApp.onlineReg.firstName">First name</dt><dd>{{vm.backendOnlineReg.firstName || '–'}}</dd></div>
+                <div><dt data-translate="pcsApp.onlineReg.position">Position</dt><dd>{{vm.backendOnlineReg.position || '–'}}</dd></div>
+                <div><dt data-translate="pcsApp.onlineReg.department">Department</dt><dd>{{vm.backendOnlineReg.department || '–'}}</dd></div>
+                <div><dt data-translate="pcsApp.onlineReg.workplace">Workplace</dt><dd>{{vm.backendOnlineReg.workplace || '–'}}</dd></div>
+                <div class="cl-detail-grid__wide"><dt data-translate="pcsApp.onlineReg.otherData">Other data</dt><dd>{{vm.backendOnlineReg.otherData || '–'}}</dd></div>
+                <div ng-if="vm.backendOnlineReg.custom1Data"><dt data-translate="pcsApp.onlineReg.custom1Data">Custom data(1)</dt><dd>{{vm.backendOnlineReg.custom1Data}}</dd></div>
+                <div ng-if="vm.backendOnlineReg.custom2Data"><dt data-translate="pcsApp.onlineReg.custom2Data">Custom data(2)</dt><dd>{{vm.backendOnlineReg.custom2Data}}</dd></div>
+            </dl>
+        </div>
 
+        <div class="cl-card">
+            <div class="cl-card__head">
+                <h3><i class="fa fa-map-marker"></i> <span data-translate="pcsApp.backendOnlineReg.section.contact">Address and contact</span></h3>
+            </div>
+            <dl class="cl-detail-grid">
+                <div><dt data-translate="pcsApp.onlineReg.zipCode">Zip code</dt><dd>{{vm.backendOnlineReg.zipCode || '–'}}</dd></div>
+                <div><dt data-translate="pcsApp.onlineReg.city">City</dt><dd>{{vm.backendOnlineReg.city || '–'}}</dd></div>
+                <div><dt data-translate="pcsApp.onlineReg.street">Street</dt><dd>{{vm.backendOnlineReg.street || '–'}}</dd></div>
+                <div><dt data-translate="pcsApp.onlineReg.country">Country</dt><dd>{{vm.backendOnlineReg.country.name || '–'}}</dd></div>
+                <div><dt data-translate="pcsApp.onlineReg.phone">Phone</dt><dd>{{vm.backendOnlineReg.phone || '–'}}</dd></div>
+                <div><dt data-translate="pcsApp.onlineReg.email">Email</dt><dd class="cl-cell-break">{{vm.backendOnlineReg.email || '–'}}</dd></div>
+            </dl>
+        </div>
+
+        <div class="cl-card">
+            <div class="cl-card__head">
+                <h3><i class="fa fa-tags"></i> <span data-translate="pcsApp.onlineReg.home.registration">Registration</span></h3>
+            </div>
+            <dl class="cl-detail-grid">
+                <div class="cl-detail-grid__wide"><dt data-translate="pcsApp.onlineReg.registration">Registration</dt><dd>{{vm.backendOnlineReg.registrationTypeName || '–'}}</dd></div>
+                <div class="cl-detail-grid__wide" ng-if="vm.backendOnlineReg.attachmentFile">
+                    <dt data-translate="pcsApp.onlineReg.attachment">Attachment</dt>
+                    <dd>
+                        <a href="" class="cl-link" ng-click="vm.downloadAttachment(vm.backendOnlineReg.id)">
+                            <i class="fa fa-paperclip"></i> {{vm.backendOnlineReg.attachmentName}}
+                        </a>
+                        <span class="cl-cell-note">{{vm.backendOnlineReg.attachmentContentType}}, {{vm.byteSize(vm.backendOnlineReg.attachmentFile)}}</span>
+                    </dd>
+                </div>
+            </dl>
+
+            <h4 class="cl-detail-subhead" data-translate="pcsApp.onlineReg.home.extraRegistration">Extra Registration(s)</h4>
+            <table class="cl-table cl-table--static" ng-if="vm.backendOnlineReg.extraRegTypes.length">
+                <thead>
+                <tr>
+                    <th data-translate="pcsApp.onlineReg.type">Type</th>
+                    <th data-translate="pcsApp.onlineReg.accompanies">Accompanies</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr ng-repeat="rt in vm.backendOnlineReg.extraRegTypes track by $index">
+                    <td>{{rt.registrationTypeName}}</td>
+                    <td><span ng-repeat="acc in rt.accompanies">{{!$first ? ', ' : ''}}{{acc.lastName + ' ' + acc.firstName}}</span></td>
+                </tr>
+                </tbody>
+            </table>
+            <p class="cl-detail-none" ng-if="!vm.backendOnlineReg.extraRegTypes.length" data-translate="pcsApp.backendOnlineReg.section.none">None</p>
+        </div>
+
+        <div class="cl-card">
+            <div class="cl-card__head">
+                <h3><i class="fa fa-bed"></i> <span data-translate="pcsApp.onlineReg.home.hotelBooking">Hotel Booking</span></h3>
+            </div>
+            <dl class="cl-detail-grid" ng-if="vm.backendOnlineReg.roomType">
+                <div class="cl-detail-grid__wide"><dt data-translate="pcsApp.onlineReg.room">Room</dt><dd>{{vm.backendOnlineReg.roomType}} &ndash; {{vm.backendOnlineReg.hotelName}}</dd></div>
+                <div><dt data-translate="pcsApp.onlineReg.arrivalDate">Arrival date</dt><dd>{{vm.backendOnlineReg.arrivalDate || '–'}}</dd></div>
+                <div><dt data-translate="pcsApp.onlineReg.departureDate">Departure date</dt><dd>{{vm.backendOnlineReg.departureDate || '–'}}</dd></div>
+                <div class="cl-detail-grid__wide"><dt data-translate="pcsApp.onlineReg.roommate">Roommate</dt><dd>{{vm.backendOnlineReg.roommate || '–'}}</dd></div>
+                <div class="cl-detail-grid__wide"><dt data-translate="pcsApp.onlineReg.roomRemark">Room remark</dt><dd class="cl-detail-pre">{{vm.backendOnlineReg.roomRemark || '–'}}</dd></div>
+            </dl>
+            <p class="cl-detail-none" ng-if="!vm.backendOnlineReg.roomType" data-translate="pcsApp.backendOnlineReg.section.none">None</p>
+        </div>
+
+        <div class="cl-card">
+            <div class="cl-card__head">
+                <h3><i class="fa fa-cubes"></i> <span data-translate="pcsApp.onlineReg.home.optionalService">Optional services</span></h3>
+            </div>
+            <table class="cl-table cl-table--static" ng-if="vm.backendOnlineReg.optionalServices.length">
+                <thead>
+                <tr>
+                    <th data-translate="pcsApp.onlineReg.osName">Name</th>
+                    <th data-translate="pcsApp.onlineReg.osPax">Pax</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr ng-repeat="os in vm.backendOnlineReg.optionalServices track by $index">
+                    <td>{{os.optionalServiceName}} <span class="cl-cell-note" ng-if="os.optionalService.startDate">{{os.optionalService.startDate | date:'longDate'}}</span></td>
+                    <td>{{os.participants}}</td>
+                </tr>
+                </tbody>
+            </table>
+            <p class="cl-detail-none" ng-if="!vm.backendOnlineReg.optionalServices.length" data-translate="pcsApp.backendOnlineReg.section.none">None</p>
+        </div>
+
+        <div class="cl-card">
+            <div class="cl-card__head">
+                <h3><i class="fa fa-credit-card"></i> <span data-translate="pcsApp.onlineReg.home.billing">Invoice / Receipt / Billing</span></h3>
+            </div>
+            <dl class="cl-detail-grid">
+                <div class="cl-detail-grid__wide"><dt data-translate="pcsApp.onlineReg.paymentMethod">Payment method</dt><dd>{{vm.paymentMethodKey ? (vm.paymentMethodKey | translate) : (vm.backendOnlineReg.paymentMethod || '–')}}</dd></div>
+                <div class="cl-detail-grid__wide"><dt data-translate="pcsApp.onlineReg.invoiceName">Invoice name</dt><dd>{{vm.backendOnlineReg.invoiceName || '–'}}</dd></div>
+                <div><dt data-translate="pcsApp.onlineReg.invoiceZipCode">Invoice zipcode</dt><dd>{{vm.backendOnlineReg.invoiceZipCode || '–'}}</dd></div>
+                <div><dt data-translate="pcsApp.onlineReg.invoiceCity">Invoice city</dt><dd>{{vm.backendOnlineReg.invoiceCity || '–'}}</dd></div>
+                <div><dt data-translate="pcsApp.onlineReg.invoiceAddress">Invoice address</dt><dd>{{vm.backendOnlineReg.invoiceAddress || '–'}}</dd></div>
+                <div><dt data-translate="pcsApp.onlineReg.invoiceCountry">Invoice country</dt><dd>{{vm.backendOnlineReg.invoiceCountry.name || '–'}}</dd></div>
+                <div><dt data-translate="pcsApp.onlineReg.invoiceReferenceNumberShort">Invoice ref number</dt><dd>{{vm.backendOnlineReg.invoiceReferenceNumber || '–'}}</dd></div>
+                <div><dt data-translate="pcsApp.onlineReg.invoiceTaxNumberShort">Invoice tax number</dt><dd>{{vm.backendOnlineReg.invoiceTaxNumber || '–'}}</dd></div>
+            </dl>
+        </div>
+
+        <div class="cl-card cl-detail-layout__wide" ng-if="vm.customAnswers.length">
+            <div class="cl-card__head">
+                <h3><i class="fa fa-question-circle"></i> <span data-translate="pcsApp.backendOnlineReg.section.customAnswers">Custom questions</span></h3>
+            </div>
+            <dl class="cl-detail-grid">
+                <div class="cl-detail-grid__wide" ng-repeat="answer in vm.customAnswers track by answer.id">
+                    <dt>{{answer.question.question}}</dt><dd>{{answer.answer || '–'}}</dd>
+                </div>
+            </dl>
+        </div>
+    </div>
+
+    <div class="cl-detail-footer">
+        <button type="button" class="cl-btn cl-btn--ghost" ng-click="vm.cancel()">
+            <span data-translate="entity.action.cancel">Cancel</span>
+        </button>
+        <button type="button" class="cl-btn cl-btn--primary" ui-sref="backend-online-reg.accept-confirmation({id: vm.backendOnlineReg.id})">
+            <i class="fa fa-user-plus"></i> <span data-translate="entity.action.accept">Accept</span>
+        </button>
+    </div>
+</div>

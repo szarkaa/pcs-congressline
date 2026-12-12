@@ -1,5 +1,7 @@
 package hu.congressline.pcs.service;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
@@ -165,6 +167,27 @@ public class OnlineRegService {
             .map(OnlineRegistration::getId).collect(Collectors.toSet()));
         return onlineRegistrations.stream().map(hu.congressline.pcs.service.dto.OnlineRegistrationDTO::new)
             .peek(dto -> dto.setHasAttachment(onlineRegIdsWithAttachment.contains(dto.getId()))).collect(Collectors.toList());
+    }
+
+    @SuppressWarnings("MissingJavadocMethod")
+    @Transactional(readOnly = true)
+    public Page<hu.congressline.pcs.service.dto.OnlineRegistrationDTO> findPageByCongressId(Long congressId, String keyword, Pageable pageable) {
+        log.debug("Request to get a page of online registrations by congress id: {}, keyword: {}", congressId, keyword);
+        final Page<OnlineRegistration> page = repository.searchByCongressId(congressId, keyword == null ? "" : keyword, pageable);
+        final Set<Long> onlineRegIdsWithAttachment = pcsFileService.findAllOnlineRegistrationIdsWithAttachment(page.getContent().stream()
+            .map(OnlineRegistration::getId).collect(Collectors.toSet()));
+        return page.map(onlineReg -> {
+            final hu.congressline.pcs.service.dto.OnlineRegistrationDTO dto = new hu.congressline.pcs.service.dto.OnlineRegistrationDTO(onlineReg);
+            dto.setHasAttachment(onlineRegIdsWithAttachment.contains(dto.getId()));
+            return dto;
+        });
+    }
+
+    @SuppressWarnings("MissingJavadocMethod")
+    @Transactional(readOnly = true)
+    public List<Long> findIdsByCongressId(Long congressId, String keyword) {
+        log.debug("Request to get the ids of online registrations by congress id: {}, keyword: {}", congressId, keyword);
+        return repository.searchIdsByCongressId(congressId, keyword == null ? "" : keyword);
     }
 
     @SuppressWarnings("MissingJavadocMethod")

@@ -1,76 +1,118 @@
-<div class="row wrapper border-bottom white-bg page-heading">
-    <div class="col-lg-10">
-        <h2 translate="pcsApp.backendOnlineReg.home.title">OptionalServices</h2>
-    </div>
-    <div class="col-lg-2">
+<div ng-cloak>
+    <jhi-alert></jhi-alert>
 
-    </div>
-</div>
-<jhi-alert></jhi-alert>
-<div class="wrapper wrapper-content animated fadeInRight">
-    <div class="row">
-        <div class="col-lg-12">
-            <div class="ibox">
-                <div class="ibox-title float-e-margins" ng-if="vm.isAnyOnlineRegIdSelected()">
-                    <button class="btn btn-primary" type="submit" tooltip-placement="top" uib-tooltip="Accept all selected" ui-sref="backend-online-reg.accept-confirmation-all">
-                        <i class="fa fa-group"></i>
-                    </button>
-                    <button class="btn btn-danger" type="submit" tooltip-placement="top" uib-tooltip="Delete all selected" ui-sref="backend-online-reg.delete-confirmation-all">
-                        <i class="fa fa-trash-o"></i>
-                    </button>
-                    <button class="btn btn-info" type="submit" tooltip-placement="top" uib-tooltip="Download all selected" ng-click="vm.downloadAllSelected()">
-                        <i class="fa fa-download"></i>
-                    </button>
-                    <button class="btn btn-success" type="submit" tooltip-placement="top" uib-tooltip="Download all attachments selected" ng-click="vm.downloadAllAttachmentsSelected()">
-                        <i class="fa fa-download"></i>
-                    </button>
-                </div>
-                <div class="ibox-content">
-                    <table datatable="ng" dt-options="vm.dtOptions" dt-column-defs="vm.dtColumnDefs" id="backend-online-reg-datatable" class="table table-striped table-bordered table-hover datatable-with-operations">
-                        <thead>
-                        <tr>
-                            <th><input ng-model="vm.allOnlineRegIdSelected" ng-change="vm.toggleAllOnlineRegSelection()" type="checkbox" /></th>
-                            <th><span translate="pcsApp.onlineReg.lastName">Family name</span></th>
-                            <th><span translate="pcsApp.onlineReg.firstName">First name</span></th>
-                            <th><span translate="pcsApp.onlineReg.zipCode">Zip code</span></th>
-                            <th><span translate="pcsApp.onlineReg.city">City</span></th>
-                            <th><span translate="pcsApp.onlineReg.street">Street</span></th>
-                            <th><span translate="pcsApp.onlineReg.country">Country</span></th>
-                            <th><span translate="pcsApp.onlineReg.phone">Phone</span></th>
-                            <th><span translate="pcsApp.onlineReg.email">Email</span></th>
-                            <th><span translate="pcsApp.onlineReg.dateOfApp">Date of app.</span></th>
-                            <th></th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        <tr ng-repeat="backendOnlineReg in vm.backendOnlineRegs track by backendOnlineReg.id">
-                            <td>
-                                <input ng-model="vm.onlineRegFilter.selectedOnlineRegIds[backendOnlineReg.id.toString()]" ng-change="vm.toggleOnlineRegSelection(backendOnlineReg.id)" type="checkbox" />
-                            </td>
-                            <td>{{backendOnlineReg.lastName}}</td>
-                            <td>{{backendOnlineReg.firstName}}</td>
-                            <td>{{backendOnlineReg.zipCode}}</td>
-                            <td>{{backendOnlineReg.city}}</td>
-                            <td>{{backendOnlineReg.street}}</td>
-                            <td>{{backendOnlineReg.country.name}}</td>
-                            <td>{{backendOnlineReg.phone}}</td>
-                            <td>{{backendOnlineReg.email}}</td>
-                            <td>{{backendOnlineReg.dateOfApp | date: 'yyyy-MM-dd HH:mm:ss'}}</td>
-                            <td>
-                                <button class="btn btn-primary" type="submit" tooltip-placement="top" uib-tooltip="Accept"
-                                        ui-sref="backend-online-reg.accept({id:backendOnlineReg.id})"><i class="fa fa-group"></i></button>
-                                <button class="btn btn-info" type="submit" tooltip-placement="top" uib-tooltip="Download pdf"
-                                        ng-click="vm.downloadPdf(backendOnlineReg.id)"><i class="fa fa-download"></i></button>
-                                <button class="btn btn-success" type="submit" ng-if="backendOnlineReg.hasAttachment" tooltip-placement="top" uib-tooltip="Download attachment"
-                                        ng-click="vm.downloadAttachment(backendOnlineReg.id)"><i class="fa fa-download"></i></button>
-                                <button class="btn btn-danger" type="submit" tooltip-placement="top" uib-tooltip="Delete"
-                                        ui-sref="backend-online-reg.delete({id:backendOnlineReg.id})"><i class="fa fa-trash-o"></i></button>
-                            </td>
-                        </tr>
-                        </tbody>
-                    </table>
-                </div>
+    <div class="cl-card">
+        <div class="cl-card__head">
+            <h3><i class="fa fa-globe"></i> <span data-translate="pcsApp.backendOnlineReg.home.title">Online registrations</span></h3>
+        </div>
+
+        <cl-search-box state="vm.table" placeholder="{{'pcsApp.backendOnlineReg.home.search' | translate}}"></cl-search-box>
+
+        <div class="cl-selection-bar" ng-if="vm.isAnyOnlineRegIdSelected()">
+            <div class="cl-selection-bar__info">
+                <strong data-translate="pcsApp.backendOnlineReg.selection.count" translate-values="{count: vm.selectedCount()}">{{vm.selectedCount()}} selected</strong>
+                <a href="" class="cl-link" ng-if="vm.selectedCount() < vm.table.totalItems && !vm.selectingAll" ng-click="vm.selectAllMatching()"
+                   data-translate="pcsApp.backendOnlineReg.selection.selectAll" translate-values="{total: vm.table.totalItems}">Select all {{vm.table.totalItems}}</a>
+                <i class="fa fa-spinner fa-spin" ng-if="vm.selectingAll"></i>
+                <a href="" class="cl-link" ng-click="vm.clearSelection()" data-translate="pcsApp.backendOnlineReg.selection.clear">Clear selection</a>
+            </div>
+            <div class="cl-row-actions">
+                <button type="button" class="cl-icon-btn" title="{{'pcsApp.backendOnlineReg.action.downloadAllPdf' | translate}}" ng-click="vm.downloadAllSelected()">
+                    <i class="fa fa-file-pdf-o"></i>
+                </button>
+                <button type="button" class="cl-icon-btn" title="{{'pcsApp.backendOnlineReg.action.downloadAllAttachments' | translate}}" ng-click="vm.downloadAllAttachmentsSelected()">
+                    <i class="fa fa-file-archive-o"></i>
+                </button>
+                <button type="button" class="cl-btn cl-btn--danger" ui-sref="backend-online-reg.delete-confirmation-all">
+                    <i class="fa fa-trash"></i> <span data-translate="pcsApp.backendOnlineReg.action.deleteAll">Delete selected</span>
+                </button>
+                <button type="button" class="cl-btn cl-btn--primary" ui-sref="backend-online-reg.accept-confirmation-all">
+                    <i class="fa fa-user-plus"></i> <span data-translate="pcsApp.backendOnlineReg.action.acceptAll">Accept selected</span>
+                </button>
             </div>
         </div>
+
+        <div class="cl-table-scroll" ng-if="vm.table.totalItems">
+            <table class="cl-table cl-table--static">
+                <thead>
+                <tr>
+                    <th class="cl-check-cell">
+                        <input type="checkbox" ng-checked="vm.isPageSelected()" ng-click="vm.togglePageSelection()"
+                               title="{{'pcsApp.backendOnlineReg.selection.page' | translate}}" />
+                    </th>
+                    <th cl-sort-th="lastName" sort-state="vm.table">
+                        <span data-translate="pcsApp.onlineReg.lastName">Family name</span>
+                        <i class="fa cl-sort-icon"></i>
+                    </th>
+                    <th cl-sort-th="firstName" sort-state="vm.table">
+                        <span data-translate="pcsApp.onlineReg.firstName">First name</span>
+                        <i class="fa cl-sort-icon"></i>
+                    </th>
+                    <th cl-sort-th="zipCode" sort-state="vm.table">
+                        <span data-translate="pcsApp.onlineReg.zipCode">Zip code</span>
+                        <i class="fa cl-sort-icon"></i>
+                    </th>
+                    <th cl-sort-th="city" sort-state="vm.table">
+                        <span data-translate="pcsApp.onlineReg.city">City</span>
+                        <i class="fa cl-sort-icon"></i>
+                    </th>
+                    <th cl-sort-th="street" sort-state="vm.table">
+                        <span data-translate="pcsApp.onlineReg.street">Street</span>
+                        <i class="fa cl-sort-icon"></i>
+                    </th>
+                    <th cl-sort-th="country.name" sort-state="vm.table">
+                        <span data-translate="pcsApp.onlineReg.country">Country</span>
+                        <i class="fa cl-sort-icon"></i>
+                    </th>
+                    <th cl-sort-th="phone" sort-state="vm.table">
+                        <span data-translate="pcsApp.onlineReg.phone">Phone</span>
+                        <i class="fa cl-sort-icon"></i>
+                    </th>
+                    <th cl-sort-th="email" sort-state="vm.table">
+                        <span data-translate="pcsApp.onlineReg.email">Email</span>
+                        <i class="fa cl-sort-icon"></i>
+                    </th>
+                    <th cl-sort-th="dateOfApp" sort-state="vm.table">
+                        <span data-translate="pcsApp.onlineReg.dateOfApp">Date of app.</span>
+                        <i class="fa cl-sort-icon"></i>
+                    </th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr ng-repeat="backendOnlineReg in vm.table.pageRows track by backendOnlineReg.id">
+                    <td class="cl-check-cell">
+                        <input type="checkbox" ng-model="vm.onlineRegFilter.selectedOnlineRegIds[backendOnlineReg.id.toString()]" />
+                    </td>
+                    <td><strong>{{backendOnlineReg.lastName}}</strong></td>
+                    <td>{{backendOnlineReg.firstName}}</td>
+                    <td>{{backendOnlineReg.zipCode}}</td>
+                    <td>{{backendOnlineReg.city}}</td>
+                    <td>{{backendOnlineReg.street}}</td>
+                    <td>{{backendOnlineReg.country.name}}</td>
+                    <td>{{backendOnlineReg.phone}}</td>
+                    <td class="cl-cell-break">{{backendOnlineReg.email}}</td>
+                    <td class="cl-nowrap">{{backendOnlineReg.dateOfApp | date:'yyyy-MM-dd HH:mm'}}</td>
+                    <td>
+                        <div class="cl-row-actions">
+                            <button class="cl-icon-btn" type="button" title="{{'pcsApp.backendOnlineReg.action.accept' | translate}}"
+                                    ui-sref="backend-online-reg.accept({id: backendOnlineReg.id})"><i class="fa fa-user-plus"></i></button>
+                            <button class="cl-icon-btn" type="button" title="{{'pcsApp.backendOnlineReg.action.downloadPdf' | translate}}"
+                                    ng-click="vm.downloadPdf(backendOnlineReg.id)"><i class="fa fa-file-pdf-o"></i></button>
+                            <button class="cl-icon-btn" type="button" title="{{'pcsApp.backendOnlineReg.action.downloadAttachment' | translate}}"
+                                    ng-if="backendOnlineReg.hasAttachment"
+                                    ng-click="vm.downloadAttachment(backendOnlineReg.id)"><i class="fa fa-paperclip"></i></button>
+                            <button class="cl-icon-btn cl-icon-btn--danger" type="button" title="{{'entity.action.delete' | translate}}"
+                                    ui-sref="backend-online-reg.delete({id: backendOnlineReg.id})"><i class="fa fa-trash"></i></button>
+                        </div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <cl-pager ng-if="vm.table.totalItems" state="vm.table"></cl-pager>
+
+        <p class="cl-empty" ng-if="!vm.table.totalItems && !vm.table.loading" data-translate="pcsApp.backendOnlineReg.home.notFound">No online registrations found.</p>
     </div>
 </div>

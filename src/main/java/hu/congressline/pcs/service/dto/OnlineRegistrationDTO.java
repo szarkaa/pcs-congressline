@@ -1,7 +1,7 @@
 package hu.congressline.pcs.service.dto;
 
 import java.io.Serializable;
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 import hu.congressline.pcs.domain.OnlineRegistration;
 import lombok.Data;
@@ -18,7 +18,7 @@ public class OnlineRegistrationDTO implements Serializable {
     private CountryDTO country;
     private String phone;
     private String email;
-    private LocalDate dateOfApp;
+    private LocalDateTime dateOfApp;
     private boolean hasAttachment;
     private CongressDTO congress;
 
@@ -32,6 +32,7 @@ public class OnlineRegistrationDTO implements Serializable {
         this.country = onlineRegistration.getCountry() != null ? new CountryDTO(onlineRegistration.getCountry()) : null;
         this.phone = onlineRegistration.getPhone();
         this.email = onlineRegistration.getEmail();
+        this.dateOfApp = onlineRegistration.getDateOfApp();
         this.congress = new CongressDTO(onlineRegistration.getCongress());
     }
 

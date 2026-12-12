@@ -1,6 +1,10 @@
 package hu.congressline.pcs.web.rest;
 
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -11,10 +15,12 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.net.URISyntaxException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -35,6 +41,7 @@ import hu.congressline.pcs.service.OnlineRegService;
 import hu.congressline.pcs.service.PcsFileService;
 import hu.congressline.pcs.service.dto.OnlineRegistrationDTO;
 import hu.congressline.pcs.web.rest.util.HeaderUtil;
+import hu.congressline.pcs.web.rest.util.PaginationUtil;
 import hu.congressline.pcs.web.rest.vm.OnlineRegFilterVM;
 import hu.congressline.pcs.web.rest.vm.OnlineRegistrationVM;
 import jakarta.validation.Valid;
@@ -179,6 +186,23 @@ public class BackendOnlineRegResource {
     public List<OnlineRegistrationDTO> getAllOnlineRegsById(@PathVariable Long id) {
         log.debug("REST request to get all online registrations by congress id: {}", id);
         return onlineRegService.findAllByCongressId(id);
+    }
+
+    @SuppressWarnings("MissingJavadocMethod")
+    @GetMapping("/backend-online-regs/congress/{id}/page")
+    public ResponseEntity<List<OnlineRegistrationDTO>> getPageByCongressId(@PathVariable Long id, @RequestParam(required = false) String keyword,
+            @PageableDefault(size = 15, sort = "dateOfApp", direction = Sort.Direction.DESC) Pageable pageable) throws URISyntaxException {
+        log.debug("REST request to get a page of online registrations by congress id: {}, keyword: {}", id, keyword);
+        Page<OnlineRegistrationDTO> page = onlineRegService.findPageByCongressId(id, keyword, pageable);
+        HttpHeaders headers = PaginationUtil.generatePaginationHttpHeaders(page, "/api/backend-online-regs/congress/" + id + "/page");
+        return new ResponseEntity<>(page.getContent(), headers, HttpStatus.OK);
+    }
+
+    @SuppressWarnings("MissingJavadocMethod")
+    @GetMapping("/backend-online-regs/congress/{id}/ids")
+    public List<Long> getIdsByCongressId(@PathVariable Long id, @RequestParam(required = false) String keyword) {
+        log.debug("REST request to get the ids of online registrations by congress id: {}, keyword: {}", id, keyword);
+        return onlineRegService.findIdsByCongressId(id, keyword);
     }
 
     @SuppressWarnings("MissingJavadocMethod")

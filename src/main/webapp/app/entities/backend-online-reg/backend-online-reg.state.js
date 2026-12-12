@@ -27,7 +27,7 @@
                 onlineRegFilter: function () {
                     return {
                         selectedOnlineRegIds: {}
-                    }
+                    };
                 },
                 translatePartialLoader: ['$translate', '$translatePartialLoader', function ($translate, $translatePartialLoader) {
                     $translatePartialLoader.addPart('onlineReg');
@@ -68,7 +68,7 @@
                     controller: 'BackendOnlineRegConfirmationDialogController',
                     controllerAs: 'vm',
                     backdrop: 'static',
-                    size: 'lg',
+                    size: 'md',
                     resolve: {
                         entity: function() {
                             return entity;
@@ -93,7 +93,7 @@
                     controller: 'BackendOnlineRegConfirmationAllDialogController',
                     controllerAs: 'vm',
                     backdrop: 'static',
-                    size: 'lg',
+                    size: 'md',
                     resolve: {
                         onlineRegFilter: function() {
                             return onlineRegFilter;
@@ -118,7 +118,7 @@
                     controller: 'BackendOnlineRegDeleteAllDialogController',
                     controllerAs: 'vm',
                     backdrop: 'static',
-                    size: 'lg',
+                    size: 'md',
                     resolve: {
                         onlineRegFilter: function() {
                             return onlineRegFilter;

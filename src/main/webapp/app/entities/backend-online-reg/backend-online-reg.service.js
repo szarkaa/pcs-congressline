@@ -16,6 +16,16 @@
                 url: 'api/backend-online-regs/congress/:id',
                 isArray: true
             },
+            'queryPage': {
+                method: 'GET',
+                url: 'api/backend-online-regs/congress/:congressId/page',
+                isArray: true
+            },
+            'queryIds': {
+                method: 'GET',
+                url: 'api/backend-online-regs/congress/:congressId/ids',
+                isArray: true
+            },
             'get': {
                 method: 'GET',
                 transformResponse: function (data) {
