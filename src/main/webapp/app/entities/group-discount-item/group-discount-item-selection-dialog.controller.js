@@ -1,4 +1,4 @@
- (function() {
+(function() {
     'use strict';
 
     angular
@@ -13,7 +13,13 @@
         vm.clear = clear;
         vm.select = select;
         vm.payingGroups = PayingGroup.queryByCongress({id: CongressSelector.getSelectedCongress().id});
-        vm.groupDiscountItemFilter = groupDiscountItemFilter;
+        // The dialog edits a draft, not the filter shared with the list page (resolved once on the
+        // abstract 'group-discount' state), so nothing changes on the page until Select is clicked -
+        // and Cancel leaves the previous selection untouched.
+        vm.groupDiscountItemFilter = {
+            payingGroup: groupDiscountItemFilter.payingGroup,
+            chargeableItemType: groupDiscountItemFilter.chargeableItemType
+        };
 
         $timeout(function (){
             angular.element('.form-group:eq(0)>input').focus();
@@ -26,8 +32,12 @@
 
         function select () {
             vm.isSaving = true;
-            vm.groupDiscountItemFilter.selectedChargeableItemIds = {};
-            GroupDiscountItemFilter.setGroupDiscountItemFilter(vm.groupDiscountItemFilter);
+            // copy the draft into the shared filter object in place: the reload below only re-creates the
+            // list page, the parent state's resolved filter object (the one the page reads) stays the same
+            groupDiscountItemFilter.payingGroup = vm.groupDiscountItemFilter.payingGroup;
+            groupDiscountItemFilter.chargeableItemType = vm.groupDiscountItemFilter.chargeableItemType;
+            groupDiscountItemFilter.selectedChargeableItemIds = {};
+            GroupDiscountItemFilter.setGroupDiscountItemFilter(groupDiscountItemFilter);
             $uibModalInstance.close();
             $state.go('group-discount-item', null, {reload: 'group-discount-item'});
             vm.isSaving = false;

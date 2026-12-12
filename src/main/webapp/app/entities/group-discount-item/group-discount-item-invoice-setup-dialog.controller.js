@@ -5,10 +5,10 @@
         .module('pcsApp')
         .controller('GroupDiscountItemInvoiceSetupDialogController', GroupDiscountItemInvoiceSetupDialogController);
 
-    GroupDiscountItemInvoiceSetupDialogController.$inject = ['$timeout', '$scope', '$state', '$stateParams', 'invoice', 'GroupDiscountInvoice', 'groupDiscountItemFilter',
+    GroupDiscountItemInvoiceSetupDialogController.$inject = ['$timeout', '$scope', '$state', '$window', '$log', '$stateParams', 'invoice', 'GroupDiscountInvoice', 'groupDiscountItemFilter',
         'OptionalText', 'CongressSelector', 'BankAccount', 'Country', 'InvoiceUtils', 'GroupDiscountItemFilter'];
 
-    function GroupDiscountItemInvoiceSetupDialogController($timeout, $scope, $state, $stateParams, invoice, GroupDiscountInvoice, groupDiscountItemFilter,
+    function GroupDiscountItemInvoiceSetupDialogController($timeout, $scope, $state, $window, $log, $stateParams, invoice, GroupDiscountInvoice, groupDiscountItemFilter,
               OptionalText, CongressSelector, BankAccount, Country, InvoiceUtils, GroupDiscountItemFilter) {
         var vm = this;
 
@@ -16,7 +16,10 @@
         vm.invoice.payingGroup = groupDiscountItemFilter.payingGroup;
         vm.selectedChargeableItemIds = groupDiscountItemFilter.selectedChargeableItemIds;
         if (!vm.invoice.payingGroup) {
-            $state.go('group-discount-item', null, {refresh: 'group-discount-item'});
+            // nothing selected (e.g. the setup URL was opened directly) - back to the item list,
+            // and stop here: everything below needs the paying group's currency
+            $state.go('group-discount-item', null, {reload: 'group-discount-item'});
+            return;
         }
 
         vm.datePickerOpenStatus = {};
@@ -74,12 +77,12 @@
             GroupDiscountItemFilter.resetSelectedItems();
             if (result && result.invoicePayingGroupId) {
                 var pdfLink = '/api/group-discount-invoices/' + result.invoicePayingGroupId + '/pdf';
-                window.open(pdfLink, '_blank');
+                $window.open(pdfLink, '_blank');
             } else {
                 // Defensive: avoid ever opening a window.open('.../undefined/pdf') link - if the id is
                 // ever missing from the save response, fall back to the invoice list below instead of
                 // navigating to a broken URL. The newly created invoice can still be printed from there.
-                console.error('Group discount invoice save succeeded but response had no invoicePayingGroupId; skipping PDF open.', result);
+                $log.error('Group discount invoice save succeeded but response had no invoicePayingGroupId; skipping PDF open.', result);
             }
             $state.transitionTo('group-discount-item', $stateParams, {
                 reload: true, inherit: false, notify: true

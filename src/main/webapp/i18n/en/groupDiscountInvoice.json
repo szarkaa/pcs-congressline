@@ -51,6 +51,15 @@
             "totalDue": "Total payable",
             "dateOfGroupPayment": "Date Of Group Payment",
             "payingGroup": "Paying Group",
+            "languages": {
+                "hu": "Hungarian",
+                "en": "English"
+            },
+            "billingMethods": {
+                "TRANSFER": "Transfer",
+                "CASH": "Cash",
+                "CARD": "Credit card"
+            },
             "message": {
                 "endDateLessThanStartDate": "End date must be later than Start date.",
                 "dateOfFulfilmentLessThanStartDate": "Date of fulfilment must be later than Start date.",

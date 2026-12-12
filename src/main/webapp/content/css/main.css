@@ -1601,6 +1601,12 @@ above (#f5a000/Arial/4px radius), which predates the corporate CSS extract.
     flex: none;
 }
 
+/* a ui-select next to a button (e.g. picker + "new" button) stretches like a .form-control */
+.cl-file-group > .ui-select-container {
+    flex: 1;
+    min-width: 0;
+}
+
 /* ---- editable value lists (editable-text-value-cell) ---- */
 .cl-icon-btn--sm {
     width: 26px;

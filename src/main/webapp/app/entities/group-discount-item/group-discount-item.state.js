@@ -53,6 +53,11 @@
                                 return groupDiscountItemFilter;
                             }
                         }
+                    }).result.catch(function () {
+                        // dismissed (Cancel, the X or Esc) - leave the /select state so the dialog can be opened again
+                        if ($state.current.name === 'group-discount-item.selection') {
+                            $state.go('group-discount-item');
+                        }
                     });
                 }]
             })
@@ -125,10 +130,10 @@
                             }
                         }
                     }).result.then(function (result) {
-                            $state.go('group-discount-item.setup', {reload: true});
-                        }, function () {
-                            $state.go('group-discount-item.setup');
-                        })
+                        $state.go('group-discount-item.setup', {reload: true});
+                    }, function () {
+                        $state.go('group-discount-item.setup');
+                    });
                 }]
             });
 
