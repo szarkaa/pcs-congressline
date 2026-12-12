@@ -5,14 +5,20 @@
         .module('pcsApp')
         .controller('MiscInvoiceSetupDialogController', MiscInvoiceSetupDialogController);
 
-    MiscInvoiceSetupDialogController.$inject = ['$scope', '$state', '$stateParams', 'miscInvoice', 'MiscInvoice', 'Country',
+    MiscInvoiceSetupDialogController.$inject = ['$state', '$window', '$log', 'miscInvoice', 'MiscInvoice', 'Country',
         'OptionalText', 'CongressSelector', 'BankAccount', 'InvoiceUtils', 'Workplace', 'PublicCompanyData'];
 
-    function MiscInvoiceSetupDialogController ($scope, $state, $stateParams, miscInvoice, MiscInvoice, Country, OptionalText, CongressSelector, BankAccount, InvoiceUtils, Workplace, PublicCompanyData) {
+    function MiscInvoiceSetupDialogController ($state, $window, $log, miscInvoice, MiscInvoice, Country, OptionalText, CongressSelector, BankAccount, InvoiceUtils, Workplace, PublicCompanyData) {
         var vm = this;
-        vm.isShowInvoicePanel = false;
-        vm.datePickerOpenStatus = {};
         vm.invoice = miscInvoice;
+        if (!vm.invoice.miscInvoiceItems.length) {
+            // no items yet (e.g. the setup URL was opened directly) - back to the item list,
+            // and stop here: everything below needs the items' currency
+            $state.go('misc-invoice-item');
+            return;
+        }
+
+        vm.datePickerOpenStatus = {};
         vm.optionalTexts = [];
         vm.bankAccounts = [];
         vm.partners = [];
@@ -23,6 +29,7 @@
         vm.datePickerOpenStatus.paymentDeadline = false;
         vm.taxNumberPattern = '';
 
+        vm.dummyValuePartner = null;
         vm.dummyValueCompanyData = null;
 
         vm.openCalendar = openCalendar;
@@ -117,19 +124,20 @@
         }
 
         function showConfirmationPanel() {
-            vm.invoiceEmail = "";
+            // offer the billing email by default - it can still be overwritten before sending
+            vm.invoice.customInvoiceEmail = vm.invoice.customInvoiceEmail || vm.invoice.email;
             vm.isShowConfirmationPanel = true;
         }
 
         function onSaveSuccess(result) {
             if (result && result.invoiceCongressId) {
                 var pdfLink = '/api/misc-invoices/' + result.invoiceCongressId + '/pdf';
-                window.open(pdfLink, '_blank');
+                $window.open(pdfLink, '_blank');
             } else {
                 // Defensive: avoid ever opening a window.open('.../undefined/pdf') link - if the id is
                 // ever missing from the save response, fall back to the invoice list below instead of
                 // navigating to a broken URL. The newly created invoice can still be printed from there.
-                console.error('Misc invoice save succeeded but response had no invoiceCongressId; skipping PDF open.', result);
+                $log.error('Misc invoice save succeeded but response had no invoiceCongressId; skipping PDF open.', result);
             }
             $state.go('misc-invoice', {}, {reload: true, notify: true});
         }
@@ -141,7 +149,7 @@
 
         function printInvoice() {
             vm.isSaving = true;
-            transformInvoice()
+            transformInvoice();
             MiscInvoice.save(vm.invoice, onSaveSuccess, onSaveError);
         }
 

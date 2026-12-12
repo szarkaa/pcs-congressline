@@ -20,7 +20,7 @@
         vm.send = send;
         vm.setOptionalTextMessage = setOptionalTextMessage;
         $timeout(function (){
-            angular.element('.form-group:eq(1)>input').focus();
+            angular.element('#field_language').focus();
         });
 
         function clear () {

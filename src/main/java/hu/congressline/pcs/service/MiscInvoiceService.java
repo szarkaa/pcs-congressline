@@ -1,5 +1,7 @@
 package hu.congressline.pcs.service;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -24,6 +26,7 @@ import hu.congressline.pcs.repository.CountryRepository;
 import hu.congressline.pcs.repository.InvoiceCongressRepository;
 import hu.congressline.pcs.repository.InvoiceItemRepository;
 import hu.congressline.pcs.repository.MiscInvoiceItemRepository;
+import hu.congressline.pcs.service.dto.MiscInvoiceDTO;
 import hu.congressline.pcs.web.rest.vm.MiscInvoiceItemVM;
 import hu.congressline.pcs.web.rest.vm.MiscInvoiceVM;
 import hu.congressline.pcs.web.rest.vm.SetPaymentDateVM;
@@ -232,6 +235,20 @@ public class MiscInvoiceService {
     public List<InvoiceCongress> findByCongressId(Long id) {
         log.debug("Request to get all misc invoices by congress id: {}", id);
         return invoiceCongressRepository.findByCongressId(id);
+    }
+
+    @SuppressWarnings("MissingJavadocMethod")
+    @Transactional(readOnly = true)
+    public Page<MiscInvoiceDTO> findPageByCongressId(Long congressId, String keyword, Pageable pageable) {
+        log.debug("Request to get a page of misc invoices by congress id: {}, keyword: {}", congressId, keyword);
+        return invoiceCongressRepository.searchByCongressId(congressId, keyword == null ? "" : keyword, pageable).map(MiscInvoiceDTO::new);
+    }
+
+    @SuppressWarnings("MissingJavadocMethod")
+    @Transactional(readOnly = true)
+    public List<Long> findIdsByCongressId(Long congressId, String keyword) {
+        log.debug("Request to get the ids of misc invoices by congress id: {}, keyword: {}", congressId, keyword);
+        return invoiceCongressRepository.searchIdsByCongressId(congressId, keyword == null ? "" : keyword);
     }
 
     @SuppressWarnings("MissingJavadocMethod")

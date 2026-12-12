@@ -1,67 +1,116 @@
-<div class="row wrapper border-bottom white-bg page-heading">
-    <div class="col-lg-10">
-        <h2 translate="pcsApp.miscInvoice.home.title">Misc Invoices</h2>
-    </div>
-    <div class="col-lg-2">
+<div ng-cloak>
+    <jhi-alert></jhi-alert>
 
-    </div>
-</div>
-<jhi-alert></jhi-alert>
-<div class="wrapper wrapper-content animated fadeInRight">
-    <div class="row">
-        <div class="col-lg-12">
-            <div class="ibox">
-                <div class="ibox-title float-e-margins">
-                    <button class="btn btn-primary m-r-sm" type="submit" ui-sref="misc-invoice-item">
-                        <i class="fa fa-plus"></i>
-                    </button>
-                    <send-misc-financial-notice-to-selected-dialog ids="vm.getSelectedMiscInvoiceIds()">
-                        <button class="btn btn-info" type="button" ng-disabled="!vm.isAnyMiscInvoiceIdSelected()" data-translate="pcsApp.miscInvoice.sendMiscFinancialNoticeToSelected">Send financial notice to selected</button>
-                    </send-misc-financial-notice-to-selected-dialog>
-                    <!--<div ibox-tools></div>-->
-                </div>
-                <div class="ibox-content">
-                    <table datatable="ng" id="misc-invoice-datatable" dt-options="vm.dtOptions" dt-column-defs="vm.dtColumnDefs" class="table table-striped table-bordered table-hover datatable-with-operations">
-                        <thead>
-                        <tr>
-                            <th><input ng-model="vm.allMiscInvoiceIdSelected" ng-change="vm.toggleAllMiscInvoiceIdSelection()" type="checkbox" /></th>
-                            <th><span translate="pcsApp.miscInvoice.invoiceNumber">Invoice number</span></th>
-                            <th><span translate="pcsApp.miscInvoice.stornoInvoiceNumber">Storno invoice number</span></th>
-                            <th><span translate="pcsApp.miscInvoice.invoiceType">Invoice type</span></th>
-                            <th><span translate="pcsApp.miscInvoice.createdDate">Create date</span></th>
-                            <th><span translate="pcsApp.miscInvoice.name1">Name1</span></th>
-                            <th><span translate="pcsApp.miscInvoice.email">Email</span></th>
-                            <th><span translate="pcsApp.miscInvoice.vatRegNumber">Vat Reg number</span></th>
-                            <th><span translate="pcsApp.miscInvoice.dateOfPayment">Date of payment</span></th>
-                            <th></th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        <tr ng-repeat="miscInvoice in vm.miscInvoices track by miscInvoice.invoiceCongressId">
-                            <td>
-                                <input ng-model="vm.selectedMiscInvoiceIds[miscInvoice.invoiceCongressId.toString()]" ng-change="vm.toggleMiscInvoiceIdSelection(miscInvoice.invoiceCongressId)" type="checkbox" />
-                            </td>
-                            <td>{{miscInvoice.invoiceNumber}}</td>
-                            <td>{{miscInvoice.stornoInvoiceNumber}}</td>
-                            <td data-translate="pcsApp.InvoiceType.{{miscInvoice.invoiceType}}"></td>
-                            <td>{{miscInvoice.createdDate | date: 'mediumDate'}}</td>
-                            <td>{{miscInvoice.name1}}</td>
-                            <td><email-dialog email="{{miscInvoice.email}}" last-name="{{miscInvoice.name1}}" first-name="{{''}}">{{miscInvoice.email}}</email-dialog></td>
-                            <td>{{miscInvoice.vatRegNumber}}</td>
-                            <td>{{miscInvoice.dateOfPayment}}</td>
-                            <td>
-                                <button class="btn btn-info" type="button"
-                                        ng-click="vm.downloadPdf(miscInvoice.invoiceCongressId)"><i class="fa fa-download"></i></button>
-                                <button class="btn btn-danger" type="submit" ng-hide="miscInvoice.storno || miscInvoice.stornired || miscInvoice.invoiceType == 'PRO_FORMA'"
-                                        ui-sref="misc-invoice.storno({invoiceCongressId: miscInvoice.invoiceCongressId})"><i class="fa fa-undo"></i></button>
-                                <button class="btn btn-success" type="submit" ng-hide="miscInvoice.storno || miscInvoice.stornired"
-                                        ui-sref="misc-invoice.set-payment-date({id: miscInvoice.invoiceCongressId})" tooltip-placement="left" uib-tooltip="Set payment date"><i class="fa fa-calendar"></i></button>
-                            </td>
-                        </tr>
-                        </tbody>
-                    </table>
-                </div>
+    <div class="cl-card">
+        <div class="cl-card__head">
+            <h3><i class="fa fa-file-text-o"></i> <span data-translate="pcsApp.miscInvoice.home.title">Misc invoices</span></h3>
+            <div class="cl-row-actions">
+                <button type="button" class="cl-btn cl-btn--primary" ui-sref="misc-invoice-item">
+                    <i class="fa fa-plus"></i> <span data-translate="pcsApp.miscInvoice.home.createLabel">Create a new misc invoice</span>
+                </button>
             </div>
         </div>
+
+        <cl-search-box state="vm.table" placeholder="{{'pcsApp.miscInvoice.home.search' | translate}}"></cl-search-box>
+
+        <div class="cl-selection-bar" ng-if="vm.isAnyMiscInvoiceIdSelected()">
+            <div class="cl-selection-bar__info">
+                <strong data-translate="pcsApp.miscInvoice.selection.count" translate-values="{count: vm.selectedCount()}">{{vm.selectedCount()}} selected</strong>
+                <a href="" class="cl-link" ng-if="vm.selectedCount() < vm.table.totalItems && !vm.selectingAll" ng-click="vm.selectAllMatching()"
+                   data-translate="pcsApp.miscInvoice.selection.selectAll" translate-values="{total: vm.table.totalItems}">Select all {{vm.table.totalItems}}</a>
+                <i class="fa fa-spinner fa-spin" ng-if="vm.selectingAll"></i>
+                <a href="" class="cl-link" ng-click="vm.clearSelection()" data-translate="pcsApp.miscInvoice.selection.clear">Clear selection</a>
+            </div>
+            <div class="cl-row-actions">
+                <send-misc-financial-notice-to-selected-dialog ids="vm.getSelectedMiscInvoiceIds()">
+                    <button type="button" class="cl-btn cl-btn--primary">
+                        <i class="fa fa-paper-plane"></i> <span data-translate="pcsApp.miscInvoice.sendMiscFinancialNoticeToSelected">Send financial notice to selected</span>
+                    </button>
+                </send-misc-financial-notice-to-selected-dialog>
+            </div>
+        </div>
+
+        <div class="cl-table-scroll" ng-if="vm.table.totalItems">
+            <table class="cl-table">
+                <thead>
+                <tr>
+                    <th class="cl-check-cell">
+                        <input type="checkbox" ng-checked="vm.isPageSelected()" ng-click="vm.togglePageSelection()"
+                               title="{{'pcsApp.miscInvoice.selection.page' | translate}}" />
+                    </th>
+                    <th cl-sort-th="invoice.invoiceNumber" sort-state="vm.table">
+                        <span data-translate="pcsApp.miscInvoice.invoiceNumber">Invoice number</span>
+                        <i class="fa cl-sort-icon"></i>
+                    </th>
+                    <th cl-sort-th="invoice.stornoInvoiceNumber" sort-state="vm.table">
+                        <span data-translate="pcsApp.miscInvoice.stornoInvoiceNumber">Storno invoice number</span>
+                        <i class="fa cl-sort-icon"></i>
+                    </th>
+                    <th cl-sort-th="invoice.invoiceType" sort-state="vm.table">
+                        <span data-translate="pcsApp.miscInvoice.invoiceType">Invoice type</span>
+                        <i class="fa cl-sort-icon"></i>
+                    </th>
+                    <th cl-sort-th="invoice.createdDate" sort-state="vm.table">
+                        <span data-translate="pcsApp.miscInvoice.createdDate">Created date</span>
+                        <i class="fa cl-sort-icon"></i>
+                    </th>
+                    <th cl-sort-th="invoice.name1" sort-state="vm.table">
+                        <span data-translate="pcsApp.miscInvoice.name1">Name</span>
+                        <i class="fa cl-sort-icon"></i>
+                    </th>
+                    <th cl-sort-th="workplace.email" sort-state="vm.table">
+                        <span data-translate="pcsApp.miscInvoice.email">Email</span>
+                        <i class="fa cl-sort-icon"></i>
+                    </th>
+                    <th cl-sort-th="invoice.vatRegNumber" sort-state="vm.table">
+                        <span data-translate="pcsApp.miscInvoice.vatRegNumber">Vat reg. number</span>
+                        <i class="fa cl-sort-icon"></i>
+                    </th>
+                    <th cl-sort-th="dateOfPayment" sort-state="vm.table">
+                        <span data-translate="pcsApp.miscInvoice.dateOfPayment">Date of payment</span>
+                        <i class="fa cl-sort-icon"></i>
+                    </th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr ng-repeat="miscInvoice in vm.table.pageRows track by miscInvoice.invoiceCongressId">
+                    <td class="cl-check-cell">
+                        <input type="checkbox" ng-model="vm.selectedMiscInvoiceIds[miscInvoice.invoiceCongressId.toString()]" />
+                    </td>
+                    <td class="cl-nowrap">
+                        <strong>{{miscInvoice.invoiceNumber}}</strong>
+                        <span class="cl-pill cl-pill--pink" ng-if="miscInvoice.storno" data-translate="pcsApp.miscInvoice.storno">Storno</span>
+                        <span class="cl-pill cl-pill--orange" ng-if="miscInvoice.stornired" data-translate="pcsApp.miscInvoice.stornired">Stornired</span>
+                    </td>
+                    <td>{{miscInvoice.stornoInvoiceNumber}}</td>
+                    <td data-translate="pcsApp.InvoiceType.{{miscInvoice.invoiceType}}"></td>
+                    <td class="cl-nowrap">{{miscInvoice.createdDate | date:'mediumDate'}}</td>
+                    <td>{{miscInvoice.name1}}</td>
+                    <td class="cl-cell-break">
+                        <email-dialog ng-if="miscInvoice.email" email="{{miscInvoice.email}}" last-name="{{miscInvoice.name1}}" first-name="{{''}}">{{miscInvoice.email}}</email-dialog>
+                    </td>
+                    <td>{{miscInvoice.vatRegNumber}}</td>
+                    <td class="cl-nowrap">{{miscInvoice.dateOfPayment | date:'mediumDate'}}</td>
+                    <td>
+                        <div class="cl-row-actions">
+                            <button class="cl-icon-btn" type="button" title="{{'pcsApp.miscInvoice.action.downloadPdf' | translate}}"
+                                    ng-click="vm.downloadPdf(miscInvoice.invoiceCongressId)"><i class="fa fa-download"></i></button>
+                            <button class="cl-icon-btn" type="button" title="{{'pcsApp.miscInvoice.action.setPaymentDate' | translate}}"
+                                    ng-hide="miscInvoice.storno || miscInvoice.stornired"
+                                    ui-sref="misc-invoice.set-payment-date({id: miscInvoice.invoiceCongressId})"><i class="fa fa-calendar"></i></button>
+                            <button class="cl-icon-btn cl-icon-btn--danger" type="button" title="{{'pcsApp.miscInvoice.action.storno' | translate}}"
+                                    ng-hide="miscInvoice.storno || miscInvoice.stornired || miscInvoice.invoiceType == 'PRO_FORMA'"
+                                    ui-sref="misc-invoice.storno({invoiceCongressId: miscInvoice.invoiceCongressId})"><i class="fa fa-undo"></i></button>
+                        </div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <cl-pager ng-if="vm.table.totalItems" state="vm.table"></cl-pager>
+
+        <p class="cl-empty" ng-if="!vm.table.totalItems && !vm.table.loading" data-translate="pcsApp.miscInvoice.home.notFound">No misc invoices found.</p>
     </div>
 </div>

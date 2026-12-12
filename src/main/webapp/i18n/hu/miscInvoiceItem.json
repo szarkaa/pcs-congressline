@@ -2,16 +2,17 @@
     "pcsApp": {
         "miscInvoiceItem" : {
             "home": {
-                "title": "Misc Invoice Items",
-                "createLabel": "Create a new Misc Invoice Item",
+                "title": "Misc invoice items",
+                "createLabel": "Add item",
                 "createOrEditLabel": "Add misc service item",
-                "search": "Search for Misc Invoice Item"
+                "search": "Search for Misc Invoice Item",
+                "notFound": "No items added yet. Add at least one misc service item to create an invoice."
             },
             "created": "A new Misc Invoice Item is created with identifier {{ param }}",
             "updated": "A Misc Invoice Item is updated with identifier {{ param }}",
             "deleted": "A Misc Invoice Item is deleted with identifier {{ param }}",
             "delete": {
-                "question": "Are you sure you want to delete Misc Invoice Item {{ id }}?"
+                "question": "Are you sure you want to delete the item {{ name }}?"
             },
             "detail": {
                 "title": "Misc Invoice Item"
@@ -19,7 +20,13 @@
             "itemPrice": "Item price",
             "itemQuantity": "Item quantity",
             "measure": "Measure",
-            "miscService": "Misc service"
+            "miscService": "Misc service",
+            "message": {
+                "noValidRate": "There is no valid {{ currency }} currency rate. Please add a valid currency rate in order to make valid invoices!"
+            },
+            "action": {
+                "createInvoice": "Create invoice"
+            }
         }
     }
 }

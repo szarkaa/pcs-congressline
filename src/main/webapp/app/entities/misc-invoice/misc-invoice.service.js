@@ -16,6 +16,16 @@
                 url: 'api/misc-invoices/congress/:id',
                 isArray: true
             },
+            'queryPage': {
+                method: 'GET',
+                url: 'api/misc-invoices/congress/:congressId/page',
+                isArray: true
+            },
+            'queryIds': {
+                method: 'GET',
+                url: 'api/misc-invoices/congress/:congressId/ids',
+                isArray: true
+            },
             'get': {
                 method: 'GET',
                 transformResponse: function (data) {

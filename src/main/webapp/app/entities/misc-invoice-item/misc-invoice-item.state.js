@@ -49,7 +49,7 @@
                     controller: 'MiscInvoiceItemDialogController',
                     controllerAs: 'vm',
                     backdrop: 'static',
-                    size: 'lg',
+                    size: 'md',
                     resolve: {
                         entity: function () {
                             return {
@@ -84,11 +84,11 @@
                     controller: 'MiscInvoiceItemDialogController',
                     controllerAs: 'vm',
                     backdrop: 'static',
-                    size: 'lg',
+                    size: 'md',
                     resolve: {
                         entity: function() {
                             for (var i = 0; i < miscInvoice.miscInvoiceItems.length; i++) {
-                                if (miscInvoice.miscInvoiceItems[i].id == $stateParams.id) {
+                                if (miscInvoice.miscInvoiceItems[i].id === $stateParams.id) {
                                     return miscInvoice.miscInvoiceItems[i];
                                 }
                             }
@@ -123,7 +123,7 @@
                     resolve: {
                         entity: function() {
                             for (var i = 0; i < miscInvoice.miscInvoiceItems.length; i++) {
-                                if (miscInvoice.miscInvoiceItems[i].id == $stateParams.id) {
+                                if (miscInvoice.miscInvoiceItems[i].id === $stateParams.id) {
                                     return miscInvoice.miscInvoiceItems[i];
                                 }
                             }

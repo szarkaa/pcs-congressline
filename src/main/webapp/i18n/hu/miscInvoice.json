@@ -6,8 +6,10 @@
                 "createLabel": "Create a new misc invoice",
                 "setPaymentDateLabel": "Setting payment date",
                 "createOrEditLabel": "Create or edit a misc invoice",
-                "search": "Search for misc invoice",
-                "stornoLabel": "Confirm storno operation"
+                "search": "Search for invoice number, name, vat reg. number or email",
+                "stornoLabel": "Confirm storno operation",
+                "notFound": "No misc invoices found.",
+                "publicCompanyDataSearch": "Type at least 4 characters to search"
             },
             "created": "A new misc invoice has been created successfully",
             "updated": "A misc invoice has been updated successfully",
@@ -22,10 +24,10 @@
             "invoiceType": "Invoice type",
             "invoiceNumber": "Invoice number",
             "stornoInvoiceNumber": "Storno invoice number",
-            "name1": "Name1",
+            "name1": "Name",
             "name2": "Name2",
             "name3": "Name3",
-            "vatRegNumber": "Vat Reg number",
+            "vatRegNumber": "Vat reg. number",
             "navVatCategory": "NAV vat category",
             "city": "City",
             "zipCode": "Zip code",
@@ -42,7 +44,7 @@
             "locale": "Locale",
             "storno": "Storno",
             "stornired": "Stornired",
-            "dateOfPayment": "Date Of Payment",
+            "dateOfPayment": "Date of payment",
             "createdDate": "Created date",
             "message": {
                 "endDateLessThanStartDate": "End date must be later than Start date.",
@@ -52,6 +54,26 @@
             "confirmation": {
                 "email": "Sending misc invoice to the following email address",
                 "storno": "Are you sure you want to storno this misc invoice: {{ invoiceNumber }}?"
+            },
+            "selection": {
+                "count": "{{ count }} selected",
+                "selectAll": "Select all {{ total }}",
+                "clear": "Clear selection",
+                "page": "Select / deselect this page"
+            },
+            "action": {
+                "downloadPdf": "Download pdf",
+                "storno": "Storno invoice",
+                "setPaymentDate": "Set payment date"
+            },
+            "languages": {
+                "hu": "Hungarian",
+                "en": "English"
+            },
+            "billingMethods": {
+                "TRANSFER": "Transfer",
+                "CASH": "Cash",
+                "CARD": "Credit card"
             }
         }
     }

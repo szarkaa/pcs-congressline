@@ -7,7 +7,12 @@
             },
             "created": "Notice successfully sent to {{ param }} invoice owner(s)",
             "language": "Language",
-            "optionalText": "Optional text"
+            "optionalText": "Optional text",
+            "recipients": "The notice is sent to the partners of the {{ count }} selected invoice(s) that have an email address.",
+            "languages": {
+                "hu": "Hungarian",
+                "en": "English"
+            }
         }
     }
 }

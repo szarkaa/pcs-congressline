@@ -1,15 +1,21 @@
-<form name="editForm" ng-submit="vm.send()">
+<form name="editForm" ng-submit="vm.send()" class="cl-dialog">
     <div class="modal-header">
+        <h4 class="modal-title"><i class="fa fa-paper-plane"></i> <span data-translate="pcsApp.sendMiscFinancialNoticeToSelectedDialog.home.createLabel">Send misc financial notice to selected</span></h4>
         <button type="button" class="close" data-dismiss="modal" aria-hidden="true"
-                ng-click="vm.clear()">&times;</button>
-        <h4 class="modal-title" data-translate="pcsApp.sendMiscFinancialNoticeToSelectedDialog.home.createLabel">Send confirmation to all</h4>
+                ng-click="vm.clear()"><i class="fa fa-times"></i></button>
     </div>
     <div class="modal-body">
         <jhi-alert-error></jhi-alert-error>
+        <p data-translate="pcsApp.sendMiscFinancialNoticeToSelectedDialog.recipients" translate-values="{count: vm.financialReportSettings.miscInvoiceIds.length}">
+            The notice is sent to the partners of the {{vm.financialReportSettings.miscInvoiceIds.length}} selected invoice(s).
+        </p>
+
         <div class="form-group">
-            <label class="control-label" data-translate="pcsApp.sendMiscFinancialNoticeToSelectedDialog.language">Language</label>
-            <div><label><input ng-model="vm.financialReportSettings.language" value="hu" id="languageHu" name="language" type="radio"> Hungarian</label></div>
-            <div><label><input ng-model="vm.financialReportSettings.language" value="en" id="languageEn" name="language" type="radio"> English</label></div>
+            <label class="control-label" data-translate="pcsApp.sendMiscFinancialNoticeToSelectedDialog.language" for="field_language">Language</label>
+            <select class="form-control" name="language" id="field_language" ng-model="vm.financialReportSettings.language" required>
+                <option value="hu" data-translate="pcsApp.sendMiscFinancialNoticeToSelectedDialog.languages.hu">Hungarian</option>
+                <option value="en" data-translate="pcsApp.sendMiscFinancialNoticeToSelectedDialog.languages.en">English</option>
+            </select>
         </div>
 
         <div class="form-group">
@@ -22,15 +28,17 @@
                     <div ng-bind-html="optionalText.name | highlight: $select.search"></div>
                 </ui-select-choices>
             </ui-select>
-            <textarea class="form-control m-t-sm" name="optionalText" id="field_optionalText" rows="10" autocomplete="off" ng-model="vm.financialReportSettings.optionalText"></textarea>
+        </div>
+        <div class="form-group">
+            <textarea class="form-control" name="optionalText" id="field_optionalText" rows="8" autocomplete="off" ng-model="vm.financialReportSettings.optionalText"></textarea>
         </div>
     </div>
     <div class="modal-footer">
-        <button type="button" class="btn btn-default" data-dismiss="modal" ng-click="vm.clear()">
-            <span class="glyphicon glyphicon-ban-circle"></span>&nbsp;<span data-translate="entity.action.cancel">Cancel</span>
+        <button type="button" class="cl-btn cl-btn--ghost" data-dismiss="modal" ng-click="vm.clear()">
+            <span data-translate="entity.action.cancel">Cancel</span>
         </button>
-        <button type="submit" ng-disabled="editForm.$invalid" class="btn btn-primary">
-            <span class="glyphicon glyphicon-save"></span>&nbsp;<span data-translate="entity.action.send">Send</span>
+        <button type="submit" ng-disabled="editForm.$invalid || vm.isSaving" class="cl-btn cl-btn--primary">
+            <i class="fa fa-paper-plane"></i> <span data-translate="entity.action.send">Send</span>
         </button>
     </div>
 </form>

@@ -19,7 +19,7 @@
 
         vm.confirmDelete = function (id) {
             for (var i = 0; i < vm.miscInvoice.miscInvoiceItems.length; i++) {
-                if (vm.miscInvoice.miscInvoiceItems[i].id == id) {
+                if (vm.miscInvoice.miscInvoiceItems[i].id === id) {
                     vm.miscInvoice.miscInvoiceItems.splice(i, 1);
                 }
             }

@@ -1,5 +1,9 @@
 package hu.congressline.pcs.web.rest;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -9,6 +13,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.net.URI;
@@ -29,6 +34,7 @@ import hu.congressline.pcs.service.dto.InvoiceDTO;
 import hu.congressline.pcs.service.dto.MiscInvoiceDTO;
 import hu.congressline.pcs.service.pdf.MiscInvoicePdfContext;
 import hu.congressline.pcs.web.rest.util.HeaderUtil;
+import hu.congressline.pcs.web.rest.util.PaginationUtil;
 import hu.congressline.pcs.web.rest.vm.MiscInvoiceVM;
 import hu.congressline.pcs.web.rest.vm.SendMiscFinancialNoticeToSelectedVM;
 import hu.congressline.pcs.web.rest.vm.SetPaymentDateVM;
@@ -96,6 +102,23 @@ public class MiscInvoiceResource {
     public List<MiscInvoiceDTO> getAllByCongressId(@PathVariable Long id) {
         log.debug("REST request to get all misc invoices by congress id: {}", id);
         return miscInvoiceService.findByCongressId(id).stream().map(MiscInvoiceDTO::new).toList();
+    }
+
+    @SuppressWarnings("MissingJavadocMethod")
+    @GetMapping("/misc-invoices/congress/{id}/page")
+    public ResponseEntity<List<MiscInvoiceDTO>> getPageByCongressId(@PathVariable Long id, @RequestParam(required = false) String keyword,
+            @PageableDefault(size = 15, sort = "invoice.invoiceNumber", direction = Sort.Direction.DESC) Pageable pageable) throws URISyntaxException {
+        log.debug("REST request to get a page of misc invoices by congress id: {}, keyword: {}", id, keyword);
+        Page<MiscInvoiceDTO> page = miscInvoiceService.findPageByCongressId(id, keyword, pageable);
+        HttpHeaders headers = PaginationUtil.generatePaginationHttpHeaders(page, "/api/misc-invoices/congress/" + id + "/page");
+        return new ResponseEntity<>(page.getContent(), headers, HttpStatus.OK);
+    }
+
+    @SuppressWarnings("MissingJavadocMethod")
+    @GetMapping("/misc-invoices/congress/{id}/ids")
+    public List<Long> getIdsByCongressId(@PathVariable Long id, @RequestParam(required = false) String keyword) {
+        log.debug("REST request to get the ids of misc invoices by congress id: {}, keyword: {}", id, keyword);
+        return miscInvoiceService.findIdsByCongressId(id, keyword);
     }
 
     @SuppressWarnings("MissingJavadocMethod")

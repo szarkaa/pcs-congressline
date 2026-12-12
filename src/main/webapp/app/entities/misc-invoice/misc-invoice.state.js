@@ -80,6 +80,7 @@
                 translatePartialLoader: ['$translate', '$translatePartialLoader', function ($translate, $translatePartialLoader) {
                     $translatePartialLoader.addPart('invoice');
                     $translatePartialLoader.addPart('optionalText');
+                    $translatePartialLoader.addPart('miscInvoiceItem');
                     $translatePartialLoader.addPart('global');
                     return $translate.refresh();
                 }]
@@ -107,11 +108,11 @@
                             };
                         }
                     }
-                }).result.then(function(result) {
-                        $state.go('misc-invoice.setup', {reload: true});
-                    }, function() {
-                        $state.go('misc-invoice.setup');
-                    })
+                }).result.then(function() {
+                    $state.go('misc-invoice.setup', {reload: true});
+                }, function() {
+                    $state.go('misc-invoice.setup');
+                });
             }]
         })
         .state('misc-invoice.storno', {
@@ -131,11 +132,11 @@
                             return MiscInvoice.get({id : $stateParams.invoiceCongressId});
                         }]
                     }
-                }).result.then(function(result) {
-                        $state.go('misc-invoice', null, { reload: true });
-                    }, function() {
-                        $state.go('^');
-                    })
+                }).result.then(function() {
+                    $state.go('misc-invoice', null, { reload: true });
+                }, function() {
+                    $state.go('^');
+                });
             }]
         })
         .state('misc-invoice.set-payment-date', {
@@ -150,7 +151,7 @@
                     controller: 'MiscInvoiceSetPaymentDateDialogController',
                     controllerAs: 'vm',
                     backdrop: 'static',
-                    size: 'lg',
+                    size: 'md',
                     resolve: {
                         entity: function () {
                             return {
