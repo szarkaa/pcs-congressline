@@ -16,6 +16,11 @@
                 url: 'api/paying-groups/congress/:id',
                 isArray: true
             },
+            'queryPage': {
+                method: 'GET',
+                url: 'api/paying-groups/congress/:congressId/page',
+                isArray: true
+            },
             'get': {
                 method: 'GET',
                 transformResponse: function (data) {

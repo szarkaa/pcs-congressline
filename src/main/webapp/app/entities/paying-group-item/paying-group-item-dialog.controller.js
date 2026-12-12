@@ -73,6 +73,7 @@
 
         function save () {
             vm.isSaving = true;
+            vm.errorMessage = null;
             if (vm.payingGroupItem.id !== null) {
                 PayingGroupItem.update(vm.payingGroupItem, onSaveSuccess, onSaveError);
             } else {
@@ -86,8 +87,10 @@
             //vm.isSaving = false;
         }
 
-        function onSaveError () {
+        function onSaveError (httpResponse) {
             vm.isSaving = false;
+            var errorKey = httpResponse && httpResponse.headers && httpResponse.headers('X-pcsApp-error');
+            vm.errorMessage = errorKey || 'error.internalServerError';
         }
 
         vm.datePickerOpenStatus.hotelDateFrom = false;

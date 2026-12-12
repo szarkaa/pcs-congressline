@@ -5,24 +5,29 @@
         .module('pcsApp')
         .controller('GroupDiscountPaymentController', GroupDiscountPaymentController);
 
-    GroupDiscountPaymentController.$inject = ['$scope', '$state', 'GroupDiscountPayment', 'DTOptionsBuilder', 'DTColumnDefBuilder', 'CongressSelector'];
+    GroupDiscountPaymentController.$inject = ['$scope', '$state', 'GroupDiscountPayment', 'ClTable', 'CongressSelector'];
 
-    function GroupDiscountPaymentController ($scope, $state, GroupDiscountPayment, DTOptionsBuilder, DTColumnDefBuilder, CongressSelector) {
+    function GroupDiscountPaymentController ($scope, $state, GroupDiscountPayment, ClTable, CongressSelector) {
         var vm = this;
-        vm.dtOptions = DTOptionsBuilder.newOptions();
-        vm.dtOptions.withOption('order', [0, 'asc']);
-        vm.dtOptions.withOption('stateSave', true);
-        vm.dtColumnDefs = [
-            DTColumnDefBuilder.newColumnDef(-1).notSortable()
-        ];
 
-        vm.groupDiscountPayments = [];
+        vm.table = ClTable.createState({
+            key: 'group-discount-payment',
+            defaultSortField: 'dateOfPayment',
+            defaultSortDir: 'desc',
+            fetch: fetchPage
+        });
 
-        loadAll();
+        vm.table.load();
 
-        function loadAll() {
-            GroupDiscountPayment.queryByCongress({id: CongressSelector.getSelectedCongress().id}, function(result) {
-                vm.groupDiscountPayments = result;
+        function fetchPage (params) {
+            GroupDiscountPayment.queryPage({
+                congressId: CongressSelector.getSelectedCongress().id,
+                page: params.page,
+                size: params.size,
+                sort: params.sort,
+                keyword: params.keyword
+            }, function (result, headers) {
+                vm.table.applyResult(result, Number(headers('X-Total-Count')));
             });
         }
     }

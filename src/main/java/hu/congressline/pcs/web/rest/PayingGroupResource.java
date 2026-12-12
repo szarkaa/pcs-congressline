@@ -1,6 +1,10 @@
 package hu.congressline.pcs.web.rest;
 
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -10,6 +14,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.net.URI;
@@ -20,6 +25,7 @@ import hu.congressline.pcs.domain.PayingGroup;
 import hu.congressline.pcs.service.PayingGroupService;
 import hu.congressline.pcs.service.dto.PayingGroupDTO;
 import hu.congressline.pcs.web.rest.util.HeaderUtil;
+import hu.congressline.pcs.web.rest.util.PaginationUtil;
 import hu.congressline.pcs.web.rest.vm.PayingGroupVM;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -68,6 +74,17 @@ public class PayingGroupResource {
     public List<PayingGroupDTO> getAllByCongressId(@PathVariable Long id) {
         log.debug("REST request to get all paying groups by congress id: {}", id);
         return service.findAllForCongressId(id).stream().map(PayingGroupDTO::new).toList();
+    }
+
+    @SuppressWarnings("MissingJavadocMethod")
+    @GetMapping("/paying-groups/congress/{id}/page")
+    public ResponseEntity<List<PayingGroupDTO>> getPageByCongressId(@PathVariable Long id, @RequestParam(required = false) String keyword,
+            @PageableDefault(size = 15, sort = "name") Pageable pageable) throws URISyntaxException {
+        log.debug("REST request to get a page of paying groups by congress id: {}, keyword: {}", id, keyword);
+        Page<PayingGroup> page = service.findPageByCongressId(id, keyword, pageable);
+        List<PayingGroupDTO> dtos = page.getContent().stream().map(PayingGroupDTO::new).toList();
+        HttpHeaders headers = PaginationUtil.generatePaginationHttpHeaders(page, "/api/paying-groups/congress/" + id + "/page");
+        return new ResponseEntity<>(dtos, headers, HttpStatus.OK);
     }
 
     @SuppressWarnings("MissingJavadocMethod")

@@ -16,6 +16,11 @@
                 url: 'api/paying-group/:id/paying-group-items',
                 isArray: true
             },
+            'queryPage': {
+                method: 'GET',
+                url: 'api/paying-group/:payingGroupId/paying-group-items/page',
+                isArray: true
+            },
             'queryByCongressAndItemType': {
                 method: 'GET',
                 url: 'api/congress/:id/paying-group/paying-group-items/:itemType',

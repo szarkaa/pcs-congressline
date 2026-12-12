@@ -1,58 +1,76 @@
-<div class="row wrapper border-bottom white-bg page-heading">
-    <div class="col-lg-10">
-        <h2 translate="pcsApp.payingGroupItem.home.title" translate-values="{groupName: '{{vm.payingGroup.name}}'}">Paying Group Items for Group: {{vm.payingGroup.name}}</h2>
-    </div>
-    <div class="col-lg-2">
+<div ng-cloak>
+    <jhi-alert></jhi-alert>
 
-    </div>
-</div>
-<jhi-alert></jhi-alert>
-<div class="wrapper wrapper-content animated fadeInRight">
-    <div class="row">
-        <div class="col-lg-12">
-            <div class="ibox">
-                <div class="ibox-title float-e-margins">
-                    <button class="btn btn-primary" type="submit" ui-sref="paying-group-item.new">
-                        <i class="fa fa-plus"></i>
-                    </button>
-
-                    <button class="btn btn-info" type="submit" ui-sref="paying-group">
-                        <i class="fa fa-arrow-left"></i>
-                    </button>
-                    <!--<div ibox-tools></div>-->
-                </div>
-                <div class="ibox-content">
-                    <table datatable="ng" id="paying-group-item-datatable" dt-options="dtOptions" dt-column-defs="dtColumnDefs" class="table table-striped table-bordered table-hover datatable-with-operations">
-                        <thead>
-                        <tr>
-                            <th><span translate="pcsApp.payingGroupItem.name">Name</span></th>
-                            <th><span translate="pcsApp.payingGroupItem.amountPercentage">AmountPercentage</span></th>
-                            <th><span translate="pcsApp.payingGroupItem.amountValue">AmountValue</span></th>
-                            <th><span translate="pcsApp.payingGroupItem.hotelDateFrom">HotelDateFrom</span></th>
-                            <th><span translate="pcsApp.payingGroupItem.hotelDateTo">HotelDateTo</span></th>
-                            <th><span translate="pcsApp.payingGroupItem.chargeableItemType">Item Type</span></th>
-                            <th></th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        <tr ng-repeat="payingGroupItem in vm.payingGroupItems track by payingGroupItem.id">
-                            <td>{{payingGroupItem.name}}</td>
-                            <td>{{payingGroupItem.amountPercentage}}</td>
-                            <td>{{payingGroupItem.amountValue}}</td>
-                            <td>{{payingGroupItem.hotelDateFrom | date:'mediumDate'}}</td>
-                            <td>{{payingGroupItem.hotelDateTo | date:'mediumDate'}}</td>
-                            <td data-translate="{{'pcsApp.ChargeableItemType.' + payingGroupItem.chargeableItemType}}">{{payingGroupItem.chargeableItemType}}</td>
-                            <td>
-                                <button class="btn btn-info" type="submit"
-                                        ui-sref="paying-group-item.edit({id: payingGroupItem.id})"><i class="fa fa-pencil-square-o"></i></button>
-                                <button class="btn btn-danger" type="submit"
-                                        ui-sref="paying-group-item.delete({id: payingGroupItem.id})"><i class="fa fa-trash-o"></i></button>
-                            </td>
-                        </tr>
-                        </tbody>
-                    </table>
-                </div>
+    <div class="cl-card">
+        <div class="cl-card__head">
+            <h3><i class="fa fa-sitemap"></i> <span data-translate="pcsApp.payingGroupItem.home.title" translate-values="{groupName: '{{vm.payingGroup.name}}'}">Group registration items for {{vm.payingGroup.name}}</span></h3>
+            <div class="cl-row-actions">
+                <button type="button" class="cl-icon-btn" title="{{'entity.action.back' | translate}}" ui-sref="paying-group">
+                    <i class="fa fa-arrow-left"></i>
+                </button>
+                <a class="cl-btn cl-btn--primary" ui-sref="paying-group-item.new">
+                    <i class="fa fa-plus"></i>
+                    <span data-translate="pcsApp.payingGroupItem.home.createLabel">Create a new group registration item</span>
+                </a>
             </div>
         </div>
+
+        <cl-search-box state="vm.table" placeholder="{{'pcsApp.payingGroupItem.home.search' | translate}}"></cl-search-box>
+
+        <div class="cl-table-scroll" ng-if="vm.table.totalItems">
+            <table class="cl-table">
+                <thead>
+                <tr>
+                    <th cl-sort-th="name" sort-state="vm.table">
+                        <span data-translate="pcsApp.payingGroupItem.name">Name</span>
+                        <i class="fa cl-sort-icon"></i>
+                    </th>
+                    <th cl-sort-th="amountPercentage" sort-state="vm.table">
+                        <span data-translate="pcsApp.payingGroupItem.amountPercentage">Amount as percentage</span>
+                        <i class="fa cl-sort-icon"></i>
+                    </th>
+                    <th cl-sort-th="amountValue" sort-state="vm.table">
+                        <span data-translate="pcsApp.payingGroupItem.amountValue">Amount as value</span>
+                        <i class="fa cl-sort-icon"></i>
+                    </th>
+                    <th cl-sort-th="hotelDateFrom" sort-state="vm.table">
+                        <span data-translate="pcsApp.payingGroupItem.hotelDateFrom">Hotel date from</span>
+                        <i class="fa cl-sort-icon"></i>
+                    </th>
+                    <th cl-sort-th="hotelDateTo" sort-state="vm.table">
+                        <span data-translate="pcsApp.payingGroupItem.hotelDateTo">Hotel date to</span>
+                        <i class="fa cl-sort-icon"></i>
+                    </th>
+                    <th cl-sort-th="chargeableItemType" sort-state="vm.table">
+                        <span data-translate="pcsApp.payingGroupItem.chargeableItemType">Item type</span>
+                        <i class="fa cl-sort-icon"></i>
+                    </th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr ng-repeat="payingGroupItem in vm.table.pageRows track by payingGroupItem.id">
+                    <td>{{payingGroupItem.name}}</td>
+                    <td>{{payingGroupItem.amountPercentage}}</td>
+                    <td>{{payingGroupItem.amountValue}}</td>
+                    <td>{{payingGroupItem.hotelDateFrom | date:'mediumDate'}}</td>
+                    <td>{{payingGroupItem.hotelDateTo | date:'mediumDate'}}</td>
+                    <td>{{payingGroupItem.chargeableItemType ? ('pcsApp.ChargeableItemType.' + payingGroupItem.chargeableItemType | translate) : ''}}</td>
+                    <td>
+                        <div class="cl-row-actions">
+                            <button class="cl-icon-btn" type="button" title="{{'entity.action.edit' | translate}}"
+                                    ui-sref="paying-group-item.edit({id: payingGroupItem.id})"><i class="fa fa-pencil"></i></button>
+                            <button class="cl-icon-btn cl-icon-btn--danger" type="button" title="{{'entity.action.delete' | translate}}"
+                                    ui-sref="paying-group-item.delete({id: payingGroupItem.id})"><i class="fa fa-trash"></i></button>
+                        </div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <cl-pager ng-if="vm.table.totalItems" state="vm.table"></cl-pager>
+
+        <p class="cl-empty" ng-if="!vm.table.totalItems && !vm.table.loading" data-translate="pcsApp.payingGroupItem.home.notFound">No group registration items found.</p>
     </div>
 </div>

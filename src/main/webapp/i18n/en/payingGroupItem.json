@@ -5,7 +5,8 @@
                 "title": "Group registration items for {{ groupName }}",
                 "createLabel": "Create a new group registration item",
                 "createOrEditLabel": "Create or edit a group registration item",
-                "search": "Search for group registration item"
+                "search": "Search for group registration item",
+                "notFound": "No group registration items found."
             },
             "created": "A new group registration item has been created successfully",
             "updated": "A group registration item has been updated successfully",

@@ -1,5 +1,7 @@
 package hu.congressline.pcs.service;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -63,6 +65,13 @@ public class PayingGroupItemService {
     public List<PayingGroupItem> findAllByPayingGroupId(Long id) {
         log.debug("Request to get all paying group items by paying group id: {}", id);
         return repository.findAllByPayingGroupId(id);
+    }
+
+    @SuppressWarnings("MissingJavadocMethod")
+    @Transactional(readOnly = true)
+    public Page<PayingGroupItem> findPageByPayingGroupId(Long payingGroupId, String keyword, Pageable pageable) {
+        log.debug("Request to get a page of paying group items by paying group id: {}, keyword: {}", payingGroupId, keyword);
+        return repository.searchByPayingGroupId(payingGroupId, keyword == null ? "" : keyword, pageable);
     }
 
     @SuppressWarnings("MissingJavadocMethod")

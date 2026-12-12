@@ -2,10 +2,11 @@
     "pcsApp": {
         "groupDiscountPayment" : {
             "home": {
-                "title": "Group Payments",
-                "createLabel": "Create a new Group Payment",
-                "createOrEditLabel": "Create or edit a Group Payment",
-                "search": "Search for Group Payment"
+                "title": "Group payments",
+                "createLabel": "Create a new group payment",
+                "createOrEditLabel": "Create or edit a group payment",
+                "search": "Search for paying group or currency",
+                "notFound": "No group payments found."
             },
             "created": "A new Group Payment is created with identifier {{ param }}",
             "updated": "A Group Payment is updated with identifier {{ param }}",

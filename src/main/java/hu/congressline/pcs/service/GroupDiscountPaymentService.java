@@ -1,5 +1,7 @@
 package hu.congressline.pcs.service;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -52,6 +54,14 @@ public class GroupDiscountPaymentService {
     public List<GroupDiscountPaymentDTO> findByCongressId(Long id) {
         log.debug("Request to get all GroupDiscountPayment by congress id: {}", id);
         return repository.findByCongressIdOrderByDateOfPaymentDesc(id).stream().map(GroupDiscountPaymentDTO::new).toList();
+    }
+
+    @SuppressWarnings("MissingJavadocMethod")
+    @Transactional(readOnly = true)
+    public Page<GroupDiscountPaymentDTO> findPageByCongressId(Long congressId, String keyword, Pageable pageable) {
+        log.debug("Request to get a page of GroupDiscountPayments by congress id: {}, keyword: {}", congressId, keyword);
+        // DTOs are mapped inside the transaction, since the nested CongressDTO lazily loads the congress collections
+        return repository.searchByCongressId(congressId, keyword == null ? "" : keyword, pageable).map(GroupDiscountPaymentDTO::new);
     }
 
     @SuppressWarnings("MissingJavadocMethod")

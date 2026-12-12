@@ -27,9 +27,6 @@
                 payingGroup: ['$stateParams', 'PayingGroup', function ($stateParams, PayingGroup) {
                     return PayingGroup.get({id: $stateParams.payingGroupId}).$promise;
                 }],
-                payingGroupItems: ['$stateParams', 'PayingGroupItem', function ($stateParams, PayingGroupItem) {
-                    return PayingGroupItem.queryByPayingGroup({id: $stateParams.payingGroupId});
-                }],
                 translatePartialLoader: ['$translate', '$translatePartialLoader', function ($translate, $translatePartialLoader) {
                     $translatePartialLoader.addPart('payingGroupItem');
                     $translatePartialLoader.addPart('chargeableItemType');

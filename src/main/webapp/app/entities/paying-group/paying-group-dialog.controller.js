@@ -23,7 +23,7 @@
             countryId: entity.country ? entity.country.id : (CongressSelector.getSelectedCongress().defaultCountry ? CongressSelector.getSelectedCongress().defaultCountry.id : null),
             currencyId: entity.currency ? entity.currency.id : null,
             congressId: CongressSelector.getSelectedCongress().id
-        };;
+        };
         vm.clear = clear;
         vm.save = save;
         vm.countries = Country.query();
@@ -43,6 +43,7 @@
 
         function save () {
             vm.isSaving = true;
+            vm.errorMessage = null;
             if (vm.payingGroup.id !== null) {
                 PayingGroup.update(vm.payingGroup, onSaveSuccess, onSaveError);
             } else {
@@ -56,8 +57,10 @@
             //vm.isSaving = false;
         }
 
-        function onSaveError () {
+        function onSaveError (httpResponse) {
             vm.isSaving = false;
+            var errorKey = httpResponse && httpResponse.headers && httpResponse.headers('X-pcsApp-error');
+            vm.errorMessage = errorKey || 'error.internalServerError';
         }
 
 

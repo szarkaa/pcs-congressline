@@ -16,6 +16,11 @@
                 url: 'api/group-discount-payments/congress/:id',
                 isArray: true
             },
+            'queryPage': {
+                method: 'GET',
+                url: 'api/group-discount-payments/congress/:congressId/page',
+                isArray: true
+            },
             'queryByPayingGroupId': {
                 method: 'GET',
                 url: 'api/group-discount-payments/paying-group/:id',

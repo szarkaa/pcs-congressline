@@ -5,7 +5,9 @@
                 "title": "Group registrations",
                 "createLabel": "Create a new group registration",
                 "createOrEditLabel": "Create or edit a group registration",
-                "search": "Search for group registration"
+                "search": "Search for group registration",
+                "notFound": "No group registrations found.",
+                "items": "Group registration items"
             },
             "created": "A new group registration has been created successfully",
             "updated": "A group registration has been updated successfully",

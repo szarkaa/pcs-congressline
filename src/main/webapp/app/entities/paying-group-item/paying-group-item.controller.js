@@ -5,27 +5,31 @@
         .module('pcsApp')
         .controller('PayingGroupItemController', PayingGroupItemController);
 
-    PayingGroupItemController.$inject = ['$scope', '$state', 'PayingGroupItem', 'payingGroup', 'payingGroupItems', 'DTOptionsBuilder', 'DTColumnBuilder', 'DTColumnDefBuilder'];
+    PayingGroupItemController.$inject = ['$scope', '$state', 'PayingGroupItem', 'payingGroup', 'ClTable'];
 
-    function PayingGroupItemController ($scope, $state, PayingGroupItem, payingGroup, payingGroupItems, DTOptionsBuilder, DTColumnBuilder, DTColumnDefBuilder) {
+    function PayingGroupItemController ($scope, $state, PayingGroupItem, payingGroup, ClTable) {
         var vm = this;
-        vm.dtOptions = DTOptionsBuilder.newOptions();
-        vm.dtOptions.withOption('stateSave', true);
-        vm.dtColumnDefs = [
-            // negative int calculated from the right of the columns
-            DTColumnDefBuilder.newColumnDef(-1).notSortable()
-        ];
 
         vm.payingGroup = payingGroup;
-        vm.payingGroupItems = payingGroupItems;
 
-        vm.payingGroupItems = [];
+        vm.table = ClTable.createState({
+            key: 'paying-group-item',
+            defaultSortField: 'name',
+            defaultSortDir: 'asc',
+            fetch: fetchPage
+        });
 
-        loadAll();
+        vm.table.load();
 
-        function loadAll() {
-            PayingGroupItem.queryByPayingGroup({id: vm.payingGroup.id}, function(result) {
-                vm.payingGroupItems = result;
+        function fetchPage (params) {
+            PayingGroupItem.queryPage({
+                payingGroupId: vm.payingGroup.id,
+                page: params.page,
+                size: params.size,
+                sort: params.sort,
+                keyword: params.keyword
+            }, function (result, headers) {
+                vm.table.applyResult(result, Number(headers('X-Total-Count')));
             });
         }
     }
