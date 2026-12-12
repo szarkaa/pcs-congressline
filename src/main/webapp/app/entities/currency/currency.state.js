@@ -10,7 +10,7 @@
     function stateConfig($stateProvider) {
         $stateProvider
         .state('currency', {
-            parent: 'entity',
+            parent: 'system',
             url: '/currency',
             data: {
                 authorities: ['ROLE_ADMIN'],
@@ -32,7 +32,7 @@
             }
         })
         .state('currency-detail', {
-            parent: 'entity',
+            parent: 'system',
             url: '/currency/{id}',
             data: {
                 authorities: ['ROLE_ADMIN'],
