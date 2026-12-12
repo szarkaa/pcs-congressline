@@ -21,7 +21,7 @@
         vm.save = save;
 
         $timeout(function (){
-            angular.element('.form-group:eq(0)>input').focus();
+            angular.element('#field_title').focus();
         });
 
         function clear () {
@@ -30,6 +30,7 @@
 
         function save () {
             vm.isSaving = true;
+            vm.serverError = null;
             if (vm.accPeople.id !== null) {
                 AccPeople.update(vm.accPeople, onSaveSuccess, onSaveError);
             } else {
@@ -43,8 +44,9 @@
             //vm.isSaving = false;
         }
 
-        function onSaveError () {
+        function onSaveError (httpResponse) {
             vm.isSaving = false;
+            vm.serverError = (httpResponse && httpResponse.headers && httpResponse.headers('X-pcsApp-error')) || 'error.internalServerError';
         }
 
 

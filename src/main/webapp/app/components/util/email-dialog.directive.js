@@ -11,7 +11,7 @@
         var directive = {
             transclude: true,
             restrict: 'EA',
-            template: '<a ng-click="open()" ng-transclude>{{email}}</a>',
+            template: '<a href="" class="cl-link" ng-click="open()" ng-transclude>{{email}}</a>',
             scope: {
                 firstName: "@",
                 lastName: "@",

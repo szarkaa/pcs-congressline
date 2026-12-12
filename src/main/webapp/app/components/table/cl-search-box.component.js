@@ -6,7 +6,8 @@
         .component('clSearchBox', {
             bindings: {
                 state: '<',
-                placeholder: '@'
+                placeholder: '@',
+                minChars: '@'
             },
             template:
                 '<div class="cl-search-bar">' +
@@ -24,6 +25,7 @@
     // by default, and that's an ng-trim attribute, not an ngModelOptions key),
     // so e.g. "2B " still counts as 3 chars and reaches the length check below
     // instead of silently collapsing to "2B" first.
+    // default minimum; a table can lower it with min-chars="..." (e.g. searching by short numeric ids)
     var MIN_CHARS = 3;
 
     function ClSearchBoxController () {
@@ -46,7 +48,8 @@
             // through once it reaches MIN_CHARS - require at least one
             // non-whitespace character too, so only an actually-empty term
             // (the cleared-search case) or a term with real content triggers.
-            if ($ctrl.term.length === 0 || ($ctrl.term.length >= MIN_CHARS && $ctrl.term.trim().length > 0)) {
+            var minChars = $ctrl.minChars ? parseInt($ctrl.minChars, 10) : MIN_CHARS;
+            if ($ctrl.term.length === 0 || ($ctrl.term.length >= minChars && $ctrl.term.trim().length > 0)) {
                 $ctrl.state.setKeyword($ctrl.term);
             }
         }

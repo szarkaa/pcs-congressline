@@ -5,7 +5,8 @@
                 "title": "Registration types",
                 "createLabel": "Create a new registration type",
                 "createOrEditLabel": "Create or edit a registration type",
-                "search": "Search for registration type"
+                "search": "Search for registration type",
+                "editLabel": "Edit registration type"
             },
             "created": "A new registration type has been added successfully",
             "updated": "A registration type has been updated successfully",

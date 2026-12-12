@@ -16,7 +16,7 @@
         vm.send = send;
 
         $timeout(function (){
-            angular.element('.form-group:eq(1)>input').focus();
+            angular.element('#field_email').focus();
         });
 
         function clear () {
@@ -25,6 +25,7 @@
 
         function send () {
             vm.isSaving = true;
+            vm.serverError = null;
             Invoice.sendEmail({ invoiceId: vm.invoiceEmail.invoice, email: vm.invoiceEmail.email }, onSaveSuccess, onSaveError);
         }
 
@@ -34,8 +35,9 @@
             vm.isSaving = false;
         }
 
-        function onSaveError () {
+        function onSaveError (httpResponse) {
             vm.isSaving = false;
+            vm.serverError = (httpResponse && httpResponse.headers && httpResponse.headers('X-pcsApp-error')) || 'error.internalServerError';
         }
 
 

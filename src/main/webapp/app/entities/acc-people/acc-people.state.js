@@ -49,7 +49,7 @@
                     controller: 'AccPeopleDialogController',
                     controllerAs: 'vm',
                     backdrop: 'static',
-                    size: 'lg',
+                    size: 'md',
                     resolve: {
                         entity: function () {
                             return {
@@ -80,7 +80,7 @@
                     controller: 'AccPeopleDialogController',
                     controllerAs: 'vm',
                     backdrop: 'static',
-                    size: 'lg',
+                    size: 'md',
                     resolve: {
                         entity: ['AccPeople', function(AccPeople) {
                             return AccPeople.get({id : $stateParams.id}).$promise;

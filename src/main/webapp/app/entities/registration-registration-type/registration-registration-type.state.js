@@ -41,7 +41,7 @@
                         controller: 'RegistrationRegistrationTypeDialogController',
                         controllerAs: 'vm',
                         backdrop: 'static',
-                        size: 'lg',
+                        size: 'md',
                         resolve: {
                             entity: function () {
                                 return {
@@ -78,7 +78,7 @@
                     controller: 'RegistrationRegistrationTypeDialogController',
                     controllerAs: 'vm',
                     backdrop: 'static',
-                    size: 'lg',
+                    size: 'md',
                     resolve: {
                         entity: ['RegistrationRegistrationType', function (RegistrationRegistrationType) {
                             return RegistrationRegistrationType.get({id: $stateParams.regTypeId}).$promise;

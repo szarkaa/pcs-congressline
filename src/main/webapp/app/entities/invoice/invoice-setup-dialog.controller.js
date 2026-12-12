@@ -5,10 +5,10 @@
         .module('pcsApp')
         .controller('InvoiceSetupDialogController', InvoiceSetupDialogController);
 
-    InvoiceSetupDialogController.$inject = ['$timeout', '$scope', '$state', '$stateParams', 'registration', 'invoice', 'Invoice',
+    InvoiceSetupDialogController.$inject = ['$window', '$log', '$state', '$stateParams', 'registration', 'invoice', 'Invoice',
         'OptionalText', 'CongressSelector', 'BankAccount', 'Country', 'Workplace', 'InvoiceUtils', 'registrationRegistrationTypes', 'roomReservations', 'orderedOptionalServices', 'PublicCompanyData'];
 
-    function InvoiceSetupDialogController($timeout, $scope, $state, $stateParams, registration, invoice, Invoice,
+    function InvoiceSetupDialogController($window, $log, $state, $stateParams, registration, invoice, Invoice,
               OptionalText, CongressSelector, BankAccount, Country, Workplace, InvoiceUtils, registrationRegistrationTypes, roomReservations, orderedOptionalServices, PublicCompanyData) {
         var vm = this;
         vm.datePickerOpenStatus = {};
@@ -34,7 +34,6 @@
         vm.isLastNameRequired = isLastNameRequired;
         vm.isFirstNameRequired = isFirstNameRequired;
         vm.isOptionalNameRequired = isOptionalNameRequired;
-        vm.isOptionalNameRequired = isOptionalNameRequired;
         vm.changeBillingMethod = changeBillingMethod;
         vm.setInvoiceName = setInvoiceName;
         vm.navVatCategoryChanged = navVatCategoryChanged;
@@ -50,10 +49,6 @@
 
         Workplace.queryForCongress({ id: CongressSelector.getSelectedCongress().id }, function(result) {
             vm.partners = result;
-        });
-
-        $timeout(function (){
-            angular.element('.form-group:eq(0)>input').focus();
         });
 
         function selectPartner(partner) {
@@ -86,12 +81,7 @@
 
         InvoiceUtils.hasValidRate(vm.getRegistrationCurrency())
             .then(function (response) {
-                if (response.hasValidRate) {
-                    vm.hasValidRate = true;
-                }
-                else {
-                    vm.hasValidRate = false;
-                }
+                vm.hasValidRate = !!response.hasValidRate;
             })
             .catch(function() {
                 vm.hasValidRate = false;
@@ -111,13 +101,12 @@
 
         function onSaveSuccess(result) {
             if (result && result.id) {
-                var pdfLink = '/api/invoices/' + result.id + '/pdf';
-                window.open(pdfLink, '_blank');
+                $window.open('/api/invoices/' + result.id + '/pdf', '_blank');
             } else {
                 // Defensive: avoid ever opening a window.open('.../undefined/pdf') link - if the id is
                 // ever missing from the save response, fall back to the invoice list below instead of
                 // navigating to a broken URL. The newly created invoice can still be printed from there.
-                console.error('Invoice save succeeded but response had no id; skipping PDF open.', result);
+                $log.error('Invoice save succeeded but response had no id; skipping PDF open.', result);
             }
             $state.transitionTo('invoice', $stateParams, {
                 reload: true, inherit: false, notify: true
@@ -174,7 +163,7 @@
             }
 
             invoice.ignoredChargedServiceIdList = [];
-            for (var prop in vm.invoice.ignoredChargedServices) {
+            for (prop in vm.invoice.ignoredChargedServices) {
                 if (vm.invoice.ignoredChargedServices.hasOwnProperty(prop) && vm.invoice.ignoredChargedServices[prop]) {
                     invoice.ignoredChargedServiceIdList.push(parseInt(prop, 10));
                 }

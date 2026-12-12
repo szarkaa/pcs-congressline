@@ -5,9 +5,9 @@
         .module('pcsApp')
         .controller('RegistrationUploadDialogController', RegistrationUploadDialogController);
 
-    RegistrationUploadDialogController.$inject = ['$timeout', '$scope', '$state', 'uploadFile', 'DataUtils', 'Registration'];
+    RegistrationUploadDialogController.$inject = ['$scope', '$state', '$translate', 'uploadFile', 'DataUtils', 'Registration'];
 
-    function RegistrationUploadDialogController ($timeout, $scope, $state, uploadFile, DataUtils, Registration) {
+    function RegistrationUploadDialogController ($scope, $state, $translate, uploadFile, DataUtils, Registration) {
         var vm = this;
 
         vm.uploadFile = uploadFile;
@@ -44,17 +44,23 @@
 
         function sendUpload () {
             vm.isSaving = true;
-            vm.messages = Registration.upload(vm.uploadFile, onSaveSuccess, onSaveError);
+            vm.uploadError = null;
+            vm.messages = [];
+            Registration.upload(vm.uploadFile, onSaveSuccess, onSaveError);
         }
 
         function onSaveSuccess (result) {
+            vm.isSaving = false;
+            vm.messages = result;
             clearFile(vm.uploadFile);
             $scope.$emit('pcsApp:registrationUpload', result);
         }
 
-        function onSaveError () {
+        function onSaveError (httpResponse) {
+            vm.isSaving = false;
+            vm.uploadError = (httpResponse && httpResponse.headers && httpResponse.headers('X-pcsApp-error')) ||
+                $translate.instant('pcsApp.registration.message.uploadFailed');
         }
-
 
     }
 })();

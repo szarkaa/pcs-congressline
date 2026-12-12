@@ -11,7 +11,7 @@
         var directive = {
             transclude: true,
             restrict: 'EA',
-            template: '<a ng-click="open()" ng-transclude></a>',
+            template: '<span ng-click="open()" ng-transclude></span>',
             replace: true,
             scope: {
                 invoice: "@",

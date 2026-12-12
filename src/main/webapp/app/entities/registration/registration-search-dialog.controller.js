@@ -3,56 +3,38 @@
 
     angular
         .module('pcsApp')
-        .controller('RegistrationSearchController',RegistrationSearchController);
+        .controller('RegistrationSearchController', RegistrationSearchController);
 
-    RegistrationSearchController.$inject = ['$scope', '$timeout', '$uibModalInstance', '$state', 'registrationArray', 'RegIdStorage', 'DTOptionsBuilder', 'DTColumnDefBuilder'];
+    RegistrationSearchController.$inject = ['$uibModalInstance', '$state', 'registrationArray', 'ClTable'];
 
-    function RegistrationSearchController($scope, $timeout, $uibModalInstance, $state, registrationArray, RegIdStorage, DTOptionsBuilder, DTColumnDefBuilder) {
+    function RegistrationSearchController($uibModalInstance, $state, registrationArray, ClTable) {
         var vm = this;
-        vm.dtOptions = DTOptionsBuilder.newOptions()
-            .withDOM('<"html5buttons"B>ltfgitp')
-            .withOption('rowCallback', rowCallback)
-            .withOption('initComplete', initComplete)
-            .withButtons([
-            ]);
 
-        vm.dtColumnDefs = [
-        ];
-
-        function initComplete () {
-            angular.element('#search-datatable_filter label input').focus();
-        }
-
-        function doubleClickHandler(info) {
-            vm.search(info[0]);
-        }
-
-        function rowCallback(nRow, aData, iDisplayIndex, iDisplayIndexFull) {
-            // Unbind first in order to avoid any duplicate handler (see https://github.com/l-lin/angular-datatables/issues/87)
-            $('td', nRow).unbind('click');
-            $('td', nRow).bind('click', function() {
-                $scope.$apply(function() {
-                    doubleClickHandler(aData);
-                });
-            });
-            return nRow;
-        }
-
-        vm.registrationArray = registrationArray;
-        vm.search = search;
         vm.clear = clear;
+        vm.select = select;
+
+        // the whole (small) registration list of the congress is already loaded
+        // by the parent state, so search / sort / paging run client-side
+        vm.table = ClTable.createLocalState({
+            key: 'registration-search',
+            defaultSortField: 'regId',
+            pageSize: 10,
+            rows: function () {
+                return registrationArray;
+            },
+            searchFields: ['regId', 'lastName', 'firstName']
+        });
+        // every opening of the dialog starts a fresh search
+        vm.table.keyword = '';
+        vm.table.load();
 
         function clear () {
             $uibModalInstance.dismiss('cancel');
         }
 
-        function search (regId) {
-            for (var i = 0; i < vm.registrationArray.length; i++) {
-                if (vm.registrationArray[i].regId == regId) {
-                    $state.go('registration', {registrationId: vm.registrationArray[i].id});
-                }
-            }
+        function select (registration) {
             $uibModalInstance.close(true);
+            $state.go('registration', {registrationId: registration.id});
         }
     }
 })();

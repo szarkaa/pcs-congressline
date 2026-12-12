@@ -6,7 +6,11 @@
                 "createLabel": "Create a new room reservation",
                 "createSharedLabel": "Create a new shared room reservation",
                 "createOrEditLabel": "Create or edit a room reservation",
-                "search": "Search for room reservation"
+                "search": "Search for room reservation",
+                "editLabel": "Edit room reservation #{{ id }}",
+                "joinShared": "Join a shared room",
+                "searchShared": "Search by res #, hotel, room type or roommate",
+                "noShared": "No shared room reservations to join."
             },
             "created": "A new room reservation has been created successfully",
             "updated": "A room reservation has been updated successfully",
@@ -28,7 +32,11 @@
             "roomMates": "Roommates",
             "id": "Res #",
             "message": {
-                "departureDateLessThanArrivalDate": "Departure date must be later than Arrival date."
+                "departureDateLessThanArrivalDate": "Departure date must be later than Arrival date.",
+                "invoicedDatesLocked": "This reservation is already invoiced, so its dates cannot be changed."
+            },
+            "action": {
+                "join": "Join"
             }
         }
     }

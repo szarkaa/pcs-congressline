@@ -13,15 +13,14 @@
         vm.mail = { congressId: CongressSelector.getSelectedCongress().id, lastName: registrationEmail.lastName, firstName: registrationEmail.firstName, email: registrationEmail.email, topic: null, body: null };
 
         vm.summerNoteConfig = {
-            height: 300,
-            focus: true,
+            height: 260,
             toolbar: []
         };
         vm.clear = clear;
         vm.save = save;
 
         $timeout(function (){
-            angular.element('.form-group:eq(0)>input').focus();
+            angular.element('#field_topic').focus();
         });
 
         function clear () {
@@ -30,6 +29,7 @@
 
         function save () {
             vm.isSaving = true;
+            vm.serverError = null;
             Email.send(vm.mail, onSaveSuccess, onSaveError);
         }
 
@@ -39,8 +39,9 @@
             vm.isSaving = false;
         }
 
-        function onSaveError () {
+        function onSaveError (httpResponse) {
             vm.isSaving = false;
+            vm.serverError = (httpResponse && httpResponse.headers && httpResponse.headers('X-pcsApp-error')) || 'error.internalServerError';
         }
 
 

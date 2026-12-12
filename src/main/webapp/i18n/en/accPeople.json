@@ -5,13 +5,17 @@
                 "title": "Acc people of registration type: {{ regType }}",
                 "createLabel": "Create a new acc people",
                 "createOrEditLabel": "Create or edit a acc people",
-                "search": "Search for acc people"
+                "search": "Search for acc people",
+                "editLabel": "Edit acc people",
+                "manage": "Accompanying people",
+                "notFound": "No accompanying people added yet.",
+                "count": "{{ count }} / {{ max }} added"
             },
             "created": "A new acc people has been created successfully",
             "updated": "An acc people has been updated successfully",
             "deleted": "An acc people has been deleted successfully",
             "delete": {
-                "question": "Are you sure you want to delete acc people {{ id }}?"
+                "question": "Are you sure you want to delete acc people {{ name }}?"
             },
             "detail": {
                 "title": "Acc people"

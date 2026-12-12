@@ -41,7 +41,7 @@
                     controller: 'RoomReservationDialogController',
                     controllerAs: 'vm',
                     backdrop: 'static',
-                    size: 'lg',
+                    size: 'md',
                     resolve: {
                         entity: function () {
                             return {
@@ -110,7 +110,7 @@
                     controller: 'RoomReservationDialogController',
                     controllerAs: 'vm',
                     backdrop: 'static',
-                    size: 'lg',
+                    size: 'md',
                     resolve: {
                         entity: ['RoomReservation', function(RoomReservation) {
                             return RoomReservation.get({id : $stateParams.rrrId, registrationId: $stateParams.registrationId}).$promise;

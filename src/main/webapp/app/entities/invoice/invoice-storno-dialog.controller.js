@@ -5,9 +5,9 @@
         .module('pcsApp')
         .controller('InvoiceStornoController', InvoiceStornoController);
 
-    InvoiceStornoController.$inject = ['$timeout', '$scope', '$uibModalInstance', 'entity', 'Invoice'];
+    InvoiceStornoController.$inject = ['$window', '$uibModalInstance', 'entity', 'Invoice'];
 
-    function InvoiceStornoController ($timeout, $scope, $uibModalInstance, entity, Invoice) {
+    function InvoiceStornoController ($window, $uibModalInstance, entity, Invoice) {
         var vm = this;
         vm.invoice = entity;
         vm.clear = clear;
@@ -18,11 +18,14 @@
         }
 
         function confirmStorno() {
+            vm.isSaving = true;
             Invoice.storno({id: vm.invoice.id},
                 function (result) {
-                    var pdfLink = '/api/invoices/' + result.id + '/pdf';
-                    window.open(pdfLink, '_blank');
+                    $window.open('/api/invoices/' + result.id + '/pdf', '_blank');
                     $uibModalInstance.close(true);
+                },
+                function () {
+                    vm.isSaving = false;
                 });
         }
     }

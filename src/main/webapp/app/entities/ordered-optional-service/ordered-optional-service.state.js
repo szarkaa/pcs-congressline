@@ -40,7 +40,7 @@
                         templateUrl: 'app/entities/ordered-optional-service/ordered-optional-service-dialog.html',
                         controller: 'OrderedOptionalServiceDialogController',
                         controllerAs: 'vm',
-                        size: 'lg',
+                        size: 'md',
                         resolve: {
                             entity: function () {
                                 return {
@@ -73,7 +73,7 @@
                         templateUrl: 'app/entities/ordered-optional-service/ordered-optional-service-dialog.html',
                         controller: 'OrderedOptionalServiceDialogController',
                         controllerAs: 'vm',
-                        size: 'lg',
+                        size: 'md',
                         resolve: {
                             entity: ['OrderedOptionalService', function(OrderedOptionalService) {
                                 return OrderedOptionalService.get({id : $stateParams.optionalServiceId}).$promise;

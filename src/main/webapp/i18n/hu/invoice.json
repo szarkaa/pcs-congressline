@@ -11,7 +11,12 @@
                 "invoiceSetupDateLabel": "Invoice setup changeable data",
                 "paymentMethodLabel": "Payment method",
                 "setPaymentDateLabel": "Setting payment date",
-                "stornoLabel": "Confirm storno operation"
+                "stornoLabel": "Confirm storno operation",
+                "notFound": "No invoices for this registration yet.",
+                "noItems": "This registration has nothing to invoice.",
+                "selectItemsHint": "Tick \"Ignore\" for the items that should not be on this invoice. Items already invoiced are locked.",
+                "billingLookupLabel": "Fill in the billing info from",
+                "publicCompanyDataPlaceholder": "Type at least 4 characters to search"
             },
             "created": "A new Invoice is created with identifier {{ param }}",
             "updated": "A Invoice is updated with identifier {{ param }}",
@@ -65,11 +70,28 @@
             "message": {
                 "endDateLessThanStartDate": "End date must be later than Start date.",
                 "dateOfFulfilmentLessThanStartDate": "Date of fulfilment must be later than Start date.",
-                "emailResent": "Invoice has been successfully resent."
+                "emailResent": "Invoice has been successfully resent.",
+                "noValidRate": "Please add a valid currency rate in order to make valid invoices!"
             },
             "confirmation": {
                 "email": "Sending invoice to the following email address",
                 "storno": "Are you sure you want to storno this invoice: {{ invoiceNumber }}?"
+            },
+            "action": {
+                "downloadPdf": "Download invoice",
+                "resendEmail": "Resend invoice via email",
+                "setPaymentDate": "Set payment date",
+                "storno": "Storno invoice",
+                "next": "Next"
+            },
+            "languages": {
+                "hu": "Hungarian",
+                "en": "English"
+            },
+            "billingMethods": {
+                "TRANSFER": "Transfer",
+                "CASH": "Cash",
+                "CARD": "Credit card"
             }
         }
     }

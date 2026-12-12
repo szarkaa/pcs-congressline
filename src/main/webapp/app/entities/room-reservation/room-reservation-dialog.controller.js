@@ -5,10 +5,10 @@
         .module('pcsApp')
         .controller('RoomReservationDialogController', RoomReservationDialogController);
 
-    RoomReservationDialogController.$inject = ['$timeout', '$scope', '$stateParams', '$uibModalInstance', 'entity',
+    RoomReservationDialogController.$inject = ['$scope', '$stateParams', '$uibModalInstance', 'entity',
         'RoomReservation', 'Room', 'PayingGroupItem', 'CongressSelector', 'registrationCurrency', 'invoicedChargeableItemIds'];
 
-    function RoomReservationDialogController ($timeout, $scope, $stateParams, $uibModalInstance, entity,
+    function RoomReservationDialogController ($scope, $stateParams, $uibModalInstance, entity,
         RoomReservation, Room, PayingGroupItem, CongressSelector, registrationCurrency, invoicedChargeableItemIds) {
         var vm = this;
 
@@ -35,9 +35,6 @@
         vm.openCalendar = openCalendar;
 
 
-        $timeout(function (){
-            angular.element('.form-group:eq(1)>input').focus();
-        });
 
         function clear () {
             $uibModalInstance.dismiss('cancel');
@@ -45,6 +42,7 @@
 
         function save () {
             vm.isSaving = true;
+            vm.serverError = null;
             if (vm.roomReservation.id !== null) {
                 RoomReservation.update(vm.roomReservation, onSaveSuccess, onSaveError);
             } else {
@@ -58,8 +56,9 @@
             //vm.isSaving = false;
         }
 
-        function onSaveError () {
+        function onSaveError (httpResponse) {
             vm.isSaving = false;
+            vm.serverError = (httpResponse && httpResponse.headers && httpResponse.headers('X-pcsApp-error')) || 'error.internalServerError';
         }
 
         vm.datePickerOpenStatus.arrivalDate = false;
@@ -78,7 +77,7 @@
         function isDateEditable () {
             var editable = true;
             for (var i = 0; i < vm.invoicedChargeableItemIds.length; i++) {
-                if (vm.invoicedChargeableItemIds[i] == vm.roomReservation.id) {
+                if (Number(vm.invoicedChargeableItemIds[i]) === vm.roomReservation.id) {
                     editable = false;
                     break;
                 }

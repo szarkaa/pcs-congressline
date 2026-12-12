@@ -17,7 +17,7 @@
         vm.save = save;
 
         $timeout(function (){
-            angular.element('.form-group:eq(1)>input').focus();
+            angular.element('#field_paymentDate').focus();
         });
 
         function clear () {
@@ -26,6 +26,7 @@
 
         function save () {
             vm.isSaving = true;
+            vm.errorMessage = null;
             Invoice.savePaymentDate(vm.invoice, onSaveSuccess, onSaveError);
         }
 
@@ -35,8 +36,10 @@
             vm.isSaving = false;
         }
 
-        function onSaveError () {
+        function onSaveError (httpResponse) {
             vm.isSaving = false;
+            var errorKey = httpResponse && httpResponse.headers && httpResponse.headers('X-pcsApp-error');
+            vm.errorMessage = errorKey || 'error.internalServerError';
         }
 
         vm.datePickerOpenStatus.paymentDate = false;

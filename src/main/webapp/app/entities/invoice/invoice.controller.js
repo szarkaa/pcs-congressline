@@ -5,10 +5,10 @@
         .module('pcsApp')
         .controller('InvoiceController', InvoiceController);
 
-    InvoiceController.$inject = ['$scope', '$state', 'invoices', 'registration', 'registrationRegistrationTypes',
+    InvoiceController.$inject = ['$window', 'invoices', 'registration', 'registrationRegistrationTypes',
         'roomReservations', 'orderedOptionalServices', 'Rate'];
 
-    function InvoiceController ($scope, $state, invoices, registration, registrationRegistrationTypes,
+    function InvoiceController ($window, invoices, registration, registrationRegistrationTypes,
         roomReservations, orderedOptionalServices, Rate) {
         var vm = this;
 
@@ -24,8 +24,7 @@
 
 
         vm.downloadPdf = function (invoiceId) {
-            //var contextPath = window.location.pathname.substring(0, window.location.pathname.indexOf("/", 2));
-            window.open('/api/invoices/' + invoiceId + '/pdf', '_blank');
+            $window.open('/api/invoices/' + invoiceId + '/pdf', '_blank');
         };
 
         function checkValidCurrencyRate() {
@@ -41,12 +40,14 @@
             }
 
             if (currency && currency !== 'HUF') {
-                Rate.getCurrentRate({currency: currency}, function (result) {
+                Rate.getCurrentRate({currency: currency}, function () {
                     vm.hasValidCurrencyRate = true;
-                }, function (result) { vm.hasValidCurrencyRate = false; });
+                }, function () {
+                    vm.hasValidCurrencyRate = false;
+                });
             }
             else {
-                vm.hasValidCurrencyRate = !currency || currency === 'HUF' || false;
+                vm.hasValidCurrencyRate = true;
             }
         }
 

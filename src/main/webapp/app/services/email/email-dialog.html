@@ -1,48 +1,53 @@
-
-<form name="editForm" role="form" novalidate ng-submit="vm.save()" show-validation>
-
+<form name="editForm" role="form" novalidate ng-submit="vm.save()" show-validation class="cl-dialog">
     <div class="modal-header">
-        <button type="button" class="close" data-dismiss="modal" aria-hidden="true" ng-click="vm.clear()">&times;</button>
-        <h4 class="modal-title" id="myLabel" data-translate="pcsApp.emailDialog.home.createLabel" data-translate-values="{lastName: '{{vm.mail.lastName}}', firstName: '{{vm.mail.firstName}}'}">Sending email</h4>
+        <h4 class="modal-title" id="myLabel">
+            <i class="fa fa-envelope-o"></i>
+            <span data-translate="pcsApp.emailDialog.home.createLabel" translate-values="{lastName: '{{vm.mail.lastName}}', firstName: '{{vm.mail.firstName}}'}">Sending email</span>
+        </h4>
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true"
+                ng-click="vm.clear()"><i class="fa fa-times"></i></button>
     </div>
     <div class="modal-body">
-        <jhi-alert-error></jhi-alert-error>
+        <div class="cl-server-alert" ng-if="vm.serverError">
+            <i class="fa fa-exclamation-triangle"></i>
+            <span translate="{{vm.serverError}}">Please correct the highlighted fields before saving.</span>
+        </div>
+
+        <div class="form-group">
+            <label class="control-label" data-translate="pcsApp.emailDialog.recipient" for="field_recipient">Recipient</label>
+            <input type="email" class="form-control" id="field_recipient" name="recipient" ng-model="vm.mail.email" disabled />
+        </div>
+
         <div class="form-group">
             <label class="control-label" data-translate="pcsApp.emailDialog.topic" for="field_topic">Topic</label>
-            <input type="text" class="form-control" name="topic" id="field_topic" ng-model="vm.mail.topic" required maxlength="255"/>
+            <input type="text" class="form-control" name="topic" id="field_topic" autocomplete="off"
+                   ng-model="vm.mail.topic" required ng-maxlength="255" />
             <div ng-show="editForm.topic.$invalid">
-                <p class="help-block"
-                    ng-show="editForm.topic.$error.required" data-translate="entity.validation.required">
+                <p class="error-block" ng-show="editForm.topic.$error.required" data-translate="entity.validation.required">
                     This field is required.
                 </p>
-                <p class="help-block"
-                    ng-show="editForm.topic.$error.maxlength" data-translate="entity.validation.maxlength" translate-value-max="255">
+                <p class="error-block" ng-show="editForm.topic.$error.maxlength" data-translate="entity.validation.maxlength" translate-value-max="255">
                     This field cannot be longer than 255 characters.
                 </p>
             </div>
         </div>
+
         <div class="form-group">
             <label class="control-label" data-translate="pcsApp.emailDialog.body" for="field_body">Email body</label>
-            <summernote id="field_body" ng-model="vm.mail.body" ng-required="true" config="vm.summerNoteConfig"></summernote>
-            <div ng-show="editForm.body.$invalid">
-                <p class="help-block"
-                    ng-show="editForm.body.$error.required" data-translate="entity.validation.required">
+            <summernote id="field_body" name="body" ng-model="vm.mail.body" required config="vm.summerNoteConfig"></summernote>
+            <div ng-show="editForm.body.$invalid && editForm.body.$dirty">
+                <p class="error-block" ng-show="editForm.body.$error.required" data-translate="entity.validation.required">
                     This field is required.
-                </p>
-                <p class="help-block"
-                    ng-show="editForm.body.$error.maxlength" data-translate="entity.validation.maxlength" translate-value-max="1000">
-                    This field cannot be longer than 1000 characters.
                 </p>
             </div>
         </div>
-
     </div>
     <div class="modal-footer">
-        <button type="button" class="btn btn-default" data-dismiss="modal" ng-click="vm.clear()">
-            <span class="glyphicon glyphicon-ban-circle"></span>&nbsp;<span data-translate="entity.action.cancel">Cancel</span>
+        <button type="button" class="cl-btn cl-btn--ghost" data-dismiss="modal" ng-click="vm.clear()">
+            <span data-translate="entity.action.cancel">Cancel</span>
         </button>
-        <button type="submit" ng-disabled="editForm.$invalid || vm.isSaving" class="btn btn-primary">
-            <span class="glyphicon glyphicon-save"></span>&nbsp;<span data-translate="entity.action.send">Send</span>
+        <button type="submit" ng-disabled="editForm.$invalid || vm.isSaving" class="cl-btn cl-btn--primary">
+            <i class="fa" ng-class="vm.isSaving ? 'fa-spinner fa-spin' : 'fa-paper-plane'"></i> <span data-translate="entity.action.send">Send</span>
         </button>
     </div>
 </form>

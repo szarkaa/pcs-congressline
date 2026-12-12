@@ -5,9 +5,9 @@
         .module('pcsApp')
         .controller('ChargedServiceDialogController', ChargedServiceDialogController);
 
-    ChargedServiceDialogController.$inject = ['$timeout', '$scope', '$stateParams', '$uibModalInstance', 'entity', 'ChargedService', 'registrationRegistrationTypes', 'roomReservations', 'orderedOptionalServices'];
+    ChargedServiceDialogController.$inject = ['$scope', '$stateParams', '$uibModalInstance', 'entity', 'ChargedService', 'registrationRegistrationTypes', 'roomReservations', 'orderedOptionalServices'];
 
-    function ChargedServiceDialogController ($timeout, $scope, $stateParams, $uibModalInstance, entity, ChargedService, registrationRegistrationTypes, roomReservations, orderedOptionalServices) {
+    function ChargedServiceDialogController ($scope, $stateParams, $uibModalInstance, entity, ChargedService, registrationRegistrationTypes, roomReservations, orderedOptionalServices) {
         var vm = this;
 
         vm.chargedService = {
@@ -36,16 +36,13 @@
         vm.paymentTypeChanged = paymentTypeChanged;
         vm.chargeableItemTypeChanged = chargeableItemTypeChanged;
 
-        $timeout(function (){
-            angular.element('.form-group:eq(1)>input').focus();
-        });
-
         function clear () {
             $uibModalInstance.dismiss('cancel');
         }
 
         function save () {
             vm.isSaving = true;
+            vm.serverError = null;
             if (vm.chargedService.id !== null) {
                 ChargedService.update(vm.chargedService, onSaveSuccess, onSaveError);
             } else {
@@ -59,8 +56,9 @@
             //vm.isSaving = false;
         }
 
-        function onSaveError () {
+        function onSaveError (httpResponse) {
             vm.isSaving = false;
+            vm.serverError = (httpResponse && httpResponse.headers && httpResponse.headers('X-pcsApp-error')) || 'error.internalServerError';
         }
 
         function chargeableItemTypeChanged() {

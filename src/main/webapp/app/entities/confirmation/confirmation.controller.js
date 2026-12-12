@@ -67,7 +67,7 @@
             }
 
             conf.ignoredChargedServiceIdList = [];
-            for (var prop in vm.ignoredChargedServices) {
+            for (prop in vm.ignoredChargedServices) {
                 if (vm.ignoredChargedServices.hasOwnProperty(prop) && vm.ignoredChargedServices[prop]) {
                     conf.ignoredChargedServiceIdList.push(parseInt(prop, 10));
                 }
@@ -81,8 +81,8 @@
             vm.optionalText = text;
         }
 
-        vm.toggleIgnoreChargeableItem = toggleIgnoreChargeableItem;
-        vm.toggleIgnoreChargedService = toggleIgnoreChargedService;
+        vm.sum = sum;
+        vm.currency = registrationCurrency();
         vm.setOptionalTextMessage = setOptionalTextMessage;
         vm.getPriceAlreadyPaid = getPriceAlreadyPaid;
         vm.getGroupPaid = getGroupPaid;
@@ -92,12 +92,22 @@
         vm.sumPriceAlreadyPaid = sumPriceAlreadyPaid;
         vm.calculateTotalDue = calculateTotalDue;
 
-        function toggleIgnoreChargeableItem(chargeableItemId) {
-            //vm.ignoredChargeableItems[chargeableItemId.toString()] = !vm.ignoredChargeableItems[chargeableItemId.toString()];
+        function registrationCurrency() {
+            var lists = [vm.registrationRegistrationTypes, vm.roomReservations, vm.orderedOptionalServices], i;
+            for (i = 0; i < lists.length; i++) {
+                if (lists[i].length) {
+                    return lists[i][0].chargeableItemCurrency;
+                }
+            }
+            return '';
         }
 
-        function toggleIgnoreChargedService (chargedServiceId) {
-
+        function sum(list, key) {
+            var i, total = 0;
+            for (i = 0; i < list.length; i++) {
+                total += Number(list[i][key]) || 0;
+            }
+            return total;
         }
 
         function getPriceAlreadyPaid(chargeableItemId) {
@@ -115,7 +125,7 @@
         }
 
         function getPriceToBePaid(price, chargeableItemId) {
-            return price - vm.getPriceAlreadyPaid(chargeableItemId)
+            return price - vm.getPriceAlreadyPaid(chargeableItemId);
         }
 
         function sumPriceAlreadyPaid(list) {

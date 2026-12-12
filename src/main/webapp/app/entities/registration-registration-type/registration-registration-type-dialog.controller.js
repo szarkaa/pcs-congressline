@@ -4,9 +4,9 @@
     angular.module('pcsApp')
         .controller('RegistrationRegistrationTypeDialogController', RegistrationRegistrationTypeDialogController);
 
-    RegistrationRegistrationTypeDialogController.$inject = ['$timeout', '$scope', '$uibModalInstance', 'entity', 'registrationCurrency', 'RegistrationRegistrationType', 'RegistrationType', 'PayingGroupItem', 'CongressSelector'];
+    RegistrationRegistrationTypeDialogController.$inject = ['$scope', '$uibModalInstance', 'entity', 'registrationCurrency', 'RegistrationRegistrationType', 'RegistrationType', 'PayingGroupItem', 'CongressSelector'];
 
-    function RegistrationRegistrationTypeDialogController ($timeout, $scope, $uibModalInstance, entity, registrationCurrency, RegistrationRegistrationType, RegistrationType, PayingGroupItem, CongressSelector) {
+    function RegistrationRegistrationTypeDialogController ($scope, $uibModalInstance, entity, registrationCurrency, RegistrationRegistrationType, RegistrationType, PayingGroupItem, CongressSelector) {
         var vm = this;
 
         vm.registrationRegistrationType = {
@@ -30,15 +30,14 @@
         vm.save = save;
         vm.registrationTypeSelectionChanged = registrationTypeSelectionChanged;
 
-        $timeout(function (){
-            angular.element('.form-group:eq(0)>input').focus();
-        });
-
-        $scope.$watchCollection(() => vm.registrationTypes,function (newVal) {
-                if (!newVal || !newVal.length) return;
-                vm.registrationTypeSelectionChanged();
+        $scope.$watchCollection(function () {
+            return vm.registrationTypes;
+        }, function (newVal) {
+            if (!newVal || !newVal.length) {
+                return;
             }
-        );
+            vm.registrationTypeSelectionChanged();
+        });
 
         function clear () {
             $uibModalInstance.dismiss('cancel');
@@ -46,6 +45,7 @@
 
         function save () {
             vm.isSaving = true;
+            vm.serverError = null;
             if (vm.registrationRegistrationType.id !== null) {
                 RegistrationRegistrationType.update(vm.registrationRegistrationType, onSaveSuccess, onSaveError);
             } else {
@@ -59,8 +59,9 @@
             //vm.isSaving = false;
         }
 
-        function onSaveError () {
+        function onSaveError (httpResponse) {
             vm.isSaving = false;
+            vm.serverError = (httpResponse && httpResponse.headers && httpResponse.headers('X-pcsApp-error')) || 'error.internalServerError';
         }
 
         function setRegFeeAndCurrency() {

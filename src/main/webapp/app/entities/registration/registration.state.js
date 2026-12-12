@@ -59,6 +59,7 @@
                     $translatePartialLoader.addPart('roomReservation');
                     $translatePartialLoader.addPart('chargedService');
                     $translatePartialLoader.addPart('orderedOptionalService');
+                    $translatePartialLoader.addPart('accPeople');
                     $translatePartialLoader.addPart('workplace');
                     $translatePartialLoader.addPart('country');
                     $translatePartialLoader.addPart('chargedServicePaymentMode');
@@ -207,7 +208,7 @@
                     templateUrl: 'app/entities/registration/registration-search-dialog.html',
                     controller: 'RegistrationSearchController',
                     controllerAs: 'vm',
-                    size: 'lg',
+                    size: 'md',
                     resolve: {
                         registrationArray: function () {
                             return registrationArray;

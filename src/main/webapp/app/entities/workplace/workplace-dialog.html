@@ -7,7 +7,10 @@
                 ng-click="vm.clear()"><i class="fa fa-times"></i></button>
     </div>
     <div class="modal-body">
-        <jhi-alert-error></jhi-alert-error>
+        <div class="cl-server-alert" ng-if="vm.errorMessage">
+            <i class="fa fa-exclamation-triangle"></i>
+            <span translate="{{vm.errorMessage}}">Please correct the highlighted fields before saving.</span>
+        </div>
 
         <div class="cl-form-grid">
             <div class="form-group form-group--span-2">

@@ -3,12 +3,6 @@
 
     angular
         .module('pcsApp')
-        .filter('searchRegistrationFilter', function() {
-            return searchRegistrationFilter;
-        });
-
-    angular
-        .module('pcsApp')
         .controller('RegistrationController', RegistrationController);
 
     RegistrationController.$inject = ['$scope', '$rootScope', '$stateParams', 'registration', 'registrationRegistrationTypes',
@@ -23,10 +17,21 @@
         vm.roomReservations = roomReservations;
         vm.orderedOptionalServices = orderedOptionalServices;
         vm.chargedServices = chargedServices;
-        vm.searchBoxVisible = false;
         vm.isSaving = false;
+        vm.isSavingRemark = false;
+        // boolean flags shown as tag toggles; the colour is used while a flag is on
+        vm.properties = [
+            {name: 'presenter', color: 'orange'},
+            {name: 'etiquette', color: 'orange'},
+            {name: 'closed', color: 'teal'},
+            {name: 'cancelled', color: 'pink'},
+            {name: 'onSpot', color: 'teal'},
+            {name: 'noShow', color: 'pink'}
+        ];
+        vm.currency = registrationCurrency();
 
         vm.saveCheckboxProperties = saveCheckboxProperties;
+        vm.toggleProperty = toggleProperty;
         vm.save = save;
         vm.displayRRTAccPeople = displayRRTAccPeople;
         vm.firstRegId = firstRegId;
@@ -35,6 +40,15 @@
         vm.lastRegId = lastRegId;
         vm.hasPrevRegId = hasPrevRegId;
         vm.hasNextRegId = hasNextRegId;
+        vm.currentPosition = currentPosition;
+        vm.sum = sum;
+        vm.grandTotal = grandTotal;
+        vm.addressOf = addressOf;
+
+        function toggleProperty(propertyName) {
+            vm.registration[propertyName] = !vm.registration[propertyName];
+            saveCheckboxProperties(propertyName);
+        }
 
         function saveCheckboxProperties(propertyName) {
             vm.isSaving = true;
@@ -50,7 +64,46 @@
         }
 
         function save() {
-            Registration.update(vm.registration);
+            vm.isSavingRemark = true;
+            Registration.update(vm.registration, function () {
+                vm.isSavingRemark = false;
+            }, function () {
+                vm.isSavingRemark = false;
+            });
+        }
+
+        function registrationCurrency() {
+            var lists = [vm.registrationRegistrationTypes, vm.roomReservations, vm.orderedOptionalServices], i;
+            for (i = 0; i < lists.length; i++) {
+                if (lists[i] && lists[i].length) {
+                    return lists[i][0].chargeableItemCurrency;
+                }
+            }
+            return '';
+        }
+
+        function sum(list, key) {
+            var i, total = 0;
+            for (i = 0; list && i < list.length; i++) {
+                total += Number(list[i][key]) || 0;
+            }
+            return total;
+        }
+
+        function grandTotal() {
+            return sum(vm.registrationRegistrationTypes, 'chargeableItemPrice') +
+                sum(vm.roomReservations, 'chargeableItemPrice') +
+                sum(vm.orderedOptionalServices, 'chargeableItemPrice');
+        }
+
+        function addressOf(zipCode, city, street, country) {
+            return [zipCode, city, street, country && country.name].filter(function (part) {
+                return !!part;
+            }).join(', ');
+        }
+
+        function currentPosition() {
+            return indexOfRegistrationId(vm.registration.id) + 1;
         }
 
         function displayRRTAccPeople(rrt) {
@@ -96,20 +149,6 @@
             return idx;
         }
 
-    }
-
-    function searchRegistrationFilter(registrations, searchText) {
-        if (!searchText) {
-            return registrations;
-        }
-        var re = new RegExp(searchText);
-        var out = [];
-        for (var i = 0; i < registrations.length; i++) {
-            if (re.test('' + registrations[i].regId) || re.test(registrations[i].firstName) || re.test(registrations[i].lastName)) {
-                out.push(registrations[i]);
-            }
-        }
-        return out;
     }
 
 })();

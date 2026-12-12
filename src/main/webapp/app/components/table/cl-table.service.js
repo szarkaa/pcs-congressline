@@ -26,7 +26,8 @@
         var keywordByKey = {};
 
         return {
-            createState: createState
+            createState: createState,
+            createLocalState: createLocalState
         };
 
         function readStoredSort (key) {
@@ -125,6 +126,66 @@
                 state.totalItems = totalItems || 0;
                 state.totalPages = Math.max(1, Math.ceil(state.totalItems / state.pageSize));
                 state.loading = false;
+            }
+        }
+
+        /**
+         * Same view-model as createState, but for a list that is already fully
+         * loaded in the browser (e.g. a picker dialog): search, sort and paging
+         * run client-side, so no paged endpoint is needed. Call state.load()
+         * again whenever the underlying rows change (e.g. once a $resource
+         * array has resolved).
+         *
+         * config: everything createState takes except fetch, plus
+         *   rows:         function returning the full row array (required)
+         *   searchFields: row properties the keyword is matched against, case-insensitively,
+         *                 as a substring (required)
+         */
+        function createLocalState (config) {
+            var state = createState(angular.extend({}, config, { fetch: fetchLocal }));
+            return state;
+
+            function fieldValue (row, field) {
+                return field.split('.').reduce(function (value, key) {
+                    return isBlank(value) ? value : value[key];
+                }, row);
+            }
+
+            function isBlank (value) {
+                return value === null || angular.isUndefined(value);
+            }
+
+            // blanks always sort last; numbers numerically, everything else as natural text
+            function compare (a, b) {
+                if (a === b) {
+                    return 0;
+                }
+                if (isBlank(a) || a === '') {
+                    return 1;
+                }
+                if (isBlank(b) || b === '') {
+                    return -1;
+                }
+                if (angular.isNumber(a) && angular.isNumber(b)) {
+                    return a - b;
+                }
+                return String(a).localeCompare(String(b), undefined, { numeric: true, sensitivity: 'base' });
+            }
+
+            function fetchLocal (params) {
+                var keyword = (params.keyword || '').trim().toLowerCase();
+                var rows = (config.rows() || []).filter(function (row) {
+                    return !keyword || config.searchFields.some(function (field) {
+                        var value = fieldValue(row, field);
+                        return !isBlank(value) && String(value).toLowerCase().indexOf(keyword) !== -1;
+                    });
+                });
+                var direction = state.sort.direction === 'desc' ? -1 : 1;
+                rows.sort(function (a, b) {
+                    return direction * compare(fieldValue(a, state.sort.field), fieldValue(b, state.sort.field));
+                });
+                var start = params.page * params.size;
+                state.applyResult(rows.slice(start, start + params.size), rows.length);
             }
         }
     }

@@ -6,7 +6,16 @@
                 "uploadTitle": "Registration upload",
                 "createLabel": "Create a new registration",
                 "createOrEditLabel": "Create or edit a registration",
-                "search": "Search for registration"
+                "search": "Search for registration",
+                "editLabel": "Edit registration {{ regId }}",
+                "notFound": "No registration is selected. Create a new one, upload registrations, or search for an existing one.",
+                "noItems": "Nothing added yet.",
+                "searchPlaceholder": "Search by reg ID or name",
+                "searchNotFound": "No registrations found.",
+                "uploadHint": "Select an .xlsx file with the registrations to import, then upload it.",
+                "noFileSelected": "No file selected",
+                "workplaceAndAddress": "Workplace and address",
+                "invoiceData": "Invoice data"
             },
             "created": "A new registration has been created with reg id: {{ param }}",
             "updated": "A registration has been updated with reg id: {{ param }}",
@@ -22,7 +31,8 @@
             },
             "total": {
                 "title": "Total",
-                "grandTotal": "Grand total"
+                "grandTotal": "Grand total",
+                "paid": "Paid"
             },
             "confirmation": {
                 "title": "Confirmation management of {{ name }}",
@@ -32,7 +42,8 @@
                 "ignore": "Ignore",
                 "groupPaid": "Group paid",
                 "priceAlreadyPaid": "Price already paid",
-                "priceToBePaid": "Price to be paid"
+                "priceToBePaid": "Price to be paid",
+                "price": "Price"
             },
             "summary": {
                 "title": "Registration summary",
@@ -76,12 +87,40 @@
             "workplace": "Workplace",
             "country": "Country",
             "congress": "Congress",
-            "remark": "Remark"
+            "remark": "Remark",
+            "action": {
+                "first": "First registration",
+                "previous": "Previous registration",
+                "next": "Next registration",
+                "last": "Last registration",
+                "add": "Add",
+                "confirmation": "Confirmation",
+                "invoices": "Invoices",
+                "upload": "Upload",
+                "copyWorkplaceAddress": "Copy the address of the workplace",
+                "newWorkplace": "New workplace",
+                "newCountry": "New country",
+                "copyFromRegistration": "Copy from registration",
+                "copyFromWorkplace": "Copy from workplace"
+            },
+            "message": {
+                "uploadFailed": "The upload failed. Please check the file and try again."
+            }
         },
         "confirmation": {
             "confirmationTitleType": "Title type",
             "language": "Language",
-            "totalDue": "Total due"
+            "totalDue": "Total due",
+            "titleTypes": {
+                "CONFIRMATION": "Confirmation",
+                "PRO_FORMA_INVOICE": "Pro forma invoice"
+            },
+            "languages": {
+                "hu": "Hungarian",
+                "en": "English",
+                "es": "Spanish",
+                "pt": "Portuguese"
+            }
         }
     }
 }

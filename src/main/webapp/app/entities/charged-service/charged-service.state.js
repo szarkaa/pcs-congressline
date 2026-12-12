@@ -26,7 +26,7 @@
                         controller: 'ChargedServiceDialogController',
                         controllerAs: 'vm',
                         backdrop: 'static',
-                        size: 'lg',
+                        size: 'md',
                         resolve: {
                             entity: function () {
                                 return {
@@ -74,7 +74,7 @@
                     controller: 'ChargedServiceDialogController',
                     controllerAs: 'vm',
                     backdrop: 'static',
-                    size: 'lg',
+                    size: 'md',
                     resolve: {
                         entity: ['ChargedService', function (ChargedService) {
                             return ChargedService.get({id: $stateParams.chargedServiceId}).$promise;

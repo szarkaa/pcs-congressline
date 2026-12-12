@@ -5,7 +5,8 @@
                 "title": "Optional services",
                 "createLabel": "Order a new optional service",
                 "createOrEditLabel": "Order or edit an optional service",
-                "search": "Search for optional service"
+                "search": "Search for optional service",
+                "editLabel": "Edit optional service"
             },
             "created": "A new optional service has been ordered successfully",
             "updated": "An optional service has been updated successfully",

@@ -1,19 +1,19 @@
-<form name="stornoForm" ng-submit="vm.confirmStorno()">
+<form name="stornoForm" ng-submit="vm.confirmStorno()" class="cl-dialog">
     <div class="modal-header">
+        <h4 class="modal-title"><i class="fa fa-exclamation-triangle"></i> <span data-translate="pcsApp.invoice.home.stornoLabel">Confirm storno operation</span></h4>
         <button type="button" class="close" data-dismiss="modal" aria-hidden="true"
-                ng-click="vm.clear()">&times;</button>
-        <h4 class="modal-title" translate="pcsApp.invoice.home.stornoLabel">Confirm storno operation</h4>
+                ng-click="vm.clear()"><i class="fa fa-times"></i></button>
     </div>
     <div class="modal-body">
         <jhi-alert-error></jhi-alert-error>
-        <p translate="pcsApp.invoice.confirmation.storno" translate-values="{invoiceNumber: '{{vm.invoice.invoiceNumber}}'}">Are you sure you want to storno this invoice?</p>
+        <p data-translate="pcsApp.invoice.confirmation.storno" translate-values="{invoiceNumber: '{{vm.invoice.invoiceNumber}}'}">Are you sure you want to storno this invoice?</p>
     </div>
     <div class="modal-footer">
-        <button type="button" class="btn btn-default" data-dismiss="modal" ng-click="vm.clear()">
-            <span class="glyphicon glyphicon-ban-circle"></span>&nbsp;<span translate="entity.action.cancel">Cancel</span>
+        <button type="button" class="cl-btn cl-btn--ghost" data-dismiss="modal" ng-click="vm.clear()">
+            <span data-translate="entity.action.cancel">Cancel</span>
         </button>
-        <button type="submit" ng-disabled="stornoForm.$invalid" class="btn btn-danger">
-            <span class="glyphicon glyphicon-remove-circle"></span>&nbsp;<span translate="entity.action.ok">OK</span>
+        <button type="submit" ng-disabled="stornoForm.$invalid || vm.isSaving" class="cl-btn cl-btn--danger">
+            <i class="fa fa-undo"></i> <span data-translate="entity.action.ok">OK</span>
         </button>
     </div>
 </form>

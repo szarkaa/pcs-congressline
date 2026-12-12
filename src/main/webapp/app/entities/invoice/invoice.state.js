@@ -139,7 +139,7 @@
                     controller: 'InvoiceSetPaymentDateDialogController',
                     controllerAs: 'vm',
                     backdrop: 'static',
-                    size: 'lg',
+                    size: 'md',
                     resolve: {
                         entity: function () {
                             return {

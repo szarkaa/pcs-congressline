@@ -21,6 +21,7 @@
         vm.copyWorkplace = copyWorkplace;
         vm.copyInvoiceDataFromReg = copyInvoiceDataFromReg;
         vm.copyInvoiceDataFromWorkplace = copyInvoiceDataFromWorkplace;
+        vm.isDateOfAppLocked = isDateOfAppLocked;
         vm.workplaces = workplaces;
         vm.countries = countries;
         vm.registrationRegistrationTypes = registrationRegistrationTypes;
@@ -28,19 +29,25 @@
         vm.orderedOptionalServices = orderedOptionalServices;
         vm.chargedServices = chargedServices;
 
-
         $timeout(function (){
-            angular.element('.form-group:eq(1)>input').focus();
+            angular.element('#field_title').focus();
         });
 
         function save () {
             vm.isSaving = true;
-            transferRegistrationToViewModel();
-            if (vm.registration.id !== null) {
-                Registration.update(vm.registration, onSaveSuccess, onSaveError);
+            vm.serverError = null;
+            // send a copy: the selected workplace / countries stay on the form if the save fails
+            var payload = toViewModel(vm.registration);
+            if (payload.id !== null) {
+                Registration.update(payload, onSaveSuccess, onSaveError);
             } else {
-                Registration.save(vm.registration, onSaveSuccess, onSaveError);
+                Registration.save(payload, onSaveSuccess, onSaveError);
             }
+        }
+
+        function isDateOfAppLocked() {
+            return !!vm.registration.regId && !!(vm.registrationRegistrationTypes.length || vm.roomReservations.length ||
+                vm.orderedOptionalServices.length || vm.chargedServices.length);
         }
 
         function clear() {
@@ -53,23 +60,27 @@
             $state.go('registration', {registrationId: result.id}, { reload: true });
         }
 
-        function onSaveError () {
+        function onSaveError (httpResponse) {
             vm.isSaving = false;
+            vm.serverError = (httpResponse && httpResponse.headers && httpResponse.headers('X-pcsApp-error')) || 'error.internalServerError';
         }
 
-        function transferRegistrationToViewModel() {
-            vm.registration.workplaceId = vm.registration.workplace ? vm.registration.workplace.id : null;
-            vm.registration.countryId = vm.registration.country ? vm.registration.country.id : null;
-            vm.registration.invoiceCountryId = vm.registration.invoiceCountry ? vm.registration.invoiceCountry.id : null;
-            delete vm.registration.workplace;
-            delete vm.registration.country;
-            delete vm.registration.invoiceCountry;
+        function toViewModel(registration) {
+            var payload = angular.copy(registration);
+            payload.workplaceId = payload.workplace ? payload.workplace.id : null;
+            payload.countryId = payload.country ? payload.country.id : null;
+            payload.invoiceCountryId = payload.invoiceCountry ? payload.invoiceCountry.id : null;
+            delete payload.workplace;
+            delete payload.country;
+            delete payload.invoiceCountry;
+            return payload;
         }
 
         function copyWorkplace() {
             if (vm.registration.workplace) {
                 var workplace = vm.registration.workplace;
-                vm.registration.country = workplace.country ? workplace.country.id : null;
+                // the country ui-select binds the whole country object, not its id
+                vm.registration.country = workplace.country ? workplace.country : null;
                 vm.registration.zipCode = workplace.zipCode;
                 vm.registration.city = workplace.city;
                 vm.registration.street = workplace.street;
@@ -84,7 +95,7 @@
         }
 
         function setShortName() {
-            if (!vm.registration.shortName) {
+            if (!vm.registration.shortName && vm.registration.firstName) {
                 vm.registration.shortName = vm.registration.firstName.charAt(0).toUpperCase() + '.';
             }
         }

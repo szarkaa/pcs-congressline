@@ -5,17 +5,19 @@
         .module('pcsApp')
         .controller('AccPeopleController', AccPeopleController);
 
-    AccPeopleController.$inject = ['$scope', '$state', 'registrationRegistrationType', 'accPeoples', 'DTOptionsBuilder', 'DTColumnDefBuilder'];
+    AccPeopleController.$inject = ['registration', 'registrationRegistrationType', 'accPeoples'];
 
-    function AccPeopleController ($scope, $state, registrationRegistrationType, accPeoples, DTOptionsBuilder, DTColumnDefBuilder) {
+    function AccPeopleController (registration, registrationRegistrationType, accPeoples) {
         var vm = this;
-        vm.dtOptions = DTOptionsBuilder.newOptions();
-        vm.dtColumnDefs = [
-            // negative int calculated from the right of the columns
-            DTColumnDefBuilder.newColumnDef(-1).notSortable()
-        ];
 
+        vm.registration = registration;
         vm.registrationRegistrationType = registrationRegistrationType;
         vm.accPeoples = accPeoples;
+        vm.canAdd = canAdd;
+
+        // a registration type only covers as many accompanying people as were booked on it
+        function canAdd () {
+            return vm.registrationRegistrationType.accPeople > vm.accPeoples.length;
+        }
     }
 })();

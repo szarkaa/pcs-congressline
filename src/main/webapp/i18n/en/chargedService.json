@@ -5,7 +5,8 @@
                 "title": "Payment type - Service Type",
                 "createLabel": "Create a new payment",
                 "createOrEditLabel": "Create or edit a payment",
-                "search": "Search for payment"
+                "search": "Search for payment",
+                "editLabel": "Edit payment"
             },
             "created": "A new payment has been created successfully",
             "updated": "A payment has been updated successfully",
