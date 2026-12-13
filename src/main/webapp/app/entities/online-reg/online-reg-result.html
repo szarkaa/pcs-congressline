@@ -1,0 +1,12 @@
+<div class="cl-pubreg-card cl-pubreg-result" ng-if="result">
+    <span class="cl-pubreg-result__icon" ng-class="{'cl-pubreg-result__icon--danger': result.type === 'danger'}"><i class="fa {{result.icon}}"></i></span>
+    <h2 class="cl-pubreg-result__title" ng-bind-html="result.titleKey | translate"></h2>
+    <div ng-repeat="notice in result.notices" class="cl-pubreg-notice cl-pubreg-notice--{{notice.type}}">
+        <i class="fa {{notice.icon}}"></i><span ng-bind-html="notice.key | translate:notice.values"></span>
+    </div>
+    <p ng-if="result.infoKey" class="cl-pubreg-result__text" ng-bind-html="result.infoKey | translate:result.infoValues"></p>
+    <div ng-repeat="notice in result.notesAfterInfo" class="cl-pubreg-notice cl-pubreg-notice--{{notice.type}}">
+        <i class="fa {{notice.icon}}"></i><span ng-bind-html="notice.key | translate:notice.values"></span>
+    </div>
+    <a ng-if="result.websiteUrl" class="cl-pubreg-btn cl-pubreg-btn--primary" ng-href="{{result.websiteUrl}}"><i class="fa fa-arrow-left"></i><span data-translate="pcsApp.onlineReg.congressWebsiteButton">Back to the congress website</span></a>
+</div>

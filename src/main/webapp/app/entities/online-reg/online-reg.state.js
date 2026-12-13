@@ -119,11 +119,11 @@
                 url: '/registration/online/{uuid}/{currency}/{language}/error/{errorId}',
                 data: {
                     authorities: [],
-                    pageTitle: 'pcsApp.onlineReg.home.errorTitle'
+                    pageTitle: 'pcsApp.onlineReg.home.registrationErrorTitle'
                 },
                 views: {
                     'base@': {
-                        templateUrl: 'app/entities/online-reg/online-reg-error.html',
+                        templateUrl: 'app/entities/online-reg/online-reg-result-page.html',
                         controller: 'OnlineRegErrorController',
                         controllerAs: 'vm'
                     }
@@ -150,11 +150,12 @@
                 },
                 data: {
                     authorities: [],
-                    pageTitle: 'pcsApp.onlineReg.home.successTitle'
+                    pageTitle: 'pcsApp.onlineReg.home.successTitle',
+                    paymentOutcome: 'success'
                 },
                 views: {
                     'base@': {
-                        templateUrl: 'app/entities/online-reg/online-reg-payment-success.html',
+                        templateUrl: 'app/entities/online-reg/online-reg-result-page.html',
                         controller: 'OnlineRegPaymentResultController',
                         controllerAs: 'vm'
                     }
@@ -181,11 +182,12 @@
                 },
                 data: {
                     authorities: [],
-                    pageTitle: 'pcsApp.onlineReg.home.errorTitle'
+                    pageTitle: 'pcsApp.onlineReg.home.errorTitle',
+                    paymentOutcome: 'failure'
                 },
                 views: {
                     'base@': {
-                        templateUrl: 'app/entities/online-reg/online-reg-payment-failure.html',
+                        templateUrl: 'app/entities/online-reg/online-reg-result-page.html',
                         controller: 'OnlineRegPaymentResultController',
                         controllerAs: 'vm'
                     }

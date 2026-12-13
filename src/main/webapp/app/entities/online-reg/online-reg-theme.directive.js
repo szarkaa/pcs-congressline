@@ -187,7 +187,7 @@
 
         return '' +
             rule(['.cl-pubreg-hero'], ['background-color:' + base, 'color:' + onBase]) +
-            rule(['.cl-pubreg-hero a', '.cl-pubreg-hero a:hover'], ['color:' + onBase]) +
+            rule(['.cl-pubreg .cl-pubreg-hero a', '.cl-pubreg .cl-pubreg-hero a:hover', '.cl-pubreg .cl-pubreg-hero a:focus'], ['color:' + onBase]) +
             rule(['.cl-pubreg-card__step'], ['background-color:' + base, 'color:' + onBase]) +
             rule(['.cl-pubreg-announcement'], ['border-left-color:' + base]) +
             rule(['.cl-pubreg-card__head .fa', '.cl-pubreg-subhead .fa'], ['color:' + ink]) +
@@ -213,13 +213,13 @@
                 '.cl-pubreg .radio input[type="radio"]:focus + label::before'],
                 ['outline:2px solid ' + tintBorder, 'outline-offset:1px']) +
 
-            // buttons
-            rule(['.cl-pubreg-btn--primary', '.cl-pubreg-btn--primary:focus'],
+            // buttons (scoped under .cl-pubreg to win over the '.cl-pubreg a' link color when rendered as a link)
+            rule(['.cl-pubreg .cl-pubreg-btn--primary', '.cl-pubreg .cl-pubreg-btn--primary:focus'],
                 ['background-color:' + base, 'border-color:' + base, 'color:' + onBase,
                     'box-shadow:0 4px 10px ' + rgba(p.base, 0.3)]) +
-            rule(['.cl-pubreg-btn--primary:hover', '.cl-pubreg-btn--primary:active'],
+            rule(['.cl-pubreg .cl-pubreg-btn--primary:hover', '.cl-pubreg .cl-pubreg-btn--primary:active'],
                 ['background-color:' + dark, 'border-color:' + dark, 'color:' + onBase]) +
-            rule(['.cl-pubreg-btn--primary[disabled]', '.cl-pubreg-btn--primary[disabled]:hover'],
+            rule(['.cl-pubreg .cl-pubreg-btn--primary[disabled]', '.cl-pubreg .cl-pubreg-btn--primary[disabled]:hover'],
                 ['background-color:' + base, 'border-color:' + base, 'box-shadow:none']) +
             rule(['.cl-pubreg-icon-btn:hover', '.cl-pubreg-icon-btn:focus'],
                 ['color:' + ink, 'border-color:' + tintBorder, 'background-color:' + tint]) +

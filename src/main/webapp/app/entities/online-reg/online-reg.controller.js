@@ -5,12 +5,17 @@
         .module('pcsApp')
         .controller('OnlineRegController', OnlineRegController);
 
-    OnlineRegController.$inject = ['$timeout', '$filter', '$scope', '$state', '$stateParams', '$translate', '$window', '$document', '$log', 'tmhDynamicLocale', 'congress', 'registration', 'OnlineReg', 'DataUtils'];
+    OnlineRegController.$inject = ['$timeout', '$filter', '$scope', '$state', '$stateParams', '$translate', '$window', '$log', 'tmhDynamicLocale', 'congress', 'registration', 'OnlineReg', 'OnlineRegResult', 'DataUtils'];
 
-    function OnlineRegController ($timeout, $filter, $scope, $state, $stateParams, $translate, $window, $document, $log, tmhDynamicLocale, congress, registration, OnlineReg, DataUtils) {
+    function OnlineRegController ($timeout, $filter, $scope, $state, $stateParams, $translate, $window, $log, tmhDynamicLocale, congress, registration, OnlineReg, OnlineRegResult, DataUtils) {
         var vm = this;
         vm.isSending = false;
         vm.isSubmitSuccess = false;
+        // Result card shown in place of the form after a successful submission without online payment
+        vm.submitResult = null;
+        // Translation key (under pcsApp.onlineReg.error) of the error shown above the submit button, with optional detail
+        vm.submitError = null;
+        vm.submitErrorDetail = null;
         vm.selectedRoomOutOfStock = false;
         vm.originalLanguage = $translate.use();
         vm.language = $stateParams.language;
@@ -249,6 +254,7 @@
 
         function submit() {
             vm.isSending = true;
+            setSubmitError(null);
             //We have to check the actual available number of the selected room at the moment of saving the online
             OnlineReg.queryHotelRooms({uuid: $stateParams.uuid, currency: $stateParams.currency}, function(result) {
                 vm.selectedRoomOutOfStock = false;
@@ -269,36 +275,60 @@
                 if (!vm.selectedRoomOutOfStock) {
                     OnlineReg.save(buildOnlineReg(), onSaveSuccess, onSaveError);
                 }
-            });
+            }, onSaveError);
         }
 
+        // The K&H card payment redirect is done by paymentForwardInterceptor, this callback is not reached then
         function onSaveSuccess (result) {
             $scope.$emit('pcsApp:onlineRegSubmitted', result);
-            var grandTotal = calculateRTSubTotal() + calculateHRSubTotal() + calculateOSSubTotal();
-            if (vm.config.paymentSupplier === 'STRIPE' && grandTotal > 0) {
-                try {
-                    var stripe = $window.Stripe(vm.config.stripePublicKey);
-                    stripe.redirectToCheckout({sessionId: result.sessionId})
-                        .then(function (result) {
-                            // If redirection fails, display an error to the customer.
-                            if (result.error) {
-                                var displayError = $document[0].getElementById('error-message');
-                                displayError.textContent = result.error.message;
-                            }
-                        });
-                }
-                catch (e) {
-                    $window.alert('Unexpected error during the online payment process, please contact the congress organizer!');
-                    $log.error(e);
-                }
+            if (result && result.sessionId) {
+                redirectToStripeCheckout(result.sessionId);
+            }
+            else if (isStripePaymentExpected()) {
+                // The registration has been saved, but the backend could not create the Stripe checkout session
+                setSubmitError('paymentRedirectFailed');
             }
             else {
+                vm.submitResult = OnlineRegResult.submissionSuccess(vm.congress.website);
                 vm.isSubmitSuccess = true;
             }
         }
 
         function onSaveError () {
             vm.isSending = false;
+            setSubmitError('submitFailed');
+        }
+
+        function isStripePaymentExpected() {
+            var grandTotal = calculateRTSubTotal() + calculateHRSubTotal() + calculateOSSubTotal();
+            var grandTotalDiscount = calculateRTSubTotalDiscount() + calculateHRSubTotalDiscount() + calculateOSSubTotalDiscount();
+            return vm.config.paymentSupplier === 'STRIPE' && !vm.config.noPaymentRequired && grandTotal - grandTotalDiscount > 0;
+        }
+
+        // The registration is already saved at this point: on failure the submit button stays disabled,
+        // so that the registrant does not submit the same registration twice
+        function redirectToStripeCheckout(sessionId) {
+            try {
+                var stripe = $window.Stripe(vm.config.stripePublicKey);
+                stripe.redirectToCheckout({sessionId: sessionId})
+                    .then(function (redirectResult) {
+                        if (redirectResult && redirectResult.error) {
+                            // Stripe resolves its own (non-angular) promise: apply the change to the view
+                            $scope.$applyAsync(function () {
+                                setSubmitError('paymentRedirectFailed', redirectResult.error.message);
+                            });
+                        }
+                    });
+            }
+            catch (e) {
+                $log.error(e);
+                setSubmitError('paymentRedirectFailed');
+            }
+        }
+
+        function setSubmitError(key, detail) {
+            vm.submitError = key;
+            vm.submitErrorDetail = detail || null;
         }
 
         function getHotelRooms(hotelRooms) {
@@ -788,8 +818,7 @@
         }
 
         function openCongressWebsite() {
-            // no String.prototype.startsWith: this page has to run on old browsers as well
-            $window.open(/^https?:\/\//i.test(vm.congress.website) ? vm.congress.website : 'http://' + vm.congress.website, '_blank');
+            $window.open(OnlineRegResult.getWebsiteUrl(vm.congress.website), '_blank');
         }
 
         function isEmailIdentical () {

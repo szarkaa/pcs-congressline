@@ -1,0 +1,20 @@
+<!-- Public page used by registrants worldwide: keep the markup and styles old-browser safe (see .cl-pubreg in main.css).
+     Shared by the online registration error page and the Stripe / K&H payment result pages (their urls are registered
+     at the payment providers and must not change). -->
+<div class="cl-pubreg" cl-pubreg-theme="vm.page.colorCode">
+<div class="cl-pubreg-container">
+    <jhi-alert></jhi-alert>
+
+    <img ng-if="vm.page.congressUuid" class="cl-pubreg-header-image" ng-src="{{'/api/registration/online/header/' + vm.page.congressUuid }}" alt="" onerror="this.style.display='none'">
+
+    <div class="cl-pubreg-hero">
+        <p class="cl-pubreg-hero__eyebrow" data-translate="{{vm.page.eyebrowKey}}"></p>
+        <h1 class="cl-pubreg-hero__title" ng-if="vm.page.heading">{{vm.page.heading}}</h1>
+        <h1 class="cl-pubreg-hero__title" ng-if="!vm.page.heading" data-translate="{{vm.page.headingKey}}"></h1>
+    </div>
+
+    <cl-pubreg-result result="vm.page.result"></cl-pubreg-result>
+
+    <div class="cl-pubreg-footer" data-translate="pcsApp.onlineReg.footer"></div>
+</div>
+</div>

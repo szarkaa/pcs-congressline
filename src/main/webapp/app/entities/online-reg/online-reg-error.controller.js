@@ -5,21 +5,25 @@
         .module('pcsApp')
         .controller('OnlineRegErrorController', OnlineRegErrorController);
 
-    OnlineRegErrorController.$inject = ['$timeout', '$filter', '$scope', '$state', '$stateParams', '$translate', 'tmhDynamicLocale', 'congress'];
+    OnlineRegErrorController.$inject = ['$stateParams', '$translate', 'tmhDynamicLocale', 'OnlineRegResult', 'congress'];
 
-    function OnlineRegErrorController ($timeout, $filter, $scope, $state, $stateParams, $translate, tmhDynamicLocale, congress) {
+    function OnlineRegErrorController ($stateParams, $translate, tmhDynamicLocale, OnlineRegResult, congress) {
         var vm = this;
-        vm.errorId = $stateParams.errorId ? $stateParams.errorId : 'unknown-error';
-        vm.language = $stateParams.language;
-        vm.congress = congress;
-        vm.config = vm.congress ? vm.congress.onlineRegConfig : null;
+        var config = congress ? congress.onlineRegConfig : null;
+        var language = $stateParams.language || (config ? config.defaultLanguage : null);
 
-        if (vm.language) {
-            $translate.use(vm.language);
-            tmhDynamicLocale.set(vm.language);
-        } else if (vm.config) {
-            $translate.use(vm.config.defaultLanguage);
-            tmhDynamicLocale.set(vm.config.defaultLanguage);
+        if (language) {
+            $translate.use(language);
+            tmhDynamicLocale.set(language);
         }
+
+        vm.page = {
+            colorCode: config ? config.colorCode : null,
+            congressUuid: congress ? congress.uuid : null,
+            eyebrowKey: 'pcsApp.onlineReg.home.mainTitle',
+            heading: congress ? congress.name : null,
+            headingKey: 'pcsApp.onlineReg.home.registrationErrorTitle',
+            result: OnlineRegResult.registrationError($stateParams.errorId, congress ? congress.website : null)
+        };
     }
 })();

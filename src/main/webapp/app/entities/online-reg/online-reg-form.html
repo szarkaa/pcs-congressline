@@ -17,19 +17,8 @@
     <!-- Browser remark from the online reg config: its own block, not part of the congress header -->
     <div ng-if="!vm.isSubmitSuccess && vm.hasVisibleText('browserRemark')" class="cl-pubreg-card cl-pubreg-announcement" ng-bind-html="vm.getValueByLanguage('browserRemark')"></div>
 
-    <!-- Successful submission -->
-    <div class="cl-pubreg-card cl-pubreg-result" ng-if="vm.isSubmitSuccess">
-        <span class="cl-pubreg-result__icon"><i class="fa fa-check"></i></span>
-        <div class="cl-pubreg-notice cl-pubreg-notice--success">
-            <i class="fa fa-check-circle"></i><span data-translate="pcsApp.onlineReg.message.submitOnlineSuccess">Successful submission!</span>
-        </div>
-        <div class="cl-pubreg-notice cl-pubreg-notice--warning">
-            <i class="fa fa-envelope"></i><span data-translate="pcsApp.onlineReg.message.submitOnlineSpamWarning">Email sent successfully Check spam folder if not received!</span>
-        </div>
-        <button ng-if="vm.congress.website" type="button" class="cl-pubreg-btn cl-pubreg-btn--primary" ng-click="vm.openCongressWebsite()">
-            <i class="fa fa-arrow-left"></i><span data-translate="pcsApp.onlineReg.congressWebsiteButton">Back to the congress website</span>
-        </button>
-    </div>
+    <!-- Successful submission without online payment (the payment result pages render the same card) -->
+    <cl-pubreg-result ng-if="vm.isSubmitSuccess" result="vm.submitResult"></cl-pubreg-result>
 
 <form name="editForm" role="form" novalidate show-validation ng-if="!vm.isSubmitSuccess" class="cl-pubreg-steps">
 
@@ -909,8 +898,13 @@
         <div class="cl-pubreg-notice cl-pubreg-notice--plain m-t-md m-b-none" ng-if="vm.hasVisibleText('conditionsAndGrantingRemark')" ng-bind-html="vm.getValueByLanguage('conditionsAndGrantingRemark')"></div>
     </div>
 
+    <!-- Unsuccessful submission -->
     <div class="cl-pubreg-notice cl-pubreg-notice--danger" ng-if="vm.selectedRoomOutOfStock">
         <i class="fa fa-exclamation-triangle"></i><span data-translate="pcsApp.onlineReg.error.selectedRoomNotAvailable">Selected room has been out of stock</span>
+    </div>
+    <div class="cl-pubreg-notice cl-pubreg-notice--danger" ng-if="vm.submitError" role="alert">
+        <i class="fa fa-exclamation-triangle"></i><span data-translate="pcsApp.onlineReg.error.{{vm.submitError}}"></span>
+        <span ng-if="vm.submitErrorDetail" class="cl-pubreg-notice__detail">({{vm.submitErrorDetail}})</span>
     </div>
 
     <div class="cl-pubreg-card cl-pubreg-actions clearfix">
@@ -922,11 +916,8 @@
             <i class="fa" ng-class="vm.isSending ? 'fa-spinner fa-spin' : 'fa-check'"></i><span data-translate="pcsApp.onlineReg.submit">Submit registration</span>
         </button>
     </div>
-    <p id="error-message" class="error-block text-center"></p>
 </form>
 
-    <div class="cl-pubreg-footer" data-translate="pcsApp.onlineReg.footer">
-        Congressline Kft. • 1065 Budapest, Révay köz 2. • Tel: (+36-1) 429-0146, (+36-1) 312-1582 • Web: <a href="http://www.congressline.hu" target="_blank">www.congressline.hu</a>
-    </div>
+    <div class="cl-pubreg-footer" data-translate="pcsApp.onlineReg.footer"></div>
 </div>
 </div>

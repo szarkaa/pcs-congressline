@@ -4277,6 +4277,14 @@ those rules with real values. The colors below are the neutral frame around it.
     color: #b3233f;
 }
 
+/* provider's own error message, after a translated submit error */
+.cl-pubreg-notice__detail {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+    opacity: 0.85;
+}
+
 /* discount code status, next to the input */
 .cl-pubreg-discount-status {
     display: inline-block;

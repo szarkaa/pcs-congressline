@@ -218,6 +218,7 @@ public class OnlineRegService {
         dto.setPaymentTrxResultCode(onlineReg.getPaymentTrxResultCode());
         dto.setPaymentTrxResultMessage(onlineReg.getPaymentTrxResultMessage());
         dto.setPaymentTrxStatus(onlineReg.getPaymentTrxStatus());
+        dto.setPaymentMethod(onlineReg.getPaymentMethod());
         dto.setAmount(getTotalAmountOfOnlineReg(onlineReg));
         dto.setCurrency(onlineReg.getCurrency());
         return dto;

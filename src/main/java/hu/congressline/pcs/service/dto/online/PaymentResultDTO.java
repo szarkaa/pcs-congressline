@@ -15,6 +15,7 @@ public class PaymentResultDTO {
     private String paymentTrxResultCode;
     private String paymentTrxResultMessage;
     private String paymentTrxStatus;
+    private String paymentMethod;
     private BigDecimal amount;
     private String currency;
 }

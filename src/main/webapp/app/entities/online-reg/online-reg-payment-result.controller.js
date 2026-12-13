@@ -1,54 +1,33 @@
 (function() {
     'use strict';
 
+    /*
+     * Result page of the Stripe and K&H online payments. The success / failure urls are registered at the
+     * payment providers (Stripe success_url / cancel_url, K&H return url redirect), so the states and their
+     * urls must stay as they are; the state's data.paymentOutcome tells which one was hit.
+     */
     angular
         .module('pcsApp')
         .controller('OnlineRegPaymentResultController', OnlineRegPaymentResultController);
 
-    OnlineRegPaymentResultController.$inject = ['$timeout', '$state', '$stateParams', 'OnlineReg', 'paymentResult'];
+    OnlineRegPaymentResultController.$inject = ['$state', '$stateParams', 'OnlineReg', 'OnlineRegResult', 'paymentResult'];
 
-    function OnlineRegPaymentResultController ($timeout, $state, $stateParams, OnlineReg, paymentResult) {
+    function OnlineRegPaymentResultController ($state, $stateParams, OnlineReg, OnlineRegResult, paymentResult) {
         var vm = this;
+        var success = $state.current.data && $state.current.data.paymentOutcome === 'success';
+
         vm.paymentResult = paymentResult;
+        vm.page = {
+            colorCode: paymentResult ? paymentResult.colorCode : null,
+            congressUuid: paymentResult ? paymentResult.congressUuid : null,
+            eyebrowKey: 'pcsApp.onlineReg.home.titleOnlinePayment',
+            heading: paymentResult ? paymentResult.congressName : null,
+            headingKey: 'pcsApp.onlineReg.home.titleOnlinePayment',
+            result: success ? OnlineRegResult.paymentSuccess(paymentResult) : OnlineRegResult.paymentFailure(paymentResult)
+        };
 
-        vm.getErrorStatus = getErrorStatus;
-
-        setStripePaymentStatus();
-
-        function setStripePaymentStatus() {
+        if (paymentResult && paymentResult.paymentMethod === 'STRIPE') {
             OnlineReg.setStripePaymentStatus({txId: $stateParams.txid});
         }
-
-        function getErrorStatus() {
-            if (vm.paymentResult.paymentTrxResultCode === '0') {
-                if (vm.paymentResult.paymentTrxStatus === 'PAYMENT_CANCELLED') {
-                    return 'paymentCancelled';
-                }
-                else if (vm.paymentResult.paymentTrxStatus === 'PAYMENT_DENIED') {
-                    if (vm.paymentResult.paymentTrxResultMessage === 'Session expired') {
-                        return 'sessionExpired';
-                    }
-                    else {
-                        return 'paymentDenied';
-                    }
-                }
-                else {
-                    return 'generalError';
-                }
-            }
-            else if (vm.paymentResult.paymentTrxResultCode === '120') {
-                return 'merchantBlocked';
-            }
-            else if (vm.paymentResult.paymentTrxResultCode === '130') {
-                return 'sessionExpired';
-            }
-            else if (vm.paymentResult.paymentTrxResultCode === '140') {
-                return 'paymentNotFound';
-            }
-            else {
-                return 'generalError';
-            }
-        }
-
     }
 })();
