@@ -1,15 +1,20 @@
-<div ng-cloak>
-    <div class="row">
-        <div class="col-md-4">
-            <span class="hipster img-responsive img-rounded"></span>
-        </div>
-        <div class="col-md-8">
-            <h1 data-translate="error.title">Error Page!</h1>
+<main class="cl-auth" ng-cloak>
+    <section class="cl-auth__brand">
+        <div class="cl-auth__wordmark">congress<span class="cl-auth__accent">line</span></div>
+        <div class="cl-auth__rule"></div>
+    </section>
 
-            <div ng-show="errorMessage">
-                <div class="alert alert-danger">{{errorMessage}}
-                </div>
-            </div>
+    <section class="cl-auth__panel cl-auth__panel--status">
+        <div class="cl-auth__logo">PCS<span class="cl-auth__accent">+</span></div>
+        <div class="cl-auth__status cl-auth__status--error"><i class="fa fa-exclamation-triangle"></i></div>
+        <h1 data-translate="error.heading">Something went wrong</h1>
+        <p class="cl-auth__message" data-translate="error.message">The page could not be displayed. Please try again, or go back to the home page.</p>
+        <div class="cl-server-alert" ng-if="errorMessage">
+            <i class="fa fa-exclamation-triangle"></i>
+            <span>{{errorMessage}}</span>
         </div>
-    </div>
-</div>
+        <a class="cl-auth__btn" ui-sref="home">
+            <i class="fa fa-home"></i> <span data-translate="error.backHome">Back to the home page</span>
+        </a>
+    </section>
+</main>

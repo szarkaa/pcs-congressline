@@ -27,7 +27,7 @@
                 $uibModalInstance.close(true);
             }, function (response) {
                 vm.isSending = false;
-                vm.serverError = (response.headers && response.headers('X-pcs-error')) || 'error.internalServerError';
+                vm.serverError = (response.headers && response.headers('X-pcsApp-error')) || 'error.internalServerError';
             });
         }
     }

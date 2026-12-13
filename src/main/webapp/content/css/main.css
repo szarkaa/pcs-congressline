@@ -860,6 +860,55 @@ of the app's Bootstrap/Inspinia-based screens.
     margin: 0;
 }
 
+/* error and access-denied pages: the login layout with a status icon and a single way out */
+.cl-auth__panel--status {
+    text-align: center;
+}
+
+.cl-auth__status {
+    width: 64px;
+    height: 64px;
+    margin: 22px auto 0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+}
+
+.cl-auth__status--error {
+    background: #fdecef;
+    color: #b3233f;
+}
+
+.cl-auth__status--denied {
+    background: #fff4e0;
+    color: #c77d00;
+}
+
+.cl-auth__message {
+    margin: 0 0 24px;
+    color: #455e73;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.cl-auth__panel--status .cl-server-alert {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+a.cl-auth__btn,
+a.cl-auth__btn:hover,
+a.cl-auth__btn:focus {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #24282b;
+    text-decoration: none;
+}
+
 .cl-auth__btn {
     width: 100%;
     height: 46px;
@@ -1204,6 +1253,31 @@ form + .cl-card {
     font-size: 13px;
     font-weight: 600;
     margin-bottom: 18px;
+}
+
+/* <cl-dialog-error>: the banner of a failed server request, with a dismiss button on the right */
+.cl-dialog-error {
+    margin-bottom: 14px;
+}
+
+.cl-dialog-error__text {
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+
+.cl-dialog-error__close {
+    flex: none;
+    border: none;
+    background: transparent;
+    color: inherit;
+    padding: 0 2px;
+    line-height: 1;
+    opacity: .7;
+    cursor: pointer;
+}
+
+.cl-dialog-error__close:hover {
+    opacity: 1;
 }
 
 .cl-server-alert--success {
@@ -2235,6 +2309,22 @@ body {
 #page-wrapper .footer {
     position: static;
     background: #fff;
+}
+
+/* page footer: one quiet line under the content */
+.cl-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 30px;
+    border-top: 1px solid var(--cl-border);
+    background: #fff;
+    color: var(--cl-ink-soft);
+    font-size: 12px;
+}
+
+.cl-footer__version strong {
+    color: #333;
 }
 
 /* ---- sidebar ---- */

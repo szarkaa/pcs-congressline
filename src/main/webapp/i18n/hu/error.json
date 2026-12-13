@@ -1,6 +1,10 @@
 {
     "error": {
         "title": "Error page!",
-        "403": "You are not authorized to access the page."
+        "403": "You are not authorized to access the page.",
+        "heading": "Something went wrong",
+        "message": "The page could not be displayed. Please try again, or go back to the home page.",
+        "accessDenied": "Access denied",
+        "backHome": "Back to the home page"
     }
 }
