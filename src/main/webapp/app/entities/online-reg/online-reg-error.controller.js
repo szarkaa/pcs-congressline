@@ -12,21 +12,14 @@
         vm.errorId = $stateParams.errorId ? $stateParams.errorId : 'unknown-error';
         vm.language = $stateParams.language;
         vm.congress = congress;
+        vm.config = vm.congress ? vm.congress.onlineRegConfig : null;
 
         if (vm.language) {
             $translate.use(vm.language);
             tmhDynamicLocale.set(vm.language);
-        } else if (vm.congress) {
-            vm.config = vm.congress.onlineRegConfig;
+        } else if (vm.config) {
             $translate.use(vm.config.defaultLanguage);
             tmhDynamicLocale.set(vm.config.defaultLanguage);
         }
-
-        vm.headerStyle = headerStyle;
-
-        function headerStyle() {
-            return vm.config && vm.config.colorCode ? {'color': '#ffffff', 'background-color': vm.config.colorCode } : {};
-        }
-
     }
 })();

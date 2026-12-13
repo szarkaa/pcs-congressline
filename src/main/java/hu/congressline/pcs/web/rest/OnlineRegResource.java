@@ -119,8 +119,7 @@ public class OnlineRegResource {
     @GetMapping("/congress/{uuid}/online-reg-discount-code/{code}")
     public ResponseEntity<OnlineRegDiscountCodeDTO> getOnlineRegDiscountCode(@PathVariable String uuid, @PathVariable String code) {
         log.debug("REST request to get discount code for online registration by uuid: {}, code: {}", uuid, code);
-        final OnlineRegDiscountCodeDTO dto = onlineRegService.getOnlineRegDiscountCode(uuid, code);
-        return Optional.ofNullable(dto)
+        return onlineRegService.getOnlineRegDiscountCode(uuid, code)
                 .map(result -> new ResponseEntity<>(result, HttpStatus.OK))
                 .orElse(new ResponseEntity<>(HttpStatus.NOT_FOUND));
     }

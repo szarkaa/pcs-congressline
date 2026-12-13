@@ -40,7 +40,6 @@
         $translate.use(vm.language);
         tmhDynamicLocale.set(vm.language);
 
-        vm.headerStyle = headerStyle;
         vm.setFile = setFile;
         vm.clearFile = clearFile;
         vm.openFile = DataUtils.openFile;
@@ -671,7 +670,7 @@
             vm.registration.regType = null;
             vm.registration.extraRegTypes = {};
             vm.registration.optionalServices = {};
-            vm.registration.customQuestions = {};
+            vm.registration.customAnswers = {};
             vm.registration.paymentMethod = null;
             vm.registration.cardType = null;
             vm.registration.checkName = null;
@@ -697,10 +696,10 @@
             vm.registration.newsletter = null;
 
             vm.nights = '';
-        }
-
-        function headerStyle() {
-            return vm.config.colorCode ? {'color': '#ffffff', 'background-color': vm.config.colorCode } : {};
+            vm.discountCodeText = null;
+            vm.invoiceInfoCopied = false;
+            vm.registration.invoiceCountry = vm.config.defaultCountry;
+            initDefaultCountry();
         }
 
         function isRegTypeSelected(rt) {
@@ -784,7 +783,8 @@
         }
 
         function openCongressWebsite() {
-            window.open(vm.congress.website.startsWith('http://') ? vm.congress.website : 'http://' + vm.congress.website, '_blank');
+            // no String.prototype.startsWith: this page has to run on old browsers as well
+            window.open(/^https?:\/\//i.test(vm.congress.website) ? vm.congress.website : 'http://' + vm.congress.website, '_blank');
         }
 
         function isEmailIdentical () {
@@ -797,7 +797,7 @@
         }
 
         function hasSelectableValuesByLanguage(fieldName) {
-            let text;
+            var text;
             switch(vm.language) {
                 case "hu":
                     text = 'Hu';
@@ -818,7 +818,7 @@
         }
 
         function getSelectableValuesByLanguage(fieldName) {
-            let text;
+            var text;
             switch(vm.language) {
                 case "hu":
                     text = 'Hu';
@@ -905,7 +905,7 @@
         }
 
         function getValueByLanguage(fieldName) {
-            let text;
+            var text;
             switch(vm.language) {
                 case "hu":
                     text = vm.config[fieldName + 'Hu'];
@@ -935,7 +935,7 @@
         }
 
         function getCustomerInformationFilename() {
-            let text;
+            var text;
             switch(vm.language) {
                 case "hu":
                     text = 'congressline_vasarloi_tajekoztato.pdf';
@@ -956,7 +956,7 @@
         }
 
         function getPrivacyPolicyFilename() {
-            let text;
+            var text;
             switch(vm.language) {
                 case "hu":
                     text = 'adatkezelesi-tajekoztato/';

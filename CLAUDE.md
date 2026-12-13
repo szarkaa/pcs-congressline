@@ -23,7 +23,7 @@ There is no Maven wrapper (`mvnw`) — use the system `mvn` (3.2.5+, Java 21).
 - **Local MariaDB for dev:** `docker compose -f src/main/docker/mariadb.yml up` — dev profile connects to `jdbc:mariadb://localhost:3306/pcs` as `root` with no password.
 - **Maven profiles:** `dev` (default, active), `prod`, `no-liquibase` (skip Liquibase on startup), `war` (classic WAR packaging), `IDE` (adds annotation processors explicitly for IDE compilation).
 
-**Important:** as of now there are no Java test classes anywhere in `src/test` (despite ArchUnit, Testcontainers, JUnit, Surefire and Failsafe all being configured in `pom.xml`). If asked to add tests, there is no existing test suite or convention in this repo to follow — check with the user about desired structure/framework usage before inventing one.
+**Tests:** `src/test/java` has a backend suite — Mockito unit tests (`*Test`, mostly `service/`, run by `mvn test`) and Spring Boot integration tests (`*IT`, `web/rest/`, annotated with `@IntegrationTest`, which boots MariaDB via Testcontainers; run by `mvn integration-test`/`mvn verify`). Follow the existing tests' structure when adding new ones, and run `mvn test` after any backend change. Checkstyle also applies to test sources.
 
 ## Backend architecture (`src/main/java/hu/congressline/pcs`)
 

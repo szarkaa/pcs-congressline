@@ -11,14 +11,9 @@
         var vm = this;
         vm.paymentResult = paymentResult;
 
-        vm.headerStyle = headerStyle;
         vm.getErrorStatus = getErrorStatus;
 
         setStripePaymentStatus();
-
-        function headerStyle() {
-            return vm.paymentResult && vm.paymentResult.colorCode ? { 'color': '#ffffff', 'background-color': vm.paymentResult.colorCode } : {};
-        }
 
         function setStripePaymentStatus() {
             OnlineReg.setStripePaymentStatus({txId: $stateParams.txid});

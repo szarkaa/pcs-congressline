@@ -1,34 +1,30 @@
-<jhi-alert></jhi-alert>
-<style>
-    .stretch-background {
-        height: 100% !important;
-    }
-</style>
-<div class="wrapper wrapper-content p-xl gray-bg stretch-background">
-    <div class="container animated fadeInRight">
-        <div class="row">
-            <div class="col-md-12">
-                <img class="online-reg-header-image" ng-src="{{'/api/registration/online/header/' + vm.paymentResult.congressUuid }}" onerror="this.style.display='none'">
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-md-12">
-                <div class="ibox float-e-margins">
-                    <div class="ibox-title" ng-style="vm.headerStyle()">
-                        <h2 data-translate="pcsApp.onlineReg.home.paymentSuccessTitle">Payment was successful!</h2>
-                    </div>
-                    <div class="ibox-content">
-                        <h3 class="text-info" data-translate="pcsApp.onlineReg.message.paymentSuccess"></h3>
-                        <p data-translate="pcsApp.onlineReg.message.paymentSuccessInfo" data-translate-values="{ amount: '{{ vm.paymentResult.amount }}', currency: '{{ vm.paymentResult.currency }}'}">Az ön hitelkártyáján HUF 1000 összeg került terhelésre.<br>
-                            A tételes elszámolást a konferencia szervezője által, e-mailen küldött részletes visszaigazolás fogja tartalmazni.</p>
-                        <p data-translate="pcsApp.onlineReg.message.submitOnlineSpamWarning">Email sent successfully Check spam folder if not received!</p>
-                        <a href="https://{{ vm.paymentResult.website }}" data-translate="pcsApp.onlineReg.congressWebsiteButton" >Vissza a rendezvény weboldalára</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="online-reg-footer" data-translate="pcsApp.onlineReg.footer">
-            Congressline Kft. • 1065 Budapest, Révay köz 2. • Tel: (+36-1) 429-0146, (+36-1) 312-1582 Fax: (+36-1) 429-0147 • Web: <a href="http://www.congressline.hu" target="_blank">www.congressline.hu</a>
-        </div>
+<!-- Public page used by registrants worldwide: keep the markup and styles old-browser safe (see .cl-pubreg in main.css) -->
+<div class="cl-pubreg" cl-pubreg-theme="vm.paymentResult.colorCode">
+<div class="cl-pubreg-container">
+    <jhi-alert></jhi-alert>
+
+    <img ng-if="vm.paymentResult.congressUuid" class="cl-pubreg-header-image" ng-src="{{'/api/registration/online/header/' + vm.paymentResult.congressUuid }}" alt="" onerror="this.style.display='none'">
+
+    <div class="cl-pubreg-hero">
+        <p class="cl-pubreg-hero__eyebrow" data-translate="pcsApp.onlineReg.home.titleOnlinePayment">Online registration payment</p>
+        <h1 class="cl-pubreg-hero__title" ng-if="vm.paymentResult.congressName">{{vm.paymentResult.congressName}}</h1>
     </div>
+
+    <div class="cl-pubreg-card cl-pubreg-result">
+        <span class="cl-pubreg-result__icon"><i class="fa fa-check"></i></span>
+        <h2 class="cl-pubreg-result__title" data-translate="pcsApp.onlineReg.home.paymentSuccessTitle">Payment was successful!</h2>
+        <div class="cl-pubreg-notice cl-pubreg-notice--success">
+            <i class="fa fa-check-circle"></i><span data-translate="pcsApp.onlineReg.message.paymentSuccess"></span>
+        </div>
+        <p class="cl-pubreg-result__text" data-translate="pcsApp.onlineReg.message.paymentSuccessInfo" data-translate-values="{ amount: '{{ vm.paymentResult.amount }}', currency: '{{ vm.paymentResult.currency }}'}"></p>
+        <div class="cl-pubreg-notice cl-pubreg-notice--warning">
+            <i class="fa fa-envelope"></i><span data-translate="pcsApp.onlineReg.message.submitOnlineSpamWarning">Email sent successfully Check spam folder if not received!</span>
+        </div>
+        <a ng-if="vm.paymentResult.website" class="cl-pubreg-btn cl-pubreg-btn--primary" href="https://{{ vm.paymentResult.website }}"><i class="fa fa-arrow-left"></i><span data-translate="pcsApp.onlineReg.congressWebsiteButton">Back to the congress website</span></a>
+    </div>
+
+    <div class="cl-pubreg-footer" data-translate="pcsApp.onlineReg.footer">
+        Congressline Kft. • 1065 Budapest, Révay köz 2. • Tel: (+36-1) 429-0146, (+36-1) 312-1582 • Web: <a href="http://www.congressline.hu" target="_blank">www.congressline.hu</a>
+    </div>
+</div>
 </div>

@@ -3,6 +3,7 @@ package hu.congressline.pcs.service;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.mockito.junit.jupiter.MockitoSettings;
@@ -45,7 +46,9 @@ import hu.congressline.pcs.repository.RoomReservationRegistrationRepository;
 import hu.congressline.pcs.repository.RoomReservationRepository;
 import hu.congressline.pcs.service.dto.OnlineRegDiscountCodeDTO;
 import hu.congressline.pcs.service.dto.online.CongressDTO;
+import hu.congressline.pcs.web.rest.vm.OnlineAccPeopleVM;
 import hu.congressline.pcs.web.rest.vm.OnlineRegFilterVM;
+import hu.congressline.pcs.web.rest.vm.OnlineRegRegTypeVM;
 import hu.congressline.pcs.web.rest.vm.OnlineRegistrationVM;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -67,6 +70,7 @@ class OnlineRegServiceTest {
     private static final String FORTY = "40";
     private static final String MISSING_UUID = "missing";
     private static final String CONGRESS_UUID = "abc";
+    private static final String ACC_LAST_NAME = "Kovacs";
 
     @Mock
     private ApplicationProperties applicationProperties;
@@ -303,10 +307,10 @@ class OnlineRegServiceTest {
     }
 
     @Test
-    void getOnlineRegDiscountCode_whenNotFound_throwsIllegalArgumentException() {
+    void getOnlineRegDiscountCode_whenNotFound_returnsEmpty() {
         when(discountCodeRepository.findOneByCongressUuidAndCode(CONGRESS_UUID, "X")).thenReturn(Optional.empty());
 
-        assertThrows(IllegalArgumentException.class, () -> onlineRegService.getOnlineRegDiscountCode(CONGRESS_UUID, "X"));
+        assertThat(onlineRegService.getOnlineRegDiscountCode(CONGRESS_UUID, "X")).isEmpty();
     }
 
     @Test
@@ -315,9 +319,51 @@ class OnlineRegServiceTest {
         when(code.getCode()).thenReturn("X");
         when(discountCodeRepository.findOneByCongressUuidAndCode(CONGRESS_UUID, "X")).thenReturn(Optional.of(code));
 
-        OnlineRegDiscountCodeDTO result = onlineRegService.getOnlineRegDiscountCode(CONGRESS_UUID, "X");
+        Optional<OnlineRegDiscountCodeDTO> result = onlineRegService.getOnlineRegDiscountCode(CONGRESS_UUID, "X");
 
-        assertThat(result.getCode()).isEqualTo("X");
+        assertThat(result).isPresent();
+        assertThat(result.get().getCode()).isEqualTo("X");
+    }
+
+    @Test
+    void save_storesEachExtraRegistrationTypeWithItsOwnTypeNotTheMainOne() {
+        Congress congress = new Congress();
+        congress.setId(5L);
+        congress.setUuid(CONGRESS_UUID);
+        when(congressRepository.findOneByUuid(CONGRESS_UUID)).thenReturn(Optional.of(congress));
+        when(congressService.getConfigByCongressId(5L)).thenReturn(new OnlineRegConfig());
+        RegistrationType mainType = new RegistrationType();
+        mainType.setId(1L);
+        RegistrationType accompanyingType = new RegistrationType();
+        accompanyingType.setId(4L);
+        when(registrationTypeService.findById(1L)).thenReturn(Optional.of(mainType));
+        when(registrationTypeService.findById(4L)).thenReturn(Optional.of(accompanyingType));
+        when(repository.save(any(OnlineRegistration.class))).thenAnswer(invocation -> invocation.getArgument(0));
+        when(orrtRepository.save(any(OnlineRegistrationRegistrationType.class))).thenAnswer(invocation -> invocation.getArgument(0));
+
+        OnlineAccPeopleVM accPeople = new OnlineAccPeopleVM();
+        accPeople.setLastName(ACC_LAST_NAME);
+        accPeople.setFirstName("Peter");
+        OnlineRegRegTypeVM extra = new OnlineRegRegTypeVM();
+        extra.setRegistrationTypeId(4L);
+        extra.setAccompanies(List.of(accPeople));
+        OnlineRegistrationVM vm = new OnlineRegistrationVM();
+        vm.setUuid(CONGRESS_UUID);
+        vm.setCurrency("huf");
+        vm.setRegistrationTypeId(1L);
+        vm.setExtraRegTypes(List.of(extra));
+        vm.setOptionalServices(List.of());
+        vm.setCustomAnswers(List.of());
+
+        onlineRegService.save(vm);
+
+        ArgumentCaptor<OnlineRegistrationRegistrationType> extraCaptor = ArgumentCaptor.forClass(OnlineRegistrationRegistrationType.class);
+        verify(orrtRepository).save(extraCaptor.capture());
+        assertThat(extraCaptor.getValue().getRegistrationType()).isSameAs(accompanyingType);
+        ArgumentCaptor<AccPeopleOnline> accCaptor = ArgumentCaptor.forClass(AccPeopleOnline.class);
+        verify(accPeopleOnlineRepository).save(accCaptor.capture());
+        assertThat(accCaptor.getValue().getOnlineRegistrationRegistrationType()).isSameAs(extraCaptor.getValue());
+        assertThat(accCaptor.getValue().getLastName()).isEqualTo(ACC_LAST_NAME);
     }
 
     @Test

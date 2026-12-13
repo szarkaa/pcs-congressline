@@ -418,7 +418,7 @@ public class OnlineRegService {
         vm.getExtraRegTypes().forEach(ert -> {
             OnlineRegistrationRegistrationType orrt = new OnlineRegistrationRegistrationType();
             orrt.setRegistration(result);
-            registrationTypeService.findById(vm.getRegistrationTypeId()).ifPresent(orrt::setRegistrationType);
+            registrationTypeService.findById(ert.getRegistrationTypeId()).ifPresent(orrt::setRegistrationType);
             final OnlineRegistrationRegistrationType orrtResult = orrtRepository.save(orrt);
             ert.getAccompanies().forEach(acc -> {
                 AccPeopleOnline apo = new AccPeopleOnline();
@@ -798,8 +798,8 @@ public class OnlineRegService {
     }
 
     @SuppressWarnings("MissingJavadocMethod")
-    public OnlineRegDiscountCodeDTO getOnlineRegDiscountCode(String uuid, String code) {
-        return discountCodeRepository.findOneByCongressUuidAndCode(uuid, code).map(OnlineRegDiscountCodeDTO::new)
-            .orElseThrow(() -> new IllegalArgumentException("Online reg discount code not found with code: " + code));
+    public Optional<OnlineRegDiscountCodeDTO> getOnlineRegDiscountCode(String uuid, String code) {
+        // a not (yet) valid code is normal while the registrant is typing it, not an error
+        return discountCodeRepository.findOneByCongressUuidAndCode(uuid, code).map(OnlineRegDiscountCodeDTO::new);
     }
 }

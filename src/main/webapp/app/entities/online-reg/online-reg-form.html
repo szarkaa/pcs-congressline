@@ -1,1245 +1,932 @@
-    <jhi-alert xmlns:https="http://www.w3.org/1999/xhtml"></jhi-alert>
-<form name="editForm" role="form" novalidate show-validation>
-<div class="wrapper wrapper-content p-xl gray-bg">
-    <div class="container animated fadeInRight">
-        <div class="row">
-            <div class="col-md-12">
-                <img class="online-reg-header-image" ng-src="{{'/api/registration/online/header/' + vm.congress.uuid }}" onerror="this.style.display='none'">
-            </div>
+<!-- Public page used by registrants worldwide: keep the markup and styles old-browser safe (see .cl-pubreg in main.css) -->
+<div class="cl-pubreg" cl-pubreg-theme="vm.config.colorCode">
+<div class="cl-pubreg-container">
+    <jhi-alert></jhi-alert>
+
+    <img class="cl-pubreg-header-image" ng-src="{{'/api/registration/online/header/' + vm.congress.uuid }}" alt="" onerror="this.style.display='none'">
+
+    <div class="cl-pubreg-hero">
+        <p class="cl-pubreg-hero__eyebrow" data-translate="pcsApp.onlineReg.home.mainTitle">Online registration</p>
+        <h1 class="cl-pubreg-hero__title">{{vm.congress.name}}</h1>
+        <p class="cl-pubreg-hero__meta">
+            <span class="cl-pubreg-hero__meta-item"><i class="fa fa-calendar"></i>{{vm.congress.startDate | date:'longDate'}} – {{vm.congress.endDate | date:'longDate'}}</span>
+            <span class="cl-pubreg-hero__meta-item" ng-if="vm.congress.website"><i class="fa fa-globe"></i><a href="" ng-click="vm.openCongressWebsite()">{{vm.congress.website}}</a></span>
+        </p>
+    </div>
+
+    <!-- Browser remark from the online reg config: its own block, not part of the congress header -->
+    <div ng-if="!vm.isSubmitSuccess && vm.hasVisibleText('browserRemark')" class="cl-pubreg-card cl-pubreg-announcement" ng-bind-html="vm.getValueByLanguage('browserRemark')"></div>
+
+    <!-- Successful submission -->
+    <div class="cl-pubreg-card cl-pubreg-result" ng-if="vm.isSubmitSuccess">
+        <span class="cl-pubreg-result__icon"><i class="fa fa-check"></i></span>
+        <div class="cl-pubreg-notice cl-pubreg-notice--success">
+            <i class="fa fa-check-circle"></i><span data-translate="pcsApp.onlineReg.message.submitOnlineSuccess">Successful submission!</span>
+        </div>
+        <div class="cl-pubreg-notice cl-pubreg-notice--warning">
+            <i class="fa fa-envelope"></i><span data-translate="pcsApp.onlineReg.message.submitOnlineSpamWarning">Email sent successfully Check spam folder if not received!</span>
+        </div>
+        <button ng-if="vm.congress.website" type="button" class="cl-pubreg-btn cl-pubreg-btn--primary" ng-click="vm.openCongressWebsite()">
+            <i class="fa fa-arrow-left"></i><span data-translate="pcsApp.onlineReg.congressWebsiteButton">Back to the congress website</span>
+        </button>
+    </div>
+
+<form name="editForm" role="form" novalidate show-validation ng-if="!vm.isSubmitSuccess" class="cl-pubreg-steps">
+
+    <!-- Personal data -->
+    <div class="cl-pubreg-card">
+        <div class="cl-pubreg-card__head">
+            <span class="cl-pubreg-card__step"></span><h3><i class="fa fa-user"></i><span data-translate="pcsApp.onlineReg.home.personalData">Personal data</span></h3>
         </div>
 
-        <div class="row" ng-if="vm.isSubmitSuccess">
-            <div class="col-md-12">
-                <div class="ibox float-e-margins">
-                    <div class="ibox-title" ng-style="vm.headerStyle()">
-                        <h2 data-translate="pcsApp.onlineReg.home.mainTitle">Online registration</h2>
-                    </div>
-                    <div class="widget navy-bg">
-                        <p data-translate="pcsApp.onlineReg.message.submitOnlineSuccess">Successful submission!</p>
-                    </div>
-                    <div class="widget yellow-bg">
-                        <p data-translate="pcsApp.onlineReg.message.submitOnlineSpamWarning">Email sent successfully Check spam folder if not received!</p>
-                    </div>
-                    <button ng-if="vm.congress.website" type="submit" class="btn btn-success" ng-click="vm.openCongressWebsite()"><strong data-translate="pcsApp.onlineReg.congressWebsiteButton">Vissza a rendezvény weboldalára</strong></button>
+        <div class="row" ng-if="vm.config.titleVisible || vm.config.lastNameVisible || vm.config.firstNameVisible">
+            <div class="col-sm-2 form-group" ng-if="vm.config.titleVisible">
+                <label class="control-label" ng-class="{'required-field': vm.config.titleRequired}" data-translate="pcsApp.onlineReg.title" for="field_title">Title</label>
+                <input ng-if="!vm.config.titleSelectable" type="text" class="form-control" name="title" id="field_title" autocomplete="off"
+                       ng-model="vm.registration.title" ng-required="vm.config.titleRequired" ng-maxlength="16" />
+                <select ng-if="vm.config.titleSelectable" class="form-control" name="title" id="field_title"
+                        ng-model="vm.registration.title" ng-required="vm.config.titleRequired">
+                    <option value="" data-translate="pcsApp.onlineReg.form.please.select">Please select</option>
+                    <option ng-repeat="opt in vm.getTitleSelectableValues() track by opt" value="{{opt}}">{{opt}}</option>
+                </select>
+                <div ng-show="editForm.title.$invalid">
+                    <p class="error-block" ng-show="editForm.title.$error.required" data-translate="pcsApp.onlineReg.form.validation.required">This field is required.</p>
+                    <p class="error-block" ng-show="editForm.title.$error.maxlength" data-translate="pcsApp.onlineReg.form.validation.maxlength" translate-value-max="16">This field cannot be longer than 16 characters.</p>
+                </div>
+            </div>
+            <div class="col-sm-{{ vm.config.titleVisible ? '5' : '6' }} form-group" ng-if="vm.config.lastNameVisible">
+                <label class="control-label" ng-class="{'required-field': vm.config.lastNameRequired}" data-translate="pcsApp.onlineReg.lastName" for="field_lastName">Family name</label>
+                <input type="text" class="form-control" name="lastName" id="field_lastName" autocomplete="off"
+                       ng-model="vm.registration.lastName" ng-required="vm.config.lastNameRequired" ng-maxlength="64" />
+                <div ng-show="editForm.lastName.$invalid">
+                    <p class="error-block" ng-show="editForm.lastName.$error.required" data-translate="pcsApp.onlineReg.form.validation.required">This field is required.</p>
+                    <p class="error-block" ng-show="editForm.lastName.$error.maxlength" data-translate="pcsApp.onlineReg.form.validation.maxlength" translate-value-max="64">This field cannot be longer than 64 characters.</p>
+                </div>
+            </div>
+            <div class="col-sm-{{ vm.config.titleVisible ? '5' : '6' }} form-group" ng-if="vm.config.firstNameVisible">
+                <label class="control-label" ng-class="{'required-field': vm.config.firstNameRequired}" data-translate="pcsApp.onlineReg.firstName" for="field_firstName">First name</label>
+                <input type="text" class="form-control" name="firstName" id="field_firstName" autocomplete="off"
+                       ng-model="vm.registration.firstName" ng-required="vm.config.firstNameRequired" ng-maxlength="64" />
+                <div ng-show="editForm.firstName.$invalid">
+                    <p class="error-block" ng-show="editForm.firstName.$error.required" data-translate="pcsApp.onlineReg.form.validation.required">This field is required.</p>
+                    <p class="error-block" ng-show="editForm.firstName.$error.maxlength" data-translate="pcsApp.onlineReg.form.validation.maxlength" translate-value-max="64">This field cannot be longer than 64 characters.</p>
                 </div>
             </div>
         </div>
 
-        <div ng-if="!vm.isSubmitSuccess" class="row">
-            <div class="col-md-12">
-                <div class="ibox float-e-margins">
-                    <div class="ibox-title" ng-style="vm.headerStyle()">
-                        <h2 data-translate="pcsApp.onlineReg.home.mainTitle">Online registration</h2>
-                    </div>
-                    <div ng-if="vm.hasVisibleText('browserRemark')" class="ibox-content text-center p-md">
-                        <div ng-bind-html="vm.getValueByLanguage('browserRemark')"></div>
-                    </div>
-                </div>
+        <div class="form-group" ng-if="vm.config.workplaceVisible">
+            <label class="control-label" ng-class="{'required-field': vm.config.workplaceRequired}" data-translate="pcsApp.onlineReg.workplace" for="field_workplace">Workplace</label>
+            <input ng-if="!vm.hasWorkplaceSelectableValues()" type="text" class="form-control" name="workplace" id="field_workplace" autocomplete="off"
+                   ng-model="vm.registration.workplace" ng-required="vm.config.workplaceRequired" ng-maxlength="255" />
+            <select ng-if="vm.hasWorkplaceSelectableValues()" class="form-control" name="workplace" id="field_workplace"
+                    ng-model="vm.registration.workplace" ng-required="vm.config.workplaceRequired">
+                <option value="" data-translate="pcsApp.onlineReg.form.please.select">Please select</option>
+                <option ng-repeat="opt in vm.getWorkplaceSelectableValues() track by opt" value="{{opt}}">{{opt}}</option>
+            </select>
+            <div ng-show="editForm.workplace.$invalid">
+                <p class="error-block" ng-show="editForm.workplace.$error.required" data-translate="pcsApp.onlineReg.form.validation.required">This field is required.</p>
+                <p class="error-block" ng-show="editForm.workplace.$error.maxlength" data-translate="pcsApp.onlineReg.form.validation.maxlength" translate-value-max="255">This field cannot be longer than 255 characters.</p>
             </div>
         </div>
-<!-- Personal data -->
-        <div ng-if="!vm.isSubmitSuccess" class="row">
-            <div class="col-md-12">
-                <div class="ibox float-e-margins">
-                    <div class="ibox-title" ng-style="vm.headerStyle()">
-                        <h3 data-translate="pcsApp.onlineReg.home.personalData">Personal data</h3>
-                    </div>
-                    <div class="ibox-content">
-                        <div class="form-group row" ng-if="vm.config.titleVisible || vm.config.lastNameVisible || vm.config.firstNameVisible">
-                            <div class="col-md-2" ng-if="vm.config.titleVisible">
-                                <label class="control-label" ng-class="{'required-field': vm.config.titleRequired}" data-translate="pcsApp.onlineReg.title" for="field_title">Title</label>
-                                <input ng-if="!vm.config.titleSelectable" type="text" class="form-control online-form-control" name="title" id="field_title" autocomplete="off"
-                                       ng-model="vm.registration.title" ng-required="vm.config.titleRequired" ng-maxlength="16" />
-                                <select ng-if="vm.config.titleSelectable" class="form-control" name="title" id="field_title"
-                                        ng-model="vm.registration.title" ng-required="vm.config.titleRequired" >
-                                    <option value="" data-translate="pcsApp.onlineReg.form.please.select">Please select</option>
-                                    <option ng-repeat="opt in vm.getTitleSelectableValues() track by opt" value="{{opt}}">{{opt}}</option>
-                                </select>
-                                <div ng-show="editForm.title.$invalid">
-                                    <p class="error-block" ng-show="editForm.title.$error.required" data-translate="pcsApp.onlineReg.form.validation.required">
-                                        This field is required.
-                                    </p>
-                                    <p class="error-block" ng-show="editForm.title.$error.maxlength" data-translate="pcsApp.onlineReg.form.validation.maxlength" translate-value-max="16">
-                                        This field cannot be longer than 16 characters.
-                                    </p>
-                                </div>
-                            </div>
-                            <div class="col-md-{{ vm.config.titleVisible ? '5' : '6' }}" ng-if="vm.config.lastNameVisible">
-                                <label class="control-label" ng-class="{'required-field': vm.config.lastNameRequired}" data-translate="pcsApp.onlineReg.lastName" for="field_lastName">Family name</label>
-                                <input type="text" class="form-control online-form-control" name="lastName" id="field_lastName" autocomplete="off"
-                                       ng-model="vm.registration.lastName" ng-required="vm.config.lastNameRequired" ng-maxlength="64" />
-                                <div ng-show="editForm.lastName.$invalid">
-                                    <p class="error-block" ng-show="editForm.lastName.$error.required" data-translate="pcsApp.onlineReg.form.validation.required">
-                                        This field is required.
-                                    </p>
-                                    <p class="error-block" ng-show="editForm.lastName.$error.maxlength" data-translate="pcsApp.onlineReg.form.validation.maxlength" translate-value-max="64">
-                                        This field cannot be longer than 64 characters.
-                                    </p>
-                                </div>
-                            </div>
-                            <div class="col-md-{{ vm.config.titleVisible ? '5' : '6' }}" ng-if="vm.config.firstNameVisible">
-                                <label class="control-label" ng-class="{'required-field': vm.config.firstNameRequired}" data-translate="pcsApp.onlineReg.firstName" for="field_firstName">First name</label>
-                                <input type="text" class="form-control online-form-control" name="firstName" id="field_firstName" autocomplete="off"
-                                       ng-model="vm.registration.firstName" ng-required="vm.config.firstNameRequired" ng-maxlength="64" />
-                                <div ng-show="editForm.firstName.$invalid">
-                                    <p class="error-block" ng-show="editForm.firstName.$error.required" data-translate="pcsApp.onlineReg.form.validation.required">
-                                        This field is required.
-                                    </p>
-                                    <p class="error-block" ng-show="editForm.firstName.$error.maxlength" data-translate="pcsApp.onlineReg.form.validation.maxlength" translate-value-max="64">
-                                        This field cannot be longer than 64 characters.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
 
-                        <div class="form-group" ng-if="vm.config.workplaceVisible">
-                            <label class="control-label" ng-class="{'required-field': vm.config.workplaceRequired}" data-translate="pcsApp.onlineReg.workplace" for="field_workplace">Workplace</label>
-                            <input ng-if="!vm.hasWorkplaceSelectableValues()" type="text" class="form-control online-form-control" name="workplace" id="field_workplace" autocomplete="off"
-                                   ng-model="vm.registration.workplace" ng-required="vm.config.workplaceRequired" ng-maxlength="255" />
-                            <select ng-if="vm.hasWorkplaceSelectableValues()" class="form-control" name="workplace" id="field_workplace"
-                                    ng-model="vm.registration.workplace" ng-required="vm.config.workplaceRequired" >
-                                <option value="" data-translate="pcsApp.onlineReg.form.please.select">Please select</option>
-                                <option ng-repeat="opt in vm.getWorkplaceSelectableValues() track by opt" value="{{opt}}">{{opt}}</option>
-                            </select>
-                            <div ng-show="editForm.workplace.$invalid">
-                                <p class="error-block" ng-show="editForm.workplace.$error.required" data-translate="pcsApp.onlineReg.form.validation.required">
-                                    This field is required.
-                                </p>
-                                <p class="error-block" ng-show="editForm.workplace.$error.maxlength" data-translate="pcsApp.onlineReg.form.validation.maxlength" translate-value-max="255">
-                                    This field cannot be longer than 255 characters.
-                                </p>
-                            </div>
-                        </div>
-                        <div class="form-group" ng-if="vm.config.departmentVisible">
-                            <label class="control-label" ng-class="{'required-field': vm.config.departmentRequired}" data-translate="pcsApp.onlineReg.department" for="field_department">Department</label>
-                            <input type="text" class="form-control online-form-control" name="department" id="field_department" autocomplete="off"
-                                   ng-model="vm.registration.department" ng-required="vm.config.departmentRequired" ng-maxlength="128" />
-                            <div ng-show="editForm.department.$invalid">
-                                <p class="error-block" ng-show="editForm.department.$error.required" data-translate="pcsApp.onlineReg.form.validation.required">
-                                    This field is required.
-                                </p>
-                                <p class="error-block" ng-show="editForm.department.$error.maxlength" data-translate="pcsApp.onlineReg.form.validation.maxlength" translate-value-max="128">
-                                    This field cannot be longer than 128 characters.
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="form-group row" ng-if="vm.config.zipCodeVisible || vm.config.cityVisible || vm.config.countryVisible">
-                            <div class="col-md-4" ng-if="vm.config.zipCodeVisible">
-                                <label class="control-label" ng-class="{'required-field': vm.config.zipCodeRequired}" data-translate="pcsApp.onlineReg.zipCode" for="field_zipCode">Zipcode</label>
-                                <input type="text" class="form-control online-form-control" name="zipCode" id="field_zipCode" autocomplete="off"
-                                       ng-model="vm.registration.zipCode" ng-required="vm.config.zipCodeRequired" ng-maxlength="32" />
-                                <div ng-show="editForm.zipCode.$invalid">
-                                    <p class="error-block" ng-show="editForm.zipCode.$error.required" data-translate="pcsApp.onlineReg.form.validation.required">
-                                        This field is required.
-                                    </p>
-                                    <p class="error-block" ng-show="editForm.zipCode.$error.maxlength" data-translate="pcsApp.onlineReg.form.validation.maxlength" translate-value-max="32">
-                                        This field cannot be longer than 32 characters.
-                                    </p>
-                                </div>
-                            </div>
-                            <div class="col-md-4" ng-if="vm.config.cityVisible">
-                                <label class="control-label" ng-class="{'required-field': vm.config.cityRequired}" data-translate="pcsApp.onlineReg.city" for="field_city">city</label>
-                                <input type="text" class="form-control online-form-control" name="city" id="field_city" autocomplete="off"
-                                       ng-model="vm.registration.city" ng-required="vm.config.cityRequired" ng-maxlength="64" />
-                                <div ng-show="editForm.city.$invalid">
-                                    <p class="error-block" ng-show="editForm.city.$error.required" data-translate="pcsApp.onlineReg.form.validation.required">
-                                        This field is required.
-                                    </p>
-                                    <p class="error-block" ng-show="editForm.city.$error.maxlength" data-translate="pcsApp.onlineReg.form.validation.maxlength" translate-value-max="64">
-                                        This field cannot be longer than 64 characters.
-                                    </p>
-                                </div>
-                            </div>
-                            <div class="col-md-4" ng-if="vm.config.countryVisible">
-                                <label class="control-label" ng-class="{'required-field': vm.config.countryRequired}" data-translate="pcsApp.onlineReg.country" for="field_country">Country</label>
-                                <ui-select name="country" id="field_country" theme="bootstrap" ng-model="vm.registration.country" ng-required="vm.config.countryRequired">
-                                    <ui-select-match placeholder="{{ 'pcsApp.onlineReg.form.please.select' | translate }}">
-                                        <span ng-bind="$select.selected.name"></span>
-                                    </ui-select-match>
-                                    <ui-select-choices repeat="country in (vm.countries | filter: $select.search) track by country.id">
-                                        <div ng-bind-html="country.name | highlight: $select.search"></div>
-                                    </ui-select-choices>
-                                </ui-select>
-                                <div ng-show="editForm.country.$invalid">
-                                    <p class="error-block" ng-show="editForm.country.$error.required" data-translate="pcsApp.onlineReg.form.validation.required">
-                                        This field is required.
-                                    </p>
-                                    <p class="error-block" ng-show="editForm.country.$error.maxlength" data-translate="pcsApp.onlineReg.form.validation.maxlength" translate-value-max="64">
-                                        This field cannot be longer than 64 characters.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="form-group" ng-if="vm.config.streetVisible">
-                            <label class="control-label" ng-class="{'required-field': vm.config.streetRequired}" data-translate="pcsApp.onlineReg.street" for="field_street">Street</label>
-                            <input type="text" class="form-control online-form-control" name="street" id="field_street" autocomplete="off"
-                                   ng-model="vm.registration.street" ng-required="vm.config.streetRequired" ng-maxlength="255" />
-                            <div ng-show="editForm.street.$invalid">
-                                <p class="error-block" ng-show="editForm.street.$error.required" data-translate="pcsApp.onlineReg.form.validation.required">
-                                    This field is required.
-                                </p>
-                                <p class="error-block" ng-show="editForm.street.$error.maxlength" data-translate="pcsApp.onlineReg.form.validation.maxlength" translate-value-max="255">
-                                    This field cannot be longer than 255 characters.
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="form-group row" ng-if="vm.config.phoneVisible || vm.config.emailVisible" >
-                            <div class="col-md-6" ng-if="vm.config.phoneVisible">
-                                <label class="control-label" ng-class="{'required-field': vm.config.phoneRequired}" data-translate="pcsApp.onlineReg.phone" for="field_phone">Phone</label>
-                                <input type="text" class="form-control online-form-control" name="phone" id="field_phone" autocomplete="off"
-                                       ng-model="vm.registration.phone" ng-required="vm.config.phoneRequired" ng-maxlength="64" placeholder="+36-30-1234567"/>
-                                <div ng-show="editForm.phone.$invalid">
-                                    <p class="error-block" ng-show="editForm.phone.$error.required" data-translate="pcsApp.onlineReg.form.validation.required">
-                                        This field is required.
-                                    </p>
-                                    <p class="error-block" ng-show="editForm.phone.$error.maxlength" data-translate="pcsApp.onlineReg.form.validation.maxlength" translate-value-max="64">
-                                        This field cannot be longer than 64 characters.
-                                    </p>
-                                </div>
-                            </div>
-                            <div class="col-md-3" ng-if="vm.config.emailVisible">
-                                <label class="control-label" ng-class="{'required-field': vm.config.emailRequired}" data-translate="pcsApp.onlineReg.email" for="field_email">Email</label>
-                                <input type="email" class="form-control online-form-control" name="email" id="field_email" autocomplete="off"
-                                       ng-model="vm.registration.email" ng-required="vm.config.emailRequired" ng-maxlength="64" />
-                                <div ng-show="editForm.email.$invalid">
-                                    <p class="error-block" ng-show="editForm.email.$error.required" data-translate="pcsApp.onlineReg.form.validation.required">
-                                        This field is required.
-                                    </p>
-                                    <p class="error-block" ng-show="editForm.email.$error.maxlength" data-translate="pcsApp.onlineReg.form.validation.maxlength" translate-value-max="64">
-                                        This field cannot be longer than 64 characters.
-                                    </p>
-                                    <p class="error-block" ng-show="editForm.email.$error.email" data-translate="pcsApp.onlineReg.form.validation.email.invalid">
-                                        Your e-mail is invalid.
-                                    </p>
-                                </div>
-                                <div ng-show="!vm.isEmailIdentical()">
-                                    <p class="error-block" data-translate="pcsApp.onlineReg.form.validation.email.confirmation.failed">
-                                        Email and Email confirmation are different.
-                                    </p>
-                                </div>
-                            </div>
-                            <div class="col-md-3" ng-if="vm.config.emailVisible">
-                                <label class="control-label" ng-class="{'required-field': vm.config.emailRequired}" data-translate="pcsApp.onlineReg.email2" for="field_email2">Email again</label>
-                                <input type="email" class="form-control online-form-control" name="email2" id="field_email2" autocomplete="off"
-                                       ng-model="vm.registration.email2" ng-required="vm.config.emailRequired" ng-maxlength="64" />
-                                <div ng-show="editForm.email2.$invalid">
-                                    <p class="error-block" ng-show="editForm.email2.$error.required" data-translate="pcsApp.onlineReg.form.validation.required">
-                                        This field is required.
-                                    </p>
-                                    <p class="error-block" ng-show="editForm.email2.$error.maxlength" data-translate="pcsApp.onlineReg.form.validation.maxlength" translate-value-max="64">
-                                        This field cannot be longer than 64 characters.
-                                    </p>
-                                    <p class="error-block" ng-show="editForm.email2.$error.email" data-translate="pcsApp.onlineReg.form.validation.email.invalid">
-                                        Your e-mail is invalid.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="form-group" ng-if="vm.config.positionVisible">
-                            <label class="control-label" ng-class="{'required-field': vm.config.positionRequired}" for="field_position">{{vm.getValueByLanguage('positionLabel')}}</label>
-                            <input ng-if="!vm.hasPositionSelectableValues()" type="text" class="form-control online-form-control" name="position" id="field_position" autocomplete="off"
-                                   ng-model="vm.registration.position" ng-required="vm.config.positionRequired" ng-maxlength="64" />
-                            <select ng-if="vm.hasPositionSelectableValues()" class="form-control" name="position" id="field_position"
-                                    ng-model="vm.registration.position" ng-required="vm.config.positionRequired" >
-                                <option value="" data-translate="pcsApp.onlineReg.form.please.select">Please select</option>
-                                <option ng-repeat="opt in vm.getPositionSelectableValues() track by opt" value="{{opt}}">{{opt}}</option>
-                            </select>
-                            <div ng-show="editForm.position.$invalid">
-                                <p class="error-block" ng-show="editForm.position.$error.required" data-translate="pcsApp.onlineReg.form.validation.required">
-                                    This field is required.
-                                </p>
-                                <p class="error-block" ng-show="editForm.position.$error.maxlength" data-translate="pcsApp.onlineReg.form.validation.maxlength" translate-value-max="64">
-                                    This field cannot be longer than 64 characters.
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="form-group" ng-if="vm.config.otherDataVisible">
-                            <label class="control-label" ng-class="{'required-field': vm.config.otherDataRequired}" for="field_otherData">{{vm.getValueByLanguage('otherDataLabel')}}</label>
-                            <input ng-if="!vm.hasOtherDataSelectableValues()" type="text" class="form-control online-form-control" name="otherData" id="field_otherData" autocomplete="off"
-                                   ng-model="vm.registration.otherData" ng-required="vm.config.otherDataRequired" ng-maxlength="255" />
-                            <select ng-if="vm.hasOtherDataSelectableValues()" class="form-control" name="otherData" id="field_otherData"
-                                    ng-model="vm.registration.otherData" ng-required="vm.config.otherDataRequired" >
-                                <option value="" data-translate="pcsApp.onlineReg.form.please.select">Please select</option>
-                                <option ng-repeat="opt in vm.getOtherDataSelectableValues() track by opt" value="{{opt}}">{{opt}}</option>
-                            </select>
-
-                            <div ng-show="editForm.otherData.$invalid">
-                                <p class="error-block" ng-show="editForm.otherData.$error.required" data-translate="pcsApp.onlineReg.form.validation.required">
-                                    This field is required.
-                                </p>
-                                <p class="error-block" ng-show="editForm.otherData.$error.maxlength" data-translate="pcsApp.onlineReg.form.validation.maxlength" translate-value-max="255">
-                                    This field cannot be longer than 255 characters.
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="form-group" ng-if="vm.config.custom1DataVisible">
-                            <label class="control-label" ng-class="{'required-field': vm.config.custom1DataRequired}" for="field_custom1Data">{{vm.getValueByLanguage('custom1DataLabel')}}</label>
-                            <input ng-if="!vm.hasCustom1DataSelectableValues()" type="text" class="form-control online-form-control" name="custom1Data" id="field_custom1Data" autocomplete="off"
-                                   ng-model="vm.registration.custom1Data" ng-required="vm.config.custom1DataRequired" ng-maxlength="255" />
-                            <select ng-if="vm.hasCustom1DataSelectableValues()" class="form-control" name="custom1Data" id="field_custom1Data"
-                                    ng-model="vm.registration.custom1Data" ng-required="vm.config.custom1DataRequired" >
-                                <option value="" data-translate="pcsApp.onlineReg.form.please.select">Please select</option>
-                                <option ng-repeat="opt in vm.getCustom1DataSelectableValues() track by opt" value="{{opt}}">{{opt}}</option>
-                            </select>
-
-                            <div ng-show="editForm.custom1Data.$invalid">
-                                <p class="error-block" ng-show="editForm.custom1Data.$error.required" data-translate="pcsApp.onlineReg.form.validation.required">
-                                    This field is required.
-                                </p>
-                                <p class="error-block" ng-show="editForm.custom1Data.$error.maxlength" data-translate="pcsApp.onlineReg.form.validation.maxlength" translate-value-max="255">
-                                    This field cannot be longer than 255 characters.
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="form-group" ng-if="vm.config.custom2DataVisible">
-                            <label class="control-label" ng-class="{'required-field': vm.config.custom2DataRequired}" for="field_custom2Data">{{vm.getValueByLanguage('custom2DataLabel')}}</label>
-                            <input ng-if="!vm.hasCustom2DataSelectableValues()" type="text" class="form-control online-form-control" name="custom2Data" id="field_custom2Data" autocomplete="off"
-                                   ng-model="vm.registration.custom2Data" ng-required="vm.config.custom2DataRequired" ng-maxlength="255" />
-                            <select ng-if="vm.hasCustom2DataSelectableValues()" class="form-control" name="custom2Data" id="field_custom2Data"
-                                    ng-model="vm.registration.custom2Data" ng-required="vm.config.custom2DataRequired" >
-                                <option value="" data-translate="pcsApp.onlineReg.form.please.select">Please select</option>
-                                <option ng-repeat="opt in vm.getCustom2DataSelectableValues() track by opt" value="{{opt}}">{{opt}}</option>
-                            </select>
-
-                            <div ng-show="editForm.custom2Data.$invalid">
-                                <p class="error-block" ng-show="editForm.custom2Data.$error.required" data-translate="pcsApp.onlineReg.form.validation.required">
-                                    This field is required.
-                                </p>
-                                <p class="error-block" ng-show="editForm.custom2Data.$error.maxlength" data-translate="pcsApp.onlineReg.form.validation.maxlength" translate-value-max="255">
-                                    This field cannot be longer than 255 characters.
-                                </p>
-                            </div>
-                        </div>
-
-                        <div ng-if="vm.getValueByLanguage('personalDataRemark')">
-                            <div ng-bind-html="vm.getValueByLanguage('personalDataRemark')"></div>
-                        </div>
-                    </div>
-                </div>
+        <div class="form-group" ng-if="vm.config.departmentVisible">
+            <label class="control-label" ng-class="{'required-field': vm.config.departmentRequired}" data-translate="pcsApp.onlineReg.department" for="field_department">Department</label>
+            <input type="text" class="form-control" name="department" id="field_department" autocomplete="off"
+                   ng-model="vm.registration.department" ng-required="vm.config.departmentRequired" ng-maxlength="128" />
+            <div ng-show="editForm.department.$invalid">
+                <p class="error-block" ng-show="editForm.department.$error.required" data-translate="pcsApp.onlineReg.form.validation.required">This field is required.</p>
+                <p class="error-block" ng-show="editForm.department.$error.maxlength" data-translate="pcsApp.onlineReg.form.validation.maxlength" translate-value-max="128">This field cannot be longer than 128 characters.</p>
             </div>
         </div>
-        <!-- Attachment -->
-        <div ng-if="!vm.isSubmitSuccess && vm.config.attachmentVisible" class="row">
-            <div class="col-md-12">
-                <div class="ibox float-e-margins">
-                    <div class="ibox-title" ng-style="vm.headerStyle()">
-                        <h3 data-translate="pcsApp.onlineReg.home.attachment">Attachment</h3>
-                    </div>
-                    <div class="ibox-content">
-                        <div class="form-group row">
-                            <div class="col-md-12">
-                                <label class="control-label" ng-class="{'required-field': vm.config.attachmentRequired}" for="field_attachment_display">{{vm.getValueByLanguage('attachmentLabel')}}
-                                    <small class="text-muted" translate="pcsApp.onlineReg.form.attachmentRestrictions" translate-value-max="{{vm.maxAttachmentSizeMb}}" translate-value-types="{{vm.allowedAttachmentExtensionsLabel}}">(Max. {{vm.maxAttachmentSizeMb}} MB; allowed file types: {{vm.allowedAttachmentExtensionsLabel}})</small>
-                                </label>
-                                <div class="input-group">
-                                    <input type="text" value="{{vm.registration.attachment.name}} {{vm.registration.attachment.fileContentType}} {{vm.byteSize(vm.registration.attachment.file)}}"
-                                           autocomplete="off" class="file-upload form-control online-form-control" name="attachment_display" id="field_attachment_display" readonly />
-                                    <input type="hidden" class="form-control" name="attachment" id="field_attachment" ng-model="vm.registration.attachment.file"
-                                           ng-required="vm.config.attachmentRequired" maxbytes="{{vm.maxAttachmentBytes}}"/>
-                                    <span class="input-group-btn" style="padding-left: 1px">
-                                        <button type="file" class="btn btn-default" ngf-select ngf-change="vm.setFile($file, vm.registration.attachment)"
-                                                ng-if="!vm.registration.attachment.file" ngf-multiple="false"
-                                                ngf-accept="'application/pdf,image/jpeg,image/png,image/gif,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'">Select file</button>
-                                        <button type="button" class="btn btn-default" ng-if="vm.registration.attachment.file" ng-click="vm.clearFile(vm.registration.attachment)">Remove</button>
-                                    </span>
-                                </div>
-                                <div ng-show="editForm.attachment.$invalid || vm.registration.attachment.invalidExtension">
-                                    <p class="error-block" ng-show="editForm.attachment.$error.required" data-translate="pcsApp.onlineReg.form.validation.required">
-                                        This field is required.
-                                    </p>
-                                    <p class="error-block" ng-show="editForm.attachment.$error.maxbytes" translate="pcsApp.onlineReg.form.validation.maxbytes" translate-value-max="{{vm.maxAttachmentSizeMb}}">
-                                        This field cannot be more than {{vm.maxAttachmentSizeMb}}MB.
-                                    </p>
-                                    <p class="error-block" ng-show="vm.registration.attachment.invalidExtension" translate="pcsApp.onlineReg.form.validation.invalidExtension" translate-value-types="{{vm.allowedAttachmentExtensionsLabel}}">
-                                        This file type is not allowed. Allowed file types: {{vm.allowedAttachmentExtensionsLabel}}.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+
+        <div class="row" ng-if="vm.config.zipCodeVisible || vm.config.cityVisible || vm.config.countryVisible">
+            <div class="col-sm-3 form-group" ng-if="vm.config.zipCodeVisible">
+                <label class="control-label" ng-class="{'required-field': vm.config.zipCodeRequired}" data-translate="pcsApp.onlineReg.zipCode" for="field_zipCode">Zipcode</label>
+                <input type="text" class="form-control" name="zipCode" id="field_zipCode" autocomplete="off"
+                       ng-model="vm.registration.zipCode" ng-required="vm.config.zipCodeRequired" ng-maxlength="32" />
+                <div ng-show="editForm.zipCode.$invalid">
+                    <p class="error-block" ng-show="editForm.zipCode.$error.required" data-translate="pcsApp.onlineReg.form.validation.required">This field is required.</p>
+                    <p class="error-block" ng-show="editForm.zipCode.$error.maxlength" data-translate="pcsApp.onlineReg.form.validation.maxlength" translate-value-max="32">This field cannot be longer than 32 characters.</p>
                 </div>
             </div>
-        </div>
-<!-- Reg types -->
-        <div class="row" ng-if="!vm.isSubmitSuccess && vm.registrationTypes.length">
-            <div class="col-md-12">
-                <div class="ibox float-e-margins">
-                    <div class="ibox-title" ng-style="vm.headerStyle()">
-                        <h3 data-translate="pcsApp.onlineReg.home.registration">Registration</h3>
-                    </div>
-                    <div class="ibox-content">
-                        <div ng-if="(vm.registrationTypes | filter: {onlineType: 'NORMAL'}).length">
-                            <div class="well b-r-xs required-message-block" ng-if="!vm.registration.regType" data-translate="pcsApp.onlineReg.message.regTypeRequired">Please select a registration below</div>
-                            <table class="table chargeable-item">
-                                <thead>
-                                <tr>
-                                    <th></th>
-                                    <th data-translate="pcsApp.onlineReg.type">Type</th>
-                                    <th>{{ vm.getValueByLanguage('regTypeFirstFeeLabel') }}</th>
-                                    <th>{{ vm.getValueByLanguage('regTypeSecondFeeLabel') }}</th>
-                                    <th>{{ vm.getValueByLanguage('regTypeThirdFeeLabel') }}</th>
-                                </tr>
-                                </thead>
-                                <tbody>
-                                <tr ng-repeat="rt in vm.registrationTypes | filter: {onlineType: 'NORMAL'} track by rt.id">
-                                    <td>
-                                        <div class="radio radio-success">
-                                            <input type="radio" required ng-click="vm.setRegTypeRadioButtonValue($event)" name="normal-reg-type" ng-checked="vm.isRegTypeRadioButtonChecked(rt.id)" value="{{rt.id}}"/>
-                                            <label style="cursor: default"></label>
-                                        </div>
-                                    </td>
-                                    <td>{{rt.name}}</td>
-                                    <td>{{rt.firstRegFee | number }} {{rt.firstRegFee ? rt.currency : ''}}</td>
-                                    <td>{{rt.secondRegFee | number}} {{rt.secondRegFee ? rt.currency : ''}}</td>
-                                    <td>{{rt.thirdRegFee | number}} {{rt.thirdRegFee ? rt.currency : ''}}</td>
-                                </tr>
-                                </tbody>
-                            </table>
-                        </div>
-
-                        <div ng-if="(vm.registrationTypes | filter: {onlineType: 'EXTRA'}).length">
-                            <h4 ng-show="vm.getValueByLanguage('regTypeExtraTitle')">{{ vm.getValueByLanguage('regTypeExtraTitle') }}</h4>
-                            <h4 ng-hide="vm.getValueByLanguage('regTypeExtraTitle')" data-translate="pcsApp.onlineReg.home.extraRegistration">Extra Registration(s)</h4>
-                            <table class="table chargeable-item">
-                                <thead>
-                                    <tr>
-                                        <th></th>
-                                        <th data-translate="pcsApp.onlineReg.type">Type</th>
-                                        <th>{{ vm.getValueByLanguage('regTypeFirstFeeLabel') }}</th>
-                                        <th>{{ vm.hasExtraSecondRegFeeValue() ? vm.getValueByLanguage('regTypeSecondFeeLabel') : '&nbsp;' }}</th>
-                                        <th>{{ vm.getValueByLanguage('regTypeThirdFeeLabel') }}</th>
-                                    </tr>
-                                    </thead>
-                                <tbody>
-                                    <tr ng-repeat-start="rt in vm.registrationTypes | filter: {onlineType: 'EXTRA'} track by rt.id" ng-init="rtId = rt.id" ng-class="{'table-row-color-odd': $index % 2 == 0}" >
-                                        <td>
-                                            <div class="checkbox checkbox-success">
-                                                <input type="checkbox" ng-model="vm.registration.extraRegTypes[rt.id + '']" name="reg-type-{{rt.id}}"  ng-click="vm.selectExtraRegType(rt)"
-                                                       ng-true-value="[]" ng-false-value="null" />
-                                                <label style="cursor: default"></label>
-                                            </div>
-                                        </td>
-                                        <td>{{rt.name}}</td>
-                                        <td>{{rt.firstRegFee | number}} {{rt.firstRegFee ? rt.currency : ''}}</td>
-                                        <td>{{rt.secondRegFee | number}} {{rt.secondRegFee ? rt.currency : ''}}</td>
-                                        <td>{{rt.thirdRegFee | number}} {{rt.thirdRegFee ? rt.currency : ''}}</td>
-                                    </tr>
-                                    <tr ng-show="vm.isRegTypeSelected(rt)" ng-class="{'table-row-color-odd': $index % 2 == 0}">
-                                        <td colspan="12" style="padding-top: 0;">
-                                            <table class="table m-b-none datatable-with-operations" ng-class="{'table-row-color-odd': $index % 2 == 0}">
-                                                <thead>
-                                                <tr>
-                                                    <th colspan="3" class="font-noraml font-italic" data-translate="pcsApp.onlineReg.accPeopleTitle" data-translate-values="{name: '{{rt.name}}' }">{{rt.name}}</th>
-                                                </tr>
-                                                </thead>
-                                                <tbody>
-                                                <tr ng-repeat="accPeople in vm.registration.extraRegTypes[rt.id + ''] track by $index">
-                                                    <td>
-                                                        <div class="form-group">
-                                                            <label class="control-label font-noraml font-italic required-field" data-translate="pcsApp.onlineReg.lastName" for="field_accPeopleLastName{{$index}}">Family name</label>
-                                                            <input type="text" class="form-control online-form-control" name="accPeopleLastName{{$index}}" id="field_accPeopleLastName{{$index}}" autocomplete="off"
-                                                                   ng-model="vm.registration.extraRegTypes[rt.id + ''][$index].lastName" ng-required="vm.isRegTypeSelected(rt)" ng-maxlength="64" />
-                                                            <div ng-show="editForm.accPeopleLastName{{$index}}.$invalid">
-                                                                <p class="error-block" ng-show="editForm.accPeopleLastName{{$index}}.$error.required" data-translate="pcsApp.onlineReg.form.validation.required">
-                                                                    This field is required.
-                                                                </p>
-                                                                <p class="error-block" ng-show="editForm.accPeopleLastName{{$index}}.$error.maxlength" data-translate="pcsApp.onlineReg.form.validation.maxlength" translate-value-max="64">
-                                                                    This field cannot be longer than 64 characters.
-                                                                </p>
-                                                            </div>
-                                                        </div>
-                                                    </td>
-                                                    <td>
-                                                        <div class="form-group">
-                                                            <label class="control-label font-noraml font-italic required-field" data-translate="pcsApp.onlineReg.firstName" for="field_accPeopleFirstName{{$index}}">First name</label>
-                                                            <input type="text" class="form-control online-form-control" name="accPeopleFirstName{{$index}}" id="field_accPeopleFirstName{{$index}}" autocomplete="off"
-                                                                   ng-model="vm.registration.extraRegTypes[rt.id + ''][$index].firstName" ng-required="vm.isRegTypeSelected(rt)" ng-maxlength="64" />
-                                                            <div ng-show="editForm.accPeopleFirstName{{$index}}.$invalid">
-                                                                <p class="error-block" ng-show="editForm.accPeopleFirstName{{$index}}.$error.required" data-translate="pcsApp.onlineReg.form.validation.required">
-                                                                    This field is required.
-                                                                </p>
-                                                                <p class="error-block" ng-show="editForm.accPeopleFirstName{{$index}}.$error.maxlength" data-translate="pcsApp.onlineReg.form.validation.maxlength" translate-value-max="64">
-                                                                    This field cannot be longer than 64 characters.
-                                                                </p>
-                                                            </div>
-                                                        </div>
-                                                    </td>
-                                                    <td style="vertical-align: middle;">
-                                                        <button ng-click="vm.addAccPeople(rtId)" ng-if="$first" class="btn btn-info" type="button" tooltip-placement="top" uib-tooltip="Add">
-                                                            <i class="fa fa-plus"></i>
-                                                        </button>
-                                                        <button ng-click="vm.removeAccPeople(rtId, $index)" ng-if="!$first" class="btn btn-danger" type="button" tooltip-placement="top" uib-tooltip="Delete">
-                                                            <i class="fa fa-minus"></i>
-                                                        </button>
-                                                    </td>
-                                                </tr>
-                                                </tbody>
-                                            </table>
-                                        </td>
-                                    <tr ng-repeat-end=""></tr>
-                                </tbody>
-                            </table>
-                        </div>
-                        <div ng-if="vm.getValueByLanguage('regTypeRemark')">
-                            <div ng-bind-html="vm.getValueByLanguage('regTypeRemark')"></div>
-                        </div>
-                    </div>
+            <div class="col-sm-4 form-group" ng-if="vm.config.cityVisible">
+                <label class="control-label" ng-class="{'required-field': vm.config.cityRequired}" data-translate="pcsApp.onlineReg.city" for="field_city">City</label>
+                <input type="text" class="form-control" name="city" id="field_city" autocomplete="off"
+                       ng-model="vm.registration.city" ng-required="vm.config.cityRequired" ng-maxlength="64" />
+                <div ng-show="editForm.city.$invalid">
+                    <p class="error-block" ng-show="editForm.city.$error.required" data-translate="pcsApp.onlineReg.form.validation.required">This field is required.</p>
+                    <p class="error-block" ng-show="editForm.city.$error.maxlength" data-translate="pcsApp.onlineReg.form.validation.maxlength" translate-value-max="64">This field cannot be longer than 64 characters.</p>
                 </div>
             </div>
-        </div>
-<!-- Hotel booking -->
-        <div class="row" ng-if="!vm.isSubmitSuccess && vm.hasAnyAvailableRoom()">
-            <div class="col-md-12">
-                <div class="ibox">
-                    <div class="ibox-title" ng-style="vm.headerStyle()">
-                        <h3 data-translate="pcsApp.onlineReg.home.hotelBooking">Hotel booking</h3>
-                    </div>
-                    <div class="ibox-content">
-                        <table class="table chargeable-item">
-                            <thead>
-                                <tr>
-                                    <th data-translate="pcsApp.onlineReg.hotel">Hotel</th>
-                                    <th data-translate="pcsApp.onlineReg.single">Single</th>
-                                    <th data-translate="pcsApp.onlineReg.double">Double</th>
-                                </tr>
-                            </thead>
-                            <tbody ng-repeat="h in vm.hotelRooms" ng-init="hotel = h" ng-class="{'table-row-color-odd': $index % 2 == 0}">
-                                <tr ng-repeat="room in hotel.rooms">
-                                    <td ng-if="$index == 0" rowspan="{{ hotel.rowSpan }}">
-                                        <strong>{{hotel.name}}</strong><br/>
-                                        <small ng-if="!vm.isLangHu">{{hotel.street ? hotel.street : ''}}{{hotel.city ? ', ' + hotel.city : ''}}{{hotel.zipCode ? ', ' + hotel.zipCode : ''}}</small>
-                                        <small ng-if="vm.isLangHu">{{hotel.zipCode ? hotel.zipCode : ''}}{{hotel.city ? ' ' + hotel.city : ''}}{{hotel.street ? ', ' + hotel.street : ''}}</small>
-                                    </td>
-                                    <td>
-                                        <div ng-if="room.single" class="radio radio-success">
-                                            <input type="radio" name="selected-room" id="selected-room-{{room.single.id}}" ng-click="vm.registration.departureDate = null; vm.setRoomRadioButtonValue($event)" ng-checked="vm.isRoomRadioButtonChecked(room.single.id)" value="{{room.single.id}}">
-                                            <label for="selected-room-{{room.single.id}}">{{room.single.price | number}} {{room.single.currency}} {{room.single.name}}</label>
-                                            <button tooltip-placement="top" uib-tooltip="Room external link" style="display: inline-block;" class="btn btn-xs btn-info m-t-n-xs" ng-if="room.single.onlineExternalLink"
-                                                    ng-click="vm.openRoomExternalLink(room.single)">
-                                                <i class="fa fa-external-link"></i>
-                                            </button>
-                                            <a href="mailto: {{ room.single.onlineExternalEmail }}" ng-if="room.single.onlineExternalEmail" tooltip-placement="top" uib-tooltip="Send email to the hotel: {{room.single.onlineExternalEmail}}" style="display: inline-block;"
-                                                    class="btn btn-xs btn-info m-t-n-xs">
-                                                <i class="fa fa-mail-forward"></i>
-                                            </a>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <div ng-if="room.double" class="radio radio-success">
-                                            <input type="radio" name="selected-room" id="selected-room-{{room.double.id}}" ng-click="vm.registration.departureDate = null; vm.setRoomRadioButtonValue($event)" ng-checked="vm.isRoomRadioButtonChecked(room.double.id)" value="{{room.double.id}}">
-                                            <label for="selected-room-{{room.double.id}}">{{room.double.price | number}} {{room.double.currency}} {{room.double.name}}</label>
-                                            <button tooltip-placement="top" uib-tooltip="Room external link" class="btn btn-xs btn-info m-t-n-xs" ng-if="room.double.onlineExternalLink"
-                                                    ng-click="vm.openRoomExternalLink(room.double)">
-                                                <i class="fa fa-external-link"></i>
-                                            </button>
-                                        </div>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-
-                        <div class="form-group row">
-                            <div class="col-lg-5">
-                                <label class="control-label" ng-class="{'required-field': vm.isHotelRoomDatesRequired()}" data-translate="pcsApp.onlineReg.arrivalDate" for="field_arrivalDate">Arrival date</label>
-                                <select class="form-control online-form-control" name="arrivalDate" ng-model="vm.registration.arrivalDate" ng-change="vm.registration.departureDate = null; vm.calculateNights();"
-                                        ng-options="item.value as item.label for item in vm.getArrivalDates()" id="field_arrivalDate" ng-required="vm.isHotelRoomDatesRequired()">
-                                </select>
-                                <div ng-show="editForm.arrivalDate.$invalid">
-                                    <p class="error-block" ng-show="editForm.arrivalDate.$error.required" data-translate="pcsApp.onlineReg.form.validation.required">
-                                        This field is required.
-                                    </p>
-                                    <p class="error-block"
-                                       ng-show="editForm.arrivalDate.$error.quantity" translate="pcsApp.onlineReg.error.noMoreRoomAvailable">
-                                        Between the arrival and departure date, on one, or more night there is no available room of the selected roomtype.
-                                    </p>
-
-                                </div>
-                            </div>
-                            <div class="col-lg-5">
-                                <label class="control-label" ng-class="{'required-field': vm.isHotelRoomDatesRequired()}" data-translate="pcsApp.onlineReg.departureDate" for="field_departureDate">Departure date</label>
-                                <select online-room-quantity-validation hotel-rooms="vm.hotelRooms" room-id="vm.registration.room" arrival-date="vm.registration.arrivalDate"
-                                        class="form-control online-form-control" name="departureDate" ng-model="vm.registration.departureDate" ng-change="vm.calculateNights()"
-                                        ng-options="item.value as item.label for item in vm.getDepartureDates()" id="field_departureDate" ng-required="vm.isHotelRoomDatesRequired()">
-                                </select>
-                                <div ng-show="editForm.departureDate.$invalid">
-                                    <p class="error-block" ng-show="editForm.departureDate.$error.required" data-translate="pcsApp.onlineReg.form.validation.required">
-                                        This field is required.
-                                    </p>
-                                    <p class="error-block"
-                                       ng-show="editForm.departureDate.$error.quantity" translate="pcsApp.onlineReg.error.noMoreRoomAvailable">
-                                        Between the arrival and departure date, on one, or more night there is no available room of the selected roomtype.
-                                    </p>
-                                </div>
-                            </div>
-                            <div class="col-lg-2">
-                                <label class="control-label" data-translate="pcsApp.onlineReg.night" >Night</label>
-                                <p class="form-control-static">{{vm.nights}}</p>
-                            </div>
-                        </div>
-
-                        <div class="form-group">
-                            <label class="control-label" data-translate="pcsApp.onlineReg.roommate" for="field_roommate">Roommate</label>
-                            <input type="text" class="form-control online-form-control" name="roommate" id="field_roommate" autocomplete="off"
-                                   ng-model="vm.registration.roommate" ng-maxlength="64" />
-                            <div ng-show="editForm.roommate.$invalid">
-                                <p class="error-block" ng-show="editForm.roommate.$error.required" data-translate="pcsApp.onlineReg.form.validation.required">
-                                    This field is required.
-                                </p>
-                                <p class="error-block" ng-show="editForm.roommate.$error.maxlength" data-translate="pcsApp.onlineReg.form.validation.maxlength" translate-value-max="64">
-                                    This field cannot be longer than 64 characters.
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="form-group">
-                            <label class="control-label" data-translate="pcsApp.onlineReg.roomRemark" for="field_roomRemark">Remark</label>
-                            <textarea class="form-control online-form-control" name="roomRemark" id="field_roomRemark" rows="1" ng-maxlength="255" autocomplete="off" ng-model="vm.registration.roomRemark">
-                            </textarea>
-                            <div ng-show="editForm.roomRemark.$invalid">
-                                <p class="error-block" ng-show="editForm.roomRemark.$error.required" data-translate="pcsApp.onlineReg.form.validation.required">
-                                    This field is required.
-                                </p>
-                                <p class="error-block" ng-show="editForm.roomRemark.$error.maxlength" data-translate="pcsApp.onlineReg.form.validation.maxlength" translate-value-max="255">
-                                    This field cannot be longer than 155 characters.
-                                </p>
-                            </div>
-                        </div>
-                        <div ng-if="vm.getValueByLanguage('roomRemark')">
-                            <div ng-bind-html="vm.getValueByLanguage('roomRemark')"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-<!-- Optional services -->
-        <div class="row" ng-if="!vm.isSubmitSuccess && vm.optionalServices.length">
-            <div class="col-md-12">
-                <div class="ibox float-e-margins">
-                    <div class="ibox-title" ng-style="vm.headerStyle()">
-                        <h3 data-translate="pcsApp.onlineReg.home.optionalService">Optional services</h3>
-                    </div>
-                    <div class="ibox-content">
-                        <div ng-if="(vm.optionalServices | filter: {onlineType: 'NORMAL'}).length">
-                            <!--<h4 data-translate="pcsApp.onlineReg.home.socialEvents">Social Events</h4>-->
-                            <table class="table table-striped chargeable-item">
-                                <thead>
-                                <tr>
-                                    <th data-translate="pcsApp.onlineReg.osName">Name</th>
-                                    <th data-translate="pcsApp.onlineReg.osPricePerPerson">Price/Person</th>
-                                    <th data-translate="pcsApp.onlineReg.osPax">Pax</th>
-                                    <th data-translate="pcsApp.onlineReg.osAmount">Amount</th>
-                                </tr>
-                                </thead>
-                                <tbody>
-                                <tr ng-repeat="os in vm.optionalServices | filter: {onlineType: 'NORMAL'} track by os.id">
-                                    <td>
-                                        <strong>{{os.name}}</strong> <small>{{os.startDate | date: 'longDate'}}</small>
-                                    </td>
-                                    <td>
-                                        {{os.price | number}} {{os.currency}}
-                                    </td>
-                                    <td>
-                                        <select class="form-control online-form-control" ng-model="vm.registration.optionalServices[os.id + '']" name="os-normal-person-{{os.id}}" id="os-normal-person-{{os.id}}">
-                                            <option value="">--</option>
-                                            <option value="1">1</option>
-                                            <option value="2" ng-if="os.available >= 2">2</option>
-                                            <option value="3" ng-if="os.available >= 3">3</option>
-                                            <option value="4" ng-if="os.available >= 4">4</option>
-                                        </select>
-                                    </td>
-                                    <td>
-                                        {{vm.calculateOSPrice(os)}}
-                                    </td>
-                                </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                        <div ng-if="(vm.optionalServices | filter: {onlineType: 'EXTRA'}).length">
-                            <h4 ng-show="vm.getValueByLanguage('optionalServiceExtraTitle')">{{ vm.getValueByLanguage('optionalServiceExtraTitle') }}</h4>
-                            <h4 ng-hide="vm.getValueByLanguage('optionalServiceExtraTitle')" data-translate="pcsApp.onlineReg.home.miscellaneous">Miscellaneous</h4>
-                            <table class="table table-striped chargeable-item">
-                                <thead>
-                                <tr>
-                                    <th data-translate="pcsApp.onlineReg.osName">Name</th>
-                                    <th data-translate="pcsApp.onlineReg.osPricePerPerson">Price/Person</th>
-                                    <th data-translate="pcsApp.onlineReg.osPax">Pax</th>
-                                    <th data-translate="pcsApp.onlineReg.osAmount">Amount</th>
-                                </tr>
-                                </thead>
-                                <tbody>
-                                <tr ng-repeat="os in vm.optionalServices | filter: {onlineType: 'EXTRA'} track by os.id">
-                                    <td>
-                                        {{os.name}} <small>{{os.startDate | date:'longDate'}}</small>
-                                    </td>
-                                    <td>
-                                        {{os.price}} {{os.currency}}
-                                    </td>
-                                    <td>
-                                        <select class="form-control online-form-control" ng-model="vm.registration.optionalServices[os.id + '']" name="os-extra-person-{{os.id}}" id="os-extra-person-{{os.id}}">
-                                            <option value="">--</option>
-                                            <option value="1">1</option>
-                                            <option value="2">2</option>
-                                            <option value="3">3</option>
-                                            <option value="4">4</option>
-                                        </select>
-                                    </td>
-                                    <td>
-                                        {{vm.calculateOSPrice(os)}}
-                                    </td>
-                                </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                        <div ng-if="vm.getValueByLanguage('optionalServiceRemark')">
-                            <div ng-bind-html="vm.getValueByLanguage('optionalServiceRemark')"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-<!-- Custom questions -->
-        <div class="row" ng-if="!vm.isSubmitSuccess && vm.customQuestions.length">
-            <div class="col-md-12">
-                <div class="ibox float-e-margins">
-                    <div class="ibox-title" ng-style="vm.headerStyle()">
-                        <h3 data-translate="pcsApp.onlineReg.home.customQuestions">Custom questions</h3>
-                    </div>
-                    <div class="ibox-content">
-                        <div>
-                            <table class="table table-striped chargeable-item">
-                                <tbody>
-                                <tr ng-repeat="question in vm.customQuestions track by question.id">
-                                    <td>
-                                        <div class="form-group">
-                                            <label class="control-label" for="field_custom_question{{question.id}}" ng-class="{'required-field': question.required}">{{question.question}}</label>
-                                            <textarea ng-if="!question.questionAnswers.length" class="form-control online-form-control" ng-required="question.required" name="custom_question{{question.id}}" id="field_custom_question{{question.id}}"
-                                                      rows="1" ng-maxlength="1000" autocomplete="off" ng-model="vm.registration.customAnswers[question.id + '']">
-                                            </textarea>
-                                            <select ng-if="question.questionAnswers.length" style="width: 100%" class="form-control online-form-control" ng-required="question.required" name="custom_question{{question.id}}" id="field_custom_question{{question.id}}"
-                                                    ng-model="vm.registration.customAnswers[question.id + '']">
-                                                <option value="" data-translate="pcsApp.onlineReg.form.please.select">Please select</option>
-                                                <option ng-repeat="opt in question.questionAnswers track by opt" value="{{opt}}">{{opt}}</option>
-                                            </select>
-                                            <div ng-show="editForm.custom_question{{question.id}}.$invalid">
-                                                <p class="error-block" ng-show="editForm.custom_question{{question.id}}.$error.required" data-translate="pcsApp.onlineReg.form.validation.required">
-                                                    This field is required.
-                                                </p>
-                                                <p class="error-block" ng-show="editForm.custom_question{{question.id}}.$error.maxlength" data-translate="pcsApp.onlineReg.form.validation.maxlength" translate-value-max="1000">
-                                                    This field cannot be longer than 1000 characters.
-                                                </p>
-                                            </div>
-                                        </div>
-                                    </td>
-                                </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-<!-- Discount codes -->
-        <div class="row" ng-if="!vm.isSubmitSuccess && vm.config.discountAvailable">
-            <div class="col-md-12">
-                <div class="ibox float-e-margins">
-                    <div class="ibox-title" ng-style="vm.headerStyle()">
-                        <h3 data-translate="pcsApp.onlineReg.home.discountCodes">Discount codes</h3>
-                    </div>
-                    <div class="ibox-content">
-                        <div>
-                            <table class="table table-striped chargeable-item">
-                                <tbody>
-                                <tr>
-                                    <td style="width: 20%">
-                                        <strong data-translate="pcsApp.onlineReg.discountCode">Discount code</strong>
-                                    </td>
-                                    <td style="width: 140px">
-                                        <input type="text" class="form-control online-form-control" name="discountCode" id="field_discountCode" autocomplete="off"
-                                               ng-model="vm.discountCodeText" ng-keyup="vm.checkDiscountCode()" />
-                                    </td>
-                                    <td>
-                                        <span class="text-info" ng-if="vm.registration.discountCode && vm.registration.discountPercentage" data-translate="pcsApp.onlineReg.message.discountCodeMessage" data-translate-values="{ discountPercentage: '{{ vm.registration.discountPercentage }}'}"></span>
-                                        <span class="text-info" ng-if="vm.registration.discountCode && vm.registration.discountAmount" data-translate="pcsApp.onlineReg.message.discountCodeAmountMessage" data-translate-values="{ discountAmount: '{{ vm.registration.discountAmount }}', currency: '{{ vm.getCurrency() }}'}"></span>
-                                        <span class="text-warning" ng-if="!vm.registration.discountCode" data-translate="pcsApp.onlineReg.message.noValidDiscountCode">No valid code provided yet</span>
-                                    </td>
-                                </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-<!-- Payment -->
-        <div ng-if="!vm.isSubmitSuccess && !vm.config.noPaymentRequired" class="row">
-            <div class="col-md-12">
-                <div class="ibox float-e-margins">
-                    <div class="ibox-title" ng-style="vm.headerStyle()">
-                        <h3 data-translate="pcsApp.onlineReg.home.payment">Payment</h3>
-                    </div>
-                    <div class="ibox-content">
-                        <table class="table table-striped chargeable-item">
-                            <thead>
-                            <tr>
-                                <th data-translate="pcsApp.onlineReg.paymentType">Type</th>
-                                <th ng-if="vm.hasDiscount()" data-translate="pcsApp.onlineReg.paymentAmount">Amount</th>
-                                <th ng-if="vm.hasDiscount()" data-translate="pcsApp.onlineReg.discountAmount">Discount</th>
-                                <th data-translate="pcsApp.onlineReg.totalAmount">Amount</th>
-                            </tr>
-                            </thead>
-                            <tbody>
-                            <tr ng-if="vm.calculateRTTotal()">
-                                <td data-translate="pcsApp.onlineReg.rtSubTotal">Registration subtotal</td>
-                                <td ng-if="vm.hasDiscount()">{{vm.displayRTSubTotal()}}</td>
-                                <td ng-if="vm.hasDiscount()">{{vm.displayRTSubTotalDiscount()}}</td>
-                                <td>{{vm.displayRTTotal()}}</td>
-                            </tr>
-                            <tr ng-if="vm.calculateHRTotal()">
-                                <td data-translate="pcsApp.onlineReg.hrSubTotal">Accomodation subtotal</td>
-                                <td ng-if="vm.hasDiscount()">{{vm.displayHRSubTotal()}}</td>
-                                <td ng-if="vm.hasDiscount()">{{vm.displayHRSubTotalDiscount()}}</td>
-                                <td>{{vm.displayHRTotal()}}</td>
-                            </tr>
-                            <tr ng-if="vm.calculateOSTotal()">
-                                <td data-translate="pcsApp.onlineReg.osSubTotal">Programmes subtotal</td>
-                                <td ng-if="vm.hasDiscount()">{{vm.displayOSSubTotal()}}</td>
-                                <td ng-if="vm.hasDiscount()">{{vm.displayOSSubTotalDiscount()}}</td>
-                                <td>{{vm.displayOSTotal()}}</td>
-                            </tr>
-                            <tr>
-                                <td data-translate="pcsApp.onlineReg.grandTotal" class="font-bold">TOTAL PAYABLE</td>
-                                <td ng-if="vm.hasDiscount()">{{vm.displayGrandTotal()}}</td>
-                                <td ng-if="vm.hasDiscount()">{{vm.displayGrandTotalDiscount()}}</td>
-                                <td class="font-bold">{{vm.displayGrandTotalWithDiscount()}}</td>
-                            </tr>
-                            </tbody>
-                        </table>
-
-                    </div>
-                </div>
-            </div>
-        </div>
-<!-- Method of payment -->
-        <div ng-if="!vm.isSubmitSuccess && !vm.config.noPaymentRequired && (vm.config.bankTransferVisible || vm.config.checkVisible || vm.config.creditCardVisible)" class="row">
-            <div class="col-md-12">
-                <div class="ibox float-e-margins">
-                    <div class="ibox-title" ng-style="vm.headerStyle()">
-                        <h3 data-translate="pcsApp.onlineReg.home.paymentMethod">Method of payment</h3>
-                    </div>
-                    <div class="ibox-content">
-                        <div class="well b-r-xs required-message-block" ng-if="!vm.registration.paymentMethod" data-translate="pcsApp.onlineReg.message.paymentMethodRequired">Please select a payment method below</div>
-                        <div class="form-group row"><label class="col-sm-2 control-label" data-translate="pcsApp.onlineReg.paymentMethod">Method of payment</label>
-                            <div class="col-sm-10">
-                                <div ng-if="vm.config.bankTransferVisible" class="radio radio-success radio-inline">
-                                        <input type="radio" value="TRANSFER" ng-model="vm.registration.paymentMethod" required ng-change="vm.resetPaymentMethodState()"
-                                               name="paymentMethod" id="paymentMethod1">
-                                    <label for="paymentMethod1" data-translate="pcsApp.onlineReg.bankTransfer">Bank Transfer</label>
-                                </div>
-                                <div ng-if="vm.config.checkVisible" class="radio radio-success radio-inline">
-                                        <input type="radio" value="CHECK" ng-model="vm.registration.paymentMethod" required ng-change="vm.resetPaymentMethodState()"
-                                               name="paymentMethod" id="paymentMethod2">
-                                    <label for="paymentMethod2" data-translate="pcsApp.onlineReg.check">Check</label>
-                                </div>
-                                <div ng-if="vm.config.creditCardVisible" class="radio radio-success radio-inline">
-                                    <input type="radio" value="CARD" ng-model="vm.registration.paymentMethod" required ng-change="vm.resetPaymentMethodState()"
-                                           name="paymentMethod" id="paymentMethod3">
-                                    <label for="paymentMethod3" data-translate="pcsApp.onlineReg.creditCard">Credit card</label>
-                                    <img ng-show="vm.registration.cardType != 'AMEX' && vm.isLangHu" class="p-w-xs" src="/content/images/kh_label_hu.png">
-                                    <img ng-show="vm.registration.cardType != 'AMEX' && !vm.isLangHu" class="p-w-xs" src="/content/images/kh_label_en.png">
-                                </div>
-                            </div>
-                        </div>
-                        <!--<hr class="hr-line-dashed">-->
-                        <div ng-show="vm.registration.paymentMethod == 'TRANSFER'" class="ibox float-e-margins border-left-right border-top-bottom">
-                            <div class="ibox-title bg-muted">
-                                <h3 data-translate="pcsApp.onlineReg.bankTransfer">Bank Transfer</h3>
-                            </div>
-                            <div class="ibox-content">
-                                <div ng-if="vm.getValueByLanguage('bankTransferInfo')">
-                                    <div ng-bind-html="vm.getValueByLanguage('bankTransferInfo')"></div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div ng-show="vm.registration.paymentMethod == 'CHECK'" class="ibox float-e-margins border-left-right border-top-bottom">
-                            <div class="ibox-title bg-muted">
-                                <h3 data-translate="pcsApp.onlineReg.check">Check</h3>
-                            </div>
-                            <div class="ibox-content">
-                                <div class="form-group">
-                                    <label class="control-label required-field" data-translate="pcsApp.onlineReg.checkName" for="field_checkName">Check Name</label>
-                                    <input type="text" class="form-control online-form-control" name="checkName" id="field_checkName" autocomplete="off"
-                                           ng-model="vm.registration.checkName" ng-required="vm.isCheckDataRequired()" ng-maxlength="64" />
-                                    <div ng-show="editForm.checkName.$invalid">
-                                        <p class="error-block" ng-show="editForm.checkName.$error.required" data-translate="pcsApp.onlineReg.form.validation.required">
-                                            This field is required.
-                                        </p>
-                                        <p class="error-block" ng-show="editForm.checkName.$error.maxlength" data-translate="pcsApp.onlineReg.form.validation.maxlength" translate-value-max="64">
-                                            This field cannot be longer than 64 characters.
-                                        </p>
-                                    </div>
-                                </div>
-
-                                <div class="form-group">
-                                    <label class="control-label required-field" data-translate="pcsApp.onlineReg.checkAddress" for="field_checkAddress">Check Address</label>
-                                    <input type="text" class="form-control online-form-control" name="checkAddress" id="field_checkAddress" autocomplete="off"
-                                           ng-model="vm.registration.checkAddress" ng-required="vm.isCheckDataRequired()" ng-maxlength="255" />
-                                    <div ng-show="editForm.checkAddress.$invalid">
-                                        <p class="error-block" ng-show="editForm.checkAddress.$error.required" data-translate="pcsApp.onlineReg.form.validation.required">
-                                            This field is required.
-                                        </p>
-                                        <p class="error-block" ng-show="editForm.checkAddress.$error.maxlength" data-translate="pcsApp.onlineReg.form.validation.maxlength" translate-value-max="255">
-                                            This field cannot be longer than 255 characters.
-                                        </p>
-                                    </div>
-                                    <p class="form-control-static font-bold">Kérem a csekk postázását címemre!</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div ng-show="vm.registration.paymentMethod == 'CARD'" class="ibox float-e-margins border-left-right border-top-bottom">
-                            <div class="ibox-title bg-muted">
-                                <h3 data-translate="pcsApp.onlineReg.creditCard">Credit card</h3>
-                            </div>
-                            <div class="ibox-content">
-                                <div class="well bg-payment-info font-bold m-b-md b-r-xs">
-                                    <p ng-show="vm.registration.cardType != 'AMEX'" data-translate="pcsApp.onlineReg.message.creditCardInfo">
-                                    </p>
-                                    <a ng-href="https://www.congressline.hu/wp-content/uploads/{{ vm.getCustomerInformationFilename() }}" data-translate="pcsApp.onlineReg.customerInfo" target="_blank">Customer Information</a>
-                                    <a ng-href="https://www.congressline.hu/{{ vm.getPrivacyPolicyFilename() }}" style="padding-left: 20px" data-translate="pcsApp.onlineReg.privacyPolicy" target="_blank">Privacy Policy</a>
-
-                                </div>
-
-                                <div class="well b-r-xs required-message-block" ng-if="!vm.registration.cardType && vm.registration.paymentMethod == 'CARD'" data-translate="pcsApp.onlineReg.message.cardTypeRequired">Please select your card type below</div>
-                                <div class="form-group row">
-                                    <div class="col-sm-1" ng-show="vm.registration.cardType == 'EC_MC' || vm.registration.cardType == 'VISA'">
-                                        <img src="/content/images/kh_logo.jpg">
-                                    </div>
-                                    <div class="col-sm-10">
-                                        <div class="col-sm-8 p-h-md">
-                                            <label class="p-w-xs control-label" data-translate="pcsApp.onlineReg.form.please.charge.prefix" data-translate-values="{ amount: '{{ vm.displayGrandTotalWithDiscount() }}' }">Please charge {{ vm.displayGrandTotalWithDiscount() }} to my</label>
-                                            <div class="radio radio-success radio-inline">
-                                                <input type="radio" value="VISA" ng-model="vm.registration.cardType" name="cardType" id="cardType1">
-                                                <label for="cardType1">VISA</label>
-                                            </div>
-                                            <div class="radio radio-success radio-inline">
-                                                <input type="radio" value="EC_MC" ng-model="vm.registration.cardType" name="cardType" id="cardType2">
-                                                <label for="cardType2">EC/MC</label>
-                                            </div>
-                                            <div class="radio radio-success radio-inline">
-                                                <input type="radio" value="AMEX" ng-model="vm.registration.cardType" name="cardType" id="cardType3">
-                                                <label for="cardType3">AMEX</label>
-                                            </div>
-                                            <label class="p-w-xs control-label" data-translate="pcsApp.onlineReg.form.please.charge.suffix" >card</label>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div ng-show="vm.isCardDataRequired()" >
-                                    <div class="form-group row">
-                                    <div class="col-md-6">
-                                        <label class="control-label" ng-class="{'required-field': vm.isCardDataRequired()}" data-translate="pcsApp.onlineReg.cardHolderName" for="field_cardHolderName">Name of Cardholder</label>
-                                        <input type="text" class="form-control online-form-control" ng-model="vm.registration.cardHolderName" name="cardHolderName" id="field_cardHolderName" autocomplete="off"
-                                               ng-model="vm.registration.cardHolderName" ng-required="vm.isCardDataRequired()" ng-maxlength="64" />
-                                        <div ng-show="editForm.cardHolderName.$invalid">
-                                            <p class="error-block" ng-show="editForm.cardHolderName.$error.required" data-translate="pcsApp.onlineReg.form.validation.required">
-                                                This field is required.
-                                            </p>
-                                            <p class="error-block" ng-show="editForm.cardHolderName.$error.maxlength" data-translate="pcsApp.onlineReg.form.validation.maxlength" translate-value-max="64">
-                                                This field cannot be longer than 64 characters.
-                                            </p>
-                                        </div>
-                                    </div>
-
-                                    <div class="col-md-6">
-                                        <label class="control-label" ng-class="{'required-field': vm.isCardDataRequired()}" data-translate="pcsApp.onlineReg.cardHolderAddress" for="field_cardHolderAddress">Billing address of the Cardholder</label>
-                                        <input type="text" class="form-control online-form-control" name="cardHolderAddress" id="field_cardHolderAddress" autocomplete="off"
-                                               ng-model="vm.registration.cardHolderAddress" ng-required="vm.isCardDataRequired()" ng-maxlength="64" />
-                                        <div ng-show="editForm.cardHolderAddress.$invalid">
-                                            <p class="error-block" ng-show="editForm.cardHolderAddress.$error.required" data-translate="pcsApp.onlineReg.form.validation.required">
-                                                This field is required.
-                                            </p>
-                                            <p class="error-block" ng-show="editForm.cardHolderAddress.$error.maxlength" data-translate="pcsApp.onlineReg.form.validation.maxlength" translate-value-max="64">
-                                                This field cannot be longer than 64 characters.
-                                            </p>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="form-group row">
-                                    <div class="col-md-6">
-                                        <label class="control-label" ng-class="{'required-field': vm.isCardDataRequired()}" data-translate="pcsApp.onlineReg.cardNumber" for="field_cardNumber">Card number</label>
-                                        <input type="text" class="form-control online-form-control" name="cardNumber" id="field_cardNumber" autocomplete="off"
-                                               ng-model="vm.registration.cardNumber" ng-required="vm.isCardDataRequired()" ng-minlength="15" ng-maxlength="15" />
-                                        <div ng-show="editForm.cardNumber.$invalid">
-                                            <p class="error-block" ng-show="editForm.cardNumber.$error.required" data-translate="pcsApp.onlineReg.form.validation.required">
-                                                This field is required.
-                                            </p>
-                                            <p class="error-block" ng-show="editForm.cardNumber.$error.minlength" data-translate="pcsApp.onlineReg.form.validation.amexcard.length" translate-value-max="15">
-                                                This field cannot be shorter than 15 characters.
-                                            </p>
-                                            <p class="error-block" ng-show="editForm.cardNumber.$error.maxlength" data-translate="pcsApp.onlineReg.form.validation.amexcard.length" translate-value-max="15">
-                                                This field cannot be longer than 15 characters.
-                                            </p>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-3">
-                                        <label class="control-label" ng-class="{'required-field': vm.isCardDataRequired()}" data-translate="pcsApp.onlineReg.cardExpiryMonth" for="field_cardExpiryMonth">Expiry Month</label>
-                                        <input type="text" class="form-control online-form-control" name="cardExpiryMonth" id="field_cardExpiryMonth" autocomplete="off"
-                                               ng-model="vm.registration.cardExpiryMonth" ng-required="vm.isCardDataRequired()" ng-maxlength="2" ng-pattern="/^01|02|03|04|05|06|07|08|09|10|11|12$/"/>
-                                        <div ng-show="editForm.cardExpiryMonth.$invalid">
-                                            <p class="error-block" ng-show="editForm.cardExpiryMonth.$error.required" data-translate="pcsApp.onlineReg.form.validation.required">
-                                                This field is required.
-                                            </p>
-                                            <p class="error-block" ng-show="editForm.cardExpiryMonth.$error.maxlength" data-translate="pcsApp.onlineReg.form.validation.maxlength" translate-value-max="2">
-                                                This field cannot be longer than 2 characters.
-                                            </p>
-                                            <p class="error-block" ng-show="editForm.cardExpiryMonth.$error.pattern" data-translate="pcsApp.onlineReg.form.validation.cardMonthPattern" data-translate-values="{ pattern: '01-12' }">
-                                                Ez a mező csak számokat tartalmazhat pl.: 01-12
-                                            </p>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-3">
-                                        <label class="control-label" ng-class="{'required-field': vm.isCardDataRequired()}" data-translate="pcsApp.onlineReg.cardExpiryYear" for="field_cardExpiryYear">Expiry Year</label>
-                                        <input type="text" class="form-control online-form-control" name="cardExpiryYear" id="field_cardExpiryYear" autocomplete="off"
-                                               ng-model="vm.registration.cardExpiryYear" ng-required="vm.isCardDataRequired()" ng-maxlength="2" />
-                                        <div ng-show="editForm.cardExpiryYear.$invalid">
-                                            <p class="error-block" ng-show="editForm.cardExpiryYear.$error.required" data-translate="pcsApp.onlineReg.form.validation.required">
-                                                This field is required.
-                                            </p>
-                                            <p class="error-block" ng-show="editForm.cardExpiryYear.$error.maxlength" data-translate="pcsApp.onlineReg.form.validation.maxlength" translate-value-max="2">
-                                                This field cannot be longer than 2 characters.
-                                            </p>
-                                        </div>
-                                    </div>
-                                </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-<!-- Invoice / Receipt / Billing -->
-        <div ng-if="!vm.isSubmitSuccess && !vm.config.noPaymentRequired && vm.config.paymentSupplier !== 'STRIPE'" class="row">
-            <div class="col-md-12">
-                <div class="ibox float-e-margins">
-                    <div class="ibox-title" ng-style="vm.headerStyle()">
-                        <h3 data-translate="pcsApp.onlineReg.home.billing">Invoice / Receipt / Billing</h3>
-                    </div>
-                    <div class="ibox-content">
-                        <div class="form-group row">
-                            <div class="col-md-8">
-                                <label class="control-label required-field" data-translate="pcsApp.onlineReg.invoiceName" for="field_invoiceName">Name for invoice</label>
-                                <input type="text" class="form-control online-form-control" name="invoiceName" id="field_invoiceName" autocomplete="off"
-                                       ng-model="vm.registration.invoiceName" required ng-maxlength="128" />
-                                <div ng-show="editForm.invoiceName.$invalid">
-                                    <p class="error-block" ng-show="editForm.invoiceName.$error.required" data-translate="pcsApp.onlineReg.form.validation.required">
-                                        This field is required.
-                                    </p>
-                                    <p class="error-block" ng-show="editForm.invoiceName.$error.maxlength" data-translate="pcsApp.onlineReg.form.validation.maxlength" translate-value-max="128">
-                                        This field cannot be longer than 128 characters.
-                                    </p>
-                                </div>
-                            </div>
-                            <div class="col-md-4">
-                                <label class="control-label" data-translate="pcsApp.onlineReg.invoiceTaxNumber" for="field_invoiceTaxNumber">invoiceTaxNumber</label>
-                                <input type="text" class="form-control online-form-control" name="invoiceTaxNumber" id="field_invoiceTaxNumber" autocomplete="off"
-                                       ng-model="vm.registration.invoiceTaxNumber" ng-maxlength="64" />
-                                <div ng-show="editForm.invoiceTaxNumber.$invalid">
-                                    <p class="error-block" ng-show="editForm.invoiceTaxNumber.$error.required" data-translate="pcsApp.onlineReg.form.validation.required">
-                                        This field is required.
-                                    </p>
-                                    <p class="error-block" ng-show="editForm.invoiceTaxNumber.$error.maxlength" data-translate="pcsApp.onlineReg.form.validation.maxlength" translate-value-max="64">
-                                        This field cannot be longer than 64 characters.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="form-group">
-                            <div class="checkbox checkbox-success">
-                                <input type="checkbox" name="copyInvoiceData" ng-change="vm.copyInvoiceInfo()" ng-model="vm.invoiceInfoCopied"/>
-                                <label style="cursor: default" class="control-label" data-translate="pcsApp.onlineReg.copyInvoiceInfo">Copy invoice info from personal data</label>
-                            </div>
-                        </div>
-                        <div class="form-group row">
-                            <div class="col-md-4">
-                                <label class="control-label required-field" data-translate="pcsApp.onlineReg.country" for="field_invoiceCountry">Country</label>
-                                <ui-select name="invoiceCountry" id="field_invoiceCountry" theme="bootstrap" ng-model="vm.registration.invoiceCountry" required>
-                                    <ui-select-match placeholder="{{ 'pcsApp.onlineReg.form.please.select' | translate }}">
-                                        <span ng-bind="$select.selected.name"></span>
-                                    </ui-select-match>
-                                    <ui-select-choices repeat="country in (vm.countries | filter: $select.search) track by country.id">
-                                        <div ng-bind-html="country.name | highlight: $select.search"></div>
-                                    </ui-select-choices>
-                                </ui-select>
-                                <div ng-show="editForm.invoiceCountry.$invalid">
-                                    <p class="error-block" ng-show="editForm.invoiceCountry.$error.required" data-translate="pcsApp.onlineReg.form.validation.required">
-                                        This field is required.
-                                    </p>
-                                    <p class="error-block" ng-show="editForm.invoiceCountry.$error.maxlength" data-translate="pcsApp.onlineReg.form.validation.maxlength" translate-value-max="64">
-                                        This field cannot be longer than 64 characters.
-                                    </p>
-                                </div>
-                            </div>
-                            <div class="col-md-4">
-                                <label class="control-label required-field" data-translate="pcsApp.onlineReg.zipCode" for="field_invoiceZipCode">Invoice zipcode</label>
-                                <input type="text" class="form-control online-form-control" name="invoiceZipCode" id="field_invoiceZipCode" autocomplete="off" required
-                                       ng-model="vm.registration.invoiceZipCode" ng-maxlength="64" />
-                                <div ng-show="editForm.invoiceZipCode.$invalid">
-                                    <p class="error-block" ng-show="editForm.invoiceZipCode.$error.required" data-translate="pcsApp.onlineReg.form.validation.required">
-                                        This field is required.
-                                    </p>
-                                    <p class="error-block" ng-show="editForm.invoiceZipCode.$error.maxlength" data-translate="pcsApp.onlineReg.form.validation.maxlength" translate-value-max="64">
-                                        This field cannot be longer than 64 characters.
-                                    </p>
-                                </div>
-                            </div>
-                            <div class="col-md-4">
-                                <label class="control-label required-field" data-translate="pcsApp.onlineReg.city" for="field_invoiceCity">Invoice city</label>
-                                <input type="text" class="form-control online-form-control" name="invoiceCity" id="field_invoiceCity" autocomplete="off" required
-                                       ng-model="vm.registration.invoiceCity" ng-maxlength="64" />
-                                <div ng-show="editForm.invoiceCity.$invalid">
-                                    <p class="error-block" ng-show="editForm.invoiceCity.$error.required" data-translate="pcsApp.onlineReg.form.validation.required">
-                                        This field is required.
-                                    </p>
-                                    <p class="error-block" ng-show="editForm.invoiceCity.$error.maxlength" data-translate="pcsApp.onlineReg.form.validation.maxlength" translate-value-max="64">
-                                        This field cannot be longer than 64 characters.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="form-group">
-                            <label class="control-label required-field" data-translate="pcsApp.onlineReg.invoiceAddress" for="field_invoiceAddress">Billing address for invoice</label>
-                            <input type="text" class="form-control online-form-control" name="invoiceAddress" id="field_invoiceAddress" autocomplete="off"
-                                   ng-model="vm.registration.invoiceAddress" required ng-maxlength="255" />
-                            <div ng-show="editForm.invoiceAddress.$invalid">
-                                <p class="error-block" ng-show="editForm.invoiceAddress.$error.required" data-translate="pcsApp.onlineReg.form.validation.required">
-                                    This field is required.
-                                </p>
-                                <p class="error-block" ng-show="editForm.invoiceAddress.$error.maxlength" data-translate="pcsApp.onlineReg.form.validation.maxlength" translate-value-max="255">
-                                    This field cannot be longer than 255 characters.
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="form-group row">
-                            <div class="col-md-12">
-                                <label class="control-label" data-translate="pcsApp.onlineReg.invoiceReferenceNumber" for="field_invoiceReferenceNumber">Reference name or number for the invoice</label>
-                                <input type="text" class="form-control online-form-control" name="invoiceReferenceNumber" id="field_invoiceReferenceNumber" autocomplete="off"
-                                       ng-model="vm.registration.invoiceReferenceNumber" ng-maxlength="64" />
-                                <div ng-show="editForm.invoiceReferenceNumber.$invalid">
-                                    <p class="error-block" ng-show="editForm.invoiceReferenceNumber.$error.required" data-translate="pcsApp.onlineReg.form.validation.required">
-                                        This field is required.
-                                    </p>
-                                    <p class="error-block" ng-show="editForm.invoiceReferenceNumber.$error.maxlength" data-translate="pcsApp.onlineReg.form.validation.maxlength" translate-value-max="64">
-                                        This field cannot be longer than 64 characters.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="well m-t-md b-r-xs" ng-if="vm.getValueByLanguage('billingRemark')">
-                            <div ng-bind-html="vm.getValueByLanguage('billingRemark')"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-<!-- Conditions and granting -->
-        <div ng-if="!vm.isSubmitSuccess" class="row">
-            <div class="col-md-12">
-                <div class="ibox float-e-margins">
-                    <div class="ibox-title" ng-style="vm.headerStyle()">
-                        <h3 data-translate="pcsApp.onlineReg.home.conditions">Conditions and granting</h3>
-                    </div>
-                    <div class="ibox-content">
-
-                        <div ng-if="!vm.registration.termsAndConditions || !vm.registration.gdpr" data-translate="pcsApp.onlineReg.form.validation.all.required" class="well m-t-sm b-r-xs required-message-block">
-                            All fields are mandatory!
-                        </div>
-
-                        <table class="table table-striped chargeable-item">
-                            <tbody>
-                            <tr>
-                                <td>
-                                    <div class="checkbox checkbox-success">
-                                        <input type="checkbox" name="termsAndConditions" ng-model="vm.registration.termsAndConditions" required ng-value="true"/>
-                                        <label style="cursor: default"></label>
-                                    </div>
-                                </td>
-                                <td>
-                                    <div ng-bind-html="vm.getValueByLanguage('termsAndConditionsRemark')"></div>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    <div class="checkbox checkbox-success">
-                                        <input type="checkbox" name="gdpr" ng-model="vm.registration.gdpr" required ng-value="true"/>
-                                        <label style="cursor: default"></label>
-                                    </div>
-                                </td>
-                                <td>
-                                    <div ng-bind-html="vm.getValueByLanguage('gdprRemark')"></div>
-                                </td>
-                            </tr>
-                            <tr ng-if="vm.getValueByLanguage('marketingRemark')">
-                                <td>
-                                    <div class="checkbox checkbox-success">
-                                        <input type="checkbox" name="newsletter" ng-model="vm.registration.newsletter" ng-value="true" />
-                                        <label style="cursor: default"></label>
-                                    </div>
-                                </td>
-                                <td>
-                                    <div ng-bind-html="vm.getValueByLanguage('marketingRemark')"></div>
-                                </td>
-                            </tr>
-                            </tbody>
-                        </table>
-
-                        <div ng-if="vm.getValueByLanguage('conditionsAndGrantingRemark')" class="well m-t-md b-r-xs">
-                            <div ng-bind-html="vm.getValueByLanguage('conditionsAndGrantingRemark')"></div>
-                        </div>
-
-                    </div>
+            <div class="col-sm-5 form-group" ng-if="vm.config.countryVisible">
+                <label class="control-label" ng-class="{'required-field': vm.config.countryRequired}" data-translate="pcsApp.onlineReg.country" for="field_country">Country</label>
+                <ui-select name="country" id="field_country" theme="bootstrap" ng-model="vm.registration.country" ng-required="vm.config.countryRequired">
+                    <ui-select-match placeholder="{{ 'pcsApp.onlineReg.form.please.select' | translate }}">
+                        <span ng-bind="$select.selected.name"></span>
+                    </ui-select-match>
+                    <ui-select-choices repeat="country in (vm.countries | filter: $select.search) track by country.id">
+                        <div ng-bind-html="country.name | highlight: $select.search"></div>
+                    </ui-select-choices>
+                </ui-select>
+                <div ng-show="editForm.country.$invalid">
+                    <p class="error-block" ng-show="editForm.country.$error.required" data-translate="pcsApp.onlineReg.form.validation.required">This field is required.</p>
                 </div>
             </div>
         </div>
 
-        <div ng-if="vm.selectedRoomOutOfStock" class="row">
-            <div class="col-md-12">
-                <div class="ibox float-e-margins">
-                    <div class="ibox-title" ng-style="vm.headerStyle()">
-                        <p data-translate="pcsApp.onlineReg.error.selectedRoomNotAvailable">Selected room has been out of stock</p>
-                    </div>
+        <div class="form-group" ng-if="vm.config.streetVisible">
+            <label class="control-label" ng-class="{'required-field': vm.config.streetRequired}" data-translate="pcsApp.onlineReg.street" for="field_street">Street</label>
+            <input type="text" class="form-control" name="street" id="field_street" autocomplete="off"
+                   ng-model="vm.registration.street" ng-required="vm.config.streetRequired" ng-maxlength="255" />
+            <div ng-show="editForm.street.$invalid">
+                <p class="error-block" ng-show="editForm.street.$error.required" data-translate="pcsApp.onlineReg.form.validation.required">This field is required.</p>
+                <p class="error-block" ng-show="editForm.street.$error.maxlength" data-translate="pcsApp.onlineReg.form.validation.maxlength" translate-value-max="255">This field cannot be longer than 255 characters.</p>
+            </div>
+        </div>
+
+        <div class="row" ng-if="vm.config.phoneVisible || vm.config.emailVisible">
+            <div class="col-sm-4 form-group" ng-if="vm.config.phoneVisible">
+                <label class="control-label" ng-class="{'required-field': vm.config.phoneRequired}" data-translate="pcsApp.onlineReg.phone" for="field_phone">Phone</label>
+                <input type="text" class="form-control" name="phone" id="field_phone" autocomplete="off"
+                       ng-model="vm.registration.phone" ng-required="vm.config.phoneRequired" ng-maxlength="64" placeholder="+36-30-1234567"/>
+                <div ng-show="editForm.phone.$invalid">
+                    <p class="error-block" ng-show="editForm.phone.$error.required" data-translate="pcsApp.onlineReg.form.validation.required">This field is required.</p>
+                    <p class="error-block" ng-show="editForm.phone.$error.maxlength" data-translate="pcsApp.onlineReg.form.validation.maxlength" translate-value-max="64">This field cannot be longer than 64 characters.</p>
+                </div>
+            </div>
+            <div class="col-sm-4 form-group" ng-if="vm.config.emailVisible">
+                <label class="control-label" ng-class="{'required-field': vm.config.emailRequired}" data-translate="pcsApp.onlineReg.email" for="field_email">Email</label>
+                <input type="email" class="form-control" name="email" id="field_email" autocomplete="off"
+                       ng-model="vm.registration.email" ng-required="vm.config.emailRequired" ng-maxlength="64" />
+                <div ng-show="editForm.email.$invalid">
+                    <p class="error-block" ng-show="editForm.email.$error.required" data-translate="pcsApp.onlineReg.form.validation.required">This field is required.</p>
+                    <p class="error-block" ng-show="editForm.email.$error.maxlength" data-translate="pcsApp.onlineReg.form.validation.maxlength" translate-value-max="64">This field cannot be longer than 64 characters.</p>
+                    <p class="error-block" ng-show="editForm.email.$error.email" data-translate="pcsApp.onlineReg.form.validation.email.invalid">Your e-mail is invalid.</p>
+                </div>
+                <p class="error-block" ng-show="!vm.isEmailIdentical()" data-translate="pcsApp.onlineReg.form.validation.email.confirmation.failed">Email and Email confirmation are different.</p>
+            </div>
+            <div class="col-sm-4 form-group" ng-if="vm.config.emailVisible">
+                <label class="control-label" ng-class="{'required-field': vm.config.emailRequired}" data-translate="pcsApp.onlineReg.email2" for="field_email2">Email again</label>
+                <input type="email" class="form-control" name="email2" id="field_email2" autocomplete="off"
+                       ng-model="vm.registration.email2" ng-required="vm.config.emailRequired" ng-maxlength="64" />
+                <div ng-show="editForm.email2.$invalid">
+                    <p class="error-block" ng-show="editForm.email2.$error.required" data-translate="pcsApp.onlineReg.form.validation.required">This field is required.</p>
+                    <p class="error-block" ng-show="editForm.email2.$error.maxlength" data-translate="pcsApp.onlineReg.form.validation.maxlength" translate-value-max="64">This field cannot be longer than 64 characters.</p>
+                    <p class="error-block" ng-show="editForm.email2.$error.email" data-translate="pcsApp.onlineReg.form.validation.email.invalid">Your e-mail is invalid.</p>
                 </div>
             </div>
         </div>
 
-        <div ng-if="!vm.isSubmitSuccess" class="row">
-            <div class="col-md-12">
-                <div class="ibox">
-                    <div class="ibox-content p-sm">
-                        <div class="row col-sm-offset-2">
-                            <button class="btn btn-white" ng-click="vm.clear()" type="button" data-translate="pcsApp.onlineReg.reset">Reset</button>
-                            <button class="btn btn-primary" ng-click="vm.submit()" ng-disabled="!vm.isEmailIdentical() || editForm.$invalid || vm.isSending" type="button" data-translate="pcsApp.onlineReg.submit">Submit registration</button>
-                        </div>
-                    </div>
-                </div>
+        <div class="form-group" ng-if="vm.config.positionVisible">
+            <label class="control-label" ng-class="{'required-field': vm.config.positionRequired}" for="field_position">{{vm.getValueByLanguage('positionLabel')}}</label>
+            <input ng-if="!vm.hasPositionSelectableValues()" type="text" class="form-control" name="position" id="field_position" autocomplete="off"
+                   ng-model="vm.registration.position" ng-required="vm.config.positionRequired" ng-maxlength="64" />
+            <select ng-if="vm.hasPositionSelectableValues()" class="form-control" name="position" id="field_position"
+                    ng-model="vm.registration.position" ng-required="vm.config.positionRequired">
+                <option value="" data-translate="pcsApp.onlineReg.form.please.select">Please select</option>
+                <option ng-repeat="opt in vm.getPositionSelectableValues() track by opt" value="{{opt}}">{{opt}}</option>
+            </select>
+            <div ng-show="editForm.position.$invalid">
+                <p class="error-block" ng-show="editForm.position.$error.required" data-translate="pcsApp.onlineReg.form.validation.required">This field is required.</p>
+                <p class="error-block" ng-show="editForm.position.$error.maxlength" data-translate="pcsApp.onlineReg.form.validation.maxlength" translate-value-max="64">This field cannot be longer than 64 characters.</p>
             </div>
         </div>
 
-        <div class="online-reg-footer" data-translate="pcsApp.onlineReg.footer">
-            Congressline Kft. • 1065 Budapest, Révay köz 2. • Tel: (+36-1) 429-0146, (+36-1) 312-1582 • Web: <a href="http://www.congressline.hu" target="_blank">www.congressline.hu</a>
+        <div class="form-group" ng-if="vm.config.otherDataVisible">
+            <label class="control-label" ng-class="{'required-field': vm.config.otherDataRequired}" for="field_otherData">{{vm.getValueByLanguage('otherDataLabel')}}</label>
+            <input ng-if="!vm.hasOtherDataSelectableValues()" type="text" class="form-control" name="otherData" id="field_otherData" autocomplete="off"
+                   ng-model="vm.registration.otherData" ng-required="vm.config.otherDataRequired" ng-maxlength="255" />
+            <select ng-if="vm.hasOtherDataSelectableValues()" class="form-control" name="otherData" id="field_otherData"
+                    ng-model="vm.registration.otherData" ng-required="vm.config.otherDataRequired">
+                <option value="" data-translate="pcsApp.onlineReg.form.please.select">Please select</option>
+                <option ng-repeat="opt in vm.getOtherDataSelectableValues() track by opt" value="{{opt}}">{{opt}}</option>
+            </select>
+            <div ng-show="editForm.otherData.$invalid">
+                <p class="error-block" ng-show="editForm.otherData.$error.required" data-translate="pcsApp.onlineReg.form.validation.required">This field is required.</p>
+                <p class="error-block" ng-show="editForm.otherData.$error.maxlength" data-translate="pcsApp.onlineReg.form.validation.maxlength" translate-value-max="255">This field cannot be longer than 255 characters.</p>
+            </div>
+        </div>
+
+        <div class="form-group" ng-if="vm.config.custom1DataVisible">
+            <label class="control-label" ng-class="{'required-field': vm.config.custom1DataRequired}" for="field_custom1Data">{{vm.getValueByLanguage('custom1DataLabel')}}</label>
+            <input ng-if="!vm.hasCustom1DataSelectableValues()" type="text" class="form-control" name="custom1Data" id="field_custom1Data" autocomplete="off"
+                   ng-model="vm.registration.custom1Data" ng-required="vm.config.custom1DataRequired" ng-maxlength="255" />
+            <select ng-if="vm.hasCustom1DataSelectableValues()" class="form-control" name="custom1Data" id="field_custom1Data"
+                    ng-model="vm.registration.custom1Data" ng-required="vm.config.custom1DataRequired">
+                <option value="" data-translate="pcsApp.onlineReg.form.please.select">Please select</option>
+                <option ng-repeat="opt in vm.getCustom1DataSelectableValues() track by opt" value="{{opt}}">{{opt}}</option>
+            </select>
+            <div ng-show="editForm.custom1Data.$invalid">
+                <p class="error-block" ng-show="editForm.custom1Data.$error.required" data-translate="pcsApp.onlineReg.form.validation.required">This field is required.</p>
+                <p class="error-block" ng-show="editForm.custom1Data.$error.maxlength" data-translate="pcsApp.onlineReg.form.validation.maxlength" translate-value-max="255">This field cannot be longer than 255 characters.</p>
+            </div>
+        </div>
+
+        <div class="form-group" ng-if="vm.config.custom2DataVisible">
+            <label class="control-label" ng-class="{'required-field': vm.config.custom2DataRequired}" for="field_custom2Data">{{vm.getValueByLanguage('custom2DataLabel')}}</label>
+            <input ng-if="!vm.hasCustom2DataSelectableValues()" type="text" class="form-control" name="custom2Data" id="field_custom2Data" autocomplete="off"
+                   ng-model="vm.registration.custom2Data" ng-required="vm.config.custom2DataRequired" ng-maxlength="255" />
+            <select ng-if="vm.hasCustom2DataSelectableValues()" class="form-control" name="custom2Data" id="field_custom2Data"
+                    ng-model="vm.registration.custom2Data" ng-required="vm.config.custom2DataRequired">
+                <option value="" data-translate="pcsApp.onlineReg.form.please.select">Please select</option>
+                <option ng-repeat="opt in vm.getCustom2DataSelectableValues() track by opt" value="{{opt}}">{{opt}}</option>
+            </select>
+            <div ng-show="editForm.custom2Data.$invalid">
+                <p class="error-block" ng-show="editForm.custom2Data.$error.required" data-translate="pcsApp.onlineReg.form.validation.required">This field is required.</p>
+                <p class="error-block" ng-show="editForm.custom2Data.$error.maxlength" data-translate="pcsApp.onlineReg.form.validation.maxlength" translate-value-max="255">This field cannot be longer than 255 characters.</p>
+            </div>
+        </div>
+
+        <div class="cl-pubreg-remark" ng-if="vm.hasVisibleText('personalDataRemark')" ng-bind-html="vm.getValueByLanguage('personalDataRemark')"></div>
+    </div>
+
+    <!-- Attachment -->
+    <div class="cl-pubreg-card" ng-if="vm.config.attachmentVisible">
+        <div class="cl-pubreg-card__head">
+            <span class="cl-pubreg-card__step"></span><h3><i class="fa fa-paperclip"></i><span data-translate="pcsApp.onlineReg.home.attachment">Attachment</span></h3>
+        </div>
+        <div class="form-group">
+            <label class="control-label" ng-class="{'required-field': vm.config.attachmentRequired}" for="field_attachment_display">{{vm.getValueByLanguage('attachmentLabel')}}
+                <small class="text-muted" translate="pcsApp.onlineReg.form.attachmentRestrictions" translate-value-max="{{vm.maxAttachmentSizeMb}}" translate-value-types="{{vm.allowedAttachmentExtensionsLabel}}">(Max. {{vm.maxAttachmentSizeMb}} MB; allowed file types: {{vm.allowedAttachmentExtensionsLabel}})</small>
+            </label>
+            <div class="input-group">
+                <input type="text" value="{{vm.registration.attachment.name}} {{vm.byteSize(vm.registration.attachment.file)}}"
+                       autocomplete="off" class="form-control" name="attachment_display" id="field_attachment_display" readonly />
+                <input type="hidden" name="attachment" id="field_attachment" ng-model="vm.registration.attachment.file"
+                       ng-required="vm.config.attachmentRequired" maxbytes="{{vm.maxAttachmentBytes}}"/>
+                <span class="input-group-btn">
+                    <button type="button" class="cl-pubreg-btn" ngf-select ngf-change="vm.setFile($file, vm.registration.attachment)"
+                            ng-if="!vm.registration.attachment.file" ngf-multiple="false"
+                            ngf-accept="'application/pdf,image/jpeg,image/png,image/gif,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'"><i class="fa fa-paperclip"></i>Select file</button>
+                    <button type="button" class="cl-pubreg-btn" ng-if="vm.registration.attachment.file" ng-click="vm.clearFile(vm.registration.attachment)"><i class="fa fa-times"></i>Remove</button>
+                </span>
+            </div>
+            <div ng-show="editForm.attachment.$invalid || vm.registration.attachment.invalidExtension">
+                <p class="error-block" ng-show="editForm.attachment.$error.required" data-translate="pcsApp.onlineReg.form.validation.required">This field is required.</p>
+                <p class="error-block" ng-show="editForm.attachment.$error.maxbytes" translate="pcsApp.onlineReg.form.validation.maxbytes" translate-value-max="{{vm.maxAttachmentSizeMb}}">This field cannot be more than {{vm.maxAttachmentSizeMb}}MB.</p>
+                <p class="error-block" ng-show="vm.registration.attachment.invalidExtension" translate="pcsApp.onlineReg.form.validation.invalidExtension" translate-value-types="{{vm.allowedAttachmentExtensionsLabel}}">This file type is not allowed. Allowed file types: {{vm.allowedAttachmentExtensionsLabel}}.</p>
+            </div>
         </div>
     </div>
-</div>
+
+    <!-- Registration types -->
+    <div class="cl-pubreg-card" ng-if="vm.registrationTypes.length">
+        <div class="cl-pubreg-card__head">
+            <span class="cl-pubreg-card__step"></span><h3><i class="fa fa-ticket"></i><span data-translate="pcsApp.onlineReg.home.registration">Registration</span></h3>
+        </div>
+
+        <div ng-if="(vm.registrationTypes | filter: {onlineType: 'NORMAL'}).length">
+            <div class="cl-pubreg-notice cl-pubreg-notice--theme" ng-if="!vm.registration.regType">
+                <i class="fa fa-info-circle"></i><span data-translate="pcsApp.onlineReg.message.regTypeRequired">Please select a registration below</span>
+            </div>
+            <div class="cl-pubreg-table-scroll">
+                <table class="cl-pubreg-table">
+                    <thead>
+                    <tr>
+                        <th class="cl-pubreg-col-select"></th>
+                        <th data-translate="pcsApp.onlineReg.type">Type</th>
+                        <th class="cl-pubreg-col-num">{{ vm.getValueByLanguage('regTypeFirstFeeLabel') }}</th>
+                        <th class="cl-pubreg-col-num">{{ vm.getValueByLanguage('regTypeSecondFeeLabel') }}</th>
+                        <th class="cl-pubreg-col-num">{{ vm.getValueByLanguage('regTypeThirdFeeLabel') }}</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr ng-repeat="rt in vm.registrationTypes | filter: {onlineType: 'NORMAL'} track by rt.id" ng-class="{'is-selected': vm.isRegTypeRadioButtonChecked(rt.id)}">
+                        <td class="cl-pubreg-col-select">
+                            <div class="radio radio-success radio--solo">
+                                <input type="radio" id="rt-{{rt.id}}" name="normal-reg-type" ng-click="vm.setRegTypeRadioButtonValue($event)" ng-checked="vm.isRegTypeRadioButtonChecked(rt.id)" value="{{rt.id}}"/>
+                                <label for="rt-{{rt.id}}"></label>
+                            </div>
+                        </td>
+                        <td><label class="cl-pubreg-option-name" for="rt-{{rt.id}}">{{rt.name}}</label></td>
+                        <td class="cl-pubreg-col-num">{{rt.firstRegFee | number }} {{rt.firstRegFee ? rt.currency : ''}}</td>
+                        <td class="cl-pubreg-col-num">{{rt.secondRegFee | number}} {{rt.secondRegFee ? rt.currency : ''}}</td>
+                        <td class="cl-pubreg-col-num">{{rt.thirdRegFee | number}} {{rt.thirdRegFee ? rt.currency : ''}}</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div ng-if="(vm.registrationTypes | filter: {onlineType: 'EXTRA'}).length">
+            <h4 class="cl-pubreg-subhead">
+                <i class="fa fa-plus"></i><span ng-if="vm.getValueByLanguage('regTypeExtraTitle')">{{ vm.getValueByLanguage('regTypeExtraTitle') }}</span><span ng-if="!vm.getValueByLanguage('regTypeExtraTitle')" data-translate="pcsApp.onlineReg.home.extraRegistration">Extra Registration(s)</span>
+            </h4>
+            <div class="cl-pubreg-table-scroll">
+                <table class="cl-pubreg-table">
+                    <thead>
+                    <tr>
+                        <th class="cl-pubreg-col-select"></th>
+                        <th data-translate="pcsApp.onlineReg.type">Type</th>
+                        <th class="cl-pubreg-col-num">{{ vm.getValueByLanguage('regTypeFirstFeeLabel') }}</th>
+                        <th class="cl-pubreg-col-num">{{ vm.hasExtraSecondRegFeeValue() ? vm.getValueByLanguage('regTypeSecondFeeLabel') : '' }}</th>
+                        <th class="cl-pubreg-col-num">{{ vm.getValueByLanguage('regTypeThirdFeeLabel') }}</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr ng-repeat-start="rt in vm.registrationTypes | filter: {onlineType: 'EXTRA'} track by rt.id" ng-class="{'is-selected': vm.registration.extraRegTypes[rt.id + '']}">
+                        <td class="cl-pubreg-col-select">
+                            <div class="checkbox checkbox-success checkbox--solo">
+                                <!-- ng-change, not ng-click: since AngularJS 1.6 the checkbox model is only updated after the click handlers ran -->
+                                <input type="checkbox" id="reg-type-{{rt.id}}" name="reg-type-{{rt.id}}" ng-model="vm.registration.extraRegTypes[rt.id + '']" ng-change="vm.selectExtraRegType(rt)"
+                                       ng-true-value="[]" ng-false-value="null" />
+                                <label for="reg-type-{{rt.id}}"></label>
+                            </div>
+                        </td>
+                        <td><label class="cl-pubreg-option-name" for="reg-type-{{rt.id}}">{{rt.name}}</label></td>
+                        <td class="cl-pubreg-col-num">{{rt.firstRegFee | number}} {{rt.firstRegFee ? rt.currency : ''}}</td>
+                        <td class="cl-pubreg-col-num">{{rt.secondRegFee | number}} {{rt.secondRegFee ? rt.currency : ''}}</td>
+                        <td class="cl-pubreg-col-num">{{rt.thirdRegFee | number}} {{rt.thirdRegFee ? rt.currency : ''}}</td>
+                    </tr>
+                    <tr ng-repeat-end ng-if="vm.isRegTypeSelected(rt)">
+                        <td colspan="5">
+                            <div class="cl-pubreg-acc">
+                                <p class="cl-pubreg-acc__title" data-translate="pcsApp.onlineReg.accPeopleTitle" data-translate-values="{name: '{{rt.name}}' }">{{rt.name}}</p>
+                                <div class="row" ng-repeat="accPeople in vm.registration.extraRegTypes[rt.id + ''] track by $index">
+                                    <div class="col-sm-5 form-group">
+                                        <label class="control-label required-field" data-translate="pcsApp.onlineReg.lastName" for="field_accPeopleLastName{{rt.id}}_{{$index}}">Family name</label>
+                                        <input type="text" class="form-control" name="accPeopleLastName{{rt.id}}_{{$index}}" id="field_accPeopleLastName{{rt.id}}_{{$index}}" autocomplete="off"
+                                               ng-model="vm.registration.extraRegTypes[rt.id + ''][$index].lastName" ng-required="vm.isRegTypeSelected(rt)" ng-maxlength="64" />
+                                        <div ng-show="editForm['accPeopleLastName' + rt.id + '_' + $index].$invalid">
+                                            <p class="error-block" ng-show="editForm['accPeopleLastName' + rt.id + '_' + $index].$error.required" data-translate="pcsApp.onlineReg.form.validation.required">This field is required.</p>
+                                            <p class="error-block" ng-show="editForm['accPeopleLastName' + rt.id + '_' + $index].$error.maxlength" data-translate="pcsApp.onlineReg.form.validation.maxlength" translate-value-max="64">This field cannot be longer than 64 characters.</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-5 form-group">
+                                        <label class="control-label required-field" data-translate="pcsApp.onlineReg.firstName" for="field_accPeopleFirstName{{rt.id}}_{{$index}}">First name</label>
+                                        <input type="text" class="form-control" name="accPeopleFirstName{{rt.id}}_{{$index}}" id="field_accPeopleFirstName{{rt.id}}_{{$index}}" autocomplete="off"
+                                               ng-model="vm.registration.extraRegTypes[rt.id + ''][$index].firstName" ng-required="vm.isRegTypeSelected(rt)" ng-maxlength="64" />
+                                        <div ng-show="editForm['accPeopleFirstName' + rt.id + '_' + $index].$invalid">
+                                            <p class="error-block" ng-show="editForm['accPeopleFirstName' + rt.id + '_' + $index].$error.required" data-translate="pcsApp.onlineReg.form.validation.required">This field is required.</p>
+                                            <p class="error-block" ng-show="editForm['accPeopleFirstName' + rt.id + '_' + $index].$error.maxlength" data-translate="pcsApp.onlineReg.form.validation.maxlength" translate-value-max="64">This field cannot be longer than 64 characters.</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-2 cl-pubreg-acc__action">
+                                        <button ng-click="vm.addAccPeople(rt.id)" ng-if="$first" class="cl-pubreg-icon-btn" type="button" title="Add" tooltip-placement="top" uib-tooltip="Add">
+                                            <i class="fa fa-plus"></i>
+                                        </button>
+                                        <button ng-click="vm.removeAccPeople(rt.id, $index)" ng-if="!$first" class="cl-pubreg-icon-btn cl-pubreg-icon-btn--danger" type="button" title="Delete" tooltip-placement="top" uib-tooltip="Delete">
+                                            <i class="fa fa-minus"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="cl-pubreg-remark" ng-if="vm.hasVisibleText('regTypeRemark')" ng-bind-html="vm.getValueByLanguage('regTypeRemark')"></div>
+    </div>
+
+    <!-- Hotel booking -->
+    <div class="cl-pubreg-card" ng-if="vm.hasAnyAvailableRoom()">
+        <div class="cl-pubreg-card__head">
+            <span class="cl-pubreg-card__step"></span><h3><i class="fa fa-bed"></i><span data-translate="pcsApp.onlineReg.home.hotelBooking">Hotel booking</span></h3>
+        </div>
+        <div class="cl-pubreg-table-scroll">
+            <table class="cl-pubreg-table cl-pubreg-table--hotels">
+                <thead>
+                <tr>
+                    <th data-translate="pcsApp.onlineReg.hotel">Hotel</th>
+                    <th data-translate="pcsApp.onlineReg.single">Single</th>
+                    <th data-translate="pcsApp.onlineReg.double">Double</th>
+                </tr>
+                </thead>
+                <tbody ng-repeat="hotel in vm.hotelRooms">
+                <tr ng-repeat="room in hotel.rooms">
+                    <td ng-if="$index == 0" rowspan="{{ hotel.rowSpan }}">
+                        <strong>{{hotel.name}}</strong>
+                        <span class="cl-pubreg-muted" ng-if="!vm.isLangHu"><i class="fa fa-map-marker"></i> {{hotel.street ? hotel.street : ''}}{{hotel.city ? ', ' + hotel.city : ''}}{{hotel.zipCode ? ', ' + hotel.zipCode : ''}}</span>
+                        <span class="cl-pubreg-muted" ng-if="vm.isLangHu"><i class="fa fa-map-marker"></i> {{hotel.zipCode ? hotel.zipCode : ''}}{{hotel.city ? ' ' + hotel.city : ''}}{{hotel.street ? ', ' + hotel.street : ''}}</span>
+                    </td>
+                    <td ng-class="{'is-selected': room.single && vm.isRoomRadioButtonChecked(room.single.id)}">
+                        <div ng-if="room.single" class="radio radio-success">
+                            <input type="radio" name="selected-room" id="selected-room-{{room.single.id}}" ng-click="vm.registration.departureDate = null; vm.setRoomRadioButtonValue($event)" ng-checked="vm.isRoomRadioButtonChecked(room.single.id)" value="{{room.single.id}}">
+                            <label for="selected-room-{{room.single.id}}">{{room.single.price | number}} {{room.single.currency}} <span class="cl-pubreg-muted">{{room.single.name}}</span></label>
+                            <span class="cl-pubreg-room-links">
+                                <button type="button" class="cl-pubreg-icon-btn cl-pubreg-icon-btn--sm" ng-if="room.single.onlineExternalLink" title="Room external link" tooltip-placement="top" uib-tooltip="Room external link"
+                                        ng-click="vm.openRoomExternalLink(room.single)"><i class="fa fa-external-link"></i></button>
+                                <a href="mailto:{{ room.single.onlineExternalEmail }}" ng-if="room.single.onlineExternalEmail" class="cl-pubreg-icon-btn cl-pubreg-icon-btn--sm" title="{{room.single.onlineExternalEmail}}"
+                                   tooltip-placement="top" uib-tooltip="Send email to the hotel: {{room.single.onlineExternalEmail}}"><i class="fa fa-envelope"></i></a>
+                            </span>
+                        </div>
+                    </td>
+                    <td ng-class="{'is-selected': room.double && vm.isRoomRadioButtonChecked(room.double.id)}">
+                        <div ng-if="room.double" class="radio radio-success">
+                            <input type="radio" name="selected-room" id="selected-room-{{room.double.id}}" ng-click="vm.registration.departureDate = null; vm.setRoomRadioButtonValue($event)" ng-checked="vm.isRoomRadioButtonChecked(room.double.id)" value="{{room.double.id}}">
+                            <label for="selected-room-{{room.double.id}}">{{room.double.price | number}} {{room.double.currency}} <span class="cl-pubreg-muted">{{room.double.name}}</span></label>
+                            <span class="cl-pubreg-room-links">
+                                <button type="button" class="cl-pubreg-icon-btn cl-pubreg-icon-btn--sm" ng-if="room.double.onlineExternalLink" title="Room external link" tooltip-placement="top" uib-tooltip="Room external link"
+                                        ng-click="vm.openRoomExternalLink(room.double)"><i class="fa fa-external-link"></i></button>
+                                <a href="mailto:{{ room.double.onlineExternalEmail }}" ng-if="room.double.onlineExternalEmail" class="cl-pubreg-icon-btn cl-pubreg-icon-btn--sm" title="{{room.double.onlineExternalEmail}}"
+                                   tooltip-placement="top" uib-tooltip="Send email to the hotel: {{room.double.onlineExternalEmail}}"><i class="fa fa-envelope"></i></a>
+                            </span>
+                        </div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="row m-t-md">
+            <div class="col-sm-5 form-group">
+                <label class="control-label" ng-class="{'required-field': vm.isHotelRoomDatesRequired()}" data-translate="pcsApp.onlineReg.arrivalDate" for="field_arrivalDate">Arrival date</label>
+                <select class="form-control" name="arrivalDate" ng-model="vm.registration.arrivalDate" ng-change="vm.registration.departureDate = null; vm.calculateNights();"
+                        ng-options="item.value as item.label for item in vm.getArrivalDates()" id="field_arrivalDate" ng-required="vm.isHotelRoomDatesRequired()">
+                </select>
+                <div ng-show="editForm.arrivalDate.$invalid">
+                    <p class="error-block" ng-show="editForm.arrivalDate.$error.required" data-translate="pcsApp.onlineReg.form.validation.required">This field is required.</p>
+                    <p class="error-block" ng-show="editForm.arrivalDate.$error.quantity" translate="pcsApp.onlineReg.error.noMoreRoomAvailable">Between the arrival and departure date, on one, or more night there is no available room of the selected roomtype.</p>
+                </div>
+            </div>
+            <div class="col-sm-5 form-group">
+                <label class="control-label" ng-class="{'required-field': vm.isHotelRoomDatesRequired()}" data-translate="pcsApp.onlineReg.departureDate" for="field_departureDate">Departure date</label>
+                <select online-room-quantity-validation hotel-rooms="vm.hotelRooms" room-id="vm.registration.room" arrival-date="vm.registration.arrivalDate"
+                        class="form-control" name="departureDate" ng-model="vm.registration.departureDate" ng-change="vm.calculateNights()"
+                        ng-options="item.value as item.label for item in vm.getDepartureDates()" id="field_departureDate" ng-required="vm.isHotelRoomDatesRequired()">
+                </select>
+                <div ng-show="editForm.departureDate.$invalid">
+                    <p class="error-block" ng-show="editForm.departureDate.$error.required" data-translate="pcsApp.onlineReg.form.validation.required">This field is required.</p>
+                    <p class="error-block" ng-show="editForm.departureDate.$error.quantity" translate="pcsApp.onlineReg.error.noMoreRoomAvailable">Between the arrival and departure date, on one, or more night there is no available room of the selected roomtype.</p>
+                </div>
+            </div>
+            <div class="col-sm-2 form-group">
+                <label class="control-label" data-translate="pcsApp.onlineReg.night">Night</label>
+                <span class="cl-pubreg-nights">{{vm.nights || '–'}}</span>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-5 form-group">
+                <label class="control-label" data-translate="pcsApp.onlineReg.roommate" for="field_roommate">Roommate</label>
+                <input type="text" class="form-control" name="roommate" id="field_roommate" autocomplete="off"
+                       ng-model="vm.registration.roommate" ng-maxlength="64" />
+                <div ng-show="editForm.roommate.$invalid">
+                    <p class="error-block" ng-show="editForm.roommate.$error.maxlength" data-translate="pcsApp.onlineReg.form.validation.maxlength" translate-value-max="64">This field cannot be longer than 64 characters.</p>
+                </div>
+            </div>
+            <div class="col-sm-7 form-group">
+                <label class="control-label" data-translate="pcsApp.onlineReg.roomRemark" for="field_roomRemark">Remark</label>
+                <textarea class="form-control" name="roomRemark" id="field_roomRemark" rows="1" ng-maxlength="255" autocomplete="off" ng-model="vm.registration.roomRemark"></textarea>
+                <div ng-show="editForm.roomRemark.$invalid">
+                    <p class="error-block" ng-show="editForm.roomRemark.$error.maxlength" data-translate="pcsApp.onlineReg.form.validation.maxlength" translate-value-max="255">This field cannot be longer than 255 characters.</p>
+                </div>
+            </div>
+        </div>
+        <div class="cl-pubreg-remark" ng-if="vm.hasVisibleText('roomRemark')" ng-bind-html="vm.getValueByLanguage('roomRemark')"></div>
+    </div>
+
+    <!-- Optional services -->
+    <div class="cl-pubreg-card" ng-if="vm.optionalServices.length">
+        <div class="cl-pubreg-card__head">
+            <span class="cl-pubreg-card__step"></span><h3><i class="fa fa-glass"></i><span data-translate="pcsApp.onlineReg.home.optionalService">Optional services</span></h3>
+        </div>
+        <div ng-if="(vm.optionalServices | filter: {onlineType: 'NORMAL'}).length" class="cl-pubreg-table-scroll">
+            <table class="cl-pubreg-table">
+                <thead>
+                <tr>
+                    <th data-translate="pcsApp.onlineReg.osName">Name</th>
+                    <th class="cl-pubreg-col-num" data-translate="pcsApp.onlineReg.osPricePerPerson">Price/Person</th>
+                    <th data-translate="pcsApp.onlineReg.osPax">Pax</th>
+                    <th class="cl-pubreg-col-num" data-translate="pcsApp.onlineReg.osAmount">Amount</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr ng-repeat="os in vm.optionalServices | filter: {onlineType: 'NORMAL'} track by os.id" ng-class="{'is-selected': vm.registration.optionalServices[os.id + '']}">
+                    <td>
+                        <label class="cl-pubreg-option-name" for="os-normal-person-{{os.id}}">{{os.name}}</label>
+                        <span class="cl-pubreg-muted" ng-if="os.startDate">{{os.startDate | date: 'longDate'}}</span>
+                    </td>
+                    <td class="cl-pubreg-col-num">{{os.price | number}} {{os.currency}}</td>
+                    <td>
+                        <select class="form-control" ng-model="vm.registration.optionalServices[os.id + '']" name="os-normal-person-{{os.id}}" id="os-normal-person-{{os.id}}">
+                            <option value="">--</option>
+                            <option value="1">1</option>
+                            <option value="2" ng-if="os.available >= 2">2</option>
+                            <option value="3" ng-if="os.available >= 3">3</option>
+                            <option value="4" ng-if="os.available >= 4">4</option>
+                        </select>
+                    </td>
+                    <td class="cl-pubreg-col-num"><strong>{{vm.calculateOSPrice(os)}}</strong></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <div ng-if="(vm.optionalServices | filter: {onlineType: 'EXTRA'}).length">
+            <h4 class="cl-pubreg-subhead">
+                <i class="fa fa-plus"></i><span ng-if="vm.getValueByLanguage('optionalServiceExtraTitle')">{{ vm.getValueByLanguage('optionalServiceExtraTitle') }}</span><span ng-if="!vm.getValueByLanguage('optionalServiceExtraTitle')" data-translate="pcsApp.onlineReg.home.miscellaneous">Miscellaneous</span>
+            </h4>
+            <div class="cl-pubreg-table-scroll">
+                <table class="cl-pubreg-table">
+                    <thead>
+                    <tr>
+                        <th data-translate="pcsApp.onlineReg.osName">Name</th>
+                        <th class="cl-pubreg-col-num" data-translate="pcsApp.onlineReg.osPricePerPerson">Price/Person</th>
+                        <th data-translate="pcsApp.onlineReg.osPax">Pax</th>
+                        <th class="cl-pubreg-col-num" data-translate="pcsApp.onlineReg.osAmount">Amount</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr ng-repeat="os in vm.optionalServices | filter: {onlineType: 'EXTRA'} track by os.id" ng-class="{'is-selected': vm.registration.optionalServices[os.id + '']}">
+                        <td>
+                            <label class="cl-pubreg-option-name" for="os-extra-person-{{os.id}}">{{os.name}}</label>
+                            <span class="cl-pubreg-muted" ng-if="os.startDate">{{os.startDate | date: 'longDate'}}</span>
+                        </td>
+                        <td class="cl-pubreg-col-num">{{os.price | number}} {{os.currency}}</td>
+                        <td>
+                            <select class="form-control" ng-model="vm.registration.optionalServices[os.id + '']" name="os-extra-person-{{os.id}}" id="os-extra-person-{{os.id}}">
+                                <option value="">--</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                            </select>
+                        </td>
+                        <td class="cl-pubreg-col-num"><strong>{{vm.calculateOSPrice(os)}}</strong></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="cl-pubreg-remark" ng-if="vm.hasVisibleText('optionalServiceRemark')" ng-bind-html="vm.getValueByLanguage('optionalServiceRemark')"></div>
+    </div>
+
+    <!-- Custom questions -->
+    <div class="cl-pubreg-card" ng-if="vm.customQuestions.length">
+        <div class="cl-pubreg-card__head">
+            <span class="cl-pubreg-card__step"></span><h3><i class="fa fa-question-circle"></i><span data-translate="pcsApp.onlineReg.home.customQuestions">Custom questions</span></h3>
+        </div>
+        <div class="form-group" ng-repeat="question in vm.customQuestions track by question.id">
+            <label class="control-label" for="field_custom_question{{question.id}}" ng-class="{'required-field': question.required}">{{question.question}}</label>
+            <textarea ng-if="!question.questionAnswers.length" class="form-control" ng-required="question.required" name="custom_question{{question.id}}" id="field_custom_question{{question.id}}"
+                      rows="2" ng-maxlength="1000" autocomplete="off" ng-model="vm.registration.customAnswers[question.id + '']"></textarea>
+            <select ng-if="question.questionAnswers.length" class="form-control" ng-required="question.required" name="custom_question{{question.id}}" id="field_custom_question{{question.id}}"
+                    ng-model="vm.registration.customAnswers[question.id + '']">
+                <option value="" data-translate="pcsApp.onlineReg.form.please.select">Please select</option>
+                <option ng-repeat="opt in question.questionAnswers track by $index" value="{{opt}}">{{opt}}</option>
+            </select>
+            <div ng-show="editForm['custom_question' + question.id].$invalid">
+                <p class="error-block" ng-show="editForm['custom_question' + question.id].$error.required" data-translate="pcsApp.onlineReg.form.validation.required">This field is required.</p>
+                <p class="error-block" ng-show="editForm['custom_question' + question.id].$error.maxlength" data-translate="pcsApp.onlineReg.form.validation.maxlength" translate-value-max="1000">This field cannot be longer than 1000 characters.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Discount code -->
+    <div class="cl-pubreg-card" ng-if="vm.config.discountAvailable">
+        <div class="cl-pubreg-card__head">
+            <span class="cl-pubreg-card__step"></span><h3><i class="fa fa-tag"></i><span data-translate="pcsApp.onlineReg.home.discountCodes">Discount codes</span></h3>
+        </div>
+        <div class="row">
+            <div class="col-sm-4 form-group">
+                <label class="control-label" data-translate="pcsApp.onlineReg.discountCode" for="field_discountCode">Discount code</label>
+                <input type="text" class="form-control" name="discountCode" id="field_discountCode" autocomplete="off"
+                       ng-model="vm.discountCodeText" ng-keyup="vm.checkDiscountCode()" />
+            </div>
+            <div class="col-sm-8 form-group">
+                <label class="control-label hidden-xs">&nbsp;</label>
+                <span class="cl-pubreg-discount-status cl-pubreg-discount-status--ok" ng-if="vm.registration.discountCode && vm.registration.discountPercentage">
+                    <i class="fa fa-check-circle"></i> <span data-translate="pcsApp.onlineReg.message.discountCodeMessage" data-translate-values="{ discountPercentage: '{{ vm.registration.discountPercentage }}'}"></span>
+                </span>
+                <span class="cl-pubreg-discount-status cl-pubreg-discount-status--ok" ng-if="vm.registration.discountCode && vm.registration.discountAmount">
+                    <i class="fa fa-check-circle"></i> <span data-translate="pcsApp.onlineReg.message.discountCodeAmountMessage" data-translate-values="{ discountAmount: '{{ vm.registration.discountAmount }}', currency: '{{ vm.getCurrency() }}'}"></span>
+                </span>
+                <span class="cl-pubreg-discount-status cl-pubreg-discount-status--none" ng-if="!vm.registration.discountCode" data-translate="pcsApp.onlineReg.message.noValidDiscountCode">No valid code provided yet</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment summary -->
+    <div class="cl-pubreg-card" ng-if="!vm.config.noPaymentRequired">
+        <div class="cl-pubreg-card__head">
+            <span class="cl-pubreg-card__step"></span><h3><i class="fa fa-shopping-cart"></i><span data-translate="pcsApp.onlineReg.home.payment">Payment</span></h3>
+        </div>
+        <div class="cl-pubreg-table-scroll">
+            <table class="cl-pubreg-table cl-pubreg-summary">
+                <thead>
+                <tr>
+                    <th data-translate="pcsApp.onlineReg.paymentType">Type</th>
+                    <th class="cl-pubreg-col-num" ng-if="vm.hasDiscount()" data-translate="pcsApp.onlineReg.paymentAmount">Amount</th>
+                    <th class="cl-pubreg-col-num" ng-if="vm.hasDiscount()" data-translate="pcsApp.onlineReg.discountAmount">Discount</th>
+                    <th class="cl-pubreg-col-num" data-translate="pcsApp.onlineReg.totalAmount">Amount</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr ng-if="vm.calculateRTTotal()">
+                    <td data-translate="pcsApp.onlineReg.rtSubTotal">Registration subtotal</td>
+                    <td class="cl-pubreg-col-num" ng-if="vm.hasDiscount()">{{vm.displayRTSubTotal()}}</td>
+                    <td class="cl-pubreg-col-num cl-pubreg-summary__discount" ng-if="vm.hasDiscount()">{{vm.displayRTSubTotalDiscount() ? '−' + vm.displayRTSubTotalDiscount() : ''}}</td>
+                    <td class="cl-pubreg-col-num">{{vm.displayRTTotal()}}</td>
+                </tr>
+                <tr ng-if="vm.calculateHRTotal()">
+                    <td data-translate="pcsApp.onlineReg.hrSubTotal">Accomodation subtotal</td>
+                    <td class="cl-pubreg-col-num" ng-if="vm.hasDiscount()">{{vm.displayHRSubTotal()}}</td>
+                    <td class="cl-pubreg-col-num cl-pubreg-summary__discount" ng-if="vm.hasDiscount()">{{vm.displayHRSubTotalDiscount() ? '−' + vm.displayHRSubTotalDiscount() : ''}}</td>
+                    <td class="cl-pubreg-col-num">{{vm.displayHRTotal()}}</td>
+                </tr>
+                <tr ng-if="vm.calculateOSTotal()">
+                    <td data-translate="pcsApp.onlineReg.osSubTotal">Programmes subtotal</td>
+                    <td class="cl-pubreg-col-num" ng-if="vm.hasDiscount()">{{vm.displayOSSubTotal()}}</td>
+                    <td class="cl-pubreg-col-num cl-pubreg-summary__discount" ng-if="vm.hasDiscount()">{{vm.displayOSSubTotalDiscount() ? '−' + vm.displayOSSubTotalDiscount() : ''}}</td>
+                    <td class="cl-pubreg-col-num">{{vm.displayOSTotal()}}</td>
+                </tr>
+                <tr class="cl-pubreg-summary__total">
+                    <td data-translate="pcsApp.onlineReg.grandTotal">TOTAL PAYABLE</td>
+                    <td class="cl-pubreg-col-num" ng-if="vm.hasDiscount()">{{vm.displayGrandTotal()}}</td>
+                    <td class="cl-pubreg-col-num cl-pubreg-summary__discount" ng-if="vm.hasDiscount()">{{vm.displayGrandTotalDiscount() ? '−' + vm.displayGrandTotalDiscount() : ''}}</td>
+                    <td class="cl-pubreg-col-num cl-pubreg-summary__amount">{{vm.displayGrandTotalWithDiscount()}}</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Method of payment -->
+    <div class="cl-pubreg-card" ng-if="!vm.config.noPaymentRequired && (vm.config.bankTransferVisible || vm.config.checkVisible || vm.config.creditCardVisible)">
+        <div class="cl-pubreg-card__head">
+            <span class="cl-pubreg-card__step"></span><h3><i class="fa fa-credit-card"></i><span data-translate="pcsApp.onlineReg.home.paymentMethod">Method of payment</span></h3>
+        </div>
+        <div class="cl-pubreg-notice cl-pubreg-notice--theme" ng-if="!vm.registration.paymentMethod">
+            <i class="fa fa-info-circle"></i><span data-translate="pcsApp.onlineReg.message.paymentMethodRequired">Please select a payment method below</span>
+        </div>
+
+        <div class="cl-pubreg-choices">
+            <span ng-if="vm.config.bankTransferVisible" class="cl-pubreg-choice">
+                <input type="radio" value="TRANSFER" ng-model="vm.registration.paymentMethod" required ng-change="vm.resetPaymentMethodState()" name="paymentMethod" id="paymentMethod1">
+                <label for="paymentMethod1"><i class="fa fa-university"></i> <span data-translate="pcsApp.onlineReg.bankTransfer">Bank Transfer</span></label>
+            </span>
+            <span ng-if="vm.config.checkVisible" class="cl-pubreg-choice">
+                <input type="radio" value="CHECK" ng-model="vm.registration.paymentMethod" required ng-change="vm.resetPaymentMethodState()" name="paymentMethod" id="paymentMethod2">
+                <label for="paymentMethod2"><i class="fa fa-file-text-o"></i> <span data-translate="pcsApp.onlineReg.check">Check</span></label>
+            </span>
+            <span ng-if="vm.config.creditCardVisible" class="cl-pubreg-choice">
+                <input type="radio" value="CARD" ng-model="vm.registration.paymentMethod" required ng-change="vm.resetPaymentMethodState()" name="paymentMethod" id="paymentMethod3">
+                <label for="paymentMethod3"><i class="fa fa-credit-card"></i> <span data-translate="pcsApp.onlineReg.creditCard">Credit card</span><img ng-show="vm.registration.cardType != 'AMEX' && vm.isLangHu" src="/content/images/kh_label_hu.png" alt="K&amp;H"><img ng-show="vm.registration.cardType != 'AMEX' && !vm.isLangHu" src="/content/images/kh_label_en.png" alt="K&amp;H"></label>
+            </span>
+        </div>
+
+        <div ng-show="vm.registration.paymentMethod == 'TRANSFER' && vm.hasVisibleText('bankTransferInfo')" class="cl-pubreg-panel">
+            <div class="cl-pubreg-panel__head"><i class="fa fa-university"></i> <span data-translate="pcsApp.onlineReg.bankTransfer">Bank Transfer</span></div>
+            <div class="cl-pubreg-panel__body">
+                <div class="cl-pubreg-remark m-t-none m-b-md" ng-bind-html="vm.getValueByLanguage('bankTransferInfo')"></div>
+            </div>
+        </div>
+
+        <div ng-show="vm.registration.paymentMethod == 'CHECK'" class="cl-pubreg-panel">
+            <div class="cl-pubreg-panel__head"><i class="fa fa-file-text-o"></i> <span data-translate="pcsApp.onlineReg.check">Check</span></div>
+            <div class="cl-pubreg-panel__body">
+                <div class="row">
+                    <div class="col-sm-5 form-group">
+                        <label class="control-label required-field" data-translate="pcsApp.onlineReg.checkName" for="field_checkName">Check Name</label>
+                        <input type="text" class="form-control" name="checkName" id="field_checkName" autocomplete="off"
+                               ng-model="vm.registration.checkName" ng-required="vm.isCheckDataRequired()" ng-maxlength="64" />
+                        <div ng-show="editForm.checkName.$invalid">
+                            <p class="error-block" ng-show="editForm.checkName.$error.required" data-translate="pcsApp.onlineReg.form.validation.required">This field is required.</p>
+                            <p class="error-block" ng-show="editForm.checkName.$error.maxlength" data-translate="pcsApp.onlineReg.form.validation.maxlength" translate-value-max="64">This field cannot be longer than 64 characters.</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-7 form-group">
+                        <label class="control-label required-field" data-translate="pcsApp.onlineReg.checkAddress" for="field_checkAddress">Check Address</label>
+                        <input type="text" class="form-control" name="checkAddress" id="field_checkAddress" autocomplete="off"
+                               ng-model="vm.registration.checkAddress" ng-required="vm.isCheckDataRequired()" ng-maxlength="255" />
+                        <div ng-show="editForm.checkAddress.$invalid">
+                            <p class="error-block" ng-show="editForm.checkAddress.$error.required" data-translate="pcsApp.onlineReg.form.validation.required">This field is required.</p>
+                            <p class="error-block" ng-show="editForm.checkAddress.$error.maxlength" data-translate="pcsApp.onlineReg.form.validation.maxlength" translate-value-max="255">This field cannot be longer than 255 characters.</p>
+                        </div>
+                    </div>
+                </div>
+                <p class="font-bold">Kérem a csekk postázását címemre!</p>
+            </div>
+        </div>
+
+        <div ng-show="vm.registration.paymentMethod == 'CARD'" class="cl-pubreg-panel">
+            <div class="cl-pubreg-panel__head"><i class="fa fa-credit-card"></i> <span data-translate="pcsApp.onlineReg.creditCard">Credit card</span></div>
+            <div class="cl-pubreg-panel__body">
+                <div class="cl-pubreg-notice cl-pubreg-notice--theme">
+                    <p ng-show="vm.registration.cardType != 'AMEX'" data-translate="pcsApp.onlineReg.message.creditCardInfo"></p>
+                    <a ng-href="https://www.congressline.hu/wp-content/uploads/{{ vm.getCustomerInformationFilename() }}" target="_blank"><i class="fa fa-file-text-o"></i> <span data-translate="pcsApp.onlineReg.customerInfo">Customer Information</span></a>
+                    <a ng-href="https://www.congressline.hu/{{ vm.getPrivacyPolicyFilename() }}" target="_blank"><i class="fa fa-external-link"></i> <span data-translate="pcsApp.onlineReg.privacyPolicy">Privacy Policy</span></a>
+                </div>
+
+                <div class="cl-pubreg-notice cl-pubreg-notice--warning" ng-if="!vm.registration.cardType && vm.registration.paymentMethod == 'CARD'">
+                    <i class="fa fa-info-circle"></i><span data-translate="pcsApp.onlineReg.message.cardTypeRequired">Please select your card type below</span>
+                </div>
+                <div class="cl-pubreg-sentence m-b-sm">
+                    <img ng-show="vm.registration.cardType == 'EC_MC' || vm.registration.cardType == 'VISA'" src="/content/images/kh_logo.jpg" alt="K&amp;H" class="m-r-sm">
+                    <label class="control-label" data-translate="pcsApp.onlineReg.form.please.charge.prefix" data-translate-values="{ amount: '{{ vm.displayGrandTotalWithDiscount() }}' }">Please charge {{ vm.displayGrandTotalWithDiscount() }} to my</label>
+                    <div class="radio radio-success radio-inline">
+                        <input type="radio" value="VISA" ng-model="vm.registration.cardType" name="cardType" id="cardType1">
+                        <label for="cardType1">VISA</label>
+                    </div>
+                    <div class="radio radio-success radio-inline">
+                        <input type="radio" value="EC_MC" ng-model="vm.registration.cardType" name="cardType" id="cardType2">
+                        <label for="cardType2">EC/MC</label>
+                    </div>
+                    <div class="radio radio-success radio-inline">
+                        <input type="radio" value="AMEX" ng-model="vm.registration.cardType" name="cardType" id="cardType3">
+                        <label for="cardType3">AMEX</label>
+                    </div>
+                    <label class="control-label" data-translate="pcsApp.onlineReg.form.please.charge.suffix">card</label>
+                </div>
+
+                <div ng-show="vm.isCardDataRequired()">
+                    <div class="row">
+                        <div class="col-sm-6 form-group">
+                            <label class="control-label" ng-class="{'required-field': vm.isCardDataRequired()}" data-translate="pcsApp.onlineReg.cardHolderName" for="field_cardHolderName">Name of Cardholder</label>
+                            <input type="text" class="form-control" name="cardHolderName" id="field_cardHolderName" autocomplete="off"
+                                   ng-model="vm.registration.cardHolderName" ng-required="vm.isCardDataRequired()" ng-maxlength="64" />
+                            <div ng-show="editForm.cardHolderName.$invalid">
+                                <p class="error-block" ng-show="editForm.cardHolderName.$error.required" data-translate="pcsApp.onlineReg.form.validation.required">This field is required.</p>
+                                <p class="error-block" ng-show="editForm.cardHolderName.$error.maxlength" data-translate="pcsApp.onlineReg.form.validation.maxlength" translate-value-max="64">This field cannot be longer than 64 characters.</p>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 form-group">
+                            <label class="control-label" ng-class="{'required-field': vm.isCardDataRequired()}" data-translate="pcsApp.onlineReg.cardHolderAddress" for="field_cardHolderAddress">Billing address of the Cardholder</label>
+                            <input type="text" class="form-control" name="cardHolderAddress" id="field_cardHolderAddress" autocomplete="off"
+                                   ng-model="vm.registration.cardHolderAddress" ng-required="vm.isCardDataRequired()" ng-maxlength="64" />
+                            <div ng-show="editForm.cardHolderAddress.$invalid">
+                                <p class="error-block" ng-show="editForm.cardHolderAddress.$error.required" data-translate="pcsApp.onlineReg.form.validation.required">This field is required.</p>
+                                <p class="error-block" ng-show="editForm.cardHolderAddress.$error.maxlength" data-translate="pcsApp.onlineReg.form.validation.maxlength" translate-value-max="64">This field cannot be longer than 64 characters.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6 form-group">
+                            <label class="control-label" ng-class="{'required-field': vm.isCardDataRequired()}" data-translate="pcsApp.onlineReg.cardNumber" for="field_cardNumber">Card number</label>
+                            <input type="text" class="form-control" name="cardNumber" id="field_cardNumber" autocomplete="off"
+                                   ng-model="vm.registration.cardNumber" ng-required="vm.isCardDataRequired()" ng-minlength="15" ng-maxlength="15" />
+                            <div ng-show="editForm.cardNumber.$invalid">
+                                <p class="error-block" ng-show="editForm.cardNumber.$error.required" data-translate="pcsApp.onlineReg.form.validation.required">This field is required.</p>
+                                <p class="error-block" ng-show="editForm.cardNumber.$error.minlength || editForm.cardNumber.$error.maxlength" data-translate="pcsApp.onlineReg.form.validation.amexcard.length" translate-value-max="15">This field must be 15 characters long.</p>
+                            </div>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            <label class="control-label" ng-class="{'required-field': vm.isCardDataRequired()}" data-translate="pcsApp.onlineReg.cardExpiryMonth" for="field_cardExpiryMonth">Expiry Month</label>
+                            <input type="text" class="form-control" name="cardExpiryMonth" id="field_cardExpiryMonth" autocomplete="off"
+                                   ng-model="vm.registration.cardExpiryMonth" ng-required="vm.isCardDataRequired()" ng-maxlength="2" ng-pattern="/^01|02|03|04|05|06|07|08|09|10|11|12$/"/>
+                            <div ng-show="editForm.cardExpiryMonth.$invalid">
+                                <p class="error-block" ng-show="editForm.cardExpiryMonth.$error.required" data-translate="pcsApp.onlineReg.form.validation.required">This field is required.</p>
+                                <p class="error-block" ng-show="editForm.cardExpiryMonth.$error.maxlength" data-translate="pcsApp.onlineReg.form.validation.maxlength" translate-value-max="2">This field cannot be longer than 2 characters.</p>
+                                <p class="error-block" ng-show="editForm.cardExpiryMonth.$error.pattern" data-translate="pcsApp.onlineReg.form.validation.cardMonthPattern" data-translate-values="{ pattern: '01-12' }">01-12</p>
+                            </div>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            <label class="control-label" ng-class="{'required-field': vm.isCardDataRequired()}" data-translate="pcsApp.onlineReg.cardExpiryYear" for="field_cardExpiryYear">Expiry Year</label>
+                            <input type="text" class="form-control" name="cardExpiryYear" id="field_cardExpiryYear" autocomplete="off"
+                                   ng-model="vm.registration.cardExpiryYear" ng-required="vm.isCardDataRequired()" ng-maxlength="2" />
+                            <div ng-show="editForm.cardExpiryYear.$invalid">
+                                <p class="error-block" ng-show="editForm.cardExpiryYear.$error.required" data-translate="pcsApp.onlineReg.form.validation.required">This field is required.</p>
+                                <p class="error-block" ng-show="editForm.cardExpiryYear.$error.maxlength" data-translate="pcsApp.onlineReg.form.validation.maxlength" translate-value-max="2">This field cannot be longer than 2 characters.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Invoice / Receipt / Billing -->
+    <div class="cl-pubreg-card" ng-if="!vm.config.noPaymentRequired && vm.config.paymentSupplier !== 'STRIPE'">
+        <div class="cl-pubreg-card__head">
+            <span class="cl-pubreg-card__step"></span><h3><i class="fa fa-file-text-o"></i><span data-translate="pcsApp.onlineReg.home.billing">Invoice / Receipt / Billing</span></h3>
+        </div>
+        <div class="row">
+            <div class="col-sm-8 form-group">
+                <label class="control-label required-field" data-translate="pcsApp.onlineReg.invoiceName" for="field_invoiceName">Name for invoice</label>
+                <input type="text" class="form-control" name="invoiceName" id="field_invoiceName" autocomplete="off"
+                       ng-model="vm.registration.invoiceName" required ng-maxlength="128" />
+                <div ng-show="editForm.invoiceName.$invalid">
+                    <p class="error-block" ng-show="editForm.invoiceName.$error.required" data-translate="pcsApp.onlineReg.form.validation.required">This field is required.</p>
+                    <p class="error-block" ng-show="editForm.invoiceName.$error.maxlength" data-translate="pcsApp.onlineReg.form.validation.maxlength" translate-value-max="128">This field cannot be longer than 128 characters.</p>
+                </div>
+            </div>
+            <div class="col-sm-4 form-group">
+                <label class="control-label" data-translate="pcsApp.onlineReg.invoiceTaxNumber" for="field_invoiceTaxNumber">Tax number</label>
+                <input type="text" class="form-control" name="invoiceTaxNumber" id="field_invoiceTaxNumber" autocomplete="off"
+                       ng-model="vm.registration.invoiceTaxNumber" ng-maxlength="64" />
+                <div ng-show="editForm.invoiceTaxNumber.$invalid">
+                    <p class="error-block" ng-show="editForm.invoiceTaxNumber.$error.maxlength" data-translate="pcsApp.onlineReg.form.validation.maxlength" translate-value-max="64">This field cannot be longer than 64 characters.</p>
+                </div>
+            </div>
+        </div>
+        <div class="form-group">
+            <div class="checkbox checkbox-success">
+                <input type="checkbox" name="copyInvoiceData" id="field_copyInvoiceData" ng-change="vm.copyInvoiceInfo()" ng-model="vm.invoiceInfoCopied"/>
+                <label for="field_copyInvoiceData" data-translate="pcsApp.onlineReg.copyInvoiceInfo">Copy invoice info from personal data</label>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-5 form-group">
+                <label class="control-label required-field" data-translate="pcsApp.onlineReg.country" for="field_invoiceCountry">Country</label>
+                <ui-select name="invoiceCountry" id="field_invoiceCountry" theme="bootstrap" ng-model="vm.registration.invoiceCountry" required>
+                    <ui-select-match placeholder="{{ 'pcsApp.onlineReg.form.please.select' | translate }}">
+                        <span ng-bind="$select.selected.name"></span>
+                    </ui-select-match>
+                    <ui-select-choices repeat="country in (vm.countries | filter: $select.search) track by country.id">
+                        <div ng-bind-html="country.name | highlight: $select.search"></div>
+                    </ui-select-choices>
+                </ui-select>
+                <div ng-show="editForm.invoiceCountry.$invalid">
+                    <p class="error-block" ng-show="editForm.invoiceCountry.$error.required" data-translate="pcsApp.onlineReg.form.validation.required">This field is required.</p>
+                </div>
+            </div>
+            <div class="col-sm-3 form-group">
+                <label class="control-label required-field" data-translate="pcsApp.onlineReg.zipCode" for="field_invoiceZipCode">Zipcode</label>
+                <input type="text" class="form-control" name="invoiceZipCode" id="field_invoiceZipCode" autocomplete="off" required
+                       ng-model="vm.registration.invoiceZipCode" ng-maxlength="64" />
+                <div ng-show="editForm.invoiceZipCode.$invalid">
+                    <p class="error-block" ng-show="editForm.invoiceZipCode.$error.required" data-translate="pcsApp.onlineReg.form.validation.required">This field is required.</p>
+                    <p class="error-block" ng-show="editForm.invoiceZipCode.$error.maxlength" data-translate="pcsApp.onlineReg.form.validation.maxlength" translate-value-max="64">This field cannot be longer than 64 characters.</p>
+                </div>
+            </div>
+            <div class="col-sm-4 form-group">
+                <label class="control-label required-field" data-translate="pcsApp.onlineReg.city" for="field_invoiceCity">City</label>
+                <input type="text" class="form-control" name="invoiceCity" id="field_invoiceCity" autocomplete="off" required
+                       ng-model="vm.registration.invoiceCity" ng-maxlength="64" />
+                <div ng-show="editForm.invoiceCity.$invalid">
+                    <p class="error-block" ng-show="editForm.invoiceCity.$error.required" data-translate="pcsApp.onlineReg.form.validation.required">This field is required.</p>
+                    <p class="error-block" ng-show="editForm.invoiceCity.$error.maxlength" data-translate="pcsApp.onlineReg.form.validation.maxlength" translate-value-max="64">This field cannot be longer than 64 characters.</p>
+                </div>
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="control-label required-field" data-translate="pcsApp.onlineReg.invoiceAddress" for="field_invoiceAddress">Billing address for invoice</label>
+            <input type="text" class="form-control" name="invoiceAddress" id="field_invoiceAddress" autocomplete="off"
+                   ng-model="vm.registration.invoiceAddress" required ng-maxlength="255" />
+            <div ng-show="editForm.invoiceAddress.$invalid">
+                <p class="error-block" ng-show="editForm.invoiceAddress.$error.required" data-translate="pcsApp.onlineReg.form.validation.required">This field is required.</p>
+                <p class="error-block" ng-show="editForm.invoiceAddress.$error.maxlength" data-translate="pcsApp.onlineReg.form.validation.maxlength" translate-value-max="255">This field cannot be longer than 255 characters.</p>
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="control-label" data-translate="pcsApp.onlineReg.invoiceReferenceNumber" for="field_invoiceReferenceNumber">Reference name or number for the invoice</label>
+            <input type="text" class="form-control" name="invoiceReferenceNumber" id="field_invoiceReferenceNumber" autocomplete="off"
+                   ng-model="vm.registration.invoiceReferenceNumber" ng-maxlength="64" />
+            <div ng-show="editForm.invoiceReferenceNumber.$invalid">
+                <p class="error-block" ng-show="editForm.invoiceReferenceNumber.$error.maxlength" data-translate="pcsApp.onlineReg.form.validation.maxlength" translate-value-max="64">This field cannot be longer than 64 characters.</p>
+            </div>
+        </div>
+        <div class="cl-pubreg-notice cl-pubreg-notice--plain m-b-none" ng-if="vm.hasVisibleText('billingRemark')" ng-bind-html="vm.getValueByLanguage('billingRemark')"></div>
+    </div>
+
+    <!-- Conditions and granting -->
+    <div class="cl-pubreg-card">
+        <div class="cl-pubreg-card__head">
+            <span class="cl-pubreg-card__step"></span><h3><i class="fa fa-check-square-o"></i><span data-translate="pcsApp.onlineReg.home.conditions">Conditions and granting</span></h3>
+        </div>
+        <div class="cl-pubreg-notice cl-pubreg-notice--theme" ng-if="!vm.registration.termsAndConditions || !vm.registration.gdpr">
+            <i class="fa fa-info-circle"></i><span data-translate="pcsApp.onlineReg.form.validation.all.required">All fields are mandatory!</span>
+        </div>
+        <div class="cl-pubreg-consent clearfix">
+            <div class="cl-pubreg-consent__check">
+                <div class="checkbox checkbox-success checkbox--solo">
+                    <input type="checkbox" name="termsAndConditions" id="field_termsAndConditions" ng-model="vm.registration.termsAndConditions" required/>
+                    <label for="field_termsAndConditions"></label>
+                </div>
+            </div>
+            <div class="cl-pubreg-consent__text" ng-bind-html="vm.getValueByLanguage('termsAndConditionsRemark')"></div>
+        </div>
+        <div class="cl-pubreg-consent clearfix">
+            <div class="cl-pubreg-consent__check">
+                <div class="checkbox checkbox-success checkbox--solo">
+                    <input type="checkbox" name="gdpr" id="field_gdpr" ng-model="vm.registration.gdpr" required/>
+                    <label for="field_gdpr"></label>
+                </div>
+            </div>
+            <div class="cl-pubreg-consent__text" ng-bind-html="vm.getValueByLanguage('gdprRemark')"></div>
+        </div>
+        <div class="cl-pubreg-consent clearfix" ng-if="vm.getValueByLanguage('marketingRemark')">
+            <div class="cl-pubreg-consent__check">
+                <div class="checkbox checkbox-success checkbox--solo">
+                    <input type="checkbox" name="newsletter" id="field_newsletter" ng-model="vm.registration.newsletter"/>
+                    <label for="field_newsletter"></label>
+                </div>
+            </div>
+            <div class="cl-pubreg-consent__text" ng-bind-html="vm.getValueByLanguage('marketingRemark')"></div>
+        </div>
+        <div class="cl-pubreg-notice cl-pubreg-notice--plain m-t-md m-b-none" ng-if="vm.hasVisibleText('conditionsAndGrantingRemark')" ng-bind-html="vm.getValueByLanguage('conditionsAndGrantingRemark')"></div>
+    </div>
+
+    <div class="cl-pubreg-notice cl-pubreg-notice--danger" ng-if="vm.selectedRoomOutOfStock">
+        <i class="fa fa-exclamation-triangle"></i><span data-translate="pcsApp.onlineReg.error.selectedRoomNotAvailable">Selected room has been out of stock</span>
+    </div>
+
+    <div class="cl-pubreg-card cl-pubreg-actions clearfix">
+        <span class="cl-pubreg-actions__hint" ng-if="!vm.config.noPaymentRequired">
+            <span data-translate="pcsApp.onlineReg.grandTotal">TOTAL PAYABLE</span>: <strong>{{vm.displayGrandTotalWithDiscount()}}</strong>
+        </span>
+        <button class="cl-pubreg-btn" ng-click="vm.clear()" type="button"><i class="fa fa-refresh"></i><span data-translate="pcsApp.onlineReg.reset">Reset</span></button>
+        <button id="online-reg-submit" class="cl-pubreg-btn cl-pubreg-btn--primary" ng-click="vm.submit()" ng-disabled="!vm.isEmailIdentical() || editForm.$invalid || vm.isSending" type="button">
+            <i class="fa" ng-class="vm.isSending ? 'fa-spinner fa-spin' : 'fa-check'"></i><span data-translate="pcsApp.onlineReg.submit">Submit registration</span>
+        </button>
+    </div>
+    <p id="error-message" class="error-block text-center"></p>
 </form>
+
+    <div class="cl-pubreg-footer" data-translate="pcsApp.onlineReg.footer">
+        Congressline Kft. • 1065 Budapest, Révay köz 2. • Tel: (+36-1) 429-0146, (+36-1) 312-1582 • Web: <a href="http://www.congressline.hu" target="_blank">www.congressline.hu</a>
+    </div>
+</div>
+</div>
