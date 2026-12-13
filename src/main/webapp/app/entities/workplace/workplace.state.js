@@ -11,7 +11,7 @@
         $stateProvider
             .state('workplace', {
                 parent: 'administration',
-                url: '/workplace',
+                url: '/workplace?ids',
                 data: {
                     authorities: ['ROLE_USER','ROLE_ADVANCED_USER','ROLE_ADMIN'],
                     pageTitle: 'pcsApp.workplace.home.title'

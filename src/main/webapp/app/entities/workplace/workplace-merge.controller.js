@@ -5,14 +5,16 @@
         .module('pcsApp')
         .controller('WorkplaceMergeController', WorkplaceMergeController);
 
-    WorkplaceMergeController.$inject = ['entity', 'selectedWorkplaces', 'Workplace', 'ClTable', 'CongressSelector'];
+    WorkplaceMergeController.$inject = ['$stateParams', 'entity', 'selectedWorkplaces', 'Workplace', 'ClTable', 'CongressSelector'];
 
-    function WorkplaceMergeController (entity, selectedWorkplaces, Workplace, ClTable, CongressSelector) {
+    function WorkplaceMergeController ($stateParams, entity, selectedWorkplaces, Workplace, ClTable, CongressSelector) {
         var vm = this;
 
         vm.workplace = entity;
         vm.selectedWorkplaces = selectedWorkplaces;
         vm.isAnyWorkplaceSelected = isAnyWorkplaceSelected;
+        // inherited from the workplace list filtered to similar names: offer only those for merging
+        vm.similarIds = $stateParams.ids ? $stateParams.ids.split(',') : null;
         vm.table = ClTable.createState({
             key: 'workplace-merge',
             defaultSortField: 'name',
@@ -20,6 +22,9 @@
             fetch: fetchPage
         });
 
+        if (vm.similarIds) {
+            vm.table.keyword = '';
+        }
         vm.table.load();
 
         function fetchPage (params) {
@@ -29,7 +34,8 @@
                 page: params.page,
                 size: params.size,
                 sort: params.sort,
-                keyword: params.keyword
+                keyword: params.keyword,
+                ids: vm.similarIds
             }, function (result, headers) {
                 vm.table.applyResult(result, Number(headers('X-Total-Count')));
             });

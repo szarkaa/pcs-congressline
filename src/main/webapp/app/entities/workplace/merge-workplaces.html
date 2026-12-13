@@ -15,6 +15,11 @@
             </div>
         </div>
 
+        <div class="cl-filter-pills" ng-if="vm.similarIds">
+            <span class="cl-pill cl-pill--orange"><i class="fa fa-random"></i> <span translate="pcsApp.workplace.home.similarFilter">Similar workplace names only</span></span>
+            <a class="cl-link" ui-sref="workplace.merge({ids: null})" data-translate="pcsApp.workplace.home.similarFilterClear">Show all workplaces</a>
+        </div>
+
         <cl-search-box state="vm.table" placeholder="{{'pcsApp.workplace.home.search' | translate}}"></cl-search-box>
 
         <table class="cl-table cl-table--static" ng-if="vm.table.totalItems">

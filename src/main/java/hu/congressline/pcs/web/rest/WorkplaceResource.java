@@ -23,6 +23,7 @@ import java.util.List;
 
 import hu.congressline.pcs.domain.Workplace;
 import hu.congressline.pcs.service.WorkplaceService;
+import hu.congressline.pcs.service.dto.SimilarWorkplaceGroupDTO;
 import hu.congressline.pcs.service.dto.WorkplaceDTO;
 import hu.congressline.pcs.service.dto.WorkplaceMergeDTO;
 import hu.congressline.pcs.web.rest.util.HeaderUtil;
@@ -83,12 +84,20 @@ public class WorkplaceResource {
     public ResponseEntity<List<WorkplaceDTO>> getPageByCongressId(
             @PathVariable Long congressId,
             @RequestParam(required = false) String keyword,
+            @RequestParam(required = false) List<Long> ids,
             @PageableDefault(size = 20, sort = "name") Pageable pageable) throws URISyntaxException {
-        log.debug("REST request to get a page of workplaces by congress id: {}, keyword: {}", congressId, keyword);
-        Page<Workplace> page = workplaceService.findPageByCongressId(congressId, keyword, pageable);
+        log.debug("REST request to get a page of workplaces by congress id: {}, keyword: {}, ids: {}", congressId, keyword, ids);
+        Page<Workplace> page = workplaceService.findPageByCongressId(congressId, keyword, ids, pageable);
         List<WorkplaceDTO> dtos = page.getContent().stream().map(WorkplaceDTO::new).toList();
         HttpHeaders headers = PaginationUtil.generatePaginationHttpHeaders(page, WORKPLACES_CONGRESS_PATH + congressId + "/page");
         return new ResponseEntity<>(dtos, headers, HttpStatus.OK);
+    }
+
+    @SuppressWarnings("MissingJavadocMethod")
+    @GetMapping("/workplaces/congress/{congressId}/similar")
+    public List<SimilarWorkplaceGroupDTO> getSimilarNameGroups(@PathVariable Long congressId) {
+        log.debug("REST request to get the groups of similarly named workplaces by congress id: {}", congressId);
+        return workplaceService.findSimilarNameGroups(congressId);
     }
 
     @SuppressWarnings("MissingJavadocMethod")
@@ -97,9 +106,10 @@ public class WorkplaceResource {
             @PathVariable Long congressId,
             @PathVariable Long excludeId,
             @RequestParam(required = false) String keyword,
+            @RequestParam(required = false) List<Long> ids,
             @PageableDefault(size = 20, sort = "name") Pageable pageable) throws URISyntaxException {
-        log.debug("REST request to get a page of workplaces by congress id: {} excluding id: {}, keyword: {}", congressId, excludeId, keyword);
-        Page<Workplace> page = workplaceService.findPageByCongressIdExcluding(congressId, excludeId, keyword, pageable);
+        log.debug("REST request to get a page of workplaces by congress id: {} excluding id: {}, keyword: {}, ids: {}", congressId, excludeId, keyword, ids);
+        Page<Workplace> page = workplaceService.findPageByCongressIdExcluding(congressId, excludeId, keyword, ids, pageable);
         List<WorkplaceDTO> dtos = page.getContent().stream().map(WorkplaceDTO::new).toList();
         HttpHeaders headers = PaginationUtil.generatePaginationHttpHeaders(
             page, WORKPLACES_CONGRESS_PATH + congressId + "/page/excluding/" + excludeId);

@@ -34,6 +34,10 @@ public interface WorkplaceRepository extends JpaRepository<Workplace, Long> {
     @Query("select w from Workplace w left join w.country c where w.congress.id = :congressId and (" + KEYWORD_MATCH + ")")
     Page<Workplace> searchByCongressId(@Param("congressId") Long congressId, @Param("keyword") String keyword, Pageable pageable);
 
+    @Query("select w from Workplace w left join w.country c where w.congress.id = :congressId and w.id in :ids and (" + KEYWORD_MATCH + ")")
+    Page<Workplace> searchByCongressIdAndIdIn(
+        @Param("congressId") Long congressId, @Param("ids") List<Long> ids, @Param("keyword") String keyword, Pageable pageable);
+
     @Query("select w from Workplace w left join w.country c where w.congress is null and (" + KEYWORD_MATCH + ")")
     Page<Workplace> searchByCongressIsNull(@Param("keyword") String keyword, Pageable pageable);
 
@@ -41,6 +45,11 @@ public interface WorkplaceRepository extends JpaRepository<Workplace, Long> {
         + "where w.congress.id = :congressId and w.id <> :excludeId and (" + KEYWORD_MATCH + ")")
     Page<Workplace> searchByCongressIdExcluding(
         @Param("congressId") Long congressId, @Param("excludeId") Long excludeId, @Param("keyword") String keyword, Pageable pageable);
+
+    @Query("select w from Workplace w left join w.country c "
+        + "where w.congress.id = :congressId and w.id <> :excludeId and w.id in :ids and (" + KEYWORD_MATCH + ")")
+    Page<Workplace> searchByCongressIdAndIdInExcluding(@Param("congressId") Long congressId, @Param("excludeId") Long excludeId,
+        @Param("ids") List<Long> ids, @Param("keyword") String keyword, Pageable pageable);
 
     Optional<Workplace> findOneByCongressAndName(Congress congress, String name);
 

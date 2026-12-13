@@ -13,6 +13,8 @@ import hu.congressline.pcs.domain.Workplace;
 import hu.congressline.pcs.repository.CountryRepository;
 import hu.congressline.pcs.repository.RegistrationRepository;
 import hu.congressline.pcs.repository.WorkplaceRepository;
+import hu.congressline.pcs.service.dto.SimilarWorkplaceGroupDTO;
+import hu.congressline.pcs.service.util.WorkplaceNameSimilarity;
 import hu.congressline.pcs.web.rest.vm.WorkplaceVM;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
@@ -98,20 +100,37 @@ public class WorkplaceService {
 
     @SuppressWarnings("MissingJavadocMethod")
     @Transactional(readOnly = true)
-    public Page<Workplace> findPageByCongressId(Long id, String keyword, Pageable pageable) {
-        log.debug("Request to get a page of Workplaces by congress id: {}, keyword: {}", id, keyword);
+    public Page<Workplace> findPageByCongressId(Long id, String keyword, List<Long> ids, Pageable pageable) {
+        log.debug("Request to get a page of Workplaces by congress id: {}, keyword: {}, ids: {}", id, keyword, ids);
         String effectiveKeyword = keyword == null ? "" : keyword;
         if (id == null || id.equals(0L)) {
             return repository.searchByCongressIsNull(effectiveKeyword, pageable);
         }
+        if (ids != null && !ids.isEmpty()) {
+            return repository.searchByCongressIdAndIdIn(id, ids, effectiveKeyword, pageable);
+        }
         return repository.searchByCongressId(id, effectiveKeyword, pageable);
+    }
+
+    /**
+     * Groups of the congress' workplaces (partners not included) whose names are similar, so they probably need merging.
+     */
+    @Transactional(readOnly = true)
+    public List<SimilarWorkplaceGroupDTO> findSimilarNameGroups(Long congressId) {
+        log.debug("Request to get the groups of similarly named Workplaces by congress id: {}", congressId);
+        return WorkplaceNameSimilarity.groupSimilar(repository.findByCongressIdOrderByName(congressId), Workplace::getName).stream()
+            .map(SimilarWorkplaceGroupDTO::new)
+            .toList();
     }
 
     @SuppressWarnings("MissingJavadocMethod")
     @Transactional(readOnly = true)
-    public Page<Workplace> findPageByCongressIdExcluding(Long congressId, Long excludeId, String keyword, Pageable pageable) {
-        log.debug("Request to get a page of Workplaces by congress id: {} excluding id: {}, keyword: {}", congressId, excludeId, keyword);
+    public Page<Workplace> findPageByCongressIdExcluding(Long congressId, Long excludeId, String keyword, List<Long> ids, Pageable pageable) {
+        log.debug("Request to get a page of Workplaces by congress id: {} excluding id: {}, keyword: {}, ids: {}", congressId, excludeId, keyword, ids);
         String effectiveKeyword = keyword == null ? "" : keyword;
+        if (ids != null && !ids.isEmpty()) {
+            return repository.searchByCongressIdAndIdInExcluding(congressId, excludeId, ids, effectiveKeyword, pageable);
+        }
         return repository.searchByCongressIdExcluding(congressId, excludeId, effectiveKeyword, pageable);
     }
 

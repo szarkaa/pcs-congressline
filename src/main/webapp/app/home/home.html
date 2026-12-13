@@ -29,34 +29,70 @@
                 </div>
             </div>
 
-            <div class="cl-card" ng-if="vm.isCongressSelected()">
-                <div class="cl-card__head">
-                    <h3><i class="fa fa-history"></i> <span data-translate="home.recentRegistrations.title">Recent registrations</span></h3>
-                    <a class="cl-link" ui-sref="general-registration-report" has-any-authority="ROLE_ADVANCED_USER,ROLE_ADMIN" data-translate="home.recentRegistrations.viewAll">View all</a>
+            <div class="cl-home-grid" ng-if="vm.isCongressSelected()">
+                <div class="cl-card">
+                    <div class="cl-card__head">
+                        <h3><i class="fa fa-history"></i> <span data-translate="home.recentRegistrations.title">Recent registrations</span></h3>
+                        <a class="cl-link" ui-sref="general-registration-report" has-any-authority="ROLE_ADVANCED_USER,ROLE_ADMIN" data-translate="home.recentRegistrations.viewAll">View all</a>
+                    </div>
+
+                    <table class="cl-table" ng-if="vm.recentRegistrations.length">
+                        <thead>
+                        <tr>
+                            <th></th>
+                            <th><span data-translate="pcsApp.registration.regId">Reg ID</span></th>
+                            <th><span data-translate="pcsApp.registration.name">Name</span></th>
+                            <th><span data-translate="pcsApp.registration.workplace">Workplace</span></th>
+                            <th><span data-translate="pcsApp.registration.dateOfApp">Date of app</span></th>
+                            <th></th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr ng-repeat="reg in vm.recentRegistrations track by reg.id" ui-sref="registration({registrationId: reg.id})">
+                            <td>
+                                <div class="cl-row-actions">
+                                    <button type="button" class="cl-icon-btn cl-icon-btn--sm" ng-click="$event.stopPropagation(); vm.openRegistrationInNewTab(reg.id)"
+                                            uib-tooltip="{{'home.recentRegistrations.openInNewTab' | translate}}" tooltip-placement="right"
+                                            aria-label="{{'home.recentRegistrations.openInNewTab' | translate}}">
+                                        <i class="fa fa-external-link"></i>
+                                    </button>
+                                </div>
+                            </td>
+                            <td>{{reg.regId}}</td>
+                            <td>{{reg.title}} {{reg.lastName}}, {{reg.firstName}}</td>
+                            <td>{{reg.workplace.name}}</td>
+                            <td>{{reg.dateOfApp | date:'mediumDate'}}</td>
+                            <td><span class="cl-pill" ng-class="vm.registrationStatus(reg).cssClass" translate="{{vm.registrationStatus(reg).labelKey}}"></span></td>
+                        </tr>
+                        </tbody>
+                    </table>
+
+                    <p class="cl-empty" ng-if="!vm.recentRegistrations.length" data-translate="home.recentRegistrations.empty">No registrations yet for this congress.</p>
                 </div>
 
-                <table class="cl-table" ng-if="vm.recentRegistrations.length">
-                    <thead>
-                    <tr>
-                        <th><span data-translate="pcsApp.registration.regId">Reg ID</span></th>
-                        <th><span data-translate="pcsApp.registration.name">Name</span></th>
-                        <th><span data-translate="pcsApp.registration.workplace">Workplace</span></th>
-                        <th><span data-translate="pcsApp.registration.dateOfApp">Date of app</span></th>
-                        <th></th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    <tr ng-repeat="reg in vm.recentRegistrations track by reg.id" ui-sref="registration({registrationId: reg.id})">
-                        <td>{{reg.regId}}</td>
-                        <td>{{reg.title}} {{reg.lastName}}, {{reg.firstName}}</td>
-                        <td>{{reg.workplace.name}}</td>
-                        <td>{{reg.dateOfApp | date:'mediumDate'}}</td>
-                        <td><span class="cl-pill" ng-class="vm.registrationStatus(reg).cssClass" translate="{{vm.registrationStatus(reg).labelKey}}"></span></td>
-                    </tr>
-                    </tbody>
-                </table>
+                <div class="cl-card">
+                    <div class="cl-card__head">
+                        <h3><i class="fa fa-random"></i> <span data-translate="home.similarWorkplaces.title">Similar workplace names</span></h3>
+                    </div>
 
-                <p class="cl-empty" ng-if="!vm.recentRegistrations.length" data-translate="home.recentRegistrations.empty">No registrations yet for this congress.</p>
+                    <p class="cl-card__hint" ng-if="vm.similarWorkplaces.length" data-translate="home.similarWorkplaces.hint">Probably the same workplace typed in differently.</p>
+
+                    <ul class="cl-similar-list" ng-if="vm.similarWorkplaces.length">
+                        <li ng-repeat="group in vm.similarWorkplaces track by $index">
+                            <span class="cl-similar-list__names" title="{{group.names.join(' · ')}}">
+                                <span ng-repeat="name in group.names track by $index">{{name}}<span class="cl-similar-list__sep" ng-if="!$last"> · </span></span>
+                            </span>
+                            <span class="cl-pill cl-pill--orange">{{group.ids.length}}</span>
+                            <button type="button" class="cl-icon-btn cl-icon-btn--sm" ui-sref="workplace({ids: group.ids.join(',')})"
+                                    uib-tooltip="{{'home.similarWorkplaces.show' | translate}}" tooltip-placement="left"
+                                    aria-label="{{'home.similarWorkplaces.show' | translate}}">
+                                <i class="fa fa-search"></i>
+                            </button>
+                        </li>
+                    </ul>
+
+                    <p class="cl-empty" ng-if="vm.similarWorkplaces && !vm.similarWorkplaces.length" data-translate="home.similarWorkplaces.empty">No similar workplace names in this congress.</p>
+                </div>
             </div>
 
             <p class="cl-empty" ng-if="!vm.isCongressSelected()" data-translate="home.recentRegistrations.selectCongress">Select a congress to see recent registrations.</p>

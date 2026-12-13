@@ -20,6 +20,11 @@
                 url: 'api/workplaces/congress/:congressId/page',
                 isArray: true
             },
+            'querySimilarNameGroups': {
+                method: 'GET',
+                url: 'api/workplaces/congress/:congressId/similar',
+                isArray: true
+            },
             'queryPageExcluding': {
                 method: 'GET',
                 url: 'api/workplaces/congress/:congressId/page/excluding/:excludeId',

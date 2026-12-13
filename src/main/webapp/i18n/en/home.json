@@ -23,7 +23,14 @@
             "viewAll": "View all",
             "empty": "No registrations yet for this congress.",
             "selectCongress": "Select a congress to see recent registrations.",
-            "statusOpen": "Open"
+            "statusOpen": "Open",
+            "openInNewTab": "Open registration in a new tab"
+        },
+        "similarWorkplaces": {
+            "title": "Similar workplace names",
+            "hint": "Probably the same workplace typed in differently; review and merge them in the Workplaces list.",
+            "show": "Show them in the Workplaces list",
+            "empty": "No similar workplace names in this congress."
         },
         "question": "If you have any question on JHipster:",
         "link": {

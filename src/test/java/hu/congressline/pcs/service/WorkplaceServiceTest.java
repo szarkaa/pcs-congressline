@@ -7,6 +7,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.mockito.junit.jupiter.MockitoSettings;
 import org.mockito.quality.Strictness;
+import org.springframework.data.domain.Pageable;
 
 import java.util.List;
 import java.util.Optional;
@@ -18,6 +19,7 @@ import hu.congressline.pcs.domain.Workplace;
 import hu.congressline.pcs.repository.CountryRepository;
 import hu.congressline.pcs.repository.RegistrationRepository;
 import hu.congressline.pcs.repository.WorkplaceRepository;
+import hu.congressline.pcs.service.dto.SimilarWorkplaceGroupDTO;
 import hu.congressline.pcs.web.rest.vm.WorkplaceVM;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -36,6 +38,8 @@ class WorkplaceServiceTest {
     private static final Long REGISTRATION_ID = 5L;
     private static final Long WORKPLACE_ID = 8L;
     private static final String WORKPLACE_NAME = "Acme Ltd.";
+    private static final String MUZEUM = "Nemzeti Múzeum";
+    private static final String MUZEUM_WITH_ARTICLE = "A Nemzeti Muzeum";
 
     @Mock
     private WorkplaceRepository repository;
@@ -175,5 +179,34 @@ class WorkplaceServiceTest {
         workplaceService.migrate(1L, 99L);
 
         verify(repository, times(1)).save(any(Workplace.class));
+    }
+
+    @Test
+    void findPageByCongressId_withIds_searchesOnlyThoseWorkplaces() {
+        List<Long> ids = List.of(10L, 11L);
+
+        workplaceService.findPageByCongressId(CONGRESS_ID, null, ids, Pageable.unpaged());
+
+        verify(repository).searchByCongressIdAndIdIn(CONGRESS_ID, ids, "", Pageable.unpaged());
+        verify(repository, never()).searchByCongressId(any(), any(), any());
+    }
+
+    @Test
+    void findSimilarNameGroups_groupsSimilarlyNamedWorkplacesOfTheCongress() {
+        when(repository.findByCongressIdOrderByName(CONGRESS_ID)).thenReturn(List.of(
+            workplace(1L, MUZEUM), workplace(2L, WORKPLACE_NAME), workplace(3L, MUZEUM_WITH_ARTICLE)));
+
+        List<SimilarWorkplaceGroupDTO> result = workplaceService.findSimilarNameGroups(CONGRESS_ID);
+
+        assertThat(result).hasSize(1);
+        assertThat(result.get(0).getIds()).containsExactly(3L, 1L);
+        assertThat(result.get(0).getNames()).containsExactly(MUZEUM_WITH_ARTICLE, MUZEUM);
+    }
+
+    private static Workplace workplace(Long id, String name) {
+        Workplace workplace = new Workplace();
+        workplace.setId(id);
+        workplace.setName(name);
+        return workplace;
     }
 }

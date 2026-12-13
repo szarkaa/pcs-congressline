@@ -5,19 +5,21 @@
         .module('pcsApp')
         .controller('HomeController', HomeController);
 
-    HomeController.$inject = ['$scope', 'Principal', '$state', 'Registration', 'CongressSelector'];
+    HomeController.$inject = ['$scope', '$window', 'Principal', '$state', 'Registration', 'Workplace', 'CongressSelector'];
 
-    function HomeController ($scope, Principal, $state, Registration, CongressSelector) {
+    function HomeController ($scope, $window, Principal, $state, Registration, Workplace, CongressSelector) {
         var vm = this;
 
         vm.account = null;
         vm.isAuthenticated = null;
         vm.recentRegistrations = [];
         vm.summary = null;
+        vm.similarWorkplaces = null;
         vm.isCongressSelected = isCongressSelected;
         vm.registrationStatus = registrationStatus;
         vm.selectedCongress = selectedCongress;
         vm.greetingKey = greetingKey;
+        vm.openRegistrationInNewTab = openRegistrationInNewTab;
 
         $scope.$on('authenticationSuccess', function() {
             getAccount();
@@ -26,11 +28,13 @@
         $scope.$on('pcsApp.congressSelectionChanged', function() {
             loadRecentRegistrations();
             loadSummary();
+            loadSimilarWorkplaces();
         });
 
         getAccount();
         loadRecentRegistrations();
         loadSummary();
+        loadSimilarWorkplaces();
 
         function getAccount() {
             Principal.identity().then(function(account) {
@@ -79,6 +83,20 @@
                         return new Date(b.dateOfApp) - new Date(a.dateOfApp);
                     })
                     .slice(0, 5);
+            });
+        }
+
+        function openRegistrationInNewTab(id) {
+            $window.open('/#/administration/registrations/' + id, '_blank');
+        }
+
+        function loadSimilarWorkplaces() {
+            vm.similarWorkplaces = null;
+            if (!isCongressSelected()) {
+                return;
+            }
+            Workplace.querySimilarNameGroups({ congressId: CongressSelector.getSelectedCongress().id }, function(result) {
+                vm.similarWorkplaces = result;
             });
         }
 
