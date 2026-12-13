@@ -37,7 +37,7 @@
         });
 
         function isCongressSelected () {
-            return CongressSelector.getSelectedCongress() != null;
+            return !!CongressSelector.getSelectedCongress();
         }
 
         function toggleFolder (name) {

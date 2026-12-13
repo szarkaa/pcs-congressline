@@ -47,10 +47,14 @@
             vm.errorMessage = errorKey || 'error.internalServerError';
         }
 
+        function idOf (item) {
+            return item.id;
+        }
+
         function save () {
             vm.isSaving = true;
             vm.errorMessage = null;
-            vm.user.congressIds = vm.user.congresses ? vm.user.congresses.map(c => c.id) : [];
+            vm.user.congressIds = vm.user.congresses ? vm.user.congresses.map(idOf) : [];
             if (vm.user.id !== null) {
                 User.update(vm.user, onSaveSuccess, onSaveError);
             } else {

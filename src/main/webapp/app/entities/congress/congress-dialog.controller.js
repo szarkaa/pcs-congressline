@@ -83,16 +83,20 @@
             }
         }
 
+        function idOf (item) {
+            return item.id;
+        }
+
         function save () {
             vm.isSaving = true;
             vm.errorMessage = null;
             preProcessBankAccountsForCurrencies();
 
-            vm.congress.currencyIds = vm.congress.currencies ? vm.congress.currencies.map(c => c.id) : [];
+            vm.congress.currencyIds = vm.congress.currencies ? vm.congress.currencies.map(idOf) : [];
             // delete vm.congress.currencies;
-            vm.congress.onlineRegCurrencyIds = vm.congress.onlineRegCurrencies ? vm.congress.onlineRegCurrencies.map(c => c.id) : [];
+            vm.congress.onlineRegCurrencyIds = vm.congress.onlineRegCurrencies ? vm.congress.onlineRegCurrencies.map(idOf) : [];
             // delete vm.congress.onlineRegCurrencies;
-            vm.congress.bankAccountIds = vm.congress.bankAccounts ? vm.congress.bankAccounts.map(c => c.id) : [];
+            vm.congress.bankAccountIds = vm.congress.bankAccounts ? vm.congress.bankAccounts.map(idOf) : [];
             // delete vm.congress.bankAccounts;
             if (vm.congress.id !== null) {
                 Congress.update(vm.congress, onSaveSuccess, onSaveError);
@@ -105,7 +109,7 @@
             $scope.$emit('pcsApp:congressUpdate', result);
             if (vm.migrateFromCongress) {
                 Congress.migrateItems({from: vm.migrateFromCongress.id, to: result.id, migrateWorkplace: vm.migrateWorkplace, migrateRegType: vm.migrateRegType,
-                        migrateHotel: vm.migrateHotel, migrateRoom: vm.migrateRoom, migrateOptionalService: vm.migrateOptionalService, migrateOptionalText: vm.migrateOptionalText},
+                    migrateHotel: vm.migrateHotel, migrateRoom: vm.migrateRoom, migrateOptionalService: vm.migrateOptionalService, migrateOptionalText: vm.migrateOptionalText},
                     function () {
                         notifyMigratedItems();
                         vm.congressFromCopyWp = null;

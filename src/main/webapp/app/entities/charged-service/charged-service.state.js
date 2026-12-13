@@ -55,11 +55,11 @@
                             }]
                         }
                     }).result.then(function (result) {
-                            $state.go('registration', {registrationId: registration.id}, {reload: true});
-                        }, function () {
-                            $state.go('registration', {registrationId: registration.id});
-                        });
-            }]
+                        $state.go('registration', {registrationId: registration.id}, {reload: true});
+                    }, function () {
+                        $state.go('registration', {registrationId: registration.id});
+                    });
+                }]
         })
         .state('charged-service.edit', {
             parent: 'charged-service',
@@ -69,32 +69,32 @@
             },
             onEnter: ['$stateParams', '$state', '$uibModal', 'registration',
                 function($stateParams, $state, $uibModal, registration) {
-                $uibModal.open({
-                    templateUrl: 'app/entities/charged-service/charged-service-dialog.html',
-                    controller: 'ChargedServiceDialogController',
-                    controllerAs: 'vm',
-                    backdrop: 'static',
-                    size: 'md',
-                    resolve: {
-                        entity: ['ChargedService', function (ChargedService) {
-                            return ChargedService.get({id: $stateParams.chargedServiceId}).$promise;
-                        }],
-                        registrationRegistrationTypes: ['RegistrationRegistrationType', function (RegistrationRegistrationType) {
-                            return RegistrationRegistrationType.queryByRegistrationId({id: $stateParams.registrationId});
-                        }],
-                        roomReservations: ['RoomReservation', function (RoomReservation) {
-                            return RoomReservation.queryByRegistrationId({id: $stateParams.registrationId});
-                        }],
-                        orderedOptionalServices: ['OrderedOptionalService', function (OrderedOptionalService) {
-                            return OrderedOptionalService.queryByRegistrationId({id: $stateParams.registrationId});
-                        }]
-                    }
-                }).result.then(function (result) {
+                    $uibModal.open({
+                        templateUrl: 'app/entities/charged-service/charged-service-dialog.html',
+                        controller: 'ChargedServiceDialogController',
+                        controllerAs: 'vm',
+                        backdrop: 'static',
+                        size: 'md',
+                        resolve: {
+                            entity: ['ChargedService', function (ChargedService) {
+                                return ChargedService.get({id: $stateParams.chargedServiceId}).$promise;
+                            }],
+                            registrationRegistrationTypes: ['RegistrationRegistrationType', function (RegistrationRegistrationType) {
+                                return RegistrationRegistrationType.queryByRegistrationId({id: $stateParams.registrationId});
+                            }],
+                            roomReservations: ['RoomReservation', function (RoomReservation) {
+                                return RoomReservation.queryByRegistrationId({id: $stateParams.registrationId});
+                            }],
+                            orderedOptionalServices: ['OrderedOptionalService', function (OrderedOptionalService) {
+                                return OrderedOptionalService.queryByRegistrationId({id: $stateParams.registrationId});
+                            }]
+                        }
+                    }).result.then(function (result) {
                         $state.go('registration', {registrationId: registration.id}, {reload: true});
                     }, function () {
                         $state.go('registration', {registrationId: registration.id});
                     });
-            }]
+                }]
         })
         .state('charged-service.delete', {
             parent: 'charged-service',
@@ -114,10 +114,10 @@
                         }]
                     }
                 }).result.then(function (result) {
-                        $state.go('registration', {registrationId: registration.id}, {reload: true});
-                    }, function () {
-                        $state.go('registration', {registrationId: registration.id});
-                    });
+                    $state.go('registration', {registrationId: registration.id}, {reload: true});
+                }, function () {
+                    $state.go('registration', {registrationId: registration.id});
+                });
             }]
         });
     }

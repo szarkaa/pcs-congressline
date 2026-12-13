@@ -5,10 +5,10 @@
         .module('pcsApp')
         .config(stateConfig);
 
-        stateConfig.$inject = ['$stateProvider'];
+    stateConfig.$inject = ['$stateProvider'];
 
-        function stateConfig($stateProvider) {
-            $stateProvider
+    function stateConfig($stateProvider) {
+        $stateProvider
                 .state('confirmation', {
                     parent: 'registration',
                     url: '/confirmation',
@@ -55,11 +55,11 @@
                                 }
                             }
                         }).result.then(function (result) {
-                                $state.go('confirmation', {registrationId: registration.id}, {reload: true});
-                            }, function () {
-                                $state.go('confirmation', {registrationId: registration.id});
-                            })
+                            $state.go('confirmation', {registrationId: registration.id}, {reload: true});
+                        }, function () {
+                            $state.go('confirmation', {registrationId: registration.id});
+                        });
                     }]
                 });
-        }
+    }
 })();

@@ -35,36 +35,36 @@
             data: {
                 authorities: ['ROLE_USER','ROLE_ADVANCED_USER','ROLE_ADMIN']
             },
-                onEnter: ['$stateParams', '$state', '$uibModal', 'registration', 'registrationCurrency', function($stateParams, $state, $uibModal, registration, registrationCurrency) {
-                    $uibModal.open({
-                        templateUrl: 'app/entities/registration-registration-type/registration-registration-type-dialog.html',
-                        controller: 'RegistrationRegistrationTypeDialogController',
-                        controllerAs: 'vm',
-                        backdrop: 'static',
-                        size: 'md',
-                        resolve: {
-                            entity: function () {
-                                return {
-                                    id: null,
-                                    regFee: null,
-                                    currency: null,
-                                    createdDate: new Date(),
-                                    accPeople: null,
-                                    registrationTypeId: null,
-                                    payingGroupItemId: null,
-                                    registrationId: registration ? registration.id : null
-                                };
-                            },
-                            registrationCurrency: function () {
-                                return registrationCurrency;
-                            }
+            onEnter: ['$stateParams', '$state', '$uibModal', 'registration', 'registrationCurrency', function($stateParams, $state, $uibModal, registration, registrationCurrency) {
+                $uibModal.open({
+                    templateUrl: 'app/entities/registration-registration-type/registration-registration-type-dialog.html',
+                    controller: 'RegistrationRegistrationTypeDialogController',
+                    controllerAs: 'vm',
+                    backdrop: 'static',
+                    size: 'md',
+                    resolve: {
+                        entity: function () {
+                            return {
+                                id: null,
+                                regFee: null,
+                                currency: null,
+                                createdDate: new Date(),
+                                accPeople: null,
+                                registrationTypeId: null,
+                                payingGroupItemId: null,
+                                registrationId: registration ? registration.id : null
+                            };
+                        },
+                        registrationCurrency: function () {
+                            return registrationCurrency;
                         }
-                    }).result.then(function (result) {
-                            $state.go('registration', {registrationId: registration.id}, {reload: true});
-                        }, function () {
-                            $state.go('registration', {registrationId: registration.id});
-                        });
-                }]
+                    }
+                }).result.then(function (result) {
+                    $state.go('registration', {registrationId: registration.id}, {reload: true});
+                }, function () {
+                    $state.go('registration', {registrationId: registration.id});
+                });
+            }]
         })
         .state('registration-registration-type.edit', {
             parent: 'registration-registration-type',
@@ -88,10 +88,10 @@
                         }
                     }
                 }).result.then(function (result) {
-                        $state.go('registration', {registrationId: registration.id}, {reload: true});
-                    }, function () {
-                        $state.go('registration', {registrationId: registration.id});
-                    });
+                    $state.go('registration', {registrationId: registration.id}, {reload: true});
+                }, function () {
+                    $state.go('registration', {registrationId: registration.id});
+                });
             }]
         })
         .state('registration-registration-type.delete', {
@@ -112,10 +112,10 @@
                         }]
                     }
                 }).result.then(function (result) {
-                        $state.go('registration', {registrationId: registration.id}, {reload: true});
-                    }, function () {
-                        $state.go('registration', {registrationId: registration.id});
-                    });
+                    $state.go('registration', {registrationId: registration.id}, {reload: true});
+                }, function () {
+                    $state.go('registration', {registrationId: registration.id});
+                });
             }]
         });
     }

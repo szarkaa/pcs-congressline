@@ -14,12 +14,14 @@
             this.toast = isToast;
         };
 
-        getService.$inject = ['$timeout', '$sce', '$translate', 'notify'];
+        getService.$inject = ['$timeout', '$sce', '$translate'];
 
-        function getService ($timeout, $sce,$translate, notify) {
+        function getService ($timeout, $sce, $translate) {
             var toast = this.toast,
                 alertId = 0, // unique id for each alert. Starts from 0.
                 alerts = [],
+                toasts = [], // shown by <cl-toaster>, newest last
+                maxToasts = 5,
                 timeout = 5000; // default timeout
 
             return {
@@ -30,6 +32,10 @@
                 closeAlertByIndex: closeAlertByIndex,
                 clear: clear,
                 get: get,
+                getToasts: getToasts,
+                closeToast: closeToast,
+                pauseToast: pauseToast,
+                resumeToast: resumeToast,
                 success: success,
                 error: error,
                 info: info,
@@ -46,6 +52,10 @@
 
             function get() {
                 return alerts;
+            }
+
+            function getToasts() {
+                return toasts;
             }
 
             function success(msg, params, position) {
@@ -124,15 +134,45 @@
                 return alert;
             }
 
-            function addToastAlert(alertOptions, extAlerts) {
-                alertOptions.msg = $translate.instant(alertOptions.msg, alertOptions.params);
-                notify({
-                    message: $sce.trustAsHtml(alertOptions.msg),
-                    classes: 'alert-' + alertOptions.type,
-                    duration: alertOptions.timeout,
-                    position: alertOptions.position ? alertOptions.position : 'right',
-                    templateUrl: 'app/components/alert/inspinia-notify.html'
-                });
+            function addToastAlert(alertOptions) {
+                var item = {
+                    id: alertId++,
+                    type: alertOptions.type,
+                    msg: $sce.trustAsHtml($translate.instant(alertOptions.msg, alertOptions.params)),
+                    timeout: alertOptions.timeout,
+                    timer: null
+                };
+                toasts.push(item);
+                while (toasts.length > maxToasts) {
+                    closeToast(toasts[0]);
+                }
+                resumeToast(item);
+                return item;
+            }
+
+            function closeToast(item) {
+                pauseToast(item);
+                var index = toasts.indexOf(item);
+                if (index > -1) {
+                    toasts.splice(index, 1);
+                }
+            }
+
+            // hovering a toast keeps it open, so a longer message can be read through
+            function pauseToast(item) {
+                if (item.timer) {
+                    $timeout.cancel(item.timer);
+                    item.timer = null;
+                }
+            }
+
+            function resumeToast(item) {
+                if (item.timeout > 0 && !item.timer && toasts.indexOf(item) > -1) {
+                    item.timer = $timeout(function () {
+                        item.timer = null;
+                        closeToast(item);
+                    }, item.timeout);
+                }
             }
 
             function closeAlert(id, extAlerts) {

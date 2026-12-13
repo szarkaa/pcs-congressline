@@ -1286,6 +1286,132 @@ form + .cl-card {
     color: #1f9d6e;
 }
 
+/* <cl-toaster>: toast notifications (AlertService), stacked in the top right corner.
+   Plain colors next to the variables, as the public online registration pages also show toasts
+   and must work in older browsers. */
+.cl-toaster {
+    position: fixed;
+    top: 72px;
+    right: 20px;
+    z-index: 2100; /* above bootstrap modals (1050) and the loading bar */
+    width: 360px;
+    max-width: calc(100% - 40px);
+    pointer-events: none;
+}
+
+.cl-toast {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 10px;
+    padding: 13px 12px 13px 14px;
+    background: #fff;
+    border: 1px solid #ebebeb;
+    border-left: 4px solid #6b6b6b;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(30, 30, 40, .12), 0 2px 6px rgba(30, 30, 40, .06);
+    color: #2b2b2b;
+    font-size: 13px;
+    line-height: 1.45;
+    pointer-events: auto;
+    -webkit-animation: cl-toast-in .22s ease-out;
+    animation: cl-toast-in .22s ease-out;
+}
+
+.cl-toast__icon {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    font-size: 13px;
+    background: #f1f1f1;
+    color: #6b6b6b;
+}
+
+.cl-toast__text {
+    flex: 1;
+    min-width: 0;
+    padding-top: 3px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+    word-wrap: break-word;
+}
+
+.cl-toast__close {
+    flex: none;
+    border: none;
+    background: transparent;
+    color: #6b6b6b;
+    padding: 4px 2px 0;
+    line-height: 1;
+    opacity: .6;
+    cursor: pointer;
+}
+
+.cl-toast__close:hover,
+.cl-toast__close:focus {
+    opacity: 1;
+}
+
+.cl-toast--success {
+    border-left-color: #32d296;
+    border-left-color: var(--cl-teal);
+}
+
+.cl-toast--success .cl-toast__icon {
+    background: #e3f9ef;
+    color: #1f9d6e;
+}
+
+.cl-toast--danger {
+    border-left-color: #f0506e;
+    border-left-color: var(--cl-pink);
+}
+
+.cl-toast--danger .cl-toast__icon {
+    background: #fdecef;
+    color: #b3233f;
+}
+
+.cl-toast--warning {
+    border-left-color: #ED972D;
+    border-left-color: var(--cl-orange);
+}
+
+.cl-toast--warning .cl-toast__icon {
+    background: #fdf1e1;
+    color: #d57e12;
+    color: var(--cl-orange-dark);
+}
+
+@-webkit-keyframes cl-toast-in {
+    from { opacity: 0; -webkit-transform: translateX(24px); transform: translateX(24px); }
+    to { opacity: 1; -webkit-transform: none; transform: none; }
+}
+
+@keyframes cl-toast-in {
+    from { opacity: 0; transform: translateX(24px); }
+    to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cl-toast {
+        -webkit-animation: none;
+        animation: none;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .cl-toaster {
+        top: 12px;
+        right: 10px;
+        max-width: calc(100% - 20px);
+    }
+}
+
 .cl-dialog .form-group {
     margin-bottom: 16px;
 }

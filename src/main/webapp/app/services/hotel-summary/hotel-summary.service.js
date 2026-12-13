@@ -24,7 +24,7 @@
 
             },
             getHotelSummaryFilter: function () {
-                if (hotelSummaryFilter == null) {
+                if ((hotelSummaryFilter === null || angular.isUndefined(hotelSummaryFilter))) {
                     hotelSummaryFilter = $cookies.getObject('hotel-summary-report-filter');
                     if (!hotelSummaryFilter) {
                         return {

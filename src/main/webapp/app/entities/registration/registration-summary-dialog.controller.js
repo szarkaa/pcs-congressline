@@ -1,7 +1,13 @@
-'use strict';
+(function() {
+    'use strict';
 
-angular.module('pcsApp').controller('RegistrationSummaryDialogController',
-    ['$scope', '$stateParams', '$uibModalInstance', 'summary', function($scope, $stateParams, $uibModalInstance, summary) {
+    angular
+        .module('pcsApp')
+        .controller('RegistrationSummaryDialogController', RegistrationSummaryDialogController);
+
+    RegistrationSummaryDialogController.$inject = ['$uibModalInstance', 'summary'];
+
+    function RegistrationSummaryDialogController($uibModalInstance, summary) {
         var vm = this;
         vm.summary = summary;
         vm.clear = clear;
@@ -9,4 +15,5 @@ angular.module('pcsApp').controller('RegistrationSummaryDialogController',
         function clear() {
             $uibModalInstance.dismiss('cancel');
         }
-}]);
+    }
+})();

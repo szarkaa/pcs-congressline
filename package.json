@@ -16,7 +16,6 @@
     "angular-dynamic-locale": "0.1.38",
     "angular-i18n": "1.8.3",
     "angular-loading-bar": "0.9.0",
-    "angular-notify": "github:cgross/angular-notify#v2.5.1",
     "angular-resource": "1.8.3",
     "angular-sanitize": "1.8.3",
     "angular-summernote": "0.8.1",

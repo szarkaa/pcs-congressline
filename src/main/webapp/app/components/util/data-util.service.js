@@ -5,9 +5,9 @@
         .module('pcsApp')
         .factory('DataUtils', DataUtils);
 
-    DataUtils.$inject = ['$window'];
+    DataUtils.$inject = ['$window', '$document', '$timeout'];
 
-    function DataUtils ($window) {
+    function DataUtils ($window, $document, $timeout) {
 
         var service = {
             abbreviate: abbreviate,
@@ -93,21 +93,22 @@
             var blob = createBlob(type, data);
             var url = $window.URL.createObjectURL(blob);
 
-            var link = document.createElement('a');
+            var body = $document[0].body;
+            var link = $document[0].createElement('a');
 
             link.href = url;
             link.download = fileName || 'download';
             link.style.display = 'none';
 
-            document.body.appendChild(link);
+            body.appendChild(link);
             link.click();
-            document.body.removeChild(link);
+            body.removeChild(link);
 
             // Do NOT revoke immediately.
             // Give the browser time to start the download.
-            setTimeout(function() {
+            $timeout(function() {
                 $window.URL.revokeObjectURL(url);
-            }, 1000);
+            }, 1000, false);
         }
 
         function toBase64 (file, cb) {

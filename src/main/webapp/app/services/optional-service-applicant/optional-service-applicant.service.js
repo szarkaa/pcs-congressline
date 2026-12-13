@@ -24,7 +24,7 @@
 
             },
             getOptionalServiceApplicantFilter: function () {
-                if (optionalServiceApplicantFilter == null) {
+                if ((optionalServiceApplicantFilter === null || angular.isUndefined(optionalServiceApplicantFilter))) {
                     optionalServiceApplicantFilter = $cookies.getObject('optional-service-applicant-filter');
                     if (!optionalServiceApplicantFilter) {
                         return {

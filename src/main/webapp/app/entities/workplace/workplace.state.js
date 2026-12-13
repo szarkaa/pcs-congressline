@@ -63,10 +63,10 @@
                             }
                         }
                     }).result.then(function () {
-                            $state.go('workplace', null, {reload: 'workplace'});
-                        }, function () {
-                            $state.go('workplace');
-                        });
+                        $state.go('workplace', null, {reload: 'workplace'});
+                    }, function () {
+                        $state.go('workplace');
+                    });
                 }]
             })
             .state('workplace.edit', {
@@ -88,10 +88,10 @@
                             }]
                         }
                     }).result.then(function () {
-                            $state.go('workplace', null, {reload: 'workplace'});
-                        }, function () {
-                            $state.go('^');
-                        });
+                        $state.go('workplace', null, {reload: 'workplace'});
+                    }, function () {
+                        $state.go('^');
+                    });
                 }]
             })
             .state('workplace.delete', {
@@ -112,10 +112,10 @@
                             }]
                         }
                     }).result.then(function () {
-                            $state.go('workplace', null, {reload: 'workplace'});
-                        }, function () {
-                            $state.go('^');
-                        });
+                        $state.go('workplace', null, {reload: 'workplace'});
+                    }, function () {
+                        $state.go('^');
+                    });
                 }]
             })
             .state('workplace.merge', {
@@ -163,10 +163,10 @@
                             }
                         }
                     }).result.then(function (result) {
-                            $state.go('workplace', null, {reload: true});
-                        }, function () {
-                            $state.go('^');
-                        })
+                        $state.go('workplace', null, {reload: true});
+                    }, function () {
+                        $state.go('^');
+                    });
                 }]
             });
     }

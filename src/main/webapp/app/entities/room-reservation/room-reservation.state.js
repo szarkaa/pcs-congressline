@@ -63,10 +63,10 @@
                         }
                     }
                 }).result.then(function(result) {
-                        $state.go('registration', {registrationId: registration.id}, { reload: true });
-                    }, function() {
-                        $state.go('registration', {registrationId: registration.id});
-                    })
+                    $state.go('registration', {registrationId: registration.id}, { reload: true });
+                }, function() {
+                    $state.go('registration', {registrationId: registration.id});
+                });
             }]
         })
         .state('room-reservation.shared-selection', {
@@ -92,10 +92,10 @@
                             }
                         }
                     }).result.then(function(result) {
-                            $state.go('registration', {registrationId: registration.id}, { reload: true });
-                        }, function() {
-                            $state.go('registration', {registrationId: registration.id});
-                        })
+                        $state.go('registration', {registrationId: registration.id}, { reload: true });
+                    }, function() {
+                        $state.go('registration', {registrationId: registration.id});
+                    });
                 }]
         })
         .state('room-reservation.edit', {
@@ -123,10 +123,10 @@
                         }
                     }
                 }).result.then(function(result) {
-                        $state.go('registration', {registrationId: registration.id}, { reload: true });
-                    }, function() {
-                        $state.go('registration', {registrationId: registration.id});
-                    })
+                    $state.go('registration', {registrationId: registration.id}, { reload: true });
+                }, function() {
+                    $state.go('registration', {registrationId: registration.id});
+                });
             }]
         })
         .state('room-reservation.delete', {
@@ -147,10 +147,10 @@
                         }]
                     }
                 }).result.then(function(result) {
-                        $state.go('registration', {registrationId: registration.id}, { reload: true });
-                    }, function() {
-                        $state.go('registration', {registrationId: registration.id});
-                    })
+                    $state.go('registration', {registrationId: registration.id}, { reload: true });
+                }, function() {
+                    $state.go('registration', {registrationId: registration.id});
+                });
             }]
         });
     }

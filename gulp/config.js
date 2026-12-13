@@ -22,7 +22,6 @@ var vendorPaths = {
         'datatables.net-bs/css/dataTables.bootstrap.css',
         'summernote/dist/summernote.css',
         'angular-loading-bar/build/loading-bar.css',
-        'angular-notify/dist/angular-notify.css',
         'angular-datepicker/dist/angular-datepicker.css',
         'ui-select/dist/select.css',
         'datatables.net-buttons-bs/css/buttons.bootstrap.css'
@@ -58,7 +57,6 @@ var vendorPaths = {
         'bootstrap-ui-datetime-picker/dist/datetime-picker.js',
         'ng-file-upload/dist/ng-file-upload.js',
         'ng-infinite-scroll/build/ng-infinite-scroll.js',
-        'angular-notify/dist/angular-notify.js',
         'angular-datepicker/dist/angular-datepicker.js',
         'ui-select/dist/select.js',
         'angular-datatables/dist/angular-datatables.js',

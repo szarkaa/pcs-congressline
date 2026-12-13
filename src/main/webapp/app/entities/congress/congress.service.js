@@ -10,35 +10,35 @@
         var resourceUrl =  'api/congresses/:id';
 
         return $resource(resourceUrl, {}, {
-                'query': { method: 'GET', isArray: true},
-                'queryPage': {
-                    method: 'GET',
-                    url: 'api/congresses/page',
-                    isArray: true
-                },
-                'queryStripped': { url: 'api/stripped-congresses',
-                    method: 'GET',
-                    isArray: true,
-                    transformResponse: function (data) {
+            'query': { method: 'GET', isArray: true},
+            'queryPage': {
+                method: 'GET',
+                url: 'api/congresses/page',
+                isArray: true
+            },
+            'queryStripped': { url: 'api/stripped-congresses',
+                method: 'GET',
+                isArray: true,
+                transformResponse: function (data) {
+                    data = angular.fromJson(data);
+                    for (var i = 0; i < data.length; i++) {
+                        data[i].startDate = DateUtils.convertLocalDateFromServer(data[i].startDate);
+                        data[i].endDate = DateUtils.convertLocalDateFromServer(data[i].endDate);
+                    }
+                    return data;
+                }
+            },
+            'get': {
+                method: 'GET',
+                transformResponse: function (data) {
+                    if (data) {
                         data = angular.fromJson(data);
-                        for (var i = 0; i < data.length; i++) {
-                            data[i].startDate = DateUtils.convertLocalDateFromServer(data[i].startDate);
-                            data[i].endDate = DateUtils.convertLocalDateFromServer(data[i].endDate);
-                        }
-                        return data;
+                        data.startDate = DateUtils.convertLocalDateFromServer(data.startDate);
+                        data.endDate = DateUtils.convertLocalDateFromServer(data.endDate);
                     }
-                },
-                'get': {
-                    method: 'GET',
-                    transformResponse: function (data) {
-                        if (data) {
-                            data = angular.fromJson(data);
-                            data.startDate = DateUtils.convertLocalDateFromServer(data.startDate);
-                            data.endDate = DateUtils.convertLocalDateFromServer(data.endDate);
-                        }
-                        return data;
-                    }
-                },
+                    return data;
+                }
+            },
             'getOnlineRegConfig': {
                 method: 'GET',
                 url: 'api/congresses/:id/online-reg-config'

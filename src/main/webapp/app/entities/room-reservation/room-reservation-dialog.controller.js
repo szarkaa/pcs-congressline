@@ -69,9 +69,11 @@
         }
 
         function filterChargeableItemsByCurrencyCriteria(obj) {
-            var re = new RegExp(this.searchText, 'i');
-            return (!this.registrationCurrency || this.registrationCurrency === obj.currency.currency) &&
-                (!this.searchText || re.test(obj.congressHotel.hotel.name) ||  re.test(obj.roomType));
+            // the filterChargeableItemsByCurrency filter calls this with its parameters as 'this', not the controller
+            var params = this; // eslint-disable-line angular/controller-as-vm
+            var re = new RegExp(params.searchText, 'i');
+            return (!params.registrationCurrency || params.registrationCurrency === obj.currency.currency) &&
+                (!params.searchText || re.test(obj.congressHotel.hotel.name) ||  re.test(obj.roomType));
         }
 
         function isDateEditable () {

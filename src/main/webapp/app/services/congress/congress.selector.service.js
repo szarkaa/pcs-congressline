@@ -31,7 +31,7 @@
                 $rootScope.$broadcast('pcsApp.congressSelectionChanged', selectedCongress);
             },
             getSelectedCongress: function () {
-                if (selectedCongress == null && $window.sessionStorage.getItem('selected-congress')) {
+                if (!selectedCongress && $window.sessionStorage.getItem('selected-congress')) {
                     selectedCongress = angular.fromJson($window.sessionStorage.getItem('selected-congress'));
                 }
                 return selectedCongress;

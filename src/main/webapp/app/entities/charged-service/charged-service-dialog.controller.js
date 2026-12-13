@@ -63,33 +63,33 @@
 
         function chargeableItemTypeChanged() {
             switch(vm.chargedService.paymentType) {
-                case 'REGISTRATION':
-                    for (var i = 0; i < vm.registrationRegistrationTypes.length; i++) {
-                        if (vm.registrationRegistrationTypes[i].id === vm.chargedService.chargeableItemId) {
-                            vm.selectedChargeableItem = vm.registrationRegistrationTypes[i];
-                            setDefaultPrice();
-                            break;
-                        }
+            case 'REGISTRATION':
+                for (var i = 0; i < vm.registrationRegistrationTypes.length; i++) {
+                    if (vm.registrationRegistrationTypes[i].id === vm.chargedService.chargeableItemId) {
+                        vm.selectedChargeableItem = vm.registrationRegistrationTypes[i];
+                        setDefaultPrice();
+                        break;
                     }
-                    break;
-                case 'HOTEL':
-                    for (var i = 0; i < vm.roomReservations.length; i++) {
-                        if (vm.roomReservations[i].id === vm.chargedService.chargeableItemId) {
-                            vm.selectedChargeableItem = vm.roomReservations[i];
-                            setDefaultPrice();
-                            break;
-                        }
+                }
+                break;
+            case 'HOTEL':
+                for (i = 0; i < vm.roomReservations.length; i++) {
+                    if (vm.roomReservations[i].id === vm.chargedService.chargeableItemId) {
+                        vm.selectedChargeableItem = vm.roomReservations[i];
+                        setDefaultPrice();
+                        break;
                     }
-                    break;
-                case 'OPTIONAL_SERVICE':
-                    for (var i = 0; i < vm.orderedOptionalServices.length; i++) {
-                        if (vm.orderedOptionalServices[i].id === vm.chargedService.chargeableItemId) {
-                            vm.selectedChargeableItem = vm.orderedOptionalServices[i];
-                            setDefaultPrice();
-                            break;
-                        }
+                }
+                break;
+            case 'OPTIONAL_SERVICE':
+                for (i = 0; i < vm.orderedOptionalServices.length; i++) {
+                    if (vm.orderedOptionalServices[i].id === vm.chargedService.chargeableItemId) {
+                        vm.selectedChargeableItem = vm.orderedOptionalServices[i];
+                        setDefaultPrice();
+                        break;
                     }
-                    break;
+                }
+                break;
             }
         }
 
@@ -98,27 +98,27 @@
             vm.chargedService.amount = null;
 
             switch(vm.chargedService.paymentType) {
-                case 'REGISTRATION':
-                    if (vm.registrationRegistrationTypes.length === 1) {
-                        vm.selectedChargeableItem = vm.registrationRegistrationTypes[0];
-                        vm.chargedService.chargeableItemId = vm.selectedChargeableItem.id;
-                        vm.chargeableItemTypeChanged();
-                    }
-                    break;
-                case 'HOTEL':
-                    if (vm.roomReservations.length === 1) {
-                        vm.selectedChargeableItem = vm.roomReservations[0];
-                        vm.chargedService.chargeableItemId = vm.selectedChargeableItem.id;
-                        vm.chargeableItemTypeChanged();
-                    }
-                    break;
-                case 'OPTIONAL_SERVICE':
-                    if (vm.orderedOptionalServices.length === 1) {
-                        vm.selectedChargeableItem = vm.orderedOptionalServices[0];
-                        vm.chargedService.chargeableItemId = vm.selectedChargeableItem.id;
-                        vm.chargeableItemTypeChanged();
-                    }
-                    break;
+            case 'REGISTRATION':
+                if (vm.registrationRegistrationTypes.length === 1) {
+                    vm.selectedChargeableItem = vm.registrationRegistrationTypes[0];
+                    vm.chargedService.chargeableItemId = vm.selectedChargeableItem.id;
+                    vm.chargeableItemTypeChanged();
+                }
+                break;
+            case 'HOTEL':
+                if (vm.roomReservations.length === 1) {
+                    vm.selectedChargeableItem = vm.roomReservations[0];
+                    vm.chargedService.chargeableItemId = vm.selectedChargeableItem.id;
+                    vm.chargeableItemTypeChanged();
+                }
+                break;
+            case 'OPTIONAL_SERVICE':
+                if (vm.orderedOptionalServices.length === 1) {
+                    vm.selectedChargeableItem = vm.orderedOptionalServices[0];
+                    vm.chargedService.chargeableItemId = vm.selectedChargeableItem.id;
+                    vm.chargeableItemTypeChanged();
+                }
+                break;
             }
         }
 

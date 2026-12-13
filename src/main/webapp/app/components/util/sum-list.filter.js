@@ -2,7 +2,7 @@ angular.module('pcsApp')
 .filter('sumByKey', function () {
     return function(data, key) {
         var i, sum = 0;
-        if (typeof data === 'undefined' || typeof key === 'undefined') {
+        if (angular.isUndefined(data) || angular.isUndefined(key)) {
             return sum;
         }
 

@@ -5,9 +5,9 @@
         .module('pcsApp')
         .controller('OnlineRegController', OnlineRegController);
 
-    OnlineRegController.$inject = ['$timeout', '$filter', '$scope', '$state', '$stateParams', '$translate', 'tmhDynamicLocale', 'congress', 'registration', 'OnlineReg', 'DataUtils'];
+    OnlineRegController.$inject = ['$timeout', '$filter', '$scope', '$state', '$stateParams', '$translate', '$window', '$document', '$log', 'tmhDynamicLocale', 'congress', 'registration', 'OnlineReg', 'DataUtils'];
 
-    function OnlineRegController ($timeout, $filter, $scope, $state, $stateParams, $translate, tmhDynamicLocale, congress, registration, OnlineReg, DataUtils) {
+    function OnlineRegController ($timeout, $filter, $scope, $state, $stateParams, $translate, $window, $document, $log, tmhDynamicLocale, congress, registration, OnlineReg, DataUtils) {
         var vm = this;
         vm.isSending = false;
         vm.isSubmitSuccess = false;
@@ -194,7 +194,7 @@
             }
 
             var oss = vm.registration.optionalServices;
-            for (var prop in oss) {
+            for (prop in oss) {
                 if (oss.hasOwnProperty(prop) && oss[prop]) {
                     var optionalServiceVM = { optionalServiceId: prop, participants: oss[prop]};
                     reg.optionalServices.push(optionalServiceVM);
@@ -202,7 +202,7 @@
             }
 
             var cq = vm.registration.customAnswers;
-            for (var prop in cq) {
+            for (prop in cq) {
                 if (cq.hasOwnProperty(prop) && cq[prop]) {
                     var customAnswerVM = { question: { id: prop }, answer: cq[prop]};
                     reg.customAnswers.push(customAnswerVM);
@@ -277,19 +277,19 @@
             var grandTotal = calculateRTSubTotal() + calculateHRSubTotal() + calculateOSSubTotal();
             if (vm.config.paymentSupplier === 'STRIPE' && grandTotal > 0) {
                 try {
-                    var stripe = Stripe(vm.config.stripePublicKey);
+                    var stripe = $window.Stripe(vm.config.stripePublicKey);
                     stripe.redirectToCheckout({sessionId: result.sessionId})
                         .then(function (result) {
                             // If redirection fails, display an error to the customer.
                             if (result.error) {
-                                var displayError = document.getElementById('error-message');
+                                var displayError = $document[0].getElementById('error-message');
                                 displayError.textContent = result.error.message;
                             }
                         });
                 }
                 catch (e) {
-                    alert('Unexpected error during the online payment process, please contact the congress organizer!');
-                    console.error(e);
+                    $window.alert('Unexpected error during the online payment process, please contact the congress organizer!');
+                    $log.error(e);
                 }
             }
             else {
@@ -325,15 +325,20 @@
                     }
                     hotel.rooms.push(room);
                 }
-                hotels.push(hotel)
+                hotels.push(hotel);
             }
             return hotels;
+        }
+
+        // ids come as numbers from the server, but as strings from radio button values and object keys
+        function sameId(a, b) {
+            return a !== null && angular.isDefined(a) && b !== null && angular.isDefined(b) && String(a) === String(b);
         }
 
         function getRegTypeById(id) {
             if (!vm.registrationTypes) return null;
             for (var i = 0; i < vm.registrationTypes.length; i++) {
-                if (vm.registrationTypes[i].id == id) {
+                if (sameId(vm.registrationTypes[i].id, id)) {
                     return vm.registrationTypes[i];
                 }
             }
@@ -346,11 +351,11 @@
                 var hotel = hotelRooms[i];
                 for (var j = 0; j < hotel.rooms.length; j++) {
 
-                    if (hotel.rooms[j].single && hotel.rooms[j].single.id == id) {
+                    if (hotel.rooms[j].single && sameId(hotel.rooms[j].single.id, id)) {
                         return hotel.rooms[j].single;
                     }
 
-                    if (hotel.rooms[j].double && hotel.rooms[j].double.id == id) {
+                    if (hotel.rooms[j].double && sameId(hotel.rooms[j].double.id, id)) {
                         return hotel.rooms[j].double;
                     }
                 }
@@ -361,7 +366,7 @@
         function getOptionalServiceById(id) {
             if (!vm.optionalServices) return null;
             for (var i = 0; i < vm.optionalServices.length; i++) {
-                if (vm.optionalServices[i].id == id) {
+                if (sameId(vm.optionalServices[i].id, id)) {
                     return vm.optionalServices[i];
                 }
             }
@@ -590,11 +595,11 @@
         }
 
         function isCardDataRequired() {
-            return vm.registration.cardType == 'AMEX';
+            return vm.registration.cardType === 'AMEX';
         }
 
         function isCheckDataRequired() {
-            return vm.registration.paymentMethod == 'CHECK';
+            return vm.registration.paymentMethod === 'CHECK';
         }
 
         function isHotelRoomDatesRequired() {
@@ -602,7 +607,7 @@
         }
 
         function resetPaymentMethodState() {
-            if (vm.registration.paymentMethod != 'CARD') {
+            if (vm.registration.paymentMethod !== 'CARD') {
                 vm.registration.cardType = null;
                 vm.registration.cardHolderName = null;
                 vm.registration.cardHolderAddress = null;
@@ -612,7 +617,7 @@
         }
 
         function openRoomExternalLink(room) {
-            window.open(room.onlineExternalLink, '_blank');
+            $window.open(room.onlineExternalLink, '_blank');
         }
 
         function getFileExtension(fileName) {
@@ -703,12 +708,12 @@
         }
 
         function isRegTypeSelected(rt) {
-            if (rt.registrationType != 'ACCOMPANYING_FEE') {
+            if (rt.registrationType !== 'ACCOMPANYING_FEE') {
                 return false;
             }
             var selectedRegType = vm.registration.extraRegTypes;
             for (var prop in selectedRegType) {
-                if (selectedRegType.hasOwnProperty(prop) && prop == rt.id && selectedRegType[prop] && selectedRegType[prop].length) {
+                if (selectedRegType.hasOwnProperty(prop) && sameId(prop, rt.id) && selectedRegType[prop] && selectedRegType[prop].length) {
                     return true;
                 }
             }
@@ -716,7 +721,7 @@
         }
 
         function selectExtraRegType(rt) {
-            if (vm.registration.extraRegTypes[rt.id + ''] != null && rt.registrationType == 'ACCOMPANYING_FEE') {
+            if (vm.registration.extraRegTypes[rt.id + ''] && rt.registrationType === 'ACCOMPANYING_FEE') {
                 addAccPeople(rt.id);
             }
         }
@@ -746,7 +751,7 @@
         }
 
         function setRegTypeRadioButtonValue (event) {
-            if (vm.registration.regType == event.target.value) {
+            if (sameId(vm.registration.regType, event.target.value)) {
                 vm.registration.regType = null;
 
             }
@@ -756,11 +761,11 @@
         }
 
         function isRegTypeRadioButtonChecked(id) {
-            return vm.registration.regType == id;
+            return sameId(vm.registration.regType, id);
         }
 
         function setRoomRadioButtonValue (event) {
-            if (vm.registration.room == event.target.value) {
+            if (sameId(vm.registration.room, event.target.value)) {
                 vm.registration.room = null;
 
             }
@@ -770,21 +775,21 @@
         }
 
         function isRoomRadioButtonChecked(id) {
-            return vm.registration.room == id;
+            return sameId(vm.registration.room, id);
         }
 
         function hasExtraSecondRegFeeValue() {
             for (var i = 0; vm.registrationTypes && i < vm.registrationTypes.length; i++) {
-               if (vm.registrationTypes[i].onlineType === 'EXTRA' && vm.registrationTypes[i].secondRegFee) {
-                   return true;
-               }
+                if (vm.registrationTypes[i].onlineType === 'EXTRA' && vm.registrationTypes[i].secondRegFee) {
+                    return true;
+                }
             }
             return false;
         }
 
         function openCongressWebsite() {
             // no String.prototype.startsWith: this page has to run on old browsers as well
-            window.open(/^https?:\/\//i.test(vm.congress.website) ? vm.congress.website : 'http://' + vm.congress.website, '_blank');
+            $window.open(/^https?:\/\//i.test(vm.congress.website) ? vm.congress.website : 'http://' + vm.congress.website, '_blank');
         }
 
         function isEmailIdentical () {
@@ -799,20 +804,20 @@
         function hasSelectableValuesByLanguage(fieldName) {
             var text;
             switch(vm.language) {
-                case "hu":
-                    text = 'Hu';
-                    break;
-                case "en":
-                    text = 'En';
-                    break;
-                case "es":
-                    text = 'Es';
-                    break;
-                case "pt":
-                    text = 'Pt';
-                    break;
-                default:
-                    text = 'Hu';
+            case "hu":
+                text = 'Hu';
+                break;
+            case "en":
+                text = 'En';
+                break;
+            case "es":
+                text = 'Es';
+                break;
+            case "pt":
+                text = 'Pt';
+                break;
+            default:
+                text = 'Hu';
             }
             return vm.config[fieldName + text + 'Values'] && vm.config[fieldName + text + 'Values'].length;
         }
@@ -820,20 +825,20 @@
         function getSelectableValuesByLanguage(fieldName) {
             var text;
             switch(vm.language) {
-                case "hu":
-                    text = 'Hu';
-                    break;
-                case "en":
-                    text = 'En';
-                    break;
-                case "es":
-                    text = 'Es';
-                    break;
-                case "pt":
-                    text = 'Pt';
-                    break;
-                default:
-                    text = 'Hu';
+            case "hu":
+                text = 'Hu';
+                break;
+            case "en":
+                text = 'En';
+                break;
+            case "es":
+                text = 'Es';
+                break;
+            case "pt":
+                text = 'Pt';
+                break;
+            default:
+                text = 'Hu';
             }
             return vm.config[fieldName + text + 'Values'];
         }
@@ -907,20 +912,20 @@
         function getValueByLanguage(fieldName) {
             var text;
             switch(vm.language) {
-                case "hu":
-                    text = vm.config[fieldName + 'Hu'];
-                    break;
-                case "en":
-                    text = vm.config[fieldName + 'En'];
-                    break;
-                case "es":
-                    text = vm.config[fieldName + 'Es'];
-                    break;
-                case "pt":
-                    text = vm.config[fieldName + 'Pt'];
-                    break;
-                default:
-                    text = vm.config[fieldName + 'Hu'];
+            case "hu":
+                text = vm.config[fieldName + 'Hu'];
+                break;
+            case "en":
+                text = vm.config[fieldName + 'En'];
+                break;
+            case "es":
+                text = vm.config[fieldName + 'Es'];
+                break;
+            case "pt":
+                text = vm.config[fieldName + 'Pt'];
+                break;
+            default:
+                text = vm.config[fieldName + 'Hu'];
             }
             return text;
         }
@@ -937,20 +942,20 @@
         function getCustomerInformationFilename() {
             var text;
             switch(vm.language) {
-                case "hu":
-                    text = 'congressline_vasarloi_tajekoztato.pdf';
-                    break;
-                case "en":
-                    text = 'congressline_customer_information.pdf'
-                    break;
-                case "es":
-                    text = 'congressline_customer_information.pdf'
-                    break;
-                case "pt":
-                    text = 'congressline_customer_information.pdf'
-                    break;
-                default:
-                    text = 'congressline_vasarloi_tajekoztato.pdf';
+            case "hu":
+                text = 'congressline_vasarloi_tajekoztato.pdf';
+                break;
+            case "en":
+                text = 'congressline_customer_information.pdf';
+                break;
+            case "es":
+                text = 'congressline_customer_information.pdf';
+                break;
+            case "pt":
+                text = 'congressline_customer_information.pdf';
+                break;
+            default:
+                text = 'congressline_vasarloi_tajekoztato.pdf';
             }
             return text;
         }
@@ -958,20 +963,20 @@
         function getPrivacyPolicyFilename() {
             var text;
             switch(vm.language) {
-                case "hu":
-                    text = 'adatkezelesi-tajekoztato/';
-                    break;
-                case "en":
-                    text = 'en/privacy-policy/';
-                    break;
-                case "es":
-                    text = 'en/privacy-policy/';
-                    break;
-                case "pt":
-                    text = 'en/privacy-policy/';
-                    break;
-                default:
-                    text = 'adatkezelesi-tajekoztato/';
+            case "hu":
+                text = 'adatkezelesi-tajekoztato/';
+                break;
+            case "en":
+                text = 'en/privacy-policy/';
+                break;
+            case "es":
+                text = 'en/privacy-policy/';
+                break;
+            case "pt":
+                text = 'en/privacy-policy/';
+                break;
+            default:
+                text = 'adatkezelesi-tajekoztato/';
             }
             return text;
         }

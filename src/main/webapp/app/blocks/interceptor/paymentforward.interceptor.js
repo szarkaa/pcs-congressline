@@ -5,9 +5,9 @@
         .module('pcsApp')
         .factory('paymentForwardInterceptor', paymentForwardInterceptor);
 
-    paymentForwardInterceptor.$inject = ['$q', '$injector'];
+    paymentForwardInterceptor.$inject = ['$q', '$injector', '$window'];
 
-    function paymentForwardInterceptor ($q, $injector) {
+    function paymentForwardInterceptor ($q, $injector, $window) {
         var service = {
             response: response
         };
@@ -19,7 +19,7 @@
             if (angular.isString(redirectHeader)) {
                 // console.log(redirectHeader);
                 if (redirectHeader) {
-                    document.location.href = redirectHeader;
+                    $window.location.href = redirectHeader;
                     return;
                 }
             }

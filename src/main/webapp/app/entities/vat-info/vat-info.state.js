@@ -180,10 +180,10 @@
                         }
                     }
                 }).result.then(function() {
-                        $state.go('congress-vat-info', null, { reload: 'congress-vat-info' });
-                    }, function() {
-                        $state.go('congress-vat-info');
-                    });
+                    $state.go('congress-vat-info', null, { reload: 'congress-vat-info' });
+                }, function() {
+                    $state.go('congress-vat-info');
+                });
             }]
         })
         .state('congress-vat-info.edit', {
@@ -205,10 +205,10 @@
                         }]
                     }
                 }).result.then(function() {
-                        $state.go('congress-vat-info', null, { reload: 'congress-vat-info' });
-                    }, function() {
-                        $state.go('^');
-                    });
+                    $state.go('congress-vat-info', null, { reload: 'congress-vat-info' });
+                }, function() {
+                    $state.go('^');
+                });
             }]
         })
         .state('congress-vat-info.delete', {
@@ -229,10 +229,10 @@
                         }]
                     }
                 }).result.then(function() {
-                        $state.go('congress-vat-info', null, { reload: 'congress-vat-info' });
-                    }, function() {
-                        $state.go('^');
-                    });
+                    $state.go('congress-vat-info', null, { reload: 'congress-vat-info' });
+                }, function() {
+                    $state.go('^');
+                });
             }]
         });
 

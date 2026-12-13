@@ -24,7 +24,7 @@
 
             },
             getRoomReservationByParticipantFilter: function () {
-                if (roomReservationByParticipantFilter == null) {
+                if ((roomReservationByParticipantFilter === null || angular.isUndefined(roomReservationByParticipantFilter))) {
                     roomReservationByParticipantFilter = $cookies.getObject('room-reservation-by-participant-filter');
                     if (!roomReservationByParticipantFilter) {
                         return {

@@ -26,7 +26,7 @@
 
             },
             getGroupDiscountItemFilter: function () {
-                if (groupDiscountItemFilter == null) {
+                if ((groupDiscountItemFilter === null || angular.isUndefined(groupDiscountItemFilter))) {
                     groupDiscountItemFilter = $cookies.getObject('group-discount-item-filter');
                     if (!groupDiscountItemFilter) {
                         return {
@@ -39,7 +39,7 @@
                 return groupDiscountItemFilter;
             },
             resetSelectedItems: function () {
-                if (groupDiscountItemFilter != null) {
+                if (groupDiscountItemFilter !== null && angular.isDefined(groupDiscountItemFilter)) {
                     groupDiscountItemFilter.selectedChargeableItemIds = {};
                 }
             }

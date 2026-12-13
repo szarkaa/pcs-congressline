@@ -43,7 +43,7 @@
             data: {
                 authorities: ['ROLE_USER']
             },
-                onEnter: ['$stateParams', '$state', '$uibModal', 'registrationRegistrationType', function($stateParams, $state, $uibModal, registrationRegistrationType) {
+            onEnter: ['$stateParams', '$state', '$uibModal', 'registrationRegistrationType', function($stateParams, $state, $uibModal, registrationRegistrationType) {
                 $uibModal.open({
                     templateUrl: 'app/entities/acc-people/acc-people-dialog.html',
                     controller: 'AccPeopleDialogController',

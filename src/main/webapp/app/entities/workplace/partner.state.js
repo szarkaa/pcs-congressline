@@ -63,10 +63,10 @@
                             }
                         }
                     }).result.then(function(result) {
-                            $state.go('partner', null, { reload: 'partner' });
-                        }, function() {
-                            $state.go('partner');
-                        })
+                        $state.go('partner', null, { reload: 'partner' });
+                    }, function() {
+                        $state.go('partner');
+                    });
                 }]
             })
             .state('partner.edit', {
@@ -88,10 +88,10 @@
                             }]
                         }
                     }).result.then(function(result) {
-                            $state.go('partner', null, { reload: 'partner' });
-                        }, function() {
-                            $state.go('^');
-                        })
+                        $state.go('partner', null, { reload: 'partner' });
+                    }, function() {
+                        $state.go('^');
+                    });
                 }]
             })
             .state('partner.delete', {
@@ -112,10 +112,10 @@
                             }]
                         }
                     }).result.then(function(result) {
-                            $state.go('partner', null, { reload: true });
-                        }, function() {
-                            $state.go('^');
-                        })
+                        $state.go('partner', null, { reload: true });
+                    }, function() {
+                        $state.go('^');
+                    });
                 }]
             });
     }

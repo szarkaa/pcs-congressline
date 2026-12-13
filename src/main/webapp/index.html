@@ -14,7 +14,6 @@
     <link rel="stylesheet" href="content/vendor/datatables.net-bs/css/dataTables.bootstrap.css">
     <link rel="stylesheet" href="content/vendor/summernote/dist/summernote.css">
     <link rel="stylesheet" href="content/vendor/angular-loading-bar/build/loading-bar.css">
-    <link rel="stylesheet" href="content/vendor/angular-notify/dist/angular-notify.css">
     <link rel="stylesheet" href="content/vendor/angular-datepicker/dist/angular-datepicker.css">
     <link rel="stylesheet" href="content/vendor/ui-select/dist/select.css">
     <link rel="stylesheet" href="content/vendor/datatables.net-buttons-bs/css/buttons.bootstrap.css">
@@ -41,6 +40,7 @@
     <![endif]-->
     <!-- Wrapper-->
     <div id="wrapper" class="stretch-background" ui-view="base"></div>
+    <cl-toaster></cl-toaster>
     <!-- End wrapper-->
 
     <!-- Google Analytics: uncomment and change UA-XXXXX-X to be your site's ID.
@@ -85,7 +85,6 @@
     <script src="content/vendor/bootstrap-ui-datetime-picker/dist/datetime-picker.js"></script>
     <script src="content/vendor/ng-file-upload/dist/ng-file-upload.js"></script>
     <script src="content/vendor/ng-infinite-scroll/build/ng-infinite-scroll.js"></script>
-    <script src="content/vendor/angular-notify/dist/angular-notify.js"></script>
     <script src="content/vendor/angular-datepicker/dist/angular-datepicker.js"></script>
     <script src="content/vendor/ui-select/dist/select.js"></script>
     <script src="content/vendor/angular-datatables/dist/angular-datatables.js"></script>
@@ -433,6 +432,7 @@
     <script src="app/components/email-address-modal/email-address-modal.service.js"></script>
     <script src="app/components/email-address-modal/email-address-modal.controller.js"></script>
     <script src="app/components/alert/dialog-error.component.js"></script>
+    <script src="app/components/alert/cl-toaster.component.js"></script>
     <script src="app/components/alert/alert-error.directive.js"></script>
     <script src="app/components/alert/alert.service.js"></script>
     <script src="app/components/alert/alert.directive.js"></script>

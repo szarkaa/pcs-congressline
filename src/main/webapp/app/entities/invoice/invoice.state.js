@@ -121,10 +121,10 @@
                         }
                     }
                 }).result.then(function(result) {
-                        $state.go('invoice.setup');
-                    }, function() {
-                        $state.go('invoice.setup');
-                    })
+                    $state.go('invoice.setup');
+                }, function() {
+                    $state.go('invoice.setup');
+                });
             }]
         })
         .state('invoice.set-payment-date', {
@@ -174,10 +174,10 @@
                         }]
                     }
                 }).result.then(function(result) {
-                        $state.go('invoice', null, { reload: true });
-                    }, function() {
-                        $state.go('^');
-                    })
+                    $state.go('invoice', null, { reload: true });
+                }, function() {
+                    $state.go('^');
+                });
             }]
         });
     }

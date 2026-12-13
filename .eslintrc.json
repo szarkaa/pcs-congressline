@@ -9,6 +9,12 @@
     "node": true,
     "browser": true
   },
+  // browser built-ins newer than ES5 that the app uses; ES2015 syntax (arrow functions, let/const) stays out,
+  // as the app is not transpiled and the public online registration pages must run on old browsers
+  "globals": {
+    "Set": false,
+    "Uint8Array": false
+  },
   // severity for a rule should be one of the following: 0 = off, 1 = warning, 2 = error
   "rules": {
     // coding style

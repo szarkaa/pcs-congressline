@@ -33,7 +33,7 @@
                     return Registration.queryVMByCongress({id : CongressSelector.getSelectedCongress().id});
                 }],
                 registration: ['$stateParams', 'Registration', function($stateParams, Registration) {
-                    if($stateParams.registrationId && $stateParams.registrationId != 0) {
+                    if($stateParams.registrationId && Number($stateParams.registrationId) !== 0) {
                         return Registration.get({id : $stateParams.registrationId}).$promise;
                     }
                     else {
@@ -260,10 +260,10 @@
                     registration.email = registration.workplace.email;
 
                     workplaces.push(result);
-                        $state.go('registration.new');
-                    }, function() {
-                        $state.go('registration.new');
-                    })
+                    $state.go('registration.new');
+                }, function() {
+                    $state.go('registration.new');
+                });
             }]
         })
         .state('registration.edit.workplace-new', {
@@ -305,10 +305,10 @@
                     registration.email = registration.workplace.email;
 
                     workplaces.push(result);
-                        $state.go('registration.edit');
-                    }, function() {
-                        $state.go('registration.edit');
-                    })
+                    $state.go('registration.edit');
+                }, function() {
+                    $state.go('registration.edit');
+                });
             }]
         })
         .state('registration.new.country-new', {
@@ -391,16 +391,17 @@
                         }]
                     }
                 }).result.then(function(result) {
-                        $state.go('registration', {registrationId: registration.id});
-                    }, function() {
-                        $state.go('registration', {registrationId: registration.id});
-                    })
+                    $state.go('registration', {registrationId: registration.id});
+                }, function() {
+                    $state.go('registration', {registrationId: registration.id});
+                });
             }]
         });
     }
 
     function stateChangeStart($rootScope, $state, Registration, CongressSelector, RegIdStorage) {
-        $rootScope.$on('$stateChangeStart', function (event, toState, toParams) {
+        // registered once for the app's lifetime, so it is never unbound
+        $rootScope.$on('$stateChangeStart', function (event, toState, toParams) { // eslint-disable-line angular/on-watch
             if (toState.name === 'registration' && !toParams.registrationId) {
                 event.preventDefault();
                 if (RegIdStorage.getLastRegId()) {
@@ -408,9 +409,9 @@
                 }
                 else {
                     Registration.getDefault({id: CongressSelector.getSelectedCongress().id}, function (result) {
-                            RegIdStorage.setLastRegId(result.id);
-                            $state.go('registration', {registrationId: result.id});
-                        },
+                        RegIdStorage.setLastRegId(result.id);
+                        $state.go('registration', {registrationId: result.id});
+                    },
                         function (result) {
                             $state.go('registration', {registrationId: 0});
                         });

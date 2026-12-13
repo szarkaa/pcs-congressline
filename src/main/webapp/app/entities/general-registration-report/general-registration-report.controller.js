@@ -126,7 +126,7 @@
         }
 
         function buildReportFilter(reportFilter) {
-            return B64Encoder.encode(JSON.stringify({
+            return B64Encoder.encode(angular.toJson({
                 regId: reportFilter.regId,
                 lastName: reportFilter.lastName,
                 firstName: reportFilter.firstName,
@@ -167,8 +167,8 @@
         function load(keepSelection) {
             vm.isLoading = true;
             GeneralRegistrationReport.query({
-                    query: buildReportFilter(vm.reportFilter)
-                },
+                query: buildReportFilter(vm.reportFilter)
+            },
                 function (result) {
                     vm.reportList = result;
                     vm.isLoading = false;

@@ -19,7 +19,6 @@
             // jhipster-needle-angularjs-add-module JHipster will add new module here
             'angular-loading-bar',
             'ui.select',
-            'cgNotify',
             'datatables',
             'datatables.buttons',
             'summernote'

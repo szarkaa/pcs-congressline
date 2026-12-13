@@ -43,7 +43,7 @@
                 $scope.editableTextValue = $scope.editableTextList[$scope.editableTextIdx];
                 $timeout(function () {
                     // angular.element('.input-group:eq(0)>input').focus();
-                    $scope.$apply()
+                    $scope.$apply();
                 });
             };
 

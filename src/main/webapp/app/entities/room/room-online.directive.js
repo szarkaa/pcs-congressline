@@ -56,17 +56,22 @@
         }
     }
 
+    // ids come as numbers from the server, but may be strings in the directive's bindings
+    function sameId(a, b) {
+        return a !== null && angular.isDefined(a) && b !== null && angular.isDefined(b) && String(a) === String(b);
+    }
+
     function getRoomById(hotelRooms, id) {
         if (!hotelRooms) return null;
         for (var i = 0; i < hotelRooms.length; i++) {
             var hotel = hotelRooms[i];
             for (var j = 0; j < hotel.rooms.length; j++) {
 
-                if (hotel.rooms[j].single && hotel.rooms[j].single.id == id) {
+                if (hotel.rooms[j].single && sameId(hotel.rooms[j].single.id, id)) {
                     return hotel.rooms[j].single;
                 }
 
-                if (hotel.rooms[j].double && hotel.rooms[j].double.id == id) {
+                if (hotel.rooms[j].double && sameId(hotel.rooms[j].double.id, id)) {
                     return hotel.rooms[j].double;
                 }
             }
