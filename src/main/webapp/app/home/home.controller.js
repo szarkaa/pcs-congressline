@@ -82,7 +82,7 @@
                     .sort(function(a, b) {
                         return new Date(b.dateOfApp) - new Date(a.dateOfApp);
                     })
-                    .slice(0, 5);
+                    .slice(0, 20);
             });
         }
 

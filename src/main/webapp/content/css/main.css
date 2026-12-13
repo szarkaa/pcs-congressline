@@ -2391,21 +2391,79 @@ div.cl-empty > p {
     font-weight: 600;
 }
 
-/* home page: recent registrations + similar workplace names side by side */
-.cl-home-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+/* home page: recent registrations + similar workplace names side by side, 50%-50%,
+   both stretched down to the footer (the page is a cl-fill-page) with their rows
+   scrolling inside the card, whether they have rows or not */
+.cl-fill-page > .cl-home-grid {
+    flex: 1 0 auto;
+    display: flex;
     gap: 18px;
-    align-items: start;
 }
 
-.cl-home-grid > .cl-card {
+/* width 0 + grow: exactly 50%-50%, and long content (a big group of similar
+   names, a wide table) can never push the page wider than the window */
+.cl-home-grid > .cl-card--fill {
+    flex: 1 1 0;
+    width: 0;
+    min-width: 0;
     margin-top: 0;
+    display: flex;
+    flex-direction: column;
 }
 
-@media (max-width: 1200px) {
-    .cl-home-grid {
-        grid-template-columns: minmax(0, 1fr);
+.cl-card--fill > .cl-similar-list {
+    flex: 1 1 0;
+    min-height: 180px;
+}
+
+/* half-width recent registrations list: a compact table without a header row, so
+   it fits its card at any width -- open-in-new-tab icon | name with "#reg id ·
+   workplace" under it (one line each, ellipsis, full text in the title tooltip) |
+   date with the status pill under it */
+.cl-table--recent {
+    table-layout: fixed;
+}
+
+.cl-table--recent td {
+    padding: 9px 8px;
+}
+
+.cl-table--recent .cl-col-action { width: 44px; }
+.cl-table--recent .cl-col-meta { width: 116px; }
+
+.cl-table--recent .cl-recent-name {
+    font-weight: 600;
+}
+
+.cl-table--recent .cl-recent-meta {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.cl-table--recent .cl-recent-meta .cl-pill {
+    margin-top: 4px;
+}
+
+.cl-ellipsis {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.cl-cell-sub {
+    margin-top: 2px;
+    font-size: 12px;
+    color: var(--cl-ink-soft);
+}
+
+/* the empty message sits at the top of an otherwise empty, stretched card */
+.cl-home-grid > .cl-card--fill > .cl-empty {
+    flex: none;
+}
+
+@media (max-width: 991px) {
+    .cl-fill-page > .cl-home-grid {
+        flex-direction: column;
     }
 }
 
@@ -2420,7 +2478,6 @@ div.cl-empty > p {
     list-style: none;
     margin: 0;
     padding: 0;
-    max-height: 320px;
     overflow-y: auto;
 }
 
@@ -2438,7 +2495,8 @@ div.cl-empty > p {
 }
 
 .cl-similar-list__names {
-    flex: 1;
+    flex: 1 1 0;
+    width: 0;
     min-width: 0;
     overflow: hidden;
     white-space: nowrap;
@@ -2621,7 +2679,6 @@ body.cl-stretch-mode #page-wrapper > div[ui-view="content"] {
 .cl-brand-mark {
     width: 32px;
     height: 36px;
-    object-fit: contain;
     flex: none;
 }
 
