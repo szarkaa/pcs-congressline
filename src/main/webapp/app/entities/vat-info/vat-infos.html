@@ -52,7 +52,7 @@
                     <td data-translate="{{'pcsApp.ChargeableItemType.' + vatInfo.chargeableItemType}}">{{vatInfo.chargeableItemType}}</td>
                     <td>
                         <div class="cl-row-actions">
-                            <button class="cl-icon-btn" type="submit" title="{{'entity.action.edit' | translate}}"
+                            <button class="cl-icon-btn cl-row-edit" type="submit" title="{{'entity.action.edit' | translate}}"
                                     ui-sref="{{ (vm.congressSpecific ? 'congress-' : '') + 'vat-info.edit({id:vatInfo.id})' }}"><i class="fa fa-pencil"></i></button>
                             <button class="cl-icon-btn cl-icon-btn--danger" type="submit" title="{{'entity.action.delete' | translate}}"
                                     ui-sref="{{ (vm.congressSpecific ? 'congress-' : '') + 'vat-info.delete({id:vatInfo.id})' }}"><i class="fa fa-trash"></i></button>

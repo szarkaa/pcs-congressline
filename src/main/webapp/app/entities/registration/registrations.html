@@ -179,7 +179,7 @@
                                     <button class="cl-icon-btn" type="button" title="{{'pcsApp.accPeople.home.manage' | translate}}"
                                             ng-if="rrt.registrationTypeType === 'ACCOMPANYING_FEE'"
                                             ui-sref="acc-people({regTypeId: rrt.id})"><i class="fa fa-users"></i></button>
-                                    <button class="cl-icon-btn" type="button" title="{{'entity.action.edit' | translate}}"
+                                    <button class="cl-icon-btn cl-row-edit" type="button" title="{{'entity.action.edit' | translate}}"
                                             ui-sref="registration-registration-type.edit({regTypeId: rrt.id})"><i class="fa fa-pencil"></i></button>
                                     <button class="cl-icon-btn cl-icon-btn--danger" type="button" title="{{'entity.action.delete' | translate}}"
                                             ui-sref="registration-registration-type.delete({regTypeId: rrt.id})"><i class="fa fa-trash"></i></button>
@@ -236,7 +236,7 @@
                                 <div class="cl-row-actions">
                                     <button class="cl-icon-btn" type="button" ng-if="rrr.comment" uib-popover="{{rrr.comment}}" popover-placement="left"
                                             popover-trigger="mouseenter" title="{{'pcsApp.roomReservation.comment' | translate}}"><i class="fa fa-info-circle"></i></button>
-                                    <button class="cl-icon-btn" type="button" title="{{'entity.action.edit' | translate}}"
+                                    <button class="cl-icon-btn cl-row-edit" type="button" title="{{'entity.action.edit' | translate}}"
                                             ui-sref="room-reservation.edit({rrrId: rrr.id})"><i class="fa fa-pencil"></i></button>
                                     <button class="cl-icon-btn cl-icon-btn--danger" type="button" title="{{'entity.action.delete' | translate}}"
                                             ui-sref="room-reservation.delete({rrrId: rrr.id})"><i class="fa fa-trash"></i></button>
@@ -277,7 +277,7 @@
                             <td>{{oos.payingGroupName}}</td>
                             <td>
                                 <div class="cl-row-actions">
-                                    <button class="cl-icon-btn" type="button" title="{{'entity.action.edit' | translate}}"
+                                    <button class="cl-icon-btn cl-row-edit" type="button" title="{{'entity.action.edit' | translate}}"
                                             ui-sref="ordered-optional-service.edit({optionalServiceId: oos.id})"><i class="fa fa-pencil"></i></button>
                                     <button class="cl-icon-btn cl-icon-btn--danger" type="button" title="{{'entity.action.delete' | translate}}"
                                             ui-sref="ordered-optional-service.delete({optionalServiceId: oos.id})"><i class="fa fa-trash"></i></button>
@@ -326,7 +326,7 @@
                                 <div class="cl-row-actions">
                                     <button class="cl-icon-btn" type="button" ng-if="chargedService.comment" uib-popover="{{chargedService.comment}}" popover-placement="left"
                                             popover-trigger="mouseenter" title="{{'pcsApp.chargedService.comment' | translate}}"><i class="fa fa-info-circle"></i></button>
-                                    <button class="cl-icon-btn" type="button" title="{{'entity.action.edit' | translate}}"
+                                    <button class="cl-icon-btn cl-row-edit" type="button" title="{{'entity.action.edit' | translate}}"
                                             ui-sref="charged-service.edit({chargedServiceId: chargedService.id})"><i class="fa fa-pencil"></i></button>
                                     <button class="cl-icon-btn cl-icon-btn--danger" type="button" title="{{'entity.action.delete' | translate}}"
                                             ui-sref="charged-service.delete({chargedServiceId: chargedService.id})"><i class="fa fa-trash"></i></button>

@@ -48,7 +48,7 @@
                     <td>{{discountCode.discountType ? ('pcsApp.OnlineDiscountCodeType.' + discountCode.discountType | translate) : ''}}</td>
                     <td>
                         <div class="cl-row-actions">
-                            <button class="cl-icon-btn" type="button" title="{{'entity.action.edit' | translate}}"
+                            <button class="cl-icon-btn cl-row-edit" type="button" title="{{'entity.action.edit' | translate}}"
                                     ui-sref="online-reg-discount-code.edit({id: discountCode.id})"><i class="fa fa-pencil"></i></button>
                             <button class="cl-icon-btn cl-icon-btn--danger" type="button" title="{{'entity.action.delete' | translate}}"
                                     ui-sref="online-reg-discount-code.delete({id: discountCode.id})"><i class="fa fa-trash"></i></button>

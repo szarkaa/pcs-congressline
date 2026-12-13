@@ -6,32 +6,41 @@
         <span data-translate="pcsApp.groupDiscountItem.message.noValidRate">Please add a valid currency rate in order to make valid invoices!</span>
     </div>
 
-    <div class="cl-kpi-grid" ng-if="vm.groupDiscountItemFilter.payingGroup && vm.hasSummary()">
+    <div class="cl-kpi-grid cl-kpi-grid--compact cl-kpi-grid--pairs" ng-if="vm.groupDiscountItemFilter.payingGroup && vm.hasSummary()">
         <div class="cl-kpi" ng-if="vm.isTypeInScope('REGISTRATION')">
             <div class="cl-kpi__badge cl-kpi__badge--orange"><i class="fa fa-tags"></i></div>
-            <div class="cl-kpi__num">{{vm.sumRegistration | number}} {{vm.currency}}</div>
-            <div class="cl-kpi__lbl">
-                <span data-translate="pcsApp.ChargeableItemType.REGISTRATION">Registration</span>
-                &middot; <span data-translate="pcsApp.groupDiscountItem.summary.paid">Group paid</span>: <strong>{{vm.groupPaidRegistration | number}} {{vm.currency}}</strong>
-                &middot; <span data-translate="pcsApp.groupDiscountItem.summary.toBePaid">To be paid</span>: <strong>{{vm.sumRegistration - vm.groupPaidRegistration | number}} {{vm.currency}}</strong>
+            <div class="cl-kpi__body">
+                <div class="cl-kpi__num">{{vm.sumRegistration | number}} {{vm.currency}} <span class="cl-kpi__cat" data-translate="pcsApp.ChargeableItemType.REGISTRATION">Registration</span></div>
+                <div class="cl-kpi__lbl">
+                    <div class="cl-kpi__pairs">
+                        <span class="cl-kpi__pair"><span data-translate="pcsApp.groupDiscountItem.summary.paid">Group paid</span>: <strong>{{vm.groupPaidRegistration | number}} {{vm.currency}}</strong></span>
+                        <span class="cl-kpi__pair"><span data-translate="pcsApp.groupDiscountItem.summary.toBePaid">To be paid</span>: <strong>{{vm.sumRegistration - vm.groupPaidRegistration | number}} {{vm.currency}}</strong></span>
+                    </div>
+                </div>
             </div>
         </div>
         <div class="cl-kpi" ng-if="vm.isTypeInScope('HOTEL')">
             <div class="cl-kpi__badge cl-kpi__badge--teal"><i class="fa fa-bed"></i></div>
-            <div class="cl-kpi__num">{{vm.sumHotel | number}} {{vm.currency}}</div>
-            <div class="cl-kpi__lbl">
-                <span data-translate="pcsApp.ChargeableItemType.HOTEL">Hotel</span>
-                &middot; <span data-translate="pcsApp.groupDiscountItem.summary.paid">Group paid</span>: <strong>{{vm.groupPaidHotel | number}} {{vm.currency}}</strong>
-                &middot; <span data-translate="pcsApp.groupDiscountItem.summary.toBePaid">To be paid</span>: <strong>{{vm.sumHotel - vm.groupPaidHotel | number}} {{vm.currency}}</strong>
+            <div class="cl-kpi__body">
+                <div class="cl-kpi__num">{{vm.sumHotel | number}} {{vm.currency}} <span class="cl-kpi__cat" data-translate="pcsApp.ChargeableItemType.HOTEL">Hotel</span></div>
+                <div class="cl-kpi__lbl">
+                    <div class="cl-kpi__pairs">
+                        <span class="cl-kpi__pair"><span data-translate="pcsApp.groupDiscountItem.summary.paid">Group paid</span>: <strong>{{vm.groupPaidHotel | number}} {{vm.currency}}</strong></span>
+                        <span class="cl-kpi__pair"><span data-translate="pcsApp.groupDiscountItem.summary.toBePaid">To be paid</span>: <strong>{{vm.sumHotel - vm.groupPaidHotel | number}} {{vm.currency}}</strong></span>
+                    </div>
+                </div>
             </div>
         </div>
         <div class="cl-kpi" ng-if="vm.isTypeInScope('OPTIONAL_SERVICE')">
             <div class="cl-kpi__badge cl-kpi__badge--pink"><i class="fa fa-cubes"></i></div>
-            <div class="cl-kpi__num">{{vm.sumOptionalService | number}} {{vm.currency}}</div>
-            <div class="cl-kpi__lbl">
-                <span data-translate="pcsApp.ChargeableItemType.OPTIONAL_SERVICE">Optional service</span>
-                &middot; <span data-translate="pcsApp.groupDiscountItem.summary.paid">Group paid</span>: <strong>{{vm.groupPaidOptionalService | number}} {{vm.currency}}</strong>
-                &middot; <span data-translate="pcsApp.groupDiscountItem.summary.toBePaid">To be paid</span>: <strong>{{vm.sumOptionalService - vm.groupPaidOptionalService | number}} {{vm.currency}}</strong>
+            <div class="cl-kpi__body">
+                <div class="cl-kpi__num">{{vm.sumOptionalService | number}} {{vm.currency}} <span class="cl-kpi__cat" data-translate="pcsApp.ChargeableItemType.OPTIONAL_SERVICE">Optional service</span></div>
+                <div class="cl-kpi__lbl">
+                    <div class="cl-kpi__pairs">
+                        <span class="cl-kpi__pair"><span data-translate="pcsApp.groupDiscountItem.summary.paid">Group paid</span>: <strong>{{vm.groupPaidOptionalService | number}} {{vm.currency}}</strong></span>
+                        <span class="cl-kpi__pair"><span data-translate="pcsApp.groupDiscountItem.summary.toBePaid">To be paid</span>: <strong>{{vm.sumOptionalService - vm.groupPaidOptionalService | number}} {{vm.currency}}</strong></span>
+                    </div>
+                </div>
             </div>
         </div>
     </div>

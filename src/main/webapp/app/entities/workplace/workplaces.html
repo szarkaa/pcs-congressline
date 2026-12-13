@@ -63,7 +63,7 @@
                     <td>{{workplace.email}}</td>
                     <td>
                         <div class="cl-row-actions">
-                            <button class="cl-icon-btn" type="submit" title="{{'entity.action.edit' | translate}}"
+                            <button class="cl-icon-btn cl-row-edit" type="submit" title="{{'entity.action.edit' | translate}}"
                                     ui-sref="{{ (vm.isPartner ? 'partner' : 'workplace') + '.edit({id:workplace.id})' }}"><i class="fa fa-pencil"></i></button>
                             <button class="cl-icon-btn" type="submit" title="{{'pcsApp.workplace.home.mergeTitle' | translate}}" ng-show="!vm.isPartner"
                                     ui-sref="workplace.merge({id:workplace.id})"><i class="fa fa-random"></i></button>

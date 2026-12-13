@@ -2395,6 +2395,29 @@ body.cl-fill-mode #page-wrapper > div[ui-view="content"] {
     right: auto;
 }
 
+/* stretch variant for single-card form pages (cl-fill-page="stretch"): no fixed
+   height, the window still scrolls a long form; a short one stretches its card
+   down to the footer. Either way the gap above the footer is the 26px under the header. */
+body.cl-stretch-mode #page-wrapper > div[ui-view="content"] {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 26px;
+}
+
+.cl-stretch-page {
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.cl-stretch-page > * {
+    flex-shrink: 0;
+}
+
+.cl-stretch-page > .cl-card--fill {
+    flex: 1 0 auto;
+}
+
 /* ---- sidebar ---- */
 .cl-sidebar {
     flex: 0 0 248px;
@@ -2953,6 +2976,45 @@ body.cl-fill-mode #page-wrapper > div[ui-view="content"] {
     font-size: 12px;
     line-height: 1.35;
     margin-top: 1px;
+}
+
+/* compact tiles with figures in the label (group financial): the category sits
+   beside the total; the "Group paid" and "To be paid" pairs share the next line,
+   split by a thin divider. A pair never breaks apart, and when a narrow tile has
+   to wrap, the divider of the pair that starts the new line is clipped away: each
+   pair carries its divider on its left and the list is shifted left by exactly
+   that much inside an overflow:hidden label. */
+.cl-kpi-grid--pairs .cl-kpi__cat {
+    margin-left: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--cl-ink-soft);
+}
+
+.cl-kpi-grid--pairs .cl-kpi__lbl {
+    white-space: normal;
+    overflow: hidden;
+}
+
+.cl-kpi-grid--pairs .cl-kpi__pairs {
+    display: flex;
+    flex-wrap: wrap;
+    margin-left: -19px;
+}
+
+.cl-kpi-grid--pairs .cl-kpi__pair {
+    margin-left: 9px;
+    white-space: nowrap;
+}
+
+.cl-kpi-grid--pairs .cl-kpi__pair:before {
+    content: '';
+    display: inline-block;
+    width: 1px;
+    height: 11px;
+    margin-right: 9px;
+    background: #d6d6da;
+    vertical-align: -1px;
 }
 
 /* boolean flags as pill toggles (registration "Properties" card) */

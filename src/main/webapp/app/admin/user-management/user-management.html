@@ -60,7 +60,7 @@
                     <td>{{user.createdDate | date:'mediumDate'}}</td>
                     <td>
                         <div class="cl-row-actions">
-                            <button class="cl-icon-btn" type="submit" title="{{'entity.action.edit' | translate}}"
+                            <button class="cl-icon-btn cl-row-edit" type="submit" title="{{'entity.action.edit' | translate}}"
                                     ui-sref="user-management.edit({login:user.login})"><i class="fa fa-pencil"></i></button>
                             <button class="cl-icon-btn cl-icon-btn--danger" type="submit" title="{{'entity.action.delete' | translate}}"
                                     ui-sref="user-management.delete({login:user.login})"><i class="fa fa-trash"></i></button>
