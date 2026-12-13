@@ -93,7 +93,7 @@ public class CountryResource {
     @SuppressWarnings("MissingJavadocMethod")
     @GetMapping("/countries/page")
     public ResponseEntity<List<Country>> getPage(@RequestParam(required = false) String keyword,
-            @PageableDefault(size = 15, sort = "name") Pageable pageable) throws URISyntaxException {
+            @PageableDefault(size = 20, sort = "name") Pageable pageable) throws URISyntaxException {
         log.debug("REST request to get a page of Countries, keyword: {}", keyword);
         String effectiveKeyword = keyword == null ? "" : keyword;
         Page<Country> page = countryRepository.search(effectiveKeyword, pageable);

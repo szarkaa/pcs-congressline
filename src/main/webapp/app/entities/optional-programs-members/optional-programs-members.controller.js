@@ -27,7 +27,6 @@
         vm.table = ClTable.createLocalState({
             key: 'optional-programs-members',
             defaultSortField: 'name',
-            pageSize: 20,
             rows: function () {
                 return vm.rows;
             },

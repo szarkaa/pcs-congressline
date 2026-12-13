@@ -77,7 +77,7 @@ public class MiscServiceResource {
     @SuppressWarnings("MissingJavadocMethod")
     @GetMapping("/misc-services/congress/{id}/page")
     public ResponseEntity<List<MiscServiceDTO>> getPageByCongressId(@PathVariable Long id, @RequestParam(required = false) String keyword,
-            @PageableDefault(size = 15, sort = "name") Pageable pageable) throws URISyntaxException {
+            @PageableDefault(size = 20, sort = "name") Pageable pageable) throws URISyntaxException {
         log.debug("REST request to get a page of misc services by congress id: {}, keyword: {}", id, keyword);
         Page<MiscService> page = service.findPageByCongressId(id, keyword, pageable);
         List<MiscServiceDTO> dtos = page.getContent().stream().map(MiscServiceDTO::new).toList();

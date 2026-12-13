@@ -107,7 +107,7 @@ public class MiscInvoiceResource {
     @SuppressWarnings("MissingJavadocMethod")
     @GetMapping("/misc-invoices/congress/{id}/page")
     public ResponseEntity<List<MiscInvoiceDTO>> getPageByCongressId(@PathVariable Long id, @RequestParam(required = false) String keyword,
-            @PageableDefault(size = 15, sort = "invoice.invoiceNumber", direction = Sort.Direction.DESC) Pageable pageable) throws URISyntaxException {
+            @PageableDefault(size = 20, sort = "invoice.invoiceNumber", direction = Sort.Direction.DESC) Pageable pageable) throws URISyntaxException {
         log.debug("REST request to get a page of misc invoices by congress id: {}, keyword: {}", id, keyword);
         Page<MiscInvoiceDTO> page = miscInvoiceService.findPageByCongressId(id, keyword, pageable);
         HttpHeaders headers = PaginationUtil.generatePaginationHttpHeaders(page, "/api/misc-invoices/congress/" + id + "/page");

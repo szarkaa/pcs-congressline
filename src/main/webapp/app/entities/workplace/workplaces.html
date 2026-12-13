@@ -1,7 +1,7 @@
-<div ng-cloak>
+<div cl-fill-page ng-cloak>
     <jhi-alert></jhi-alert>
 
-    <div class="cl-card">
+    <div class="cl-card cl-card--fill">
         <div class="cl-card__head">
             <h3><i class="fa fa-building"></i> <span data-translate="pcsApp.workplace.home.title">Workplaces</span></h3>
             <a class="cl-btn cl-btn--primary" ui-sref="{{ (vm.isPartner ? 'partner' : 'workplace') + '.new' }}">
@@ -12,67 +12,69 @@
 
         <cl-search-box state="vm.table" placeholder="{{'pcsApp.workplace.home.search' | translate}}"></cl-search-box>
 
-        <table class="cl-table" ng-if="vm.table.totalItems">
-            <thead>
-            <tr>
-                <th cl-sort-th="name" sort-state="vm.table">
-                    <span data-translate="pcsApp.workplace.name">Name</span>
-                    <i class="fa cl-sort-icon"></i>
-                </th>
-                <th cl-sort-th="vatRegNumber" sort-state="vm.table">
-                    <span data-translate="pcsApp.workplace.vatRegNumber">Vat Reg Number</span>
-                    <i class="fa cl-sort-icon"></i>
-                </th>
-                <th cl-sort-th="country.name" sort-state="vm.table">
-                    <span data-translate="pcsApp.workplace.country">Country</span>
-                    <i class="fa cl-sort-icon"></i>
-                </th>
-                <th cl-sort-th="zipCode" sort-state="vm.table">
-                    <span data-translate="pcsApp.workplace.zipCode">Zip code</span>
-                    <i class="fa cl-sort-icon"></i>
-                </th>
-                <th cl-sort-th="city" sort-state="vm.table">
-                    <span data-translate="pcsApp.workplace.city">City</span>
-                    <i class="fa cl-sort-icon"></i>
-                </th>
-                <th cl-sort-th="street" sort-state="vm.table">
-                    <span data-translate="pcsApp.workplace.street">Street</span>
-                    <i class="fa cl-sort-icon"></i>
-                </th>
-                <th cl-sort-th="phone" sort-state="vm.table">
-                    <span data-translate="pcsApp.workplace.phone">Phone</span>
-                    <i class="fa cl-sort-icon"></i>
-                </th>
-                <th cl-sort-th="email" sort-state="vm.table">
-                    <span data-translate="pcsApp.workplace.email">Email</span>
-                    <i class="fa cl-sort-icon"></i>
-                </th>
-                <th></th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr ng-repeat="workplace in vm.table.pageRows track by workplace.id">
-                <td>{{workplace.name}}</td>
-                <td>{{workplace.vatRegNumber}}</td>
-                <td>{{workplace.country.name}}</td>
-                <td>{{workplace.zipCode}}</td>
-                <td>{{workplace.city}}</td>
-                <td>{{workplace.street}}</td>
-                <td>{{workplace.phone}}</td>
-                <td>{{workplace.email}}</td>
-                <td>
-                    <div class="cl-row-actions">
-                        <button class="cl-icon-btn" type="submit" title="{{'entity.action.edit' | translate}}"
-                                ui-sref="{{ (vm.isPartner ? 'partner' : 'workplace') + '.edit({id:workplace.id})' }}"><i class="fa fa-pencil"></i></button>
-                        <button class="cl-icon-btn" type="submit" title="{{'pcsApp.workplace.home.mergeTitle' | translate}}" ng-show="!vm.isPartner"
-                                ui-sref="workplace.merge({id:workplace.id})"><i class="fa fa-random"></i></button>
-                        <button class="cl-icon-btn cl-icon-btn--danger" type="submit" title="{{'entity.action.delete' | translate}}"
-                                ui-sref="{{ (vm.isPartner ? 'partner' : 'workplace') + '.delete({id:workplace.id})' }}"><i class="fa fa-trash"></i></button>
-                    </div>
-                </td>
-            </tr>
-            </tbody>
-        </table>
+        <div class="cl-table-scroll" ng-if="vm.table.totalItems">
+            <table class="cl-table">
+                <thead>
+                <tr>
+                    <th cl-sort-th="name" sort-state="vm.table">
+                        <span data-translate="pcsApp.workplace.name">Name</span>
+                        <i class="fa cl-sort-icon"></i>
+                    </th>
+                    <th cl-sort-th="vatRegNumber" sort-state="vm.table">
+                        <span data-translate="pcsApp.workplace.vatRegNumber">Vat Reg Number</span>
+                        <i class="fa cl-sort-icon"></i>
+                    </th>
+                    <th cl-sort-th="country.name" sort-state="vm.table">
+                        <span data-translate="pcsApp.workplace.country">Country</span>
+                        <i class="fa cl-sort-icon"></i>
+                    </th>
+                    <th cl-sort-th="zipCode" sort-state="vm.table">
+                        <span data-translate="pcsApp.workplace.zipCode">Zip code</span>
+                        <i class="fa cl-sort-icon"></i>
+                    </th>
+                    <th cl-sort-th="city" sort-state="vm.table">
+                        <span data-translate="pcsApp.workplace.city">City</span>
+                        <i class="fa cl-sort-icon"></i>
+                    </th>
+                    <th cl-sort-th="street" sort-state="vm.table">
+                        <span data-translate="pcsApp.workplace.street">Street</span>
+                        <i class="fa cl-sort-icon"></i>
+                    </th>
+                    <th cl-sort-th="phone" sort-state="vm.table">
+                        <span data-translate="pcsApp.workplace.phone">Phone</span>
+                        <i class="fa cl-sort-icon"></i>
+                    </th>
+                    <th cl-sort-th="email" sort-state="vm.table">
+                        <span data-translate="pcsApp.workplace.email">Email</span>
+                        <i class="fa cl-sort-icon"></i>
+                    </th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr ng-repeat="workplace in vm.table.pageRows track by workplace.id">
+                    <td>{{workplace.name}}</td>
+                    <td>{{workplace.vatRegNumber}}</td>
+                    <td>{{workplace.country.name}}</td>
+                    <td>{{workplace.zipCode}}</td>
+                    <td>{{workplace.city}}</td>
+                    <td>{{workplace.street}}</td>
+                    <td>{{workplace.phone}}</td>
+                    <td>{{workplace.email}}</td>
+                    <td>
+                        <div class="cl-row-actions">
+                            <button class="cl-icon-btn" type="submit" title="{{'entity.action.edit' | translate}}"
+                                    ui-sref="{{ (vm.isPartner ? 'partner' : 'workplace') + '.edit({id:workplace.id})' }}"><i class="fa fa-pencil"></i></button>
+                            <button class="cl-icon-btn" type="submit" title="{{'pcsApp.workplace.home.mergeTitle' | translate}}" ng-show="!vm.isPartner"
+                                    ui-sref="workplace.merge({id:workplace.id})"><i class="fa fa-random"></i></button>
+                            <button class="cl-icon-btn cl-icon-btn--danger" type="submit" title="{{'entity.action.delete' | translate}}"
+                                    ui-sref="{{ (vm.isPartner ? 'partner' : 'workplace') + '.delete({id:workplace.id})' }}"><i class="fa fa-trash"></i></button>
+                        </div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
 
         <cl-pager ng-if="vm.table.totalItems" state="vm.table"></cl-pager>
 

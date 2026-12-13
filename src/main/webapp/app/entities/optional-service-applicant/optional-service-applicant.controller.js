@@ -28,7 +28,6 @@
         vm.table = ClTable.createLocalState({
             key: 'optional-service-applicant',
             defaultSortField: 'optionalService',
-            pageSize: 20,
             rows: function () {
                 return vm.rows;
             },

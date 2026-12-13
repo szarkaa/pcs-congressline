@@ -80,7 +80,7 @@ public class PayingGroupItemResource {
     @SuppressWarnings("MissingJavadocMethod")
     @GetMapping("/paying-group/{id}/paying-group-items/page")
     public ResponseEntity<List<PayingGroupItemDTO>> getPageByPayingGroupId(@PathVariable Long id, @RequestParam(required = false) String keyword,
-            @PageableDefault(size = 15, sort = "name") Pageable pageable) throws URISyntaxException {
+            @PageableDefault(size = 20, sort = "name") Pageable pageable) throws URISyntaxException {
         log.debug("REST request to get a page of paying group items by paying group id: {}, keyword: {}", id, keyword);
         Page<PayingGroupItem> page = service.findPageByPayingGroupId(id, keyword, pageable);
         List<PayingGroupItemDTO> dtos = page.getContent().stream().map(PayingGroupItemDTO::new).toList();

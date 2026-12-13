@@ -30,7 +30,6 @@
         vm.table = ClTable.createLocalState({
             key: 'regfee-details-by-participant',
             defaultSortField: 'name',
-            pageSize: 20,
             rows: function () {
                 return vm.reportList;
             },

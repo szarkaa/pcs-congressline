@@ -105,7 +105,7 @@ public class GroupDiscountInvoiceResource {
     @SuppressWarnings("MissingJavadocMethod")
     @GetMapping("/group-discount-invoices/congress/{id}/page")
     public ResponseEntity<List<PayingGroupInvoiceDTO>> getPageByCongressId(@PathVariable Long id, @RequestParam(required = false) String keyword,
-            @PageableDefault(size = 15, sort = "invoice.invoiceNumber", direction = Sort.Direction.DESC) Pageable pageable) throws URISyntaxException {
+            @PageableDefault(size = 20, sort = "invoice.invoiceNumber", direction = Sort.Direction.DESC) Pageable pageable) throws URISyntaxException {
         log.debug("REST request to get a page of group discount invoices by congress id: {}, keyword: {}", id, keyword);
         Page<PayingGroupInvoiceDTO> page = invoiceService.findPageByCongressId(id, keyword, pageable);
         HttpHeaders headers = PaginationUtil.generatePaginationHttpHeaders(page, "/api/group-discount-invoices/congress/" + id + "/page");

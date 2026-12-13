@@ -18,7 +18,6 @@
         vm.table = ClTable.createLocalState({
             key: 'shared-room-reservation',
             defaultSortField: 'id',
-            pageSize: 10,
             rows: function () {
                 return roomReservations.filter(function (rr) {
                     return !registrationCurrency || rr.currency === registrationCurrency;

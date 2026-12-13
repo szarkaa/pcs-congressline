@@ -40,7 +40,6 @@
             key: 'payment-transaction-report',
             defaultSortField: 'paymentTrxDate',
             defaultSortDir: 'desc',
-            pageSize: 20,
             rows: function () {
                 return vm.reportList;
             },

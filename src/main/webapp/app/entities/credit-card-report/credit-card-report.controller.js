@@ -34,7 +34,6 @@
             key: 'credit-card-report',
             defaultSortField: 'dateOfPayment',
             defaultSortDir: 'desc',
-            pageSize: 20,
             rows: function () {
                 return vm.reportList;
             },

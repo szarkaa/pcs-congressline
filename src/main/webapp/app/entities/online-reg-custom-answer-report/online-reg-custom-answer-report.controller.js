@@ -25,7 +25,6 @@
         vm.table = ClTable.createLocalState({
             key: 'online-reg-custom-answer-report',
             defaultSortField: 'name',
-            pageSize: 20,
             rows: function () {
                 return vm.reportList;
             },

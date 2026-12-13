@@ -1,4 +1,4 @@
-<div ng-cloak>
+<div cl-fill-page ng-cloak>
     <jhi-alert></jhi-alert>
 
     <div class="cl-server-alert" ng-if="!vm.hasValidCurrencyRate">
@@ -6,7 +6,7 @@
         <span data-translate="pcsApp.invoice.message.noValidRate">Please add a valid currency rate in order to make valid invoices!</span>
     </div>
 
-    <div class="cl-card">
+    <div class="cl-card cl-card--fill">
         <div class="cl-card__head">
             <h3><i class="fa fa-file-text-o"></i> <span data-translate="pcsApp.invoice.home.invoiceListLabel" translate-values="{lastName: '{{vm.registration.lastName}}', firstName: '{{vm.registration.firstName}}'}">Invoices</span></h3>
             <div class="cl-row-actions">

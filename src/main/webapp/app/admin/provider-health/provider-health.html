@@ -1,5 +1,5 @@
-<div>
-    <div class="cl-card">
+<div cl-fill-page>
+    <div class="cl-card cl-card--fill">
         <div class="cl-card__head">
             <h3><i class="fa fa-heartbeat"></i> <span data-translate="providerHealth.title">Provider health</span></h3>
             <button type="button" class="cl-btn cl-btn--primary" ng-click="vm.refresh()" ng-disabled="vm.updating">
@@ -8,22 +8,24 @@
             </button>
         </div>
 
-        <table id="providerHealthCheck" class="cl-table cl-table--static" ng-if="vm.providers.length">
-            <thead>
-                <tr>
-                    <th data-translate="providerHealth.table.provider">Provider</th>
-                    <th data-translate="providerHealth.table.status">Status</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr ng-repeat="provider in vm.providers">
-                    <td>{{'providerHealth.providers.' + provider.provider | translate}}</td>
-                    <td>
-                        <span class="cl-pill" ng-class="vm.statusClass(provider.healthy)" translate="{{provider.healthy ? 'providerHealth.status.healthy' : 'providerHealth.status.unhealthy'}}"></span>
-                    </td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="cl-table-scroll" ng-if="vm.providers.length">
+            <table id="providerHealthCheck" class="cl-table cl-table--static">
+                <thead>
+                    <tr>
+                        <th data-translate="providerHealth.table.provider">Provider</th>
+                        <th data-translate="providerHealth.table.status">Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr ng-repeat="provider in vm.providers">
+                        <td>{{'providerHealth.providers.' + provider.provider | translate}}</td>
+                        <td>
+                            <span class="cl-pill" ng-class="vm.statusClass(provider.healthy)" translate="{{provider.healthy ? 'providerHealth.status.healthy' : 'providerHealth.status.unhealthy'}}"></span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
 
         <p class="cl-empty" ng-if="!vm.providers.length && !vm.updating" data-translate="providerHealth.empty">No provider status available.</p>
     </div>

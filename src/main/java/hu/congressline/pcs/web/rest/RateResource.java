@@ -83,7 +83,7 @@ public class RateResource {
     @SuppressWarnings("MissingJavadocMethod")
     @GetMapping("/rates/page")
     public ResponseEntity<List<Rate>> getPage(@RequestParam(required = false) String keyword,
-            @PageableDefault(size = 15, sort = "valid", direction = Sort.Direction.DESC) Pageable pageable) throws URISyntaxException {
+            @PageableDefault(size = 20, sort = "valid", direction = Sort.Direction.DESC) Pageable pageable) throws URISyntaxException {
         log.debug("REST request to get a page of Rates, keyword: {}", keyword);
         String effectiveKeyword = keyword == null ? "" : keyword;
         Page<Rate> page = rateRepository.search(effectiveKeyword, pageable);

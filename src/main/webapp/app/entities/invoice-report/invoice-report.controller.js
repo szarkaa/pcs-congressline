@@ -45,7 +45,6 @@
             key: 'invoice-report',
             defaultSortField: 'invoiceNumber',
             defaultSortDir: 'desc',
-            pageSize: 20,
             rows: function () {
                 return vm.reportList;
             },

@@ -18,7 +18,6 @@
         vm.table = ClTable.createLocalState({
             key: 'registration-search',
             defaultSortField: 'regId',
-            pageSize: 10,
             rows: function () {
                 return registrationArray;
             },

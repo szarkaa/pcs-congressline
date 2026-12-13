@@ -1,7 +1,7 @@
-<div ng-cloak>
+<div cl-fill-page ng-cloak>
     <jhi-alert></jhi-alert>
 
-    <div class="cl-card">
+    <div class="cl-card cl-card--fill">
         <div class="cl-card__head">
             <h3><i class="fa fa-money"></i> <span data-translate="pcsApp.currency.home.title">Currencies</span></h3>
             <a class="cl-btn cl-btn--primary" ui-sref="currency.new">
@@ -10,27 +10,29 @@
             </a>
         </div>
 
-        <table id="currency-table" class="cl-table cl-table--static" ng-if="vm.currencies.length">
-            <thead>
-            <tr>
-                <th data-translate="pcsApp.currency.currency">Currency</th>
-                <th></th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr ng-repeat="currency in vm.currencies track by currency.id">
-                <td>{{currency.currency}}</td>
-                <td>
-                    <div class="cl-row-actions">
-                        <button class="cl-icon-btn" type="submit" title="{{'entity.action.edit' | translate}}"
-                                ui-sref="currency.edit({id:currency.id})"><i class="fa fa-pencil"></i></button>
-                        <button class="cl-icon-btn cl-icon-btn--danger" type="submit" title="{{'entity.action.delete' | translate}}"
-                                ui-sref="currency.delete({id:currency.id})"><i class="fa fa-trash"></i></button>
-                    </div>
-                </td>
-            </tr>
-            </tbody>
-        </table>
+        <div class="cl-table-scroll" ng-if="vm.currencies.length">
+            <table id="currency-table" class="cl-table cl-table--static">
+                <thead>
+                <tr>
+                    <th data-translate="pcsApp.currency.currency">Currency</th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr ng-repeat="currency in vm.currencies track by currency.id">
+                    <td>{{currency.currency}}</td>
+                    <td>
+                        <div class="cl-row-actions">
+                            <button class="cl-icon-btn" type="submit" title="{{'entity.action.edit' | translate}}"
+                                    ui-sref="currency.edit({id:currency.id})"><i class="fa fa-pencil"></i></button>
+                            <button class="cl-icon-btn cl-icon-btn--danger" type="submit" title="{{'entity.action.delete' | translate}}"
+                                    ui-sref="currency.delete({id:currency.id})"><i class="fa fa-trash"></i></button>
+                        </div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
 
         <p class="cl-empty" ng-if="!vm.currencies.length" data-translate="pcsApp.currency.home.notFound">No currencies found.</p>
     </div>

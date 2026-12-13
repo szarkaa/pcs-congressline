@@ -30,7 +30,6 @@
         vm.table = ClTable.createLocalState({
             key: 'financial-report',
             defaultSortField: 'name',
-            pageSize: 20,
             rows: function () {
                 return vm.financialReports;
             },

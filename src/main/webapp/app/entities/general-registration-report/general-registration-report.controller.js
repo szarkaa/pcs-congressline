@@ -16,7 +16,6 @@
         vm.table = ClTable.createLocalState({
             key: 'general-registration-report',
             defaultSortField: 'lastName',
-            pageSize: 15,
             rows: function () {
                 return vm.reportList;
             },

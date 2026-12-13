@@ -1,7 +1,7 @@
-<div ng-cloak>
+<div cl-fill-page ng-cloak>
     <jhi-alert></jhi-alert>
 
-    <div class="cl-card">
+    <div class="cl-card cl-card--fill">
         <div class="cl-card__head">
             <h3>
                 <i class="fa fa-calculator"></i>
@@ -16,50 +16,52 @@
 
         <cl-search-box state="vm.table" placeholder="{{'pcsApp.vatInfo.home.search' | translate}}"></cl-search-box>
 
-        <table class="cl-table" ng-if="vm.table.totalItems">
-            <thead>
-            <tr>
-                <th cl-sort-th="name" sort-state="vm.table">
-                    <span data-translate="pcsApp.vatInfo.name">Name</span>
-                    <i class="fa cl-sort-icon"></i>
-                </th>
-                <th cl-sort-th="vatRateType" sort-state="vm.table">
-                    <span data-translate="pcsApp.vatInfo.vatRateType">Vat rate type</span>
-                    <i class="fa cl-sort-icon"></i>
-                </th>
-                <th cl-sort-th="vat" sort-state="vm.table">
-                    <span data-translate="pcsApp.vatInfo.vat">VAT</span>
-                    <i class="fa cl-sort-icon"></i>
-                </th>
-                <th cl-sort-th="szj" sort-state="vm.table">
-                    <span data-translate="pcsApp.vatInfo.szj">SZ.J.</span>
-                    <i class="fa cl-sort-icon"></i>
-                </th>
-                <th cl-sort-th="chargeableItemType" sort-state="vm.table">
-                    <span data-translate="pcsApp.vatInfo.chargeableItemType">Item type</span>
-                    <i class="fa cl-sort-icon"></i>
-                </th>
-                <th></th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr ng-repeat="vatInfo in vm.table.pageRows track by vatInfo.id">
-                <td>{{vatInfo.name}}</td>
-                <td data-translate="{{'pcsApp.VatRateType.' + vatInfo.vatRateType}}">{{vatInfo.vatRateType}}</td>
-                <td>{{vatInfo.vat}}</td>
-                <td>{{vatInfo.szj}}</td>
-                <td data-translate="{{'pcsApp.ChargeableItemType.' + vatInfo.chargeableItemType}}">{{vatInfo.chargeableItemType}}</td>
-                <td>
-                    <div class="cl-row-actions">
-                        <button class="cl-icon-btn" type="submit" title="{{'entity.action.edit' | translate}}"
-                                ui-sref="{{ (vm.congressSpecific ? 'congress-' : '') + 'vat-info.edit({id:vatInfo.id})' }}"><i class="fa fa-pencil"></i></button>
-                        <button class="cl-icon-btn cl-icon-btn--danger" type="submit" title="{{'entity.action.delete' | translate}}"
-                                ui-sref="{{ (vm.congressSpecific ? 'congress-' : '') + 'vat-info.delete({id:vatInfo.id})' }}"><i class="fa fa-trash"></i></button>
-                    </div>
-                </td>
-            </tr>
-            </tbody>
-        </table>
+        <div class="cl-table-scroll" ng-if="vm.table.totalItems">
+            <table class="cl-table">
+                <thead>
+                <tr>
+                    <th cl-sort-th="name" sort-state="vm.table">
+                        <span data-translate="pcsApp.vatInfo.name">Name</span>
+                        <i class="fa cl-sort-icon"></i>
+                    </th>
+                    <th cl-sort-th="vatRateType" sort-state="vm.table">
+                        <span data-translate="pcsApp.vatInfo.vatRateType">Vat rate type</span>
+                        <i class="fa cl-sort-icon"></i>
+                    </th>
+                    <th cl-sort-th="vat" sort-state="vm.table">
+                        <span data-translate="pcsApp.vatInfo.vat">VAT</span>
+                        <i class="fa cl-sort-icon"></i>
+                    </th>
+                    <th cl-sort-th="szj" sort-state="vm.table">
+                        <span data-translate="pcsApp.vatInfo.szj">SZ.J.</span>
+                        <i class="fa cl-sort-icon"></i>
+                    </th>
+                    <th cl-sort-th="chargeableItemType" sort-state="vm.table">
+                        <span data-translate="pcsApp.vatInfo.chargeableItemType">Item type</span>
+                        <i class="fa cl-sort-icon"></i>
+                    </th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr ng-repeat="vatInfo in vm.table.pageRows track by vatInfo.id">
+                    <td>{{vatInfo.name}}</td>
+                    <td data-translate="{{'pcsApp.VatRateType.' + vatInfo.vatRateType}}">{{vatInfo.vatRateType}}</td>
+                    <td>{{vatInfo.vat}}</td>
+                    <td>{{vatInfo.szj}}</td>
+                    <td data-translate="{{'pcsApp.ChargeableItemType.' + vatInfo.chargeableItemType}}">{{vatInfo.chargeableItemType}}</td>
+                    <td>
+                        <div class="cl-row-actions">
+                            <button class="cl-icon-btn" type="submit" title="{{'entity.action.edit' | translate}}"
+                                    ui-sref="{{ (vm.congressSpecific ? 'congress-' : '') + 'vat-info.edit({id:vatInfo.id})' }}"><i class="fa fa-pencil"></i></button>
+                            <button class="cl-icon-btn cl-icon-btn--danger" type="submit" title="{{'entity.action.delete' | translate}}"
+                                    ui-sref="{{ (vm.congressSpecific ? 'congress-' : '') + 'vat-info.delete({id:vatInfo.id})' }}"><i class="fa fa-trash"></i></button>
+                        </div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
 
         <cl-pager ng-if="vm.table.totalItems" state="vm.table"></cl-pager>
 

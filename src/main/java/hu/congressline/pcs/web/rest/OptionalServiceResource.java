@@ -95,7 +95,7 @@ public class OptionalServiceResource {
     @SuppressWarnings("MissingJavadocMethod")
     @GetMapping("/optional-services/congress/{id}/page")
     public ResponseEntity<List<OptionalServiceDTO>> getPageByCongressId(@PathVariable Long id, @RequestParam(required = false) String keyword,
-            @PageableDefault(size = 15, sort = "name") Pageable pageable) throws URISyntaxException {
+            @PageableDefault(size = 20, sort = "name") Pageable pageable) throws URISyntaxException {
         log.debug("REST request to get a page of optional services by congress id: {}, keyword: {}", id, keyword);
         Page<OptionalService> page = service.findPageByCongressId(id, keyword, pageable);
         List<OptionalServiceDTO> dtos = page.getContent().stream().map(this::toDtoWithReserved).toList();

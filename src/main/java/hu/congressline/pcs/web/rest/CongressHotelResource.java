@@ -79,7 +79,7 @@ public class CongressHotelResource {
     @SuppressWarnings("MissingJavadocMethod")
     @GetMapping("/congress-hotels/congress/{id}/page")
     public ResponseEntity<List<CongressHotelDTO>> getPageByCongressId(@PathVariable Long id, @RequestParam(required = false) String keyword,
-            @PageableDefault(size = 15, sort = "hotel.name") Pageable pageable) throws URISyntaxException {
+            @PageableDefault(size = 20, sort = "hotel.name") Pageable pageable) throws URISyntaxException {
         log.debug("REST request to get a page of congress hotels by congress id: {}, keyword: {}", id, keyword);
         Page<CongressHotel> page = service.findPageByCongressId(id, keyword, pageable);
         List<CongressHotelDTO> dtos = page.getContent().stream().map(CongressHotelDTO::new).toList();

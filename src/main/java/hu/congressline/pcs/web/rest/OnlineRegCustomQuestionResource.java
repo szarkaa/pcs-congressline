@@ -79,7 +79,7 @@ public class OnlineRegCustomQuestionResource {
     @SuppressWarnings("MissingJavadocMethod")
     @GetMapping("/{id}/online/custom-questions/page")
     public ResponseEntity<List<OnlineRegCustomQuestionDTO>> getPageByCongressId(@PathVariable Long id, @RequestParam(required = false) String keyword,
-            @PageableDefault(size = 15, sort = "questionOrder") Pageable pageable) throws URISyntaxException {
+            @PageableDefault(size = 20, sort = "questionOrder") Pageable pageable) throws URISyntaxException {
         log.debug("REST request to get a page of online reg custom questions by congress id: {}, keyword: {}", id, keyword);
         Page<OnlineRegCustomQuestion> page = service.findPageByCongressId(id, keyword, pageable);
         List<OnlineRegCustomQuestionDTO> dtos = page.getContent().stream().map(OnlineRegCustomQuestionDTO::new).toList();

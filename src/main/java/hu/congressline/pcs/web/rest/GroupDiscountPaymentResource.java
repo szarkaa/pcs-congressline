@@ -77,7 +77,7 @@ public class GroupDiscountPaymentResource {
     @SuppressWarnings("MissingJavadocMethod")
     @GetMapping("/group-discount-payments/congress/{id}/page")
     public ResponseEntity<List<GroupDiscountPaymentDTO>> getPageByCongressId(@PathVariable Long id, @RequestParam(required = false) String keyword,
-            @PageableDefault(size = 15, sort = "dateOfPayment", direction = Sort.Direction.DESC) Pageable pageable) throws URISyntaxException {
+            @PageableDefault(size = 20, sort = "dateOfPayment", direction = Sort.Direction.DESC) Pageable pageable) throws URISyntaxException {
         log.debug("REST request to get a page of GroupDiscountPayments by congress id: {}, keyword: {}", id, keyword);
         Page<GroupDiscountPaymentDTO> page = groupDiscountPaymentService.findPageByCongressId(id, keyword, pageable);
         HttpHeaders headers = PaginationUtil.generatePaginationHttpHeaders(page, "/api/group-discount-payments/congress/" + id + "/page");

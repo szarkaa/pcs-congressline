@@ -94,7 +94,7 @@ public class HotelResource {
     @SuppressWarnings("MissingJavadocMethod")
     @GetMapping("/hotels/page")
     public ResponseEntity<List<HotelDTO>> getPage(@RequestParam(required = false) String keyword,
-            @PageableDefault(size = 15, sort = "name") Pageable pageable) throws URISyntaxException {
+            @PageableDefault(size = 20, sort = "name") Pageable pageable) throws URISyntaxException {
         log.debug("REST request to get a page of hotels, keyword: {}", keyword);
         String effectiveKeyword = keyword == null ? "" : keyword;
         Page<Hotel> page = hotelRepository.search(effectiveKeyword, pageable);

@@ -140,7 +140,7 @@ public class CongressResource {
     @SuppressWarnings("MissingJavadocMethod")
     @GetMapping("/congresses/page")
     public ResponseEntity<List<CongressDTO>> getPage(@RequestParam(required = false) String keyword,
-            @PageableDefault(size = 15, sort = "meetingCode", direction = Sort.Direction.DESC) Pageable pageable) throws URISyntaxException {
+            @PageableDefault(size = 20, sort = "meetingCode", direction = Sort.Direction.DESC) Pageable pageable) throws URISyntaxException {
         log.debug("REST request to get a page of congresses, keyword: {}", keyword);
         Page<Congress> page = congressService.findPage(keyword, pageable);
         List<CongressDTO> dtos = page.getContent().stream().map(CongressDTO::new).toList();

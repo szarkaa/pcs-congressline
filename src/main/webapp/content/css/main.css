@@ -2327,6 +2327,74 @@ body {
     color: #333;
 }
 
+/* ---- fill-page lists (cl-fill-page directive) ----
+   The list card fills the viewport down to the footer, keeping the same 26px gap
+   above the footer as under the header, and its rows scroll inside the card with
+   the column headers kept visible. The shell only gets a fixed height while such
+   a page is shown (body.cl-fill-mode), every other page scrolls the window as before.
+   Sizing chain: the scroll area flexes from a 0 basis with a minimum height, so the
+   card's natural height never includes all its rows; on a viewport too short even
+   for that minimum the content area itself scrolls instead of crushing the table. */
+body.cl-fill-mode #wrapper,
+body.cl-fill-mode #page-wrapper {
+    height: 100vh;
+    min-height: 0;
+}
+
+body.cl-fill-mode #page-wrapper > div[ui-view="content"] {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow-y: auto;
+    padding-bottom: 26px;
+}
+
+.cl-fill-page {
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.cl-fill-page > * {
+    flex-shrink: 0;
+}
+
+.cl-fill-page > .cl-card--fill {
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.cl-card--fill > * {
+    flex-shrink: 0;
+}
+
+.cl-card--fill > .cl-table-scroll {
+    flex: 1 1 0;
+    min-height: 180px;
+    overflow: auto;
+}
+
+/* header row stays visible while the rows scroll (a border on a sticky cell would
+   stay behind with collapsed borders, hence the inset shadow) */
+.cl-card--fill > .cl-table-scroll .cl-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: #fff;
+    border-bottom: 0;
+    box-shadow: inset 0 -1px 0 var(--cl-border);
+}
+
+.cl-card--fill > .cl-table-scroll .cl-table thead th:last-child {
+    z-index: 3;
+}
+
+/* report tables don't pin their last column to the right, keep it that way */
+.cl-card--fill > .cl-table-scroll .cl-table--report thead th:last-child {
+    right: auto;
+}
+
 /* ---- sidebar ---- */
 .cl-sidebar {
     flex: 0 0 248px;

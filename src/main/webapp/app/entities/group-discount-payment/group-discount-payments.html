@@ -1,7 +1,7 @@
-<div ng-cloak>
+<div cl-fill-page ng-cloak>
     <jhi-alert></jhi-alert>
 
-    <div class="cl-card">
+    <div class="cl-card cl-card--fill">
         <div class="cl-card__head">
             <h3><i class="fa fa-money"></i> <span data-translate="pcsApp.groupDiscountPayment.home.title">Group Payments</span></h3>
             <a class="cl-btn cl-btn--primary" ui-sref="group-discount-payment.new">
@@ -12,50 +12,52 @@
 
         <cl-search-box state="vm.table" placeholder="{{'pcsApp.groupDiscountPayment.home.search' | translate}}"></cl-search-box>
 
-        <table class="cl-table" ng-if="vm.table.totalItems">
-            <thead>
-            <tr>
-                <th cl-sort-th="payingGroup.name" sort-state="vm.table">
-                    <span data-translate="pcsApp.groupDiscountPayment.payingGroup">Paying Group</span>
-                    <i class="fa cl-sort-icon"></i>
-                </th>
-                <th cl-sort-th="paymentType" sort-state="vm.table">
-                    <span data-translate="pcsApp.groupDiscountPayment.paymentType">Payment Type</span>
-                    <i class="fa cl-sort-icon"></i>
-                </th>
-                <th cl-sort-th="amount" sort-state="vm.table">
-                    <span data-translate="pcsApp.groupDiscountPayment.amount">Amount</span>
-                    <i class="fa cl-sort-icon"></i>
-                </th>
-                <th cl-sort-th="currency.currency" sort-state="vm.table">
-                    <span data-translate="pcsApp.groupDiscountPayment.currency">Currency</span>
-                    <i class="fa cl-sort-icon"></i>
-                </th>
-                <th cl-sort-th="dateOfPayment" sort-state="vm.table">
-                    <span data-translate="pcsApp.groupDiscountPayment.dateOfPayment">Date Of Payment</span>
-                    <i class="fa cl-sort-icon"></i>
-                </th>
-                <th></th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr ng-repeat="groupDiscountPayment in vm.table.pageRows track by groupDiscountPayment.id">
-                <td>{{groupDiscountPayment.payingGroupName}}</td>
-                <td data-translate="{{'pcsApp.ChargeableItemType.' + groupDiscountPayment.paymentType}}">{{groupDiscountPayment.paymentType}}</td>
-                <td>{{groupDiscountPayment.amount}}</td>
-                <td>{{groupDiscountPayment.currency.currency}}</td>
-                <td>{{groupDiscountPayment.dateOfPayment | date:'mediumDate'}}</td>
-                <td>
-                    <div class="cl-row-actions">
-                        <button class="cl-icon-btn" type="submit" title="{{'entity.action.edit' | translate}}"
-                                ui-sref="group-discount-payment.edit({id:groupDiscountPayment.id})"><i class="fa fa-pencil"></i></button>
-                        <button class="cl-icon-btn cl-icon-btn--danger" type="submit" title="{{'entity.action.delete' | translate}}"
-                                ui-sref="group-discount-payment.delete({id:groupDiscountPayment.id})"><i class="fa fa-trash"></i></button>
-                    </div>
-                </td>
-            </tr>
-            </tbody>
-        </table>
+        <div class="cl-table-scroll" ng-if="vm.table.totalItems">
+            <table class="cl-table">
+                <thead>
+                <tr>
+                    <th cl-sort-th="payingGroup.name" sort-state="vm.table">
+                        <span data-translate="pcsApp.groupDiscountPayment.payingGroup">Paying Group</span>
+                        <i class="fa cl-sort-icon"></i>
+                    </th>
+                    <th cl-sort-th="paymentType" sort-state="vm.table">
+                        <span data-translate="pcsApp.groupDiscountPayment.paymentType">Payment Type</span>
+                        <i class="fa cl-sort-icon"></i>
+                    </th>
+                    <th cl-sort-th="amount" sort-state="vm.table">
+                        <span data-translate="pcsApp.groupDiscountPayment.amount">Amount</span>
+                        <i class="fa cl-sort-icon"></i>
+                    </th>
+                    <th cl-sort-th="currency.currency" sort-state="vm.table">
+                        <span data-translate="pcsApp.groupDiscountPayment.currency">Currency</span>
+                        <i class="fa cl-sort-icon"></i>
+                    </th>
+                    <th cl-sort-th="dateOfPayment" sort-state="vm.table">
+                        <span data-translate="pcsApp.groupDiscountPayment.dateOfPayment">Date Of Payment</span>
+                        <i class="fa cl-sort-icon"></i>
+                    </th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr ng-repeat="groupDiscountPayment in vm.table.pageRows track by groupDiscountPayment.id">
+                    <td>{{groupDiscountPayment.payingGroupName}}</td>
+                    <td data-translate="{{'pcsApp.ChargeableItemType.' + groupDiscountPayment.paymentType}}">{{groupDiscountPayment.paymentType}}</td>
+                    <td>{{groupDiscountPayment.amount}}</td>
+                    <td>{{groupDiscountPayment.currency.currency}}</td>
+                    <td>{{groupDiscountPayment.dateOfPayment | date:'mediumDate'}}</td>
+                    <td>
+                        <div class="cl-row-actions">
+                            <button class="cl-icon-btn" type="submit" title="{{'entity.action.edit' | translate}}"
+                                    ui-sref="group-discount-payment.edit({id:groupDiscountPayment.id})"><i class="fa fa-pencil"></i></button>
+                            <button class="cl-icon-btn cl-icon-btn--danger" type="submit" title="{{'entity.action.delete' | translate}}"
+                                    ui-sref="group-discount-payment.delete({id:groupDiscountPayment.id})"><i class="fa fa-trash"></i></button>
+                        </div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
 
         <cl-pager ng-if="vm.table.totalItems" state="vm.table"></cl-pager>
 

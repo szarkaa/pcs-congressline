@@ -22,7 +22,6 @@
         vm.table = ClTable.createLocalState({
             key: 'hotel-general-report',
             defaultSortField: 'name',
-            pageSize: 20,
             rows: function () {
                 return vm.hotelGeneralReports;
             },

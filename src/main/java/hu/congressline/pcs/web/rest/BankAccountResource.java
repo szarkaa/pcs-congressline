@@ -78,7 +78,7 @@ public class BankAccountResource {
     @SuppressWarnings("MissingJavadocMethod")
     @GetMapping("/bank-accounts/page")
     public ResponseEntity<List<BankAccount>> getPage(@RequestParam(required = false) String keyword,
-            @PageableDefault(size = 15, sort = "name") Pageable pageable) throws URISyntaxException {
+            @PageableDefault(size = 20, sort = "name") Pageable pageable) throws URISyntaxException {
         log.debug("REST request to get a page of BankAccounts, keyword: {}", keyword);
         String effectiveKeyword = keyword == null ? "" : keyword;
         Page<BankAccount> page = bankAccountRepository.search(effectiveKeyword, pageable);

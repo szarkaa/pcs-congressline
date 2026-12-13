@@ -1,7 +1,7 @@
-<div ng-cloak>
+<div cl-fill-page ng-cloak>
     <jhi-alert></jhi-alert>
 
-    <div class="cl-card">
+    <div class="cl-card cl-card--fill">
         <div class="cl-card__head">
             <h3><i class="fa fa-users"></i> <span data-translate="userManagement.home.title">Users</span></h3>
             <a class="cl-btn cl-btn--primary" ui-sref="user-management.new">
@@ -12,62 +12,64 @@
 
         <cl-search-box state="vm.table" placeholder="{{'userManagement.home.search' | translate}}"></cl-search-box>
 
-        <table class="cl-table" ng-if="vm.table.totalItems">
-            <thead>
-            <tr>
-                <th cl-sort-th="login" sort-state="vm.table">
-                    <span data-translate="userManagement.login">Login</span>
-                    <i class="fa cl-sort-icon"></i>
-                </th>
-                <th cl-sort-th="firstName" sort-state="vm.table">
-                    <span data-translate="userManagement.firstName">Firstname</span>
-                    <i class="fa cl-sort-icon"></i>
-                </th>
-                <th cl-sort-th="lastName" sort-state="vm.table">
-                    <span data-translate="userManagement.lastName">Lastname</span>
-                    <i class="fa cl-sort-icon"></i>
-                </th>
-                <th cl-sort-th="email" sort-state="vm.table">
-                    <span data-translate="userManagement.email">Email</span>
-                    <i class="fa cl-sort-icon"></i>
-                </th>
-                <th><span data-translate="userManagement.activated">Activated</span></th>
-                <th><span data-translate="userManagement.profiles">Profiles</span></th>
-                <th cl-sort-th="createdDate" sort-state="vm.table">
-                    <span data-translate="userManagement.createdDate">Created date</span>
-                    <i class="fa cl-sort-icon"></i>
-                </th>
-                <th></th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr ng-repeat="user in vm.table.pageRows track by user.id">
-                <td>{{user.login}}</td>
-                <td>{{user.firstName}}</td>
-                <td>{{user.lastName}}</td>
-                <td>{{user.email}}</td>
-                <td>
-                    <span class="cl-pill" ng-class="vm.activatedPill(user.activated)" style="cursor: pointer;"
-                          ng-click="vm.setActive(user, !user.activated)"
-                          translate="{{user.activated ? 'userManagement.activated' : 'userManagement.deactivated'}}"></span>
-                </td>
-                <td>
-                    <div ng-repeat="authority in user.authorities">
-                        <span class="cl-pill cl-pill--orange">{{ authority }}</span>
-                    </div>
-                </td>
-                <td>{{user.createdDate | date:'mediumDate'}}</td>
-                <td>
-                    <div class="cl-row-actions">
-                        <button class="cl-icon-btn" type="submit" title="{{'entity.action.edit' | translate}}"
-                                ui-sref="user-management.edit({login:user.login})"><i class="fa fa-pencil"></i></button>
-                        <button class="cl-icon-btn cl-icon-btn--danger" type="submit" title="{{'entity.action.delete' | translate}}"
-                                ui-sref="user-management.delete({login:user.login})"><i class="fa fa-trash"></i></button>
-                    </div>
-                </td>
-            </tr>
-            </tbody>
-        </table>
+        <div class="cl-table-scroll" ng-if="vm.table.totalItems">
+            <table class="cl-table">
+                <thead>
+                <tr>
+                    <th cl-sort-th="login" sort-state="vm.table">
+                        <span data-translate="userManagement.login">Login</span>
+                        <i class="fa cl-sort-icon"></i>
+                    </th>
+                    <th cl-sort-th="firstName" sort-state="vm.table">
+                        <span data-translate="userManagement.firstName">Firstname</span>
+                        <i class="fa cl-sort-icon"></i>
+                    </th>
+                    <th cl-sort-th="lastName" sort-state="vm.table">
+                        <span data-translate="userManagement.lastName">Lastname</span>
+                        <i class="fa cl-sort-icon"></i>
+                    </th>
+                    <th cl-sort-th="email" sort-state="vm.table">
+                        <span data-translate="userManagement.email">Email</span>
+                        <i class="fa cl-sort-icon"></i>
+                    </th>
+                    <th><span data-translate="userManagement.activated">Activated</span></th>
+                    <th><span data-translate="userManagement.profiles">Profiles</span></th>
+                    <th cl-sort-th="createdDate" sort-state="vm.table">
+                        <span data-translate="userManagement.createdDate">Created date</span>
+                        <i class="fa cl-sort-icon"></i>
+                    </th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr ng-repeat="user in vm.table.pageRows track by user.id">
+                    <td>{{user.login}}</td>
+                    <td>{{user.firstName}}</td>
+                    <td>{{user.lastName}}</td>
+                    <td>{{user.email}}</td>
+                    <td>
+                        <span class="cl-pill" ng-class="vm.activatedPill(user.activated)" style="cursor: pointer;"
+                              ng-click="vm.setActive(user, !user.activated)"
+                              translate="{{user.activated ? 'userManagement.activated' : 'userManagement.deactivated'}}"></span>
+                    </td>
+                    <td>
+                        <div ng-repeat="authority in user.authorities">
+                            <span class="cl-pill cl-pill--orange">{{ authority }}</span>
+                        </div>
+                    </td>
+                    <td>{{user.createdDate | date:'mediumDate'}}</td>
+                    <td>
+                        <div class="cl-row-actions">
+                            <button class="cl-icon-btn" type="submit" title="{{'entity.action.edit' | translate}}"
+                                    ui-sref="user-management.edit({login:user.login})"><i class="fa fa-pencil"></i></button>
+                            <button class="cl-icon-btn cl-icon-btn--danger" type="submit" title="{{'entity.action.delete' | translate}}"
+                                    ui-sref="user-management.delete({login:user.login})"><i class="fa fa-trash"></i></button>
+                        </div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
 
         <cl-pager ng-if="vm.table.totalItems" state="vm.table"></cl-pager>
 

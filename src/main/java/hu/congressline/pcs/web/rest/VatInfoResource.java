@@ -95,7 +95,7 @@ public class VatInfoResource {
     @GetMapping("/vat-infos/congress/{congressId}/page")
     public ResponseEntity<List<VatInfoDTO>> getPageByCongressId(@PathVariable Long congressId,
             @RequestParam(required = false) String keyword,
-            @PageableDefault(size = 15, sort = "name") Pageable pageable) throws URISyntaxException {
+            @PageableDefault(size = 20, sort = "name") Pageable pageable) throws URISyntaxException {
         log.debug("REST request to get a page of VatInfos by congress id: {}, keyword: {}", congressId, keyword);
         Page<VatInfoDTO> page = vatInfoService.findPageByCongressId(congressId, keyword, pageable);
         HttpHeaders headers = PaginationUtil.generatePaginationHttpHeaders(page, VAT_INFOS_CONGRESS_PATH + congressId + "/page");

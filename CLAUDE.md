@@ -42,7 +42,7 @@ Classic JHipster monolith layering:
   - `web/rest/util/` — REST helpers like `HeaderUtil` (creates the `X-pcs-alert`/`X-pcs-error`/`X-pcs-params` response headers JHipster uses for client-side notifications).
   - `web/rest/vm/` — view models for payment callbacks etc. (e.g. `StripePaymentResultVM`).
 - `security/` — session-based auth, remember-me, `AuthoritiesConstants` (`ROLE_ADMIN`/`ROLE_USER`), `SecurityUtils`.
-- `config/` — Spring config: `SecurityConfiguration` (CSRF disabled — SPA served from same origin via `SpaWebFilter`; CORS and CSP are configurable via `PcsProperties`), `DatabaseConfiguration`, `LiquibaseConfiguration`, `JacksonConfiguration`, async/audit/locale subpackages.
+- `config/` — Spring config: `SecurityConfiguration` (CSRF enabled: cookie `CSRF-TOKEN` / header `X-CSRF-TOKEN`, matching the AngularJS `$http` config — any non-GET call made outside the app, e.g. `curl` or a Playwright `fetch`, including the `POST /api/authentication` login, must send the header with the cookie's value or it gets a bare 401; the SPA is served from the same origin via `SpaWebFilter`; CORS and CSP are configurable via `PcsProperties`), `DatabaseConfiguration`, `LiquibaseConfiguration`, `JacksonConfiguration`, async/audit/locale subpackages.
 - `aop/logging/` — logging aspect for service/repository method tracing (enabled via `LoggingAspectConfiguration`).
 
 ### Payment and external integrations

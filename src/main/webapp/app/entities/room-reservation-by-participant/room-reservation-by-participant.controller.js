@@ -30,7 +30,6 @@
         vm.table = ClTable.createLocalState({
             key: 'room-reservation-by-participant',
             defaultSortField: 'lastName',
-            pageSize: 20,
             rows: function () {
                 return vm.rows;
             },

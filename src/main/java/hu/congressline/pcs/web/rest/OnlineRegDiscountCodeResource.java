@@ -81,7 +81,7 @@ public class OnlineRegDiscountCodeResource {
     @SuppressWarnings("MissingJavadocMethod")
     @GetMapping("/online-reg-discount-codes/{id}/congress/page")
     public ResponseEntity<List<OnlineRegDiscountCodeDTO>> getPageByCongressId(@PathVariable Long id, @RequestParam(required = false) String keyword,
-            @PageableDefault(size = 15, sort = "code") Pageable pageable) throws URISyntaxException {
+            @PageableDefault(size = 20, sort = "code") Pageable pageable) throws URISyntaxException {
         log.debug("REST request to get a page of online reg discount codes by congress id: {}, keyword: {}", id, keyword);
         Page<OnlineRegDiscountCode> page = service.findPageByCongressId(id, keyword, pageable);
         List<OnlineRegDiscountCodeDTO> dtos = page.getContent().stream().map(OnlineRegDiscountCodeDTO::new).toList();

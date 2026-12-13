@@ -94,7 +94,7 @@ public class RegistrationTypeResource {
     @SuppressWarnings("MissingJavadocMethod")
     @GetMapping("/registration-types/congress/{id}/page")
     public ResponseEntity<List<RegistrationTypeDTO>> getPageByCongressId(@PathVariable Long id, @RequestParam(required = false) String keyword,
-            @PageableDefault(size = 15, sort = "name") Pageable pageable) throws URISyntaxException {
+            @PageableDefault(size = 20, sort = "name") Pageable pageable) throws URISyntaxException {
         log.debug("REST request to get a page of registration types by congress id: {}, keyword: {}", id, keyword);
         Page<RegistrationType> page = service.findPageByCongressId(id, keyword, pageable);
         List<RegistrationTypeDTO> dtos = page.getContent().stream().map(RegistrationTypeDTO::new).toList();

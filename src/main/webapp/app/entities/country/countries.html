@@ -1,7 +1,7 @@
-<div ng-cloak>
+<div cl-fill-page ng-cloak>
     <jhi-alert></jhi-alert>
 
-    <div class="cl-card">
+    <div class="cl-card cl-card--fill">
         <div class="cl-card__head">
             <h3><i class="fa fa-flag"></i> <span data-translate="pcsApp.country.home.title">Countries</span></h3>
             <a class="cl-btn cl-btn--primary" ui-sref="country.new">
@@ -12,35 +12,37 @@
 
         <cl-search-box state="vm.table" placeholder="{{'pcsApp.country.home.search' | translate}}"></cl-search-box>
 
-        <table class="cl-table" ng-if="vm.table.totalItems">
-            <thead>
-            <tr>
-                <th cl-sort-th="code" sort-state="vm.table">
-                    <span data-translate="pcsApp.country.code">Code</span>
-                    <i class="fa cl-sort-icon"></i>
-                </th>
-                <th cl-sort-th="name" sort-state="vm.table">
-                    <span data-translate="pcsApp.country.name">Name</span>
-                    <i class="fa cl-sort-icon"></i>
-                </th>
-                <th></th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr ng-repeat="country in vm.table.pageRows track by country.id">
-                <td>{{country.code}}</td>
-                <td>{{country.name}}</td>
-                <td>
-                    <div class="cl-row-actions">
-                        <button class="cl-icon-btn" type="submit" title="{{'entity.action.edit' | translate}}"
-                                ui-sref="country.edit({id:country.id})"><i class="fa fa-pencil"></i></button>
-                        <button class="cl-icon-btn cl-icon-btn--danger" type="submit" title="{{'entity.action.delete' | translate}}"
-                                ui-sref="country.delete({id:country.id})"><i class="fa fa-trash"></i></button>
-                    </div>
-                </td>
-            </tr>
-            </tbody>
-        </table>
+        <div class="cl-table-scroll" ng-if="vm.table.totalItems">
+            <table class="cl-table">
+                <thead>
+                <tr>
+                    <th cl-sort-th="code" sort-state="vm.table">
+                        <span data-translate="pcsApp.country.code">Code</span>
+                        <i class="fa cl-sort-icon"></i>
+                    </th>
+                    <th cl-sort-th="name" sort-state="vm.table">
+                        <span data-translate="pcsApp.country.name">Name</span>
+                        <i class="fa cl-sort-icon"></i>
+                    </th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr ng-repeat="country in vm.table.pageRows track by country.id">
+                    <td>{{country.code}}</td>
+                    <td>{{country.name}}</td>
+                    <td>
+                        <div class="cl-row-actions">
+                            <button class="cl-icon-btn" type="submit" title="{{'entity.action.edit' | translate}}"
+                                    ui-sref="country.edit({id:country.id})"><i class="fa fa-pencil"></i></button>
+                            <button class="cl-icon-btn cl-icon-btn--danger" type="submit" title="{{'entity.action.delete' | translate}}"
+                                    ui-sref="country.delete({id:country.id})"><i class="fa fa-trash"></i></button>
+                        </div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
 
         <cl-pager ng-if="vm.table.totalItems" state="vm.table"></cl-pager>
 
