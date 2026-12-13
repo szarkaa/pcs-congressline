@@ -5,11 +5,11 @@
         .module('pcsApp')
         .controller('RegFeeDetailsByParticipantController', RegFeeDetailsByParticipantController);
 
-    RegFeeDetailsByParticipantController.$inject = ['$window', 'RegFeeDetailsByParticipant', 'reportFilter', 'ClTable',
-        'CongressSelector', 'B64Encoder'];
+    RegFeeDetailsByParticipantController.$inject = ['$state', '$window', 'RegFeeDetailsByParticipant', 'reportFilter', 'ClTable',
+        'CongressSelector', 'B64Encoder', 'RegFeeDetailsByParticipantFilter'];
 
-    function RegFeeDetailsByParticipantController ($window, RegFeeDetailsByParticipant, reportFilter, ClTable,
-        CongressSelector, B64Encoder) {
+    function RegFeeDetailsByParticipantController ($state, $window, RegFeeDetailsByParticipant, reportFilter, ClTable,
+        CongressSelector, B64Encoder, RegFeeDetailsByParticipantFilter) {
         var vm = this;
 
         vm.reportFilter = reportFilter;
@@ -18,6 +18,7 @@
 
         vm.total = total;
         vm.downloadReportXls = downloadReportXls;
+        vm.resetReport = resetReport;
 
         // each name is both the row property and its translation key
         vm.columns = [
@@ -70,6 +71,12 @@
 
         function downloadReportXls () {
             $window.location.href = '/api/regfee-details-by-participant/download-report?query=' + encodedFilter();
+        }
+
+        // back to the default: forget the remembered selection and show the empty "select first" state
+        function resetReport () {
+            RegFeeDetailsByParticipantFilter.setFilter(null);
+            $state.go('regfee-details-by-participant', null, {reload: 'regfee-details-by-participant'});
         }
     }
 })();

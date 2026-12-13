@@ -5,9 +5,9 @@
         .module('pcsApp')
         .controller('OptionalServiceApplicantController', OptionalServiceApplicantController);
 
-    OptionalServiceApplicantController.$inject = ['$window', 'OptionalServiceApplicant', 'ClTable', 'listFilter'];
+    OptionalServiceApplicantController.$inject = ['$state', '$window', 'OptionalServiceApplicant', 'ClTable', 'listFilter', 'OptionalServiceApplicantFilter'];
 
-    function OptionalServiceApplicantController ($window, OptionalServiceApplicant, ClTable, listFilter) {
+    function OptionalServiceApplicantController ($state, $window, OptionalServiceApplicant, ClTable, listFilter, OptionalServiceApplicantFilter) {
         var vm = this;
 
         vm.listFilter = listFilter;
@@ -15,6 +15,7 @@
         vm.isLoading = false;
         vm.hasSelection = hasSelection;
         vm.downloadReportXls = downloadReportXls;
+        vm.resetReport = resetReport;
 
         // name is the row property sorted by, label (when different) the translation key
         vm.columns = [
@@ -63,6 +64,12 @@
 
         function downloadReportXls () {
             $window.location.href = '/api/optional-service-applicants/' + selectedIds() + '/download-report';
+        }
+
+        // back to the default: forget the remembered selection and show the empty "select first" state
+        function resetReport () {
+            OptionalServiceApplicantFilter.setOptionalServiceApplicantFilter(null);
+            $state.go('optional-service-applicant', null, {reload: 'optional-service-applicant'});
         }
     }
 })();

@@ -1,7 +1,7 @@
-<div ng-cloak>
+<div cl-fill-page ng-cloak>
     <jhi-alert></jhi-alert>
 
-    <div class="cl-card">
+    <div class="cl-card cl-card--fill">
         <div class="cl-card__head">
             <h3><i class="fa fa-cubes"></i> <span data-translate="pcsApp.optionalServiceApplicant.home.title">Ordered service by applicants report</span></h3>
             <div class="cl-row-actions">
@@ -11,6 +11,11 @@
                         uib-tooltip="{{'pcsApp.optionalServiceApplicant.action.selectServices' | translate}}"
                         aria-label="{{'pcsApp.optionalServiceApplicant.action.selectServices' | translate}}">
                     <i class="fa fa-cubes"></i>
+                </button>
+                <button type="button" class="cl-icon-btn cl-icon-btn--danger" ng-if="vm.hasSelection()" ng-click="vm.resetReport()"
+                        uib-tooltip="{{'pcsApp.optionalServiceApplicant.action.resetReport' | translate}}"
+                        aria-label="{{'pcsApp.optionalServiceApplicant.action.resetReport' | translate}}">
+                    <i class="fa fa-eraser"></i>
                 </button>
                 <button type="button" class="cl-icon-btn" ng-disabled="!vm.rows.length" ng-click="vm.downloadReportXls()"
                         uib-tooltip="{{'pcsApp.optionalServiceApplicant.action.downloadXls' | translate}}" tooltip-placement="left"

@@ -38,7 +38,8 @@
             "hotel": "Hotel",
             "action": {
                 "selectHotel": "Select hotel",
-                "downloadXls": "Download xls report"
+                "downloadXls": "Download xls report",
+                "resetReport": "Reset report"
             }
         }
     }

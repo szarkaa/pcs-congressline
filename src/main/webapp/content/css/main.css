@@ -2741,6 +2741,20 @@ body.cl-fill-mode #page-wrapper > div[ui-view="content"] {
     right: auto;
 }
 
+/* totals rows (hotel summary, reg fee details) stay visible at the bottom the same way;
+   the whole tfoot sticks so several currency rows stack instead of overlapping */
+.cl-card--fill > .cl-table-scroll .cl-table tfoot {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+}
+
+.cl-card--fill > .cl-table-scroll .cl-table tfoot td {
+    background: #fff;
+    border-top: 0;
+    box-shadow: inset 0 2px 0 var(--cl-border);
+}
+
 /* stretch variant for single-card form pages (cl-fill-page="stretch"): no fixed
    height, the window still scrolls a long form; a short one stretches its card
    down to the footer. Either way the gap above the footer is the 26px under the header. */

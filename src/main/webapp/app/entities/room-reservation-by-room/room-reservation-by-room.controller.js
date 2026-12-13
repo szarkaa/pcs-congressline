@@ -5,15 +5,16 @@
         .module('pcsApp')
         .controller('RoomReservationByRoomController', RoomReservationByRoomController);
 
-    RoomReservationByRoomController.$inject = ['$window', 'RoomReservationByRoom', 'ClTable', 'CongressSelector', 'listFilter'];
+    RoomReservationByRoomController.$inject = ['$state', '$window', 'RoomReservationByRoom', 'ClTable', 'CongressSelector', 'listFilter', 'RoomReservationByRoomFilter'];
 
-    function RoomReservationByRoomController ($window, RoomReservationByRoom, ClTable, CongressSelector, listFilter) {
+    function RoomReservationByRoomController ($state, $window, RoomReservationByRoom, ClTable, CongressSelector, listFilter, RoomReservationByRoomFilter) {
         var vm = this;
 
         vm.listFilter = listFilter;
         vm.rows = [];
         vm.isLoading = false;
         vm.downloadReportXls = downloadReportXls;
+        vm.resetReport = resetReport;
         vm.balanceClass = balanceClass;
 
         // name is the row property sorted by and its translation key
@@ -67,6 +68,12 @@
                 return 'cl-amount--due';
             }
             return amount < 0 ? 'cl-amount--over' : '';
+        }
+
+        // back to the default: forget the remembered selection and show the empty "select first" state
+        function resetReport () {
+            RoomReservationByRoomFilter.setRoomReservationByRoomFilter(null);
+            $state.go('room-reservation-by-room', null, {reload: 'room-reservation-by-room'});
         }
     }
 })();

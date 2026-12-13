@@ -22,7 +22,8 @@
             "total": "Total",
             "action": {
                 "selectType": "Select registration type",
-                "downloadXls": "Download xls report"
+                "downloadXls": "Download xls report",
+                "resetReport": "Reset report"
             }
         }
     }

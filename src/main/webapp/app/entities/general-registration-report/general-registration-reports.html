@@ -1,4 +1,4 @@
-<div ng-cloak>
+<div cl-fill-page ng-cloak>
     <jhi-alert></jhi-alert>
 
     <form name="filterForm" class="cl-card cl-dialog" novalidate ng-submit="vm.search()">
@@ -194,7 +194,7 @@
         </div>
     </form>
 
-    <div class="cl-card">
+    <div class="cl-card cl-card--fill">
         <div class="cl-card__head">
             <h3><i class="fa fa-list"></i> <span data-translate="pcsApp.generalRegistrationReport.home.results">Results</span></h3>
             <span class="cl-report-count" ng-if="vm.reportList.length"

@@ -5,15 +5,16 @@
         .module('pcsApp')
         .controller('HotelSummaryController', HotelSummaryController);
 
-    HotelSummaryController.$inject = ['$window', 'HotelSummary', 'CongressSelector', 'listFilter'];
+    HotelSummaryController.$inject = ['$state', '$window', 'HotelSummary', 'CongressSelector', 'listFilter', 'HotelSummaryFilter'];
 
-    function HotelSummaryController ($window, HotelSummary, CongressSelector, listFilter) {
+    function HotelSummaryController ($state, $window, HotelSummary, CongressSelector, listFilter, HotelSummaryFilter) {
         var vm = this;
 
         vm.listFilter = listFilter;
         vm.isLoading = false;
         vm.matrix = emptyMatrix();
         vm.downloadReportXls = downloadReportXls;
+        vm.resetReport = resetReport;
 
         load();
 
@@ -73,6 +74,12 @@
                 return row;
             });
             return matrix;
+        }
+
+        // back to the default: forget the remembered selection and show the empty "select first" state
+        function resetReport () {
+            HotelSummaryFilter.setHotelSummaryFilter(null);
+            $state.go('hotel-summary', null, {reload: 'hotel-summary'});
         }
     }
 })();

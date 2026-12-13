@@ -1,11 +1,10 @@
-<div ng-cloak>
+<div cl-fill-page ng-cloak>
     <jhi-alert></jhi-alert>
 
-    <div class="cl-card">
+    <div class="cl-card cl-card--fill">
         <div class="cl-card__head">
             <h3><i class="fa fa-calendar"></i> <span data-translate="pcsApp.hotelSummary.home.title">Hotel summary report</span></h3>
             <div class="cl-row-actions">
-                <span class="cl-pill cl-pill--teal" ng-if="vm.listFilter.congressHotel">{{vm.listFilter.congressHotel.name}}</span>
                 <span class="cl-report-count" ng-if="vm.matrix.rows.length"
                       data-translate="pcsApp.hotelSummary.home.count" translate-values="{count: vm.matrix.grandTotal}">{{vm.matrix.grandTotal}} room nights</span>
                 <button type="button" class="cl-icon-btn" ui-sref="hotel-summary.selection"
@@ -13,12 +12,21 @@
                         aria-label="{{'pcsApp.hotelSummary.action.selectHotel' | translate}}">
                     <i class="fa fa-building"></i>
                 </button>
+                <button type="button" class="cl-icon-btn cl-icon-btn--danger" ng-if="vm.listFilter.congressHotel" ng-click="vm.resetReport()"
+                        uib-tooltip="{{'pcsApp.hotelSummary.action.resetReport' | translate}}"
+                        aria-label="{{'pcsApp.hotelSummary.action.resetReport' | translate}}">
+                    <i class="fa fa-eraser"></i>
+                </button>
                 <button type="button" class="cl-icon-btn" ng-disabled="!vm.matrix.rows.length" ng-click="vm.downloadReportXls()"
                         uib-tooltip="{{'pcsApp.hotelSummary.action.downloadXls' | translate}}" tooltip-placement="left"
                         aria-label="{{'pcsApp.hotelSummary.action.downloadXls' | translate}}">
                     <i class="fa fa-file-excel-o"></i>
                 </button>
             </div>
+        </div>
+
+        <div class="cl-filter-pills" ng-if="vm.listFilter.congressHotel">
+            <span class="cl-pill cl-pill--teal">{{vm.listFilter.congressHotel.name}}</span>
         </div>
 
         <div class="cl-table-scroll" ng-if="vm.matrix.rows.length">

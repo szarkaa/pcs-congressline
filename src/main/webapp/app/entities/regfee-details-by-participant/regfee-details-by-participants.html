@@ -1,11 +1,10 @@
-<div ng-cloak>
+<div cl-fill-page ng-cloak>
     <jhi-alert></jhi-alert>
 
-    <div class="cl-card">
+    <div class="cl-card cl-card--fill">
         <div class="cl-card__head">
             <h3><i class="fa fa-tags"></i> <span data-translate="pcsApp.regFeeDetailsByParticipant.home.title">Reg fee payment details by type by participant</span></h3>
             <div class="cl-row-actions">
-                <span class="cl-pill cl-pill--teal" ng-if="vm.reportFilter.regType">{{vm.reportFilter.regType.name}}</span>
                 <span class="cl-report-count" ng-if="vm.reportList.length"
                       data-translate="pcsApp.regFeeDetailsByParticipant.home.count" translate-values="{count: vm.reportList.length}">{{vm.reportList.length}} participants</span>
                 <button type="button" class="cl-icon-btn" ui-sref="regfee-details-by-participant.selection"
@@ -13,12 +12,21 @@
                         aria-label="{{'pcsApp.regFeeDetailsByParticipant.action.selectType' | translate}}">
                     <i class="fa fa-tags"></i>
                 </button>
+                <button type="button" class="cl-icon-btn cl-icon-btn--danger" ng-if="vm.reportFilter.regType" ng-click="vm.resetReport()"
+                        uib-tooltip="{{'pcsApp.regFeeDetailsByParticipant.action.resetReport' | translate}}"
+                        aria-label="{{'pcsApp.regFeeDetailsByParticipant.action.resetReport' | translate}}">
+                    <i class="fa fa-eraser"></i>
+                </button>
                 <button type="button" class="cl-icon-btn" ng-disabled="!vm.reportList.length" ng-click="vm.downloadReportXls()"
                         uib-tooltip="{{'pcsApp.regFeeDetailsByParticipant.action.downloadXls' | translate}}" tooltip-placement="left"
                         aria-label="{{'pcsApp.regFeeDetailsByParticipant.action.downloadXls' | translate}}">
                     <i class="fa fa-file-excel-o"></i>
                 </button>
             </div>
+        </div>
+
+        <div class="cl-filter-pills" ng-if="vm.reportFilter.regType">
+            <span class="cl-pill cl-pill--teal">{{vm.reportFilter.regType.name}}</span>
         </div>
 
         <cl-search-box ng-if="vm.reportList.length" state="vm.table" min-chars="1"

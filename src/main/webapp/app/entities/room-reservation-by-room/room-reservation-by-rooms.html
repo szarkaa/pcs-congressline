@@ -1,11 +1,10 @@
-<div ng-cloak>
+<div cl-fill-page ng-cloak>
     <jhi-alert></jhi-alert>
 
-    <div class="cl-card">
+    <div class="cl-card cl-card--fill">
         <div class="cl-card__head">
             <h3><i class="fa fa-key"></i> <span data-translate="pcsApp.roomReservationByRoom.home.title">Room reservation by rooms report</span></h3>
             <div class="cl-row-actions">
-                <span class="cl-pill cl-pill--teal" ng-if="vm.listFilter.congressHotel">{{vm.listFilter.congressHotel.name}}</span>
                 <span class="cl-report-count" ng-if="vm.rows.length"
                       data-translate="pcsApp.roomReservationByRoom.home.count" translate-values="{count: vm.rows.length}">{{vm.rows.length}} rooms</span>
                 <button type="button" class="cl-icon-btn" ui-sref="room-reservation-by-room.selection"
@@ -13,12 +12,21 @@
                         aria-label="{{'pcsApp.roomReservationByRoom.action.selectHotel' | translate}}">
                     <i class="fa fa-building"></i>
                 </button>
+                <button type="button" class="cl-icon-btn cl-icon-btn--danger" ng-if="vm.listFilter.congressHotel" ng-click="vm.resetReport()"
+                        uib-tooltip="{{'pcsApp.roomReservationByRoom.action.resetReport' | translate}}"
+                        aria-label="{{'pcsApp.roomReservationByRoom.action.resetReport' | translate}}">
+                    <i class="fa fa-eraser"></i>
+                </button>
                 <button type="button" class="cl-icon-btn" ng-disabled="!vm.rows.length" ng-click="vm.downloadReportXls()"
                         uib-tooltip="{{'pcsApp.roomReservationByRoom.action.downloadXls' | translate}}" tooltip-placement="left"
                         aria-label="{{'pcsApp.roomReservationByRoom.action.downloadXls' | translate}}">
                     <i class="fa fa-file-excel-o"></i>
                 </button>
             </div>
+        </div>
+
+        <div class="cl-filter-pills" ng-if="vm.listFilter.congressHotel">
+            <span class="cl-pill cl-pill--teal">{{vm.listFilter.congressHotel.name}}</span>
         </div>
 
         <cl-search-box ng-if="vm.rows.length" state="vm.table" min-chars="1"
