@@ -327,12 +327,10 @@ ui bootstrap tweaks
     cursor: pointer;
 }
 
-.datetime-picker-dropdown > li.date-picker-menu div > table .btn-default,
 .uib-datepicker-popup  > li > div.uib-datepicker > table .btn-default {
     border: 0;
 }
 
-.datetime-picker-dropdown > li.date-picker-menu div > table:focus,
 .uib-datepicker-popup  > li > div.uib-datepicker > table:focus {
     outline: none;
 }

@@ -19,25 +19,14 @@ var vendorDest = 'content/vendor/';
 var vendorPaths = {
     css: [
         'bootstrap/dist/css/bootstrap.css',
-        'datatables.net-bs/css/dataTables.bootstrap.css',
         'summernote/dist/summernote.css',
         'angular-loading-bar/build/loading-bar.css',
-        'angular-datepicker/dist/angular-datepicker.css',
-        'ui-select/dist/select.css',
-        'datatables.net-buttons-bs/css/buttons.bootstrap.css'
+        'ui-select/dist/select.css'
     ],
     js: [
         'jquery/dist/jquery.js',
         'messageformat/messageformat.js',
         'bootstrap/dist/js/bootstrap.min.js',
-        'json3/lib/json3.js',
-        'datatables.net/js/jquery.dataTables.js',
-        'datatables.net-bs/js/dataTables.bootstrap.js',
-        'datatables.net-buttons/js/dataTables.buttons.js',
-        'datatables.net-buttons/js/buttons.colVis.js',
-        'datatables.net-buttons/js/buttons.flash.js',
-        'datatables.net-buttons/js/buttons.html5.js',
-        'datatables.net-buttons/js/buttons.print.js',
         'summernote/dist/summernote.js',
         'angular/angular.js',
         'angular-aria/angular-aria.js',
@@ -54,14 +43,8 @@ var vendorPaths = {
         'angular-translate-loader-partial/angular-translate-loader-partial.js',
         'angular-translate-storage-cookie/angular-translate-storage-cookie.js',
         'angular-ui-router/release/angular-ui-router.js',
-        'bootstrap-ui-datetime-picker/dist/datetime-picker.js',
         'ng-file-upload/dist/ng-file-upload.js',
-        'ng-infinite-scroll/build/ng-infinite-scroll.js',
-        'angular-datepicker/dist/angular-datepicker.js',
         'ui-select/dist/select.js',
-        'angular-datatables/dist/angular-datatables.js',
-        'angular-datatables/dist/plugins/buttons/angular-datatables.buttons.js',
-        'datatables.net-buttons-bs/js/buttons.bootstrap.js',
         'angular-summernote/dist/angular-summernote.js'
     ]
 };

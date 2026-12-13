@@ -11,12 +11,9 @@
     <!-- build:css content/css/vendor.css -->
     <!-- vendor:css -->
     <link rel="stylesheet" href="content/vendor/bootstrap/dist/css/bootstrap.css">
-    <link rel="stylesheet" href="content/vendor/datatables.net-bs/css/dataTables.bootstrap.css">
     <link rel="stylesheet" href="content/vendor/summernote/dist/summernote.css">
     <link rel="stylesheet" href="content/vendor/angular-loading-bar/build/loading-bar.css">
-    <link rel="stylesheet" href="content/vendor/angular-datepicker/dist/angular-datepicker.css">
     <link rel="stylesheet" href="content/vendor/ui-select/dist/select.css">
-    <link rel="stylesheet" href="content/vendor/datatables.net-buttons-bs/css/buttons.bootstrap.css">
     <!-- endinject -->
     <!-- endbuild -->
 
@@ -58,14 +55,6 @@
     <script src="content/vendor/jquery/dist/jquery.js"></script>
     <script src="content/vendor/messageformat/messageformat.js"></script>
     <script src="content/vendor/bootstrap/dist/js/bootstrap.min.js"></script>
-    <script src="content/vendor/json3/lib/json3.js"></script>
-    <script src="content/vendor/datatables.net/js/jquery.dataTables.js"></script>
-    <script src="content/vendor/datatables.net-bs/js/dataTables.bootstrap.js"></script>
-    <script src="content/vendor/datatables.net-buttons/js/dataTables.buttons.js"></script>
-    <script src="content/vendor/datatables.net-buttons/js/buttons.colVis.js"></script>
-    <script src="content/vendor/datatables.net-buttons/js/buttons.flash.js"></script>
-    <script src="content/vendor/datatables.net-buttons/js/buttons.html5.js"></script>
-    <script src="content/vendor/datatables.net-buttons/js/buttons.print.js"></script>
     <script src="content/vendor/summernote/dist/summernote.js"></script>
     <script src="content/vendor/angular/angular.js"></script>
     <script src="content/vendor/angular-aria/angular-aria.js"></script>
@@ -82,14 +71,8 @@
     <script src="content/vendor/angular-translate-loader-partial/angular-translate-loader-partial.js"></script>
     <script src="content/vendor/angular-translate-storage-cookie/angular-translate-storage-cookie.js"></script>
     <script src="content/vendor/angular-ui-router/release/angular-ui-router.js"></script>
-    <script src="content/vendor/bootstrap-ui-datetime-picker/dist/datetime-picker.js"></script>
     <script src="content/vendor/ng-file-upload/dist/ng-file-upload.js"></script>
-    <script src="content/vendor/ng-infinite-scroll/build/ng-infinite-scroll.js"></script>
-    <script src="content/vendor/angular-datepicker/dist/angular-datepicker.js"></script>
     <script src="content/vendor/ui-select/dist/select.js"></script>
-    <script src="content/vendor/angular-datatables/dist/angular-datatables.js"></script>
-    <script src="content/vendor/angular-datatables/dist/plugins/buttons/angular-datatables.buttons.js"></script>
-    <script src="content/vendor/datatables.net-buttons-bs/js/buttons.bootstrap.js"></script>
     <script src="content/vendor/angular-summernote/dist/angular-summernote.js"></script>
     <!-- endinject -->
     <!-- endbuild -->
@@ -501,24 +484,8 @@
     <!-- endbuild -->
 
     <!-- build:js app/inspinia.js -->
-    <script src="content/inspinia/js/metisMenu/jquery.metisMenu.js"></script>
     <script src="content/inspinia/js/inspinia.js"></script>
     <!-- endbuild -->
 
-    <script>
-        var collator = new window.Intl.Collator('hu');
-        var types = $.fn.dataTable.ext.type;
-
-        delete types.order['string-pre'];
-        types.order['string-asc'] = function ( a, b ) {
-            if (a == 'A' && b == 'Á') {
-                return -1;
-            }
-            return collator.compare( a, b );
-        };
-        types.order['string-desc'] = function ( a, b ) {
-            return collator.compare( a, b ) * -1;
-        };
-    </script>
 </body>
 </html>
