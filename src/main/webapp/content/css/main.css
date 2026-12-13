@@ -2616,17 +2616,12 @@ body.cl-stretch-mode #page-wrapper > div[ui-view="content"] {
     padding: 4px 10px 22px;
 }
 
+/* the congressline people mark (left part of the company logo), as tall as the
+   two brand text lines; kept in a 32px wide slot so the text does not move */
 .cl-brand-mark {
     width: 32px;
-    height: 32px;
-    border-radius: 9px;
-    background: linear-gradient(135deg, var(--cl-pink), var(--cl-orange));
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #fff;
-    font-weight: 800;
-    font-size: 13px;
+    height: 36px;
+    object-fit: contain;
     flex: none;
 }
 
