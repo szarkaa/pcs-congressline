@@ -638,21 +638,116 @@ PCS custom classes
     font-size: 10px;
 }
 
-/* ui-select's bootstrap theme only fully styles the single-select (select.tpl.html) box to
-   match a plain form-control's 34px height and gives it a dropdown caret; the multiple-select
-   variant (select-multiple.tpl.html) ships with shorter 3px top padding and no caret, so a
-   multi-select field (e.g. Optional Service) looks visually inconsistent next to single-select
-   fields (e.g. Paying Group) in the same filter form. Align its box height/caret with the
-   single-select look everywhere it's used. */
+/* ui-select multi-select (select-multiple.tpl.html, bootstrap theme), new design.
+   Out of the box the box is shorter than a single-select (3px top padding, no caret)
+   and every selected value is a grey Bootstrap btn-xs with a floated, oversized
+   "&nbsp;x" close glyph that sits above the text baseline. Here the box gets the
+   single-select's height and caret, and the selected values become pills:
+   - the wrapper <div> is a wrapping flex row; .ui-select-match and its ng-repeat
+     <span>s are display:contents, so the pills and the search input are siblings
+     on the same row and the input just fills the rest of the last line;
+   - the close glyph is drawn by ::before (font-size:0 hides the &nbsp;x text) and
+     moved after the label with order. */
 .ui-select-multiple.ui-select-bootstrap {
     min-height: 34px;
-    padding: 6px 24px 0 6px;
+    padding: 4px 26px 4px 6px;
     position: relative;
 }
 
+.ui-select-multiple.ui-select-bootstrap > div:first-child {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+}
+
+.ui-select-multiple.ui-select-bootstrap .ui-select-match,
+.ui-select-multiple.ui-select-bootstrap .ui-select-match > span {
+    display: contents;
+}
+
 .ui-select-multiple.ui-select-bootstrap input.ui-select-search {
-    height: 20px;
-    margin-bottom: 6px;
+    flex: 1 1 60px;
+    min-width: 60px;
+    height: 24px;
+    margin: 0;
+    padding: 0 2px;
+}
+
+.ui-select-multiple.ui-select-bootstrap .ui-select-match-item.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    max-width: 100%;
+    height: 24px;
+    margin: 0;
+    padding: 0 4px 0 10px;
+    border: 0;
+    border-radius: 999px;
+    background: #fde9d2;
+    color: var(--cl-orange-dark);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+    box-shadow: none;
+    white-space: nowrap;
+}
+
+.ui-select-multiple.ui-select-bootstrap .ui-select-match-item.btn > span:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ui-select-multiple.ui-select-bootstrap .ui-select-match-item.btn:hover {
+    background: #fbdcb8;
+}
+
+/* keyboard-selected pill (arrow keys / click), ui-select toggles btn-primary */
+.ui-select-multiple.ui-select-bootstrap .ui-select-match-item.btn.btn-primary,
+.ui-select-multiple.ui-select-bootstrap .ui-select-match-item.btn:focus {
+    background: var(--cl-orange);
+    color: #fff;
+    outline: none;
+}
+
+.ui-select-multiple.ui-select-bootstrap .ui-select-match-item.btn[disabled] {
+    padding-right: 10px;
+    background: #f0f0f1;
+    color: var(--cl-ink-soft);
+    opacity: 1;
+}
+
+.ui-select-multiple.ui-select-bootstrap .ui-select-match-item .ui-select-match-close {
+    order: 2;
+    float: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    color: inherit;
+    font-size: 0;
+    opacity: .65;
+    text-shadow: none;
+}
+
+.ui-select-multiple.ui-select-bootstrap .ui-select-match-item .ui-select-match-close:before {
+    content: "\00d7";
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.ui-select-multiple.ui-select-bootstrap .ui-select-match-item .ui-select-match-close:hover {
+    opacity: 1;
+    background: var(--cl-pink);
+    color: #fff;
+}
+
+.ui-select-multiple.ui-select-bootstrap .ui-select-match-item.btn-primary .ui-select-match-close:hover {
+    background: rgba(255, 255, 255, .3);
 }
 
 .ui-select-multiple.ui-select-bootstrap:after {
@@ -669,6 +764,17 @@ PCS custom classes
     border-right: 4px solid transparent;
     border-left: 4px solid transparent;
     pointer-events: none;
+}
+
+/* in redesigned dialogs the box matches .cl-dialog .form-control's 9px/11px padding
+   and 1.5px border: 6px + 24px pill + 6px + 3px border = a plain input's height */
+.cl-dialog .ui-select-multiple.ui-select-bootstrap {
+    padding: 6px 30px 6px 8px;
+}
+
+.cl-dialog .ui-select-multiple.ui-select-bootstrap:focus-within {
+    border-color: var(--cl-orange) !important;
+    background: #fff;
 }
 
 /* ==========================================================================
