@@ -5,9 +5,9 @@
         .module('pcsApp')
         .controller('BackendOnlineRegDialogController', BackendOnlineRegDialogController);
 
-    BackendOnlineRegDialogController.$inject = ['$state', '$http', '$window', 'entity', 'BackendOnlineReg', 'DataUtils'];
+    BackendOnlineRegDialogController.$inject = ['$state', '$http', '$window', 'entity', 'BackendOnlineReg', 'DataUtils', 'PdfTab'];
 
-    function BackendOnlineRegDialogController ($state, $http, $window, entity, BackendOnlineReg, DataUtils) {
+    function BackendOnlineRegDialogController ($state, $http, $window, entity, BackendOnlineReg, DataUtils, PdfTab) {
         var vm = this;
 
         var PAYMENT_METHOD_KEYS = {
@@ -21,7 +21,7 @@
         vm.byteSize = DataUtils.byteSize;
         vm.paymentMethodKey = PAYMENT_METHOD_KEYS[entity.paymentMethod];
         vm.downloadAttachment = downloadAttachment;
-        vm.downloadPdf = downloadPdf;
+        vm.openPdf = openPdf;
         vm.cancel = cancel;
 
         BackendOnlineReg.queryCustomAnswers({id: entity.id}, function (result) {
@@ -36,20 +36,13 @@
             $window.open('/api/backend-online-regs/' + id + '/download', '_blank');
         }
 
-        function downloadPdf (id) {
+        // the PDF opens in a new tab (opened right away, while handling the click), titled with its file name
+        function openPdf (id) {
+            var tab = PdfTab.open();
             $http.get('/api/registration/online/' + id + '/pdf', {responseType: 'arraybuffer'})
                 .then(function (response) {
-                    var contentDisposition = response.headers('Content-Disposition');
-                    var filename = contentDisposition && contentDisposition.indexOf('filename=') !== -1
-                        ? contentDisposition.split('filename=')[1].trim() : 'online-reg-' + id + '.pdf';
-                    var url = ($window.URL || $window.webkitURL).createObjectURL(new Blob([response.data], {type: 'application/pdf'}));
-                    var link = $window.document.createElement('a');
-                    link.href = url;
-                    link.download = filename;
-                    $window.document.body.appendChild(link);
-                    link.click();
-                    $window.document.body.removeChild(link);
-                });
+                    tab.showPdfResponse(response, 'online-reg-' + id + '.pdf');
+                }, tab.close);
         }
     }
 })();

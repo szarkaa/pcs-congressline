@@ -23,8 +23,9 @@ body,table,td,a{-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%}table,td
 <tr><td style="padding:24px 28px 20px;border-bottom:1px solid #DADDE0;"><a href="https://www.congressline.hu/" style="font-family:Arial,Helvetica,sans-serif;font-size:25px;line-height:30px;font-weight:bold;text-decoration:none;color:#24282B;">Congress<span style="color:#B87500;">Line</span></a><div style="font-size:11px;line-height:16px;color:#626970;">when your event smiles</div></td></tr>
 <tr><td class="content-pad" style="padding:30px 28px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:23px;color:#24282B;overflow-wrap:break-word;">
 <p style="margin:0 0 14px;"><b th:text="#{confirmation.pdf.email.greeting(${title ?: ''}, ${name1 ?: ''}, ${name2 ?: ''})}">Dear</b></p>
-<p style="margin:0 0 24px;" th:text="#{confirmation.pdf.email.content(${contentType})}">Please find the confirmation letter attached.</p>
-<p style="margin:26px 0 0;"><span th:text="#{confirmation.pdf.email.regards}">Sincerely,</span><br/><strong th:text="#{confirmation.pdf.email.signature}">CongressLine Ltd.</strong></p>
+<p style="margin:0 0 14px;" th:text="#{confirmation.pdf.email.content(${contentType})}">Please find the confirmation letter attached.</p>
+<p style="margin:0 0 24px;"><strong th:text="#{confirmation.pdf.email.notice}">Kindly open and review the attached document, as it may also contain a payment notice.</strong></p>
+<p style="margin:26px 0 0;"><span th:text="#{confirmation.pdf.email.regards}">Best regards,</span><br/><strong th:text="#{confirmation.pdf.email.signature}">CongressLine Ltd.</strong></p>
 </td></tr>
 <tr><td bgcolor="#F3F4F5" style="padding:20px 28px;border-top:2px solid #F5A000;">
 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"><tr>

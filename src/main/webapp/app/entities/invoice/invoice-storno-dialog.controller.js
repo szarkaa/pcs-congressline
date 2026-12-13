@@ -5,9 +5,9 @@
         .module('pcsApp')
         .controller('InvoiceStornoController', InvoiceStornoController);
 
-    InvoiceStornoController.$inject = ['$window', '$uibModalInstance', 'entity', 'Invoice'];
+    InvoiceStornoController.$inject = ['$uibModalInstance', 'entity', 'Invoice', 'PdfTab'];
 
-    function InvoiceStornoController ($window, $uibModalInstance, entity, Invoice) {
+    function InvoiceStornoController ($uibModalInstance, entity, Invoice, PdfTab) {
         var vm = this;
         vm.invoice = entity;
         vm.clear = clear;
@@ -19,13 +19,15 @@
 
         function confirmStorno() {
             vm.isSaving = true;
+            var pdfTab = PdfTab.open(); // the storno invoice PDF is shown here
             Invoice.storno({id: vm.invoice.id},
                 function (result) {
-                    $window.open('/api/invoices/' + result.id + '/pdf', '_blank');
+                    pdfTab.showUrl('/api/invoices/' + result.id + '/pdf');
                     $uibModalInstance.close(true);
                 },
                 function () {
                     vm.isSaving = false;
+                    pdfTab.close();
                 });
         }
     }

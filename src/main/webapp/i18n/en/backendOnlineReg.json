@@ -17,9 +17,9 @@
                 "accept": "Accept",
                 "acceptAll": "Accept selected",
                 "deleteAll": "Delete selected",
-                "downloadPdf": "Download pdf",
+                "downloadPdf": "Open pdf",
                 "downloadAttachment": "Download attachment",
-                "downloadAllPdf": "Download pdf of the selected",
+                "downloadAllPdf": "Open pdf of the selected",
                 "downloadAllAttachments": "Download attachments of the selected"
             },
             "section": {

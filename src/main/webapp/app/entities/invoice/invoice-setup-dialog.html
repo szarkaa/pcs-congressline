@@ -6,7 +6,7 @@
         <span data-translate="pcsApp.invoice.message.noValidRate">Please add a valid currency rate in order to make valid invoices!</span>
     </div>
 
-    <form name="editForm" role="form" novalidate ng-submit="vm.printInvoice()" show-validation class="cl-dialog" ng-show="!vm.isShowConfirmationPanel">
+    <form name="editForm" role="form" novalidate ng-submit="vm.printInvoice()" show-validation class="cl-dialog">
 
         <div class="cl-card">
             <div class="cl-card__head">
@@ -306,7 +306,7 @@
                 <button type="button" class="cl-btn cl-btn--ghost" ui-sref="invoice.new">
                     <span data-translate="entity.action.cancel">Cancel</span>
                 </button>
-                <button type="button" class="cl-btn cl-btn--primary" ng-click="vm.showConfirmationPanel()"
+                <button type="button" class="cl-btn cl-btn--primary" ng-click="vm.openSendByEmailDialog()"
                         ng-disabled="editForm.$invalid || vm.isSaving">
                     <i class="fa fa-envelope-o"></i> <span data-translate="pcsApp.invoice.sendInvoiceByMail">Send invoice by mail</span>
                 </button>
@@ -318,44 +318,4 @@
         </div>
     </form>
 
-    <form name="confirmationForm" role="form" novalidate ng-submit="vm.sendAndPrintInvoice()" show-validation class="cl-dialog" ng-show="vm.isShowConfirmationPanel">
-        <div class="cl-card">
-            <div class="cl-card__head">
-                <h3><i class="fa fa-envelope-o"></i> <span data-translate="pcsApp.invoice.sendInvoiceByMail">Send invoice by mail</span></h3>
-            </div>
-
-            <div class="form-group">
-                <label class="control-label" data-translate="pcsApp.invoice.confirmation.email" for="field_invoiceEmail">Email</label>
-                <input class="form-control" name="invoiceEmail" id="field_invoiceEmail" type="email" autocomplete="off"
-                       ng-model="vm.invoiceEmail" ng-minlength="5" ng-maxlength="255" required>
-                <div ng-show="confirmationForm.invoiceEmail.$invalid">
-                    <p class="error-block"
-                       ng-show="confirmationForm.invoiceEmail.$error.required" data-translate="entity.validation.required">
-                        This field is required.
-                    </p>
-                    <p class="error-block"
-                       ng-show="confirmationForm.invoiceEmail.$error.email" data-translate="global.messages.validate.email.invalid">
-                        Your e-mail is invalid.
-                    </p>
-                    <p class="error-block"
-                       ng-show="confirmationForm.invoiceEmail.$error.minlength" data-translate="entity.validation.minlength" translate-value-min="5">
-                        This field is required to be at least 5 characters.
-                    </p>
-                    <p class="error-block"
-                       ng-show="confirmationForm.invoiceEmail.$error.maxlength" data-translate="entity.validation.maxlength" translate-value-max="255">
-                        This field cannot be longer than 255 characters.
-                    </p>
-                </div>
-            </div>
-
-            <div class="cl-card__actions">
-                <button type="button" class="cl-btn cl-btn--ghost" ng-click="vm.isShowConfirmationPanel = false">
-                    <span data-translate="entity.action.cancel">Cancel</span>
-                </button>
-                <button type="submit" class="cl-btn cl-btn--primary" ng-disabled="confirmationForm.$invalid || vm.isSaving">
-                    <i class="fa fa-paper-plane"></i> <span data-translate="entity.action.send">Send</span>
-                </button>
-            </div>
-        </div>
-    </form>
 </div>

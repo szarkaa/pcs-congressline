@@ -17,7 +17,7 @@
                 <a href="" class="cl-link" ng-click="vm.clearSelection()" data-translate="pcsApp.backendOnlineReg.selection.clear">Clear selection</a>
             </div>
             <div class="cl-row-actions">
-                <button type="button" class="cl-icon-btn" title="{{'pcsApp.backendOnlineReg.action.downloadAllPdf' | translate}}" ng-click="vm.downloadAllSelected()">
+                <button type="button" class="cl-icon-btn" title="{{'pcsApp.backendOnlineReg.action.downloadAllPdf' | translate}}" ng-click="vm.openAllSelectedPdf()">
                     <i class="fa fa-file-pdf-o"></i>
                 </button>
                 <button type="button" class="cl-icon-btn" title="{{'pcsApp.backendOnlineReg.action.downloadAllAttachments' | translate}}" ng-click="vm.downloadAllAttachmentsSelected()">
@@ -98,7 +98,7 @@
                             <button class="cl-icon-btn" type="button" title="{{'pcsApp.backendOnlineReg.action.accept' | translate}}"
                                     ui-sref="backend-online-reg.accept({id: backendOnlineReg.id})"><i class="fa fa-user-plus"></i></button>
                             <button class="cl-icon-btn" type="button" title="{{'pcsApp.backendOnlineReg.action.downloadPdf' | translate}}"
-                                    ng-click="vm.downloadPdf(backendOnlineReg.id)"><i class="fa fa-file-pdf-o"></i></button>
+                                    ng-click="vm.openPdf(backendOnlineReg.id)"><i class="fa fa-file-pdf-o"></i></button>
                             <button class="cl-icon-btn" type="button" title="{{'pcsApp.backendOnlineReg.action.downloadAttachment' | translate}}"
                                     ng-if="backendOnlineReg.hasAttachment"
                                     ng-click="vm.downloadAttachment(backendOnlineReg.id)"><i class="fa fa-paperclip"></i></button>

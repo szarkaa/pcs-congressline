@@ -1,0 +1,35 @@
+<form name="emailForm" role="form" novalidate ng-submit="vm.send()" show-validation class="cl-dialog">
+    <div class="modal-header">
+        <h4 class="modal-title"><i class="fa fa-envelope-o"></i> <span translate="{{vm.titleKey}}"></span></h4>
+        <button type="button" class="close" aria-hidden="true" ng-click="vm.clear()"><i class="fa fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+        <div class="form-group">
+            <label class="control-label" translate="{{vm.labelKey}}" for="field_sendToEmail"></label>
+            <input class="form-control" name="sendToEmail" id="field_sendToEmail" type="email" autocomplete="off"
+                   ng-model="vm.email" ng-minlength="5" ng-maxlength="255" required autofocus>
+            <div ng-show="emailForm.sendToEmail.$invalid">
+                <p class="error-block" ng-show="emailForm.sendToEmail.$error.required" data-translate="entity.validation.required">
+                    This field is required.
+                </p>
+                <p class="error-block" ng-show="emailForm.sendToEmail.$error.email" data-translate="global.messages.validate.email.invalid">
+                    Your e-mail is invalid.
+                </p>
+                <p class="error-block" ng-show="emailForm.sendToEmail.$error.minlength" data-translate="entity.validation.minlength" translate-value-min="5">
+                    This field is required to be at least 5 characters.
+                </p>
+                <p class="error-block" ng-show="emailForm.sendToEmail.$error.maxlength" data-translate="entity.validation.maxlength" translate-value-max="255">
+                    This field cannot be longer than 255 characters.
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="cl-btn cl-btn--ghost" ng-click="vm.clear()">
+            <span data-translate="entity.action.cancel">Cancel</span>
+        </button>
+        <button type="submit" class="cl-btn cl-btn--primary" ng-disabled="emailForm.$invalid">
+            <i class="fa fa-paper-plane"></i> <span data-translate="entity.action.send">Send</span>
+        </button>
+    </div>
+</form>

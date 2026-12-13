@@ -5,9 +5,9 @@
         .module('pcsApp')
         .controller('MiscInvoiceStornoController', MiscInvoiceStornoController);
 
-    MiscInvoiceStornoController.$inject = ['$window', '$uibModalInstance', 'entity', 'MiscInvoice'];
+    MiscInvoiceStornoController.$inject = ['$uibModalInstance', 'entity', 'MiscInvoice', 'PdfTab'];
 
-    function MiscInvoiceStornoController ($window, $uibModalInstance, entity, MiscInvoice) {
+    function MiscInvoiceStornoController ($uibModalInstance, entity, MiscInvoice, PdfTab) {
         var vm = this;
 
         vm.miscInvoice = entity;
@@ -20,11 +20,13 @@
 
         function confirmStorno () {
             vm.isSaving = true;
+            var pdfTab = PdfTab.open(); // the storno invoice PDF is shown here
             MiscInvoice.storno({id: vm.miscInvoice.invoiceId}, function (result) {
-                $window.open('/api/misc-invoices/' + result.invoiceCongressId + '/pdf', '_blank');
+                pdfTab.showUrl('/api/misc-invoices/' + result.invoiceCongressId + '/pdf');
                 $uibModalInstance.close(true);
             }, function () {
                 vm.isSaving = false;
+                pdfTab.close();
             });
         }
     }

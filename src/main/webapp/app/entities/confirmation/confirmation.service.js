@@ -4,26 +4,30 @@
         .module('pcsApp')
         .factory('Confirmation', Confirmation);
 
-    Confirmation.$inject = ['$http', '$timeout'];
+    Confirmation.$inject = ['$http', 'PdfTab'];
 
-    function Confirmation($http, $timeout) {
+    function Confirmation($http, PdfTab) {
         return {
             'printConfirmation': function (confirmation) {
+                // open the PDF in a new tab (opened right away, while handling the click) instead of downloading it,
+                // titled with the file name the server sends
+                var tab = PdfTab.open();
                 $http.post('api/registrations/confirmation/pdf', confirmation, {responseType: 'arraybuffer'})
                     .then(function(response) {
-                        var filename = response.headers('Content-Disposition');
-                        filename = filename.split('; filename=')[1].trim();
-                        var blob = new Blob([response.data], {type: 'application/pdf'});
-                        downloadFile(blob, filename);
+                        tab.showPdfResponse(response, 'confirmation.pdf');
+                    }, function() {
+                        tab.close();
                     });
             },
             'sendAndPrintConfirmation': function (confirmation) {
+                // open the PDF in a new tab (opened right away, while handling the click) instead of downloading it,
+                // titled with the file name the server sends
+                var tab = PdfTab.open();
                 $http.post('api/registrations/confirmation/send-pdf', confirmation, {responseType: 'arraybuffer'})
                     .then(function(response) {
-                        var filename = response.headers('Content-Disposition');
-                        filename = filename.split('; filename=')[1].trim();
-                        var blob = new Blob([response.data], {type: 'application/pdf'});
-                        downloadFile(blob, filename);
+                        tab.showPdfResponse(response, 'confirmation.pdf');
+                    }, function() {
+                        tab.close();
                     });
             },
             'sendConfirmationToSelected': function (confirmation, onSuccess, onFailure) {
@@ -36,22 +40,5 @@
                 $http.post('api/registrations/confirmation/send-all-to-email', confirmation).then(onSuccess, onFailure);
             }
         };
-
-        function downloadFile(blob, filename) {
-            if (window.navigator.msSaveOrOpenBlob) {
-                window.navigator.msSaveOrOpenBlob(blob, filename);
-            } else {
-                var a = document.createElement('a');
-                document.body.appendChild(a);
-                var url = window.URL.createObjectURL(blob);
-                a.href = url;
-                a.download = filename;
-                a.click();
-                $timeout(function (){
-                    window.URL.revokeObjectURL(url);
-                    document.body.removeChild(a);
-                });
-            }
-        }
     }
 })();

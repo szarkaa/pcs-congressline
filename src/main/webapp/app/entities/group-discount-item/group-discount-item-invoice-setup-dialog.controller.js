@@ -5,12 +5,13 @@
         .module('pcsApp')
         .controller('GroupDiscountItemInvoiceSetupDialogController', GroupDiscountItemInvoiceSetupDialogController);
 
-    GroupDiscountItemInvoiceSetupDialogController.$inject = ['$timeout', '$scope', '$state', '$window', '$log', '$stateParams', 'invoice', 'GroupDiscountInvoice', 'groupDiscountItemFilter',
-        'OptionalText', 'CongressSelector', 'BankAccount', 'Country', 'InvoiceUtils', 'GroupDiscountItemFilter'];
+    GroupDiscountItemInvoiceSetupDialogController.$inject = ['$timeout', '$scope', '$state', '$log', '$stateParams', 'invoice', 'GroupDiscountInvoice', 'groupDiscountItemFilter',
+        'OptionalText', 'CongressSelector', 'BankAccount', 'Country', 'InvoiceUtils', 'GroupDiscountItemFilter', 'EmailAddressModal', 'PdfTab'];
 
-    function GroupDiscountItemInvoiceSetupDialogController($timeout, $scope, $state, $window, $log, $stateParams, invoice, GroupDiscountInvoice, groupDiscountItemFilter,
-              OptionalText, CongressSelector, BankAccount, Country, InvoiceUtils, GroupDiscountItemFilter) {
+    function GroupDiscountItemInvoiceSetupDialogController($timeout, $scope, $state, $log, $stateParams, invoice, GroupDiscountInvoice, groupDiscountItemFilter,
+              OptionalText, CongressSelector, BankAccount, Country, InvoiceUtils, GroupDiscountItemFilter, EmailAddressModal, PdfTab) {
         var vm = this;
+        var pdfTab; // new tab the invoice PDF is shown in, opened when printing starts
 
         vm.invoice = invoice;
         vm.invoice.payingGroup = groupDiscountItemFilter.payingGroup;
@@ -31,7 +32,7 @@
         vm.openCalendar = openCalendar;
         vm.createInvoiceForPrinting = createInvoiceForPrinting;
         vm.setOptionalTextMessage = setOptionalTextMessage;
-        vm.showConfirmationPanel = showConfirmationPanel;
+        vm.openSendByEmailDialog = openSendByEmailDialog;
         vm.sendAndPrintInvoice = sendAndPrintInvoice;
         vm.isAnyItemSelectedForInvoicing = isAnyItemSelectedForInvoicing;
         vm.changeBillingMethod = changeBillingMethod;
@@ -68,21 +69,29 @@
             }
         });
 
-        function showConfirmationPanel() {
-            vm.invoiceEmail = vm.invoice.payingGroup.email;
-            vm.isShowConfirmationPanel = true;
+        // asks for the address in a modal (was an inline panel below the buttons), then sends as before
+        function openSendByEmailDialog() {
+            EmailAddressModal.open({
+                titleKey: 'pcsApp.groupDiscountInvoice.sendInvoiceByMail',
+                labelKey: 'pcsApp.groupDiscountInvoice.confirmation.email',
+                email: vm.invoice.payingGroup.email
+            }).then(function (email) {
+                vm.invoiceEmail = email;
+                sendAndPrintInvoice();
+            });
         }
 
         function onSaveSuccess(result) {
             GroupDiscountItemFilter.resetSelectedItems();
             if (result && result.invoicePayingGroupId) {
                 var pdfLink = '/api/group-discount-invoices/' + result.invoicePayingGroupId + '/pdf';
-                $window.open(pdfLink, '_blank');
+                pdfTab.showUrl(pdfLink);
             } else {
                 // Defensive: avoid ever opening a window.open('.../undefined/pdf') link - if the id is
                 // ever missing from the save response, fall back to the invoice list below instead of
                 // navigating to a broken URL. The newly created invoice can still be printed from there.
                 $log.error('Group discount invoice save succeeded but response had no invoicePayingGroupId; skipping PDF open.', result);
+                pdfTab.close();
             }
             $state.transitionTo('group-discount-item', $stateParams, {
                 reload: true, inherit: false, notify: true
@@ -91,6 +100,7 @@
         }
 
         function onSaveError(result) {
+            pdfTab.close();
             $state.transitionTo('group-discount-item', $stateParams, {
                 reload: true, inherit: false, notify: true
             });
@@ -99,11 +109,13 @@
 
         function printInvoice() {
             vm.isSaving = true;
+            pdfTab = PdfTab.open();
             GroupDiscountInvoice.save(createInvoiceForPrinting(), onSaveSuccess, onSaveError);
         }
 
         function sendAndPrintInvoice() {
             vm.isSaving = true;
+            pdfTab = PdfTab.open();
             GroupDiscountInvoice.saveAndSendEmail(createInvoiceForPrinting(), onSaveSuccess, onSaveError);
         }
 

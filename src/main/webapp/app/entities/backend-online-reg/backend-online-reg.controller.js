@@ -5,9 +5,9 @@
         .module('pcsApp')
         .controller('BackendOnlineRegController', BackendOnlineRegController);
 
-    BackendOnlineRegController.$inject = ['$http', '$window', 'BackendOnlineReg', 'CongressSelector', 'onlineRegFilter', 'ClTable'];
+    BackendOnlineRegController.$inject = ['$http', '$window', 'BackendOnlineReg', 'CongressSelector', 'onlineRegFilter', 'ClTable', 'PdfTab'];
 
-    function BackendOnlineRegController ($http, $window, BackendOnlineReg, CongressSelector, onlineRegFilter, ClTable) {
+    function BackendOnlineRegController ($http, $window, BackendOnlineReg, CongressSelector, onlineRegFilter, ClTable, PdfTab) {
         var vm = this;
         var congressId = CongressSelector.getSelectedCongress().id;
 
@@ -23,9 +23,9 @@
         vm.selectAllMatching = selectAllMatching;
         vm.clearSelection = clearSelection;
 
-        vm.downloadAllSelected = downloadAllSelected;
+        vm.openAllSelectedPdf = openAllSelectedPdf;
         vm.downloadAllAttachmentsSelected = downloadAllAttachmentsSelected;
-        vm.downloadPdf = downloadPdf;
+        vm.openPdf = openPdf;
         vm.downloadAttachment = downloadAttachment;
 
         vm.table = ClTable.createState({
@@ -113,12 +113,6 @@
             return {onlineRegIdList: selectedIds()};
         }
 
-        function filenameFrom (response, fallback) {
-            var contentDisposition = response.headers('Content-Disposition');
-            return contentDisposition && contentDisposition.indexOf('filename=') !== -1
-                ? contentDisposition.split('filename=')[1].trim() : fallback;
-        }
-
         function downloadBlob (blob, filename) {
             var url = ($window.URL || $window.webkitURL).createObjectURL(blob);
             var link = $window.document.createElement('a');
@@ -129,28 +123,31 @@
             $window.document.body.removeChild(link);
         }
 
-        function downloadPdf (id) {
+        // the PDF opens in a new tab (opened right away, while handling the click), titled with its file name
+        function openPdf (id) {
+            var tab = PdfTab.open();
             $http.get('/api/registration/online/' + id + '/pdf', {responseType: 'arraybuffer'})
                 .then(function (response) {
-                    downloadBlob(new Blob([response.data], {type: 'application/pdf'}), filenameFrom(response, 'online-reg-' + id + '.pdf'));
-                });
+                    tab.showPdfResponse(response, 'online-reg-' + id + '.pdf');
+                }, tab.close);
         }
 
         function downloadAttachment (id) {
             $window.open('/api/backend-online-regs/' + id + '/download', '_blank');
         }
 
-        function downloadAllSelected () {
+        function openAllSelectedPdf () {
+            var tab = PdfTab.open();
             $http.post('api/backend-online-regs/pdf/all', createOnlineRegVM(), {responseType: 'arraybuffer'})
                 .then(function (response) {
-                    downloadBlob(new Blob([response.data], {type: 'application/pdf'}), filenameFrom(response, 'all-online-reg.pdf'));
-                });
+                    tab.showPdfResponse(response, 'all-online-reg.pdf');
+                }, tab.close);
         }
 
         function downloadAllAttachmentsSelected () {
             $http.post('api/backend-online-regs/attachments/all', createOnlineRegVM(), {responseType: 'arraybuffer'})
                 .then(function (response) {
-                    downloadBlob(new Blob([response.data], {type: 'application/zip'}), filenameFrom(response, 'online-attachments.zip'));
+                    downloadBlob(new Blob([response.data], {type: 'application/zip'}), PdfTab.filenameFrom(response, 'online-attachments.zip'));
                 });
         }
     }

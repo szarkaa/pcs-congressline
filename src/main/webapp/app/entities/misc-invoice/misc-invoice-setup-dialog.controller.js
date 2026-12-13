@@ -5,11 +5,12 @@
         .module('pcsApp')
         .controller('MiscInvoiceSetupDialogController', MiscInvoiceSetupDialogController);
 
-    MiscInvoiceSetupDialogController.$inject = ['$state', '$window', '$log', 'miscInvoice', 'MiscInvoice', 'Country',
-        'OptionalText', 'CongressSelector', 'BankAccount', 'InvoiceUtils', 'Workplace', 'PublicCompanyData'];
+    MiscInvoiceSetupDialogController.$inject = ['$state', '$log', 'miscInvoice', 'MiscInvoice', 'Country',
+        'OptionalText', 'CongressSelector', 'BankAccount', 'InvoiceUtils', 'Workplace', 'PublicCompanyData', 'EmailAddressModal', 'PdfTab'];
 
-    function MiscInvoiceSetupDialogController ($state, $window, $log, miscInvoice, MiscInvoice, Country, OptionalText, CongressSelector, BankAccount, InvoiceUtils, Workplace, PublicCompanyData) {
+    function MiscInvoiceSetupDialogController ($state, $log, miscInvoice, MiscInvoice, Country, OptionalText, CongressSelector, BankAccount, InvoiceUtils, Workplace, PublicCompanyData, EmailAddressModal, PdfTab) {
         var vm = this;
+        var pdfTab; // new tab the invoice PDF is shown in, opened when printing starts
         vm.invoice = miscInvoice;
         if (!vm.invoice.miscInvoiceItems.length) {
             // no items yet (e.g. the setup URL was opened directly) - back to the item list,
@@ -35,7 +36,7 @@
         vm.openCalendar = openCalendar;
         vm.setOptionalTextMessage = setOptionalTextMessage;
         vm.clear = clear;
-        vm.showConfirmationPanel = showConfirmationPanel;
+        vm.openSendByEmailDialog = openSendByEmailDialog;
         vm.sendAndPrintInvoice = sendAndPrintInvoice;
         vm.printInvoice = printInvoice;
         vm.getCurrency = getCurrency;
@@ -123,38 +124,48 @@
             vm.invoice.bankAccountId = null;
         }
 
-        function showConfirmationPanel() {
-            // offer the billing email by default - it can still be overwritten before sending
-            vm.invoice.customInvoiceEmail = vm.invoice.customInvoiceEmail || vm.invoice.email;
-            vm.isShowConfirmationPanel = true;
+        // asks for the address in a modal (was an inline panel below the buttons), then sends as before
+        function openSendByEmailDialog() {
+            EmailAddressModal.open({
+                titleKey: 'pcsApp.invoice.sendInvoiceByMail',
+                labelKey: 'pcsApp.miscInvoice.confirmation.email',
+                email: vm.invoice.customInvoiceEmail || vm.invoice.email
+            }).then(function (email) {
+                vm.invoice.customInvoiceEmail = email;
+                sendAndPrintInvoice();
+            });
         }
 
         function onSaveSuccess(result) {
             if (result && result.invoiceCongressId) {
                 var pdfLink = '/api/misc-invoices/' + result.invoiceCongressId + '/pdf';
-                $window.open(pdfLink, '_blank');
+                pdfTab.showUrl(pdfLink);
             } else {
                 // Defensive: avoid ever opening a window.open('.../undefined/pdf') link - if the id is
                 // ever missing from the save response, fall back to the invoice list below instead of
                 // navigating to a broken URL. The newly created invoice can still be printed from there.
                 $log.error('Misc invoice save succeeded but response had no invoiceCongressId; skipping PDF open.', result);
+                pdfTab.close();
             }
             $state.go('misc-invoice', {}, {reload: true, notify: true});
         }
 
         function onSaveError(result) {
+            pdfTab.close();
             $state.go('misc-invoice', {}, {reload: true, notify: true});
             vm.isSaving = false;
         }
 
         function printInvoice() {
             vm.isSaving = true;
+            pdfTab = PdfTab.open();
             transformInvoice();
             MiscInvoice.save(vm.invoice, onSaveSuccess, onSaveError);
         }
 
         function sendAndPrintInvoice() {
             vm.isSaving = true;
+            pdfTab = PdfTab.open();
             transformInvoice();
             MiscInvoice.saveAndSendEmail(vm.invoice, onSaveSuccess, onSaveError);
         }

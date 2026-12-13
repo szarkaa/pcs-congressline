@@ -5,12 +5,13 @@
         .module('pcsApp')
         .controller('InvoiceSetupDialogController', InvoiceSetupDialogController);
 
-    InvoiceSetupDialogController.$inject = ['$window', '$log', '$state', '$stateParams', 'registration', 'invoice', 'Invoice',
-        'OptionalText', 'CongressSelector', 'BankAccount', 'Country', 'Workplace', 'InvoiceUtils', 'registrationRegistrationTypes', 'roomReservations', 'orderedOptionalServices', 'PublicCompanyData'];
+    InvoiceSetupDialogController.$inject = ['$log', '$state', '$stateParams', 'registration', 'invoice', 'Invoice',
+        'OptionalText', 'CongressSelector', 'BankAccount', 'Country', 'Workplace', 'InvoiceUtils', 'registrationRegistrationTypes', 'roomReservations', 'orderedOptionalServices', 'PublicCompanyData', 'EmailAddressModal', 'PdfTab'];
 
-    function InvoiceSetupDialogController($window, $log, $state, $stateParams, registration, invoice, Invoice,
-              OptionalText, CongressSelector, BankAccount, Country, Workplace, InvoiceUtils, registrationRegistrationTypes, roomReservations, orderedOptionalServices, PublicCompanyData) {
+    function InvoiceSetupDialogController($log, $state, $stateParams, registration, invoice, Invoice,
+              OptionalText, CongressSelector, BankAccount, Country, Workplace, InvoiceUtils, registrationRegistrationTypes, roomReservations, orderedOptionalServices, PublicCompanyData, EmailAddressModal, PdfTab) {
         var vm = this;
+        var pdfTab; // new tab the invoice PDF is shown in, opened when printing starts
         vm.datePickerOpenStatus = {};
         vm.isShowInvoicePanel = false;
         vm.invoice = invoice;
@@ -28,7 +29,7 @@
         vm.setOptionalTextMessage = setOptionalTextMessage;
         vm.selectPartner = selectPartner;
         vm.getRegistrationCurrency = getRegistrationCurrency;
-        vm.showConfirmationPanel = showConfirmationPanel;
+        vm.openSendByEmailDialog = openSendByEmailDialog;
         vm.printInvoice = printInvoice;
         vm.sendAndPrintInvoice = sendAndPrintInvoice;
         vm.isLastNameRequired = isLastNameRequired;
@@ -94,19 +95,27 @@
             }
         });
 
-        function showConfirmationPanel() {
-            vm.invoiceEmail = vm.registration.email;
-            vm.isShowConfirmationPanel = true;
+        // asks for the address in a modal (was an inline panel below the buttons), then sends as before
+        function openSendByEmailDialog() {
+            EmailAddressModal.open({
+                titleKey: 'pcsApp.invoice.sendInvoiceByMail',
+                labelKey: 'pcsApp.invoice.confirmation.email',
+                email: vm.registration.email
+            }).then(function (email) {
+                vm.invoiceEmail = email;
+                sendAndPrintInvoice();
+            });
         }
 
         function onSaveSuccess(result) {
             if (result && result.id) {
-                $window.open('/api/invoices/' + result.id + '/pdf', '_blank');
+                pdfTab.showUrl('/api/invoices/' + result.id + '/pdf');
             } else {
                 // Defensive: avoid ever opening a window.open('.../undefined/pdf') link - if the id is
                 // ever missing from the save response, fall back to the invoice list below instead of
                 // navigating to a broken URL. The newly created invoice can still be printed from there.
                 $log.error('Invoice save succeeded but response had no id; skipping PDF open.', result);
+                pdfTab.close();
             }
             $state.transitionTo('invoice', $stateParams, {
                 reload: true, inherit: false, notify: true
@@ -115,6 +124,7 @@
         }
 
         function onSaveError(result) {
+            pdfTab.close();
             //$state.go('invoice', {id: registration.id}, {reload: true
             $state.transitionTo('invoice', $stateParams, {
                 reload: true, inherit: false, notify: true
@@ -124,11 +134,13 @@
 
         function printInvoice() {
             vm.isSaving = true;
+            pdfTab = PdfTab.open();
             Invoice.save(createInvoiceForPrinting(), onSaveSuccess, onSaveError);
         }
 
         function sendAndPrintInvoice() {
             vm.isSaving = true;
+            pdfTab = PdfTab.open();
             Invoice.saveAndSendEmail(createInvoiceForPrinting(), onSaveSuccess, onSaveError);
         }
 

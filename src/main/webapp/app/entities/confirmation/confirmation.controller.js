@@ -6,12 +6,11 @@
         .controller('ConfirmationController', ConfirmationController);
 
     ConfirmationController.$inject = ['$state', 'registration', 'registrationRegistrationTypes', 'roomReservations',
-        'orderedOptionalServices', 'chargedServices', 'OptionalText', 'CongressSelector', 'Confirmation'];
+        'orderedOptionalServices', 'chargedServices', 'OptionalText', 'CongressSelector', 'Confirmation', 'EmailAddressModal'];
 
     function ConfirmationController ($state, registration, registrationRegistrationTypes, roomReservations,
-                                     orderedOptionalServices, chargedServices, OptionalText, CongressSelector, Confirmation) {
+                                     orderedOptionalServices, chargedServices, OptionalText, CongressSelector, Confirmation, EmailAddressModal) {
         var vm = this;
-        vm.isShowConfirmationPanel = false;
         vm.confirmationTitleType = 'CONFIRMATION';
         vm.language = 'hu';
         vm.optionalText = '';
@@ -26,13 +25,20 @@
             vm.optionalTexts = result;
         });
 
-        vm.showConfirmationPanel = showConfirmationPanel;
+        vm.openSendByEmailDialog = openSendByEmailDialog;
         vm.printConfirmation = printConfirmation;
         vm.sendAndPrintConfirmation = sendAndPrintConfirmation;
 
-        function showConfirmationPanel() {
-            vm.confirmationEmail = vm.registration.email;
-            vm.isShowConfirmationPanel = true;
+        // asks for the address in a modal (was an inline panel below the buttons), then sends as before
+        function openSendByEmailDialog() {
+            EmailAddressModal.open({
+                titleKey: 'pcsApp.registration.confirmation.sendConfirmationByMail',
+                labelKey: 'pcsApp.registration.confirmation.email',
+                email: vm.registration.email
+            }).then(function (email) {
+                vm.confirmationEmail = email;
+                sendAndPrintConfirmation();
+            });
         }
 
         function printConfirmation() {
