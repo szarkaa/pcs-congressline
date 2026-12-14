@@ -447,8 +447,8 @@ public class ConfirmationPdfServiceClassic extends AbstractPdfService implements
         }
         PdfPCell cell1 = createCell(createParagraph(getStaticMessage(titleKey, locale), PcsPdfFont.P_BOLD));
 
-        final String totalText = total > 0 && StringUtils.hasText(pdfContext.getCurrency())
-            ? formatter.format(formatter.formatByCurrency(sumAmount, pdfContext.getCurrency()), locale) + " " + pdfContext.getCurrency() : "";
+        final String totalText = StringUtils.hasText(pdfContext.getCurrency())
+            ? formatter.format(formatter.formatByCurrency(sumAmount.abs(), pdfContext.getCurrency()), locale) + " " + pdfContext.getCurrency() : "";
         PdfPCell cell2 = createCell(createRightParagraph(totalText, PcsPdfFont.P_BOLD));
 
         cell1.setBorder(1);

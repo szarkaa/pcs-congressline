@@ -628,8 +628,8 @@ public class ConfirmationPdfServiceRedesigned extends AbstractPdfService impleme
             titleKey = "payable";
         }
 
-        final String totalText = total > 0 && StringUtils.hasText(pdfContext.getCurrency())
-                ? formatter.format(formatter.formatByCurrency(sumAmount, pdfContext.getCurrency()), locale) + " " + pdfContext.getCurrency() : "";
+        final String totalText = StringUtils.hasText(pdfContext.getCurrency())
+                ? formatter.format(formatter.formatByCurrency(sumAmount.abs(), pdfContext.getCurrency()), locale) + " " + pdfContext.getCurrency() : "";
 
         PdfPTable table = createTable(2, 100, new float[]{1, 1});
         table.setSpacingBefore(0);
