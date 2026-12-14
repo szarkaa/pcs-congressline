@@ -1,0 +1,321 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <!--
+        Quartz JDBC job store tables (StdJDBCDelegate, default QRTZ_ prefix), converted from sql/quartz_tables.sql.
+        Each table is created only if it does not exist yet (databases where the tables were created by hand from the
+        SQL script are left untouched and the changeset is marked as ran). The existence check goes through
+        information_schema and compares lower-cased names, so it works regardless of lower_case_table_names.
+    -->
+
+    <changeSet id="2026-12-14-create-quartz-tables-job-details" author="aszarka">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = DATABASE() AND LOWER(table_name) = 'qrtz_job_details'
+            </sqlCheck>
+        </preConditions>
+        <createTable tableName="QRTZ_JOB_DETAILS">
+            <column name="SCHED_NAME" type="VARCHAR(120)"><constraints nullable="false" primaryKey="true" primaryKeyName="pk_qrtz_job_details"/></column>
+            <column name="JOB_NAME" type="VARCHAR(190)"><constraints nullable="false" primaryKey="true" primaryKeyName="pk_qrtz_job_details"/></column>
+            <column name="JOB_GROUP" type="VARCHAR(190)"><constraints nullable="false" primaryKey="true" primaryKeyName="pk_qrtz_job_details"/></column>
+            <column name="DESCRIPTION" type="VARCHAR(250)"/>
+            <column name="JOB_CLASS_NAME" type="VARCHAR(250)"><constraints nullable="false"/></column>
+            <column name="IS_DURABLE" type="VARCHAR(1)"><constraints nullable="false"/></column>
+            <column name="IS_NONCONCURRENT" type="VARCHAR(1)"><constraints nullable="false"/></column>
+            <column name="IS_UPDATE_DATA" type="VARCHAR(1)"><constraints nullable="false"/></column>
+            <column name="REQUESTS_RECOVERY" type="VARCHAR(1)"><constraints nullable="false"/></column>
+            <column name="JOB_DATA" type="BLOB"/>
+        </createTable>
+        <createIndex tableName="QRTZ_JOB_DETAILS" indexName="IDX_QRTZ_J_REQ_RECOVERY">
+            <column name="SCHED_NAME"/>
+            <column name="REQUESTS_RECOVERY"/>
+        </createIndex>
+        <createIndex tableName="QRTZ_JOB_DETAILS" indexName="IDX_QRTZ_J_GRP">
+            <column name="SCHED_NAME"/>
+            <column name="JOB_GROUP"/>
+        </createIndex>
+    </changeSet>
+
+    <changeSet id="2026-12-14-create-quartz-tables-triggers" author="aszarka">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = DATABASE() AND LOWER(table_name) = 'qrtz_triggers'
+            </sqlCheck>
+        </preConditions>
+        <createTable tableName="QRTZ_TRIGGERS">
+            <column name="SCHED_NAME" type="VARCHAR(120)"><constraints nullable="false" primaryKey="true" primaryKeyName="pk_qrtz_triggers"/></column>
+            <column name="TRIGGER_NAME" type="VARCHAR(190)"><constraints nullable="false" primaryKey="true" primaryKeyName="pk_qrtz_triggers"/></column>
+            <column name="TRIGGER_GROUP" type="VARCHAR(190)"><constraints nullable="false" primaryKey="true" primaryKeyName="pk_qrtz_triggers"/></column>
+            <column name="JOB_NAME" type="VARCHAR(190)"><constraints nullable="false"/></column>
+            <column name="JOB_GROUP" type="VARCHAR(190)"><constraints nullable="false"/></column>
+            <column name="DESCRIPTION" type="VARCHAR(250)"/>
+            <column name="NEXT_FIRE_TIME" type="BIGINT(13)"/>
+            <column name="PREV_FIRE_TIME" type="BIGINT(13)"/>
+            <column name="PRIORITY" type="INT"/>
+            <column name="TRIGGER_STATE" type="VARCHAR(16)"><constraints nullable="false"/></column>
+            <column name="TRIGGER_TYPE" type="VARCHAR(8)"><constraints nullable="false"/></column>
+            <column name="START_TIME" type="BIGINT(13)"><constraints nullable="false"/></column>
+            <column name="END_TIME" type="BIGINT(13)"/>
+            <column name="CALENDAR_NAME" type="VARCHAR(190)"/>
+            <column name="MISFIRE_INSTR" type="SMALLINT(2)"/>
+            <column name="JOB_DATA" type="BLOB"/>
+        </createTable>
+        <addForeignKeyConstraint constraintName="fk_qrtz_triggers_job_details"
+                                 baseTableName="QRTZ_TRIGGERS"
+                                 baseColumnNames="SCHED_NAME,JOB_NAME,JOB_GROUP"
+                                 referencedTableName="QRTZ_JOB_DETAILS"
+                                 referencedColumnNames="SCHED_NAME,JOB_NAME,JOB_GROUP"/>
+        <createIndex tableName="QRTZ_TRIGGERS" indexName="IDX_QRTZ_T_J">
+            <column name="SCHED_NAME"/>
+            <column name="JOB_NAME"/>
+            <column name="JOB_GROUP"/>
+        </createIndex>
+        <createIndex tableName="QRTZ_TRIGGERS" indexName="IDX_QRTZ_T_JG">
+            <column name="SCHED_NAME"/>
+            <column name="JOB_GROUP"/>
+        </createIndex>
+        <createIndex tableName="QRTZ_TRIGGERS" indexName="IDX_QRTZ_T_C">
+            <column name="SCHED_NAME"/>
+            <column name="CALENDAR_NAME"/>
+        </createIndex>
+        <createIndex tableName="QRTZ_TRIGGERS" indexName="IDX_QRTZ_T_G">
+            <column name="SCHED_NAME"/>
+            <column name="TRIGGER_GROUP"/>
+        </createIndex>
+        <createIndex tableName="QRTZ_TRIGGERS" indexName="IDX_QRTZ_T_STATE">
+            <column name="SCHED_NAME"/>
+            <column name="TRIGGER_STATE"/>
+        </createIndex>
+        <createIndex tableName="QRTZ_TRIGGERS" indexName="IDX_QRTZ_T_N_STATE">
+            <column name="SCHED_NAME"/>
+            <column name="TRIGGER_NAME"/>
+            <column name="TRIGGER_GROUP"/>
+            <column name="TRIGGER_STATE"/>
+        </createIndex>
+        <createIndex tableName="QRTZ_TRIGGERS" indexName="IDX_QRTZ_T_N_G_STATE">
+            <column name="SCHED_NAME"/>
+            <column name="TRIGGER_GROUP"/>
+            <column name="TRIGGER_STATE"/>
+        </createIndex>
+        <createIndex tableName="QRTZ_TRIGGERS" indexName="IDX_QRTZ_T_NEXT_FIRE_TIME">
+            <column name="SCHED_NAME"/>
+            <column name="NEXT_FIRE_TIME"/>
+        </createIndex>
+        <createIndex tableName="QRTZ_TRIGGERS" indexName="IDX_QRTZ_T_NFT_ST">
+            <column name="SCHED_NAME"/>
+            <column name="TRIGGER_STATE"/>
+            <column name="NEXT_FIRE_TIME"/>
+        </createIndex>
+        <createIndex tableName="QRTZ_TRIGGERS" indexName="IDX_QRTZ_T_NFT_MISFIRE">
+            <column name="SCHED_NAME"/>
+            <column name="MISFIRE_INSTR"/>
+            <column name="NEXT_FIRE_TIME"/>
+        </createIndex>
+        <createIndex tableName="QRTZ_TRIGGERS" indexName="IDX_QRTZ_T_NFT_ST_MISFIRE">
+            <column name="SCHED_NAME"/>
+            <column name="MISFIRE_INSTR"/>
+            <column name="NEXT_FIRE_TIME"/>
+            <column name="TRIGGER_STATE"/>
+        </createIndex>
+        <createIndex tableName="QRTZ_TRIGGERS" indexName="IDX_QRTZ_T_NFT_ST_MISFIRE_GRP">
+            <column name="SCHED_NAME"/>
+            <column name="MISFIRE_INSTR"/>
+            <column name="NEXT_FIRE_TIME"/>
+            <column name="TRIGGER_GROUP"/>
+            <column name="TRIGGER_STATE"/>
+        </createIndex>
+    </changeSet>
+
+    <changeSet id="2026-12-14-create-quartz-tables-simple-triggers" author="aszarka">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = DATABASE() AND LOWER(table_name) = 'qrtz_simple_triggers'
+            </sqlCheck>
+        </preConditions>
+        <createTable tableName="QRTZ_SIMPLE_TRIGGERS">
+            <column name="SCHED_NAME" type="VARCHAR(120)"><constraints nullable="false" primaryKey="true" primaryKeyName="pk_qrtz_simple_triggers"/></column>
+            <column name="TRIGGER_NAME" type="VARCHAR(190)"><constraints nullable="false" primaryKey="true" primaryKeyName="pk_qrtz_simple_triggers"/></column>
+            <column name="TRIGGER_GROUP" type="VARCHAR(190)"><constraints nullable="false" primaryKey="true" primaryKeyName="pk_qrtz_simple_triggers"/></column>
+            <column name="REPEAT_COUNT" type="BIGINT(7)"><constraints nullable="false"/></column>
+            <column name="REPEAT_INTERVAL" type="BIGINT(12)"><constraints nullable="false"/></column>
+            <column name="TIMES_TRIGGERED" type="BIGINT(10)"><constraints nullable="false"/></column>
+        </createTable>
+        <addForeignKeyConstraint constraintName="fk_qrtz_simple_triggers_triggers"
+                                 baseTableName="QRTZ_SIMPLE_TRIGGERS"
+                                 baseColumnNames="SCHED_NAME,TRIGGER_NAME,TRIGGER_GROUP"
+                                 referencedTableName="QRTZ_TRIGGERS"
+                                 referencedColumnNames="SCHED_NAME,TRIGGER_NAME,TRIGGER_GROUP"/>
+    </changeSet>
+
+    <changeSet id="2026-12-14-create-quartz-tables-cron-triggers" author="aszarka">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = DATABASE() AND LOWER(table_name) = 'qrtz_cron_triggers'
+            </sqlCheck>
+        </preConditions>
+        <createTable tableName="QRTZ_CRON_TRIGGERS">
+            <column name="SCHED_NAME" type="VARCHAR(120)"><constraints nullable="false" primaryKey="true" primaryKeyName="pk_qrtz_cron_triggers"/></column>
+            <column name="TRIGGER_NAME" type="VARCHAR(190)"><constraints nullable="false" primaryKey="true" primaryKeyName="pk_qrtz_cron_triggers"/></column>
+            <column name="TRIGGER_GROUP" type="VARCHAR(190)"><constraints nullable="false" primaryKey="true" primaryKeyName="pk_qrtz_cron_triggers"/></column>
+            <column name="CRON_EXPRESSION" type="VARCHAR(120)"><constraints nullable="false"/></column>
+            <column name="TIME_ZONE_ID" type="VARCHAR(80)"/>
+        </createTable>
+        <addForeignKeyConstraint constraintName="fk_qrtz_cron_triggers_triggers"
+                                 baseTableName="QRTZ_CRON_TRIGGERS"
+                                 baseColumnNames="SCHED_NAME,TRIGGER_NAME,TRIGGER_GROUP"
+                                 referencedTableName="QRTZ_TRIGGERS"
+                                 referencedColumnNames="SCHED_NAME,TRIGGER_NAME,TRIGGER_GROUP"/>
+    </changeSet>
+
+    <changeSet id="2026-12-14-create-quartz-tables-simprop-triggers" author="aszarka">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = DATABASE() AND LOWER(table_name) = 'qrtz_simprop_triggers'
+            </sqlCheck>
+        </preConditions>
+        <createTable tableName="QRTZ_SIMPROP_TRIGGERS">
+            <column name="SCHED_NAME" type="VARCHAR(120)"><constraints nullable="false" primaryKey="true" primaryKeyName="pk_qrtz_simprop_triggers"/></column>
+            <column name="TRIGGER_NAME" type="VARCHAR(190)"><constraints nullable="false" primaryKey="true" primaryKeyName="pk_qrtz_simprop_triggers"/></column>
+            <column name="TRIGGER_GROUP" type="VARCHAR(190)"><constraints nullable="false" primaryKey="true" primaryKeyName="pk_qrtz_simprop_triggers"/></column>
+            <column name="STR_PROP_1" type="VARCHAR(512)"/>
+            <column name="STR_PROP_2" type="VARCHAR(512)"/>
+            <column name="STR_PROP_3" type="VARCHAR(512)"/>
+            <column name="INT_PROP_1" type="INT"/>
+            <column name="INT_PROP_2" type="INT"/>
+            <column name="LONG_PROP_1" type="BIGINT"/>
+            <column name="LONG_PROP_2" type="BIGINT"/>
+            <column name="DEC_PROP_1" type="DECIMAL(13,4)"/>
+            <column name="DEC_PROP_2" type="DECIMAL(13,4)"/>
+            <column name="BOOL_PROP_1" type="VARCHAR(1)"/>
+            <column name="BOOL_PROP_2" type="VARCHAR(1)"/>
+        </createTable>
+        <addForeignKeyConstraint constraintName="fk_qrtz_simprop_triggers_triggers"
+                                 baseTableName="QRTZ_SIMPROP_TRIGGERS"
+                                 baseColumnNames="SCHED_NAME,TRIGGER_NAME,TRIGGER_GROUP"
+                                 referencedTableName="QRTZ_TRIGGERS"
+                                 referencedColumnNames="SCHED_NAME,TRIGGER_NAME,TRIGGER_GROUP"/>
+    </changeSet>
+
+    <changeSet id="2026-12-14-create-quartz-tables-blob-triggers" author="aszarka">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = DATABASE() AND LOWER(table_name) = 'qrtz_blob_triggers'
+            </sqlCheck>
+        </preConditions>
+        <createTable tableName="QRTZ_BLOB_TRIGGERS">
+            <column name="SCHED_NAME" type="VARCHAR(120)"><constraints nullable="false" primaryKey="true" primaryKeyName="pk_qrtz_blob_triggers"/></column>
+            <column name="TRIGGER_NAME" type="VARCHAR(190)"><constraints nullable="false" primaryKey="true" primaryKeyName="pk_qrtz_blob_triggers"/></column>
+            <column name="TRIGGER_GROUP" type="VARCHAR(190)"><constraints nullable="false" primaryKey="true" primaryKeyName="pk_qrtz_blob_triggers"/></column>
+            <column name="BLOB_DATA" type="BLOB"/>
+        </createTable>
+        <!-- The SQL script's extra unnamed INDEX (SCHED_NAME,TRIGGER_NAME,TRIGGER_GROUP) duplicates the primary key, so it is omitted. -->
+        <addForeignKeyConstraint constraintName="fk_qrtz_blob_triggers_triggers"
+                                 baseTableName="QRTZ_BLOB_TRIGGERS"
+                                 baseColumnNames="SCHED_NAME,TRIGGER_NAME,TRIGGER_GROUP"
+                                 referencedTableName="QRTZ_TRIGGERS"
+                                 referencedColumnNames="SCHED_NAME,TRIGGER_NAME,TRIGGER_GROUP"/>
+    </changeSet>
+
+    <changeSet id="2026-12-14-create-quartz-tables-calendars" author="aszarka">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = DATABASE() AND LOWER(table_name) = 'qrtz_calendars'
+            </sqlCheck>
+        </preConditions>
+        <createTable tableName="QRTZ_CALENDARS">
+            <column name="SCHED_NAME" type="VARCHAR(120)"><constraints nullable="false" primaryKey="true" primaryKeyName="pk_qrtz_calendars"/></column>
+            <column name="CALENDAR_NAME" type="VARCHAR(190)"><constraints nullable="false" primaryKey="true" primaryKeyName="pk_qrtz_calendars"/></column>
+            <column name="CALENDAR" type="BLOB"><constraints nullable="false"/></column>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="2026-12-14-create-quartz-tables-paused-trigger-grps" author="aszarka">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = DATABASE() AND LOWER(table_name) = 'qrtz_paused_trigger_grps'
+            </sqlCheck>
+        </preConditions>
+        <createTable tableName="QRTZ_PAUSED_TRIGGER_GRPS">
+            <column name="SCHED_NAME" type="VARCHAR(120)"><constraints nullable="false" primaryKey="true" primaryKeyName="pk_qrtz_paused_trigger_grps"/></column>
+            <column name="TRIGGER_GROUP" type="VARCHAR(190)"><constraints nullable="false" primaryKey="true" primaryKeyName="pk_qrtz_paused_trigger_grps"/></column>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="2026-12-14-create-quartz-tables-fired-triggers" author="aszarka">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = DATABASE() AND LOWER(table_name) = 'qrtz_fired_triggers'
+            </sqlCheck>
+        </preConditions>
+        <createTable tableName="QRTZ_FIRED_TRIGGERS">
+            <column name="SCHED_NAME" type="VARCHAR(120)"><constraints nullable="false" primaryKey="true" primaryKeyName="pk_qrtz_fired_triggers"/></column>
+            <column name="ENTRY_ID" type="VARCHAR(95)"><constraints nullable="false" primaryKey="true" primaryKeyName="pk_qrtz_fired_triggers"/></column>
+            <column name="TRIGGER_NAME" type="VARCHAR(190)"><constraints nullable="false"/></column>
+            <column name="TRIGGER_GROUP" type="VARCHAR(190)"><constraints nullable="false"/></column>
+            <column name="INSTANCE_NAME" type="VARCHAR(190)"><constraints nullable="false"/></column>
+            <column name="FIRED_TIME" type="BIGINT(13)"><constraints nullable="false"/></column>
+            <column name="SCHED_TIME" type="BIGINT(13)"><constraints nullable="false"/></column>
+            <column name="PRIORITY" type="INT"><constraints nullable="false"/></column>
+            <column name="STATE" type="VARCHAR(16)"><constraints nullable="false"/></column>
+            <column name="JOB_NAME" type="VARCHAR(190)"/>
+            <column name="JOB_GROUP" type="VARCHAR(190)"/>
+            <column name="IS_NONCONCURRENT" type="VARCHAR(1)"/>
+            <column name="REQUESTS_RECOVERY" type="VARCHAR(1)"/>
+        </createTable>
+        <createIndex tableName="QRTZ_FIRED_TRIGGERS" indexName="IDX_QRTZ_FT_TRIG_INST_NAME">
+            <column name="SCHED_NAME"/>
+            <column name="INSTANCE_NAME"/>
+        </createIndex>
+        <createIndex tableName="QRTZ_FIRED_TRIGGERS" indexName="IDX_QRTZ_FT_INST_JOB_REQ_RCVRY">
+            <column name="SCHED_NAME"/>
+            <column name="INSTANCE_NAME"/>
+            <column name="REQUESTS_RECOVERY"/>
+        </createIndex>
+        <createIndex tableName="QRTZ_FIRED_TRIGGERS" indexName="IDX_QRTZ_FT_J_G">
+            <column name="SCHED_NAME"/>
+            <column name="JOB_NAME"/>
+            <column name="JOB_GROUP"/>
+        </createIndex>
+        <createIndex tableName="QRTZ_FIRED_TRIGGERS" indexName="IDX_QRTZ_FT_JG">
+            <column name="SCHED_NAME"/>
+            <column name="JOB_GROUP"/>
+        </createIndex>
+        <createIndex tableName="QRTZ_FIRED_TRIGGERS" indexName="IDX_QRTZ_FT_T_G">
+            <column name="SCHED_NAME"/>
+            <column name="TRIGGER_NAME"/>
+            <column name="TRIGGER_GROUP"/>
+        </createIndex>
+        <createIndex tableName="QRTZ_FIRED_TRIGGERS" indexName="IDX_QRTZ_FT_TG">
+            <column name="SCHED_NAME"/>
+            <column name="TRIGGER_GROUP"/>
+        </createIndex>
+    </changeSet>
+
+    <changeSet id="2026-12-14-create-quartz-tables-scheduler-state" author="aszarka">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = DATABASE() AND LOWER(table_name) = 'qrtz_scheduler_state'
+            </sqlCheck>
+        </preConditions>
+        <createTable tableName="QRTZ_SCHEDULER_STATE">
+            <column name="SCHED_NAME" type="VARCHAR(120)"><constraints nullable="false" primaryKey="true" primaryKeyName="pk_qrtz_scheduler_state"/></column>
+            <column name="INSTANCE_NAME" type="VARCHAR(190)"><constraints nullable="false" primaryKey="true" primaryKeyName="pk_qrtz_scheduler_state"/></column>
+            <column name="LAST_CHECKIN_TIME" type="BIGINT(13)"><constraints nullable="false"/></column>
+            <column name="CHECKIN_INTERVAL" type="BIGINT(13)"><constraints nullable="false"/></column>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="2026-12-14-create-quartz-tables-locks" author="aszarka">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = DATABASE() AND LOWER(table_name) = 'qrtz_locks'
+            </sqlCheck>
+        </preConditions>
+        <createTable tableName="QRTZ_LOCKS">
+            <column name="SCHED_NAME" type="VARCHAR(120)"><constraints nullable="false" primaryKey="true" primaryKeyName="pk_qrtz_locks"/></column>
+            <column name="LOCK_NAME" type="VARCHAR(40)"><constraints nullable="false" primaryKey="true" primaryKeyName="pk_qrtz_locks"/></column>
+        </createTable>
+    </changeSet>
+
+</databaseChangeLog>

@@ -2,7 +2,18 @@
 <databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
 
+    <!--
+        Guarded so the changelog can run against a database whose jhi_authority already holds these roles
+        (e.g. one restored from a dump). Preconditions are not part of the checksum, so databases where this
+        changeset already ran are unaffected. If only one of the two roles exists, the changeset is skipped
+        and 2026-12-14-ensure-authorities adds the missing one.
+    -->
     <changeSet id="2026-01-27-add-authorities" author="aszarka">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                SELECT COUNT(*) FROM jhi_authority WHERE name IN ('ROLE_ADVANCED_USER', 'ROLE_ACCOUNTANT')
+            </sqlCheck>
+        </preConditions>
         <insert tableName="jhi_authority">
             <column name="name">ROLE_ADVANCED_USER</column>
         </insert>

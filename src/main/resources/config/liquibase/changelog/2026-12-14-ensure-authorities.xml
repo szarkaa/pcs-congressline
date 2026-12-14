@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <!-- Adds any of the 2026-01-27 roles that are still missing (the guarded 2026-01-27 changeset skips both if either exists). -->
+    <changeSet id="2026-12-14-ensure-authority-advanced-user" author="aszarka">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">SELECT COUNT(*) FROM jhi_authority WHERE name = 'ROLE_ADVANCED_USER'</sqlCheck>
+        </preConditions>
+        <insert tableName="jhi_authority">
+            <column name="name">ROLE_ADVANCED_USER</column>
+        </insert>
+    </changeSet>
+
+    <changeSet id="2026-12-14-ensure-authority-accountant" author="aszarka">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">SELECT COUNT(*) FROM jhi_authority WHERE name = 'ROLE_ACCOUNTANT'</sqlCheck>
+        </preConditions>
+        <insert tableName="jhi_authority">
+            <column name="name">ROLE_ACCOUNTANT</column>
+        </insert>
+    </changeSet>
+
+</databaseChangeLog>
