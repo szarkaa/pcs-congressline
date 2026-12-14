@@ -70,6 +70,8 @@ class MailServiceTest {
     private static final String CONFIRMATION_EMAIL_TEMPLATE = "mail/confirmationEmail";
     private static final String NAME1_VARIABLE = "name1";
     private static final String NAME2_VARIABLE = "name2";
+    private static final String PRO_FORMA_NOTICE_KEY = "confirmation.pdf.email.proFormaInvoice.notice";
+    private static final String CONFIRMATION_NOTICE_KEY = "confirmation.pdf.email.notice";
 
     @Mock
     private JavaMailSender javaMailSender;
@@ -298,7 +300,9 @@ class MailServiceTest {
             Locale.ENGLISH, registration, new byte[0]);
 
         verify(messageSource, times(2)).getMessage(eq("confirmation.pdf.email.subject.proFormaInvoice"), any(), eq(Locale.ENGLISH));
-        verify(messageSource).getMessage(eq("confirmation.pdf.email.content.proFormaInvoice"), any(), eq(Locale.ENGLISH));
+        verify(messageSource).getMessage(eq("confirmation.pdf.email.proFormaInvoice.content"), any(), eq(Locale.ENGLISH));
+        verify(messageSource).getMessage(eq(PRO_FORMA_NOTICE_KEY), any(), eq(Locale.ENGLISH));
+        verify(messageSource, never()).getMessage(eq(CONFIRMATION_NOTICE_KEY), any(), any(Locale.class));
     }
 
     @Test
@@ -310,6 +314,8 @@ class MailServiceTest {
 
         verify(messageSource, times(2)).getMessage(eq("confirmation.pdf.email.subject.confirmation"), any(), eq(Locale.ENGLISH));
         verify(messageSource).getMessage(eq("confirmation.pdf.email.content.confirmation"), any(), eq(Locale.ENGLISH));
+        verify(messageSource).getMessage(eq(CONFIRMATION_NOTICE_KEY), any(), eq(Locale.ENGLISH));
+        verify(messageSource, never()).getMessage(eq(PRO_FORMA_NOTICE_KEY), any(), any(Locale.class));
     }
 
     @Test

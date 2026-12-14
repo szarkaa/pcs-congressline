@@ -103,9 +103,14 @@ public class MailService {
         contextVariables.put("title", registration.getTitle());
         contextVariables.put("name1", "hu".equals(locale.getLanguage()) ? registration.getLastName() : registration.getFirstName());
         contextVariables.put("name2", "hu".equals(locale.getLanguage()) ? registration.getFirstName() : registration.getLastName());
-        String contentType = messageSource.getMessage("confirmation.pdf.email.content."
-            + (ConfirmationTitleType.PRO_FORMA_INVOICE.equals(titleType) ? "proFormaInvoice" : "confirmation"), new Object[]{}, locale);
-        contextVariables.put("contentType", contentType);
+        if (ConfirmationTitleType.PRO_FORMA_INVOICE.equals(titleType)) {
+            contextVariables.put("content", messageSource.getMessage("confirmation.pdf.email.proFormaInvoice.content", new Object[]{}, locale));
+            contextVariables.put("notice", messageSource.getMessage("confirmation.pdf.email.proFormaInvoice.notice", new Object[]{}, locale));
+        } else {
+            String contentType = messageSource.getMessage("confirmation.pdf.email.content.confirmation", new Object[]{}, locale);
+            contextVariables.put("content", messageSource.getMessage("confirmation.pdf.email.content", new Object[]{contentType}, locale));
+            contextVariables.put("notice", messageSource.getMessage("confirmation.pdf.email.notice", new Object[]{}, locale));
+        }
         String subject = messageSource.getMessage("confirmation.pdf.email.subject." + (ConfirmationTitleType.PRO_FORMA_INVOICE.equals(titleType)
             ? "proFormaInvoice" : "confirmation"), new Object[]{}, locale);
         MailAttachment mailAttachment = MailAttachment.builder().fileName(fileName).fileExtension("pdf").content(pdfBytes).mimeType("application/pdf").build();
