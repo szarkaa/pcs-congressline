@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <!-- Safety net against duplicate invoice numbers (NULLs are allowed multiple times). Fails if existing data has duplicates. -->
+    <changeSet id="2026-12-15-invoice-number-unique" author="aszarka">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <indexExists tableName="invoice" indexName="ux_invoice_invoice_number"/>
+            </not>
+        </preConditions>
+        <createIndex indexName="ux_invoice_invoice_number" tableName="invoice" unique="true">
+            <column name="invoice_number"/>
+        </createIndex>
+    </changeSet>
+
+</databaseChangeLog>

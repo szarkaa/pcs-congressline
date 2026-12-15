@@ -4,6 +4,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.text.DecimalFormat;
+import java.time.Clock;
 import java.time.LocalDate;
 
 import hu.congressline.pcs.domain.Company;
@@ -20,6 +21,13 @@ public class CompanyService {
     private static final String INVOICE_NUMBER_PATTERN = "00000";
 
     private final CompanyRepository companyRepository;
+
+    /** Overridable in tests to simulate year changes. */
+    private Clock clock = Clock.systemDefaultZone();
+
+    void setClock(Clock clock) {
+        this.clock = clock;
+    }
 
     @SuppressWarnings("MissingJavadocMethod")
     public Company save(Company company) {
@@ -40,38 +48,44 @@ public class CompanyService {
         return company;
     }
 
-    @SuppressWarnings("MissingJavadocMethod")
-    @Transactional
-    public synchronized Integer generateInvoiceNumber() {
-        Company companyProfile = getCompanyProfile();
-        if (companyProfile.getAnnualYearPrefix() == null) {
-            companyProfile.setAnnualYearPrefix(LocalDate.now().getYear());
-        } else if (!companyProfile.getAnnualYearPrefix().equals(LocalDate.now().getYear())) {
-            companyProfile.setAnnualYearPrefix(LocalDate.now().getYear());
-            companyProfile.setInvoiceNumber(0);
-        }
-
-        Integer invoiceNumber = companyProfile.getInvoiceNumber();
-        companyProfile.setInvoiceNumber(invoiceNumber + 1);
-        Company result = save(companyProfile);
-        return result.getInvoiceNumber();
+    /**
+     * Loads the company profile under a row lock held until the current transaction ends, so that counter updates are serialized.
+     * A plain synchronized block is not enough: the lock would be released before the transaction commits.
+     */
+    private Company getCompanyProfileForUpdate() {
+        return companyRepository.findFirstByOrderByIdAsc().orElseGet(this::getCompanyProfile);
     }
 
     @SuppressWarnings("MissingJavadocMethod")
     @Transactional
-    public synchronized Integer generateProformaInvoiceNumber() {
-        Company companyProfile = getCompanyProfile();
-        if (companyProfile.getAnnualYearPrefix() == null) {
-            companyProfile.setAnnualYearPrefix(LocalDate.now().getYear());
-        } else if (!companyProfile.getAnnualYearPrefix().equals(LocalDate.now().getYear())) {
-            companyProfile.setAnnualYearPrefix(LocalDate.now().getYear());
-            companyProfile.setProFormaInvoiceNumber(0);
-        }
+    public Integer generateInvoiceNumber() {
+        Company companyProfile = getCompanyProfileForUpdate();
+        rollOverYearIfNeeded(companyProfile);
+        companyProfile.setInvoiceNumber(companyProfile.getInvoiceNumber() + 1);
+        return save(companyProfile).getInvoiceNumber();
+    }
 
-        Integer invoiceNumber = companyProfile.getProFormaInvoiceNumber();
-        companyProfile.setProFormaInvoiceNumber(invoiceNumber + 1);
-        Company result = save(companyProfile);
-        return result.getProFormaInvoiceNumber();
+    @SuppressWarnings("MissingJavadocMethod")
+    @Transactional
+    public Integer generateProformaInvoiceNumber() {
+        Company companyProfile = getCompanyProfileForUpdate();
+        rollOverYearIfNeeded(companyProfile);
+        companyProfile.setProFormaInvoiceNumber(companyProfile.getProFormaInvoiceNumber() + 1);
+        return save(companyProfile).getProFormaInvoiceNumber();
+    }
+
+    /**
+     * Both counters share the single annualYearPrefix, so they must always be reset together when the year changes.
+     * Resetting only the counter being requested leaves the other one stuck on last year's value.
+     */
+    private void rollOverYearIfNeeded(Company company) {
+        final int currentYear = LocalDate.now(clock).getYear();
+        if (!Integer.valueOf(currentYear).equals(company.getAnnualYearPrefix())) {
+            log.info("Year changed from {} to {}, resetting invoice counters", company.getAnnualYearPrefix(), currentYear);
+            company.setAnnualYearPrefix(currentYear);
+            company.setInvoiceNumber(0);
+            company.setProFormaInvoiceNumber(0);
+        }
     }
 
     @SuppressWarnings("MissingJavadocMethod")

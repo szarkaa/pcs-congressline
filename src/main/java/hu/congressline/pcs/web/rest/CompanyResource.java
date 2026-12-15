@@ -31,6 +31,8 @@ public class CompanyResource {
         final Company oldCompany = companyService.getCompanyProfile();
         company.setInvoiceNumber(oldCompany.getInvoiceNumber());
         company.setProFormaInvoiceNumber(oldCompany.getProFormaInvoiceNumber());
+        // must stay in sync with the counters, otherwise the yearly reset is silently skipped
+        company.setAnnualYearPrefix(oldCompany.getAnnualYearPrefix());
         Company result = companyService.save(company);
         return ResponseEntity.ok(result);
     }

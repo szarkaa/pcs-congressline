@@ -149,3 +149,6 @@ sign/live/test/pcs_khbank_test_private_key.pem
 sign/live/test/pcs_khbank_test_private_key.der
 sign/live/test/pcs_khbank_test_public_modulus.txt
 /src/main/resources/config/application-local.yml
+
+# DB credentials - never commit
+.devcontainer/pcs-db-credentials.json

@@ -680,7 +680,7 @@
                         <catalog>${project.basedir}/src/main/resources/xsd/catalog.xml</catalog>
 
                         <!-- where generated sources go -->
-                        <generateDirectory>${project.build.directory}/generated-sources</generateDirectory>
+                        <generateDirectory>${project.build.directory}/generated-sources/xjc</generateDirectory>
 
                         <!-- ensures IDE/compiler picks it up -->
                         <addCompileSourceRoot>true</addCompileSourceRoot>

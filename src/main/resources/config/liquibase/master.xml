@@ -100,4 +100,5 @@
     <include file="/config/liquibase/changelog/2026-12-09-hotel-add-column-country-state.xml" relativeToChangelogFile="false"/>
     <include file="/config/liquibase/changelog/2026-12-14-ensure-authorities.xml" relativeToChangelogFile="false"/>
     <include file="/config/liquibase/changelog/2026-12-14-create-quartz-tables.xml" relativeToChangelogFile="false"/>
+    <include file="/config/liquibase/changelog/2026-12-15-invoice-number-unique.xml" relativeToChangelogFile="false"/>
 </databaseChangeLog>
