@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "pcs-db": {
+      "type": "http",
+      "url": "http://host.docker.internal:8765/mcp",
+      "headers": {
+        "Authorization": "Bearer ${PCS_DB_MCP_TOKEN}"
+      }
+    }
+  }
+}

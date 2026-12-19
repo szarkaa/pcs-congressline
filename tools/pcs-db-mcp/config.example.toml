@@ -1,0 +1,44 @@
+# Copy to ~/.config/pcs-db-mcp/config.toml ON THE HOST and chmod 600 it (the server refuses a file that
+# is group/world readable). Never put this file, the tunnel key or the password where the agent can read
+# them (not in the repo, not in a directory mounted into the devcontainer).
+# PCS_DB_CONFIG overrides the path.
+
+[connection]
+# The SSH tunnel endpoint on the host. Prefer a 0600 unix socket; otherwise bind the tunnel to 127.0.0.1 only.
+host = "127.0.0.1"
+port = 13306
+# unix_socket = "/run/user/1000/pcs-db/db.sock"   # if set, host/port are ignored
+database = "pcs"
+user = "ro_agent"
+password = "CHANGE-ME"
+connect_timeout = 10
+
+[limits]
+max_rows = 500             # rows returned per query (also enforced server side via sql_select_limit)
+max_bytes = 1000000        # size of the serialized result
+statement_timeout_s = 20   # MariaDB max_statement_time for the session
+min_interval_s = 0.5       # minimum pause between two queries (crude rate limit)
+
+[policy]
+# Application level deny lists. They are defense in depth: the real boundary is the DB account's grants.
+# Table names (case-insensitive). Reads of these tables are rejected.
+denied_tables = ["jhi_user", "jhi_persistent_token", "jhi_persistent_audit_event", "jhi_persistent_audit_evt_data"]
+# Column names (case-insensitive, matched in any table). SELECT * on a query that touches a table
+# listed in denied_columns_tables is rejected too, because it would expand to the denied columns.
+denied_columns = ["password_hash", "reset_key", "activation_key"]
+denied_columns_tables = ["jhi_user"]
+
+[audit]
+# Append-only JSON lines, one per call. Keep it outside the repo and outside anything the agent can write.
+path = "~/.local/state/pcs-db-mcp/audit.jsonl"
+
+[http]
+# Only for `pcs-db-mcp --transport http` (needed when the agent runs in a devcontainer).
+host = "127.0.0.1"          # must be a loopback address unless allow_non_loopback = true
+port = 8765
+# The agent's key to this MCP server (>= 32 chars). Generate: python3 -c 'import secrets; print(secrets.token_urlsafe(32))'
+# It is not a DB credential, but treat it as one. The server must be restarted after changing it.
+token = "CHANGE-ME-CHANGE-ME-CHANGE-ME-CHANGE-ME"
+# Extra accepted Host header values besides 127.0.0.1/localhost/host.docker.internal on the port above.
+# allowed_hosts = []
+# allow_non_loopback = false
