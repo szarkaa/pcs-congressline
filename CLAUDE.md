@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project overview
 
-Congressline PCS ("Pcs") is a monolithic congress/event registration and invoicing system for a Hungarian conference organizer. It was originally generated with **JHipster 3.9.1** (see `.yo-rc.json`) but has since been heavily upgraded in place: Spring Boot is now 4.0.1 on Java 21, and the frontend is still the original JHipster 3.x stack — **AngularJS 1.x + Gulp** (no webpack/vite, no TypeScript) — but Bower was removed; vendor frontend libraries are now plain npm dependencies (see "Frontend architecture" below). Do not suggest migrating the frontend tooling (e.g. to webpack) unless asked.
+Congressline PCS ("Pcs") is a monolithic congress/event registration and invoicing system for a Hungarian conference organizer. It was originally generated with **JHipster 3.9.1** (the generator config `.yo-rc.json` has since been removed; the generator can no longer regenerate this code) but has since been heavily upgraded in place: Spring Boot is now 4.0.1 on Java 21, and the frontend is still the original JHipster 3.x stack — **AngularJS 1.x + Gulp** (no webpack/vite, no TypeScript) — but Bower was removed; vendor frontend libraries are now plain npm dependencies (see "Frontend architecture" below). Do not suggest migrating the frontend tooling (e.g. to webpack) unless asked.
 
 ## Commands
 

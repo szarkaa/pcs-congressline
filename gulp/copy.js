@@ -1,6 +1,7 @@
 'use strict';
 
-var gulp = require('gulp'),
+var fs = require('fs'),
+    gulp = require('gulp'),
     rev = require('gulp-rev'),
     plumber = require('gulp-plumber'),
     flatten = require('gulp-flatten'),
@@ -18,7 +19,13 @@ module.exports = {
     vendor: vendor
 }
 
-var yorc = require('../.yo-rc.json')['generator-jhipster'];
+// Languages are the translation folders under i18n/ (en, es, hu, pt, ...), so adding a
+// new language only needs a new folder.
+function appLanguages() {
+    return fs.readdirSync(config.app + 'i18n', { withFileTypes: true })
+        .filter(function (entry) { return entry.isDirectory(); })
+        .map(function (entry) { return entry.name; });
+}
 
 function i18n() {
     return gulp.src(config.app + 'i18n/**')
@@ -28,7 +35,7 @@ function i18n() {
 }
 
 function languages() {
-    var locales = yorc.languages.map(function (locale) {
+    var locales = appLanguages().map(function (locale) {
         return config.vendor + 'angular-i18n/angular-locale_' + locale + '.js';
     });
     return gulp.src(locales)
