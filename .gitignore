@@ -152,3 +152,7 @@ sign/live/test/pcs_khbank_test_public_modulus.txt
 
 # DB credentials - never commit
 .devcontainer/pcs-db-credentials.json
+
+# Python bytecode cache for the pcs-db MCP tool
+tools/pcs-db-mcp/pcs_db_mcp/__pycache__/
+tools/pcs-db-mcp/tests/__pycache__/
